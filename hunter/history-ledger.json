@@ -1,4 +1,58 @@
 {
+"00698505f4d7e78d": {
+"best_lat": 914,
+"first_seen": "2026-12-09",
+"host": "202.146.222.174",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"00af610480cd04f9": {
+"best_lat": 871,
+"first_seen": "2026-12-09",
+"host": "159.13.55.48",
+"last_seen": "2026-12-09",
+"port": 20000,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"00bb0062166c576c": {
+"best_lat": 100,
+"first_seen": "2026-12-09",
+"host": "66.154.102.29",
+"last_seen": "2026-12-09",
+"port": 8444,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"00c441c87bdb7209": {
+"best_lat": 514,
+"first_seen": "2026-12-09",
+"host": "201.58.184.209",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"00ec3c04b69002a2": {
+"best_lat": 435,
+"first_seen": "2026-12-09",
+"host": "51.15.16.68",
+"last_seen": "2026-12-09",
+"port": 8444,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"01001e414be99e52": {
+"best_lat": 790,
+"first_seen": "2026-12-09",
+"host": "152.70.237.123",
+"last_seen": "2026-12-09",
+"port": 2053,
+"proto": "hysteria2",
+"times_seen": 1
+},
 "0118086ccb0be94a": {
 "best_lat": 187,
 "first_seen": "2026-12-09",
@@ -17,6 +71,42 @@
 "proto": "vmess",
 "times_seen": 1
 },
+"016bf78beb7d3b80": {
+"best_lat": 473,
+"first_seen": "2026-12-09",
+"host": "62.210.7.139",
+"last_seen": "2026-12-09",
+"port": 60111,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"0198e3e33d0535a8": {
+"best_lat": 722,
+"first_seen": "2026-12-09",
+"host": "160.187.100.109",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"01a939da25fcc3c0": {
+"best_lat": 357,
+"first_seen": "2026-12-09",
+"host": "64.83.0.161",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"01fb71d3394a2040": {
+"best_lat": 297,
+"first_seen": "2026-12-09",
+"host": "172.87.24.53",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "hysteria2",
+"times_seen": 1
+},
 "0204f25ec3c86371": {
 "best_lat": 5550,
 "first_seen": "2026-12-09",
@@ -26,6 +116,114 @@
 "proto": "vless",
 "times_seen": 1
 },
+"0217da35125f805f": {
+"best_lat": 904,
+"first_seen": "2026-12-09",
+"host": "31.76.240.17",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"0259a667c263fcee": {
+"best_lat": 916,
+"first_seen": "2026-12-09",
+"host": "202.146.222.89",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"02a54721e3c91e02": {
+"best_lat": 465,
+"first_seen": "2026-12-09",
+"host": "62.210.7.139",
+"last_seen": "2026-12-09",
+"port": 60111,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"02e7265ff2a986cc": {
+"best_lat": 379,
+"first_seen": "2026-12-09",
+"host": "217.30.10.44",
+"last_seen": "2026-12-09",
+"port": 9063,
+"proto": "ss",
+"times_seen": 1
+},
+"033d5618dd6300b9": {
+"best_lat": 374,
+"first_seen": "2026-12-09",
+"host": "94.130.148.115",
+"last_seen": "2026-12-09",
+"port": 1202,
+"proto": "ss",
+"times_seen": 1
+},
+"03e5ae7b8ee86f91": {
+"best_lat": 1789,
+"first_seen": "2026-12-09",
+"host": "184.174.69.147",
+"last_seen": "2026-12-09",
+"port": 48048,
+"proto": "ss",
+"times_seen": 1
+},
+"04e1ca12f41f2b41": {
+"best_lat": 923,
+"first_seen": "2026-12-09",
+"host": "202.146.222.29",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"055172be8c74ffeb": {
+"best_lat": 500,
+"first_seen": "2026-12-09",
+"host": "5.129.235.85",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"05adbd0ab06fa0ab": {
+"best_lat": 440,
+"first_seen": "2026-12-09",
+"host": "51.77.217.70",
+"last_seen": "2026-12-09",
+"port": 8444,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"0718d9f8d7153e0e": {
+"best_lat": 516,
+"first_seen": "2026-12-09",
+"host": "212.227.235.66",
+"last_seen": "2026-12-09",
+"port": 8445,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"07c492a92eceb2d6": {
+"best_lat": 914,
+"first_seen": "2026-12-09",
+"host": "202.146.222.89",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"0842bd7baeb1d76d": {
+"best_lat": 738,
+"first_seen": "2026-12-09",
+"host": "103.115.109.49",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
 "091d9ef26b94ddc7": {
 "best_lat": 4309,
 "first_seen": "2026-12-09",
@@ -33,6 +231,42 @@
 "last_seen": "2026-12-09",
 "port": 8443,
 "proto": "vmess",
+"times_seen": 1
+},
+"0ac500376f408e00": {
+"best_lat": 537,
+"first_seen": "2026-12-09",
+"host": "91.201.65.122",
+"last_seen": "2026-12-09",
+"port": 9074,
+"proto": "ss",
+"times_seen": 1
+},
+"0bb0215dd54385e8": {
+"best_lat": 674,
+"first_seen": "2026-12-09",
+"host": "8.216.7.248",
+"last_seen": "2026-12-09",
+"port": 5555,
+"proto": "ss",
+"times_seen": 1
+},
+"0c95511d3d876b6b": {
+"best_lat": 896,
+"first_seen": "2026-12-09",
+"host": "202.146.222.29",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"0c9e0062bdc44731": {
+"best_lat": 1464,
+"first_seen": "2026-12-09",
+"host": "37.252.17.252",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
 "times_seen": 1
 },
 "0db0ea9ad505c628": {
@@ -53,6 +287,78 @@
 "proto": "vmess",
 "times_seen": 1
 },
+"0e16e967c2d8392e": {
+"best_lat": 244,
+"first_seen": "2026-12-09",
+"host": "38.76.150.108",
+"last_seen": "2026-12-09",
+"port": 36712,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"0e34355268ce4e61": {
+"best_lat": 353,
+"first_seen": "2026-12-09",
+"host": "5.188.181.201",
+"last_seen": "2026-12-09",
+"port": 9019,
+"proto": "ss",
+"times_seen": 1
+},
+"0e51a1df89f24516": {
+"best_lat": 527,
+"first_seen": "2026-12-09",
+"host": "91.201.65.122",
+"last_seen": "2026-12-09",
+"port": 9065,
+"proto": "ss",
+"times_seen": 1
+},
+"0ec977c87075a941": {
+"best_lat": 910,
+"first_seen": "2026-12-09",
+"host": "24.233.8.109",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"0eddd4624e806886": {
+"best_lat": 486,
+"first_seen": "2026-12-09",
+"host": "uk-tube-01.stre4m.net",
+"last_seen": "2026-12-09",
+"port": 13337,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"0f394aee6760e762": {
+"best_lat": 4397,
+"first_seen": "2026-12-09",
+"host": "37.252.17.252",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"0f8648a58eca15b9": {
+"best_lat": 827,
+"first_seen": "2026-12-09",
+"host": "8.209.80.18",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "ss",
+"times_seen": 1
+},
+"1057c4953dba782d": {
+"best_lat": 936,
+"first_seen": "2026-12-09",
+"host": "152.67.200.82",
+"last_seen": "2026-12-09",
+"port": 50160,
+"proto": "hysteria2",
+"times_seen": 1
+},
 "109af56d417a6c98": {
 "best_lat": 4294,
 "first_seen": "2026-12-09",
@@ -60,6 +366,177 @@
 "last_seen": "2026-12-09",
 "port": 8443,
 "proto": "vmess",
+"times_seen": 1
+},
+"11ef67fc8e2f8e44": {
+"best_lat": 388,
+"first_seen": "2026-12-09",
+"host": "136.148.77.250",
+"last_seen": "2026-12-09",
+"port": 8388,
+"proto": "ss",
+"times_seen": 1
+},
+"138aa3aeb1985fcd": {
+"best_lat": 446,
+"first_seen": "2026-12-09",
+"host": "45.139.196.60",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"13e28826d220a7d6": {
+"best_lat": 457,
+"first_seen": "2026-12-09",
+"host": "47.245.54.15",
+"last_seen": "2026-12-09",
+"port": 5555,
+"proto": "ss",
+"times_seen": 1
+},
+"1439b806103b9ad1": {
+"best_lat": 508,
+"first_seen": "2026-12-09",
+"host": "217.60.94.247",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"15c9d42f0a50a518": {
+"best_lat": 5531,
+"first_seen": "2026-12-09",
+"host": "68.164.50.198",
+"last_seen": "2026-12-09",
+"port": 44326,
+"proto": "ss",
+"times_seen": 1
+},
+"1630c7f99322a0ef": {
+"best_lat": 910,
+"first_seen": "2026-12-09",
+"host": "202.146.222.174",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"16437be31d1a603b": {
+"best_lat": 600,
+"first_seen": "2026-12-09",
+"host": "140.238.213.114",
+"last_seen": "2026-12-09",
+"port": 50160,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"1695f03c12f74eed": {
+"best_lat": 465,
+"first_seen": "2026-12-09",
+"host": "8.216.9.190",
+"last_seen": "2026-12-09",
+"port": 5555,
+"proto": "ss",
+"times_seen": 1
+},
+"172488e1a3c3e2c3": {
+"best_lat": 726,
+"first_seen": "2026-12-09",
+"host": "103.115.109.49",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"1737bd3c8f4f983e": {
+"best_lat": 783,
+"first_seen": "2026-12-09",
+"host": "152.32.254.68",
+"last_seen": "2026-12-09",
+"port": 5010,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"173ce7302f3a3e50": {
+"best_lat": 4868,
+"first_seen": "2026-12-09",
+"host": "185.156.44.99",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"18300820046f9921": {
+"best_lat": 1692,
+"first_seen": "2026-12-09",
+"host": "credit.last-man-app.tokenized.name",
+"last_seen": "2026-12-09",
+"port": 31505,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"184dfa8293ada3c3": {
+"best_lat": 604,
+"first_seen": "2026-12-09",
+"host": "137.131.177.121",
+"last_seen": "2026-12-09",
+"port": 20000,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"19dbb3d3b8b705dd": {
+"best_lat": 743,
+"first_seen": "2026-12-09",
+"host": "81.177.219.15",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"1a6cc6b72fb36be9": {
+"best_lat": 912,
+"first_seen": "2026-12-09",
+"host": "202.146.222.29",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"1ab7ddded5c3662a": {
+"best_lat": 126,
+"first_seen": "2026-12-09",
+"host": "137.184.174.93",
+"last_seen": "2026-12-09",
+"port": 8080,
+"proto": "ss",
+"times_seen": 1
+},
+"1b4a68f88588962d": {
+"best_lat": 399,
+"first_seen": "2026-12-09",
+"host": "51.89.194.151",
+"last_seen": "2026-12-09",
+"port": 8447,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"1c143a9a85160114": {
+"best_lat": 752,
+"first_seen": "2026-12-09",
+"host": "103.115.109.49",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"1c2422c87d756e11": {
+"best_lat": 1335,
+"first_seen": "2026-12-09",
+"host": "48.102.143.105",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
 "times_seen": 1
 },
 "1c2698dfbe36d5b3": {
@@ -89,6 +566,15 @@
 "proto": "vless",
 "times_seen": 1
 },
+"1dae206f9ca21449": {
+"best_lat": 739,
+"first_seen": "2026-12-09",
+"host": "103.115.109.49",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
 "1db0eef93683db28": {
 "best_lat": 614,
 "first_seen": "2026-12-09",
@@ -107,6 +593,105 @@
 "proto": "vmess",
 "times_seen": 1
 },
+"1eec14c49cccfee5": {
+"best_lat": 840,
+"first_seen": "2026-12-09",
+"host": "68.183.235.240",
+"last_seen": "2026-12-09",
+"port": 8080,
+"proto": "ss",
+"times_seen": 1
+},
+"1f1b73400f2a0dd4": {
+"best_lat": 936,
+"first_seen": "2026-12-09",
+"host": "202.146.222.29",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"1f9b3558eb2ad9aa": {
+"best_lat": 1161,
+"first_seen": "2026-12-09",
+"host": "152.67.200.82",
+"last_seen": "2026-12-09",
+"port": 50160,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"20a44130d52cf8eb": {
+"best_lat": 377,
+"first_seen": "2026-12-09",
+"host": "217.30.10.44",
+"last_seen": "2026-12-09",
+"port": 9052,
+"proto": "ss",
+"times_seen": 1
+},
+"20ab5402b0efe802": {
+"best_lat": 542,
+"first_seen": "2026-12-09",
+"host": "198.247.124.187",
+"last_seen": "2026-12-09",
+"port": 23456,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"20af3aeb56c738f8": {
+"best_lat": 1578,
+"first_seen": "2026-12-09",
+"host": "179.254.94.184",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"20c0dfafc016e50a": {
+"best_lat": 4222,
+"first_seen": "2026-12-09",
+"host": "51.15.19.206",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"213573c0ea3b8a48": {
+"best_lat": 351,
+"first_seen": "2026-12-09",
+"host": "82.38.31.220",
+"last_seen": "2026-12-09",
+"port": 8080,
+"proto": "ss",
+"times_seen": 1
+},
+"2146623f6ba9308e": {
+"best_lat": 1794,
+"first_seen": "2026-12-09",
+"host": "185.156.44.99",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"216000f42f08112a": {
+"best_lat": 688,
+"first_seen": "2026-12-09",
+"host": "leviko-de8881.shopingggg.ir",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "ss",
+"times_seen": 1
+},
+"217f625010782a4d": {
+"best_lat": 752,
+"first_seen": "2026-12-09",
+"host": "152.70.237.123",
+"last_seen": "2026-12-09",
+"port": 2053,
+"proto": "hysteria2",
+"times_seen": 1
+},
 "21a7ef38d40d9402": {
 "best_lat": 470,
 "first_seen": "2026-12-09",
@@ -114,6 +699,69 @@
 "last_seen": "2026-12-09",
 "port": 443,
 "proto": "vless",
+"times_seen": 1
+},
+"21fd38bf552fb50b": {
+"best_lat": 670,
+"first_seen": "2026-12-09",
+"host": "146.70.61.37",
+"last_seen": "2026-12-09",
+"port": 8080,
+"proto": "ss",
+"times_seen": 1
+},
+"2353c2949a6cafcd": {
+"best_lat": 520,
+"first_seen": "2026-12-09",
+"host": "47.89.232.46",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"236a1ebefa8f72ef": {
+"best_lat": 441,
+"first_seen": "2026-12-09",
+"host": "54.194.72.172",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "ss",
+"times_seen": 1
+},
+"24656f2930f4594c": {
+"best_lat": 104,
+"first_seen": "2026-12-09",
+"host": "66.154.102.29",
+"last_seen": "2026-12-09",
+"port": 8444,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"2497b2fad125ff73": {
+"best_lat": 158,
+"first_seen": "2026-12-09",
+"host": "51.222.136.236",
+"last_seen": "2026-12-09",
+"port": 8882,
+"proto": "ss",
+"times_seen": 1
+},
+"249dd1d1a8164e91": {
+"best_lat": 374,
+"first_seen": "2026-12-09",
+"host": "34.244.172.79",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "ss",
+"times_seen": 1
+},
+"24b8cbef74a7942d": {
+"best_lat": 494,
+"first_seen": "2026-12-09",
+"host": "62.210.7.139",
+"last_seen": "2026-12-09",
+"port": 60111,
+"proto": "hysteria2",
 "times_seen": 1
 },
 "253887ee51743b50": {
@@ -125,6 +773,240 @@
 "proto": "vmess",
 "times_seen": 1
 },
+"27696c8a02ee7907": {
+"best_lat": 382,
+"first_seen": "2026-12-09",
+"host": "217.30.10.44",
+"last_seen": "2026-12-09",
+"port": 9042,
+"proto": "ss",
+"times_seen": 1
+},
+"2780a265a892729f": {
+"best_lat": 802,
+"first_seen": "2026-12-09",
+"host": "132.226.226.189",
+"last_seen": "2026-12-09",
+"port": 50160,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"27c672a7ecc2bd45": {
+"best_lat": 446,
+"first_seen": "2026-12-09",
+"host": "213.183.63.60",
+"last_seen": "2026-12-09",
+"port": 9030,
+"proto": "ss",
+"times_seen": 1
+},
+"284f07c3c65398f5": {
+"best_lat": 524,
+"first_seen": "2026-12-09",
+"host": "91.201.65.122",
+"last_seen": "2026-12-09",
+"port": 9053,
+"proto": "ss",
+"times_seen": 1
+},
+"286e30e495c30eef": {
+"best_lat": 899,
+"first_seen": "2026-12-09",
+"host": "202.146.222.29",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"28e7cb03884d0870": {
+"best_lat": 768,
+"first_seen": "2026-12-09",
+"host": "132.226.226.189",
+"last_seen": "2026-12-09",
+"port": 50160,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"29e07c5d7752f4de": {
+"best_lat": 925,
+"first_seen": "2026-12-09",
+"host": "202.146.222.29",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"29ee12465fe76dfa": {
+"best_lat": 920,
+"first_seen": "2026-12-09",
+"host": "152-69-231-175.liao.kdns.fr",
+"last_seen": "2026-12-09",
+"port": 50160,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"2a336f02b42eb485": {
+"best_lat": 1142,
+"first_seen": "2026-12-09",
+"host": "13.212.6.157",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"2a56540099ace1ef": {
+"best_lat": 545,
+"first_seen": "2026-12-09",
+"host": "177.3.209.210",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"2aa94a931df87784": {
+"best_lat": 248,
+"first_seen": "2026-12-09",
+"host": "172.87.24.53",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"2af2b794278198dd": {
+"best_lat": 461,
+"first_seen": "2026-12-09",
+"host": "195.238.126.20",
+"last_seen": "2026-12-09",
+"port": 9012,
+"proto": "ss",
+"times_seen": 1
+},
+"2b19e0f989ddac2e": {
+"best_lat": 917,
+"first_seen": "2026-12-09",
+"host": "202.146.222.29",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"2b873e32614f771a": {
+"best_lat": 695,
+"first_seen": "2026-12-09",
+"host": "89.45.45.159",
+"last_seen": "2026-12-09",
+"port": 444,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"2c6a82cc15681da7": {
+"best_lat": 1122,
+"first_seen": "2026-12-09",
+"host": "152.67.200.82",
+"last_seen": "2026-12-09",
+"port": 50160,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"2d38bb735a37b572": {
+"best_lat": 2271,
+"first_seen": "2026-12-09",
+"host": "ru-mow-01.theunknows.com",
+"last_seen": "2026-12-09",
+"port": 444,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"2e282d7c5832c58c": {
+"best_lat": 505,
+"first_seen": "2026-12-09",
+"host": "185.135.86.175",
+"last_seen": "2026-12-09",
+"port": 9007,
+"proto": "ss",
+"times_seen": 1
+},
+"2ed163a311256b8c": {
+"best_lat": 266,
+"first_seen": "2026-12-09",
+"host": "107.151.182.197",
+"last_seen": "2026-12-09",
+"port": 8080,
+"proto": "ss",
+"times_seen": 1
+},
+"2edd7f516554b376": {
+"best_lat": 453,
+"first_seen": "2026-12-09",
+"host": "195.238.126.20",
+"last_seen": "2026-12-09",
+"port": 9078,
+"proto": "ss",
+"times_seen": 1
+},
+"2ef755e4cddb986d": {
+"best_lat": 364,
+"first_seen": "2026-12-09",
+"host": "47.254.175.2",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "ss",
+"times_seen": 1
+},
+"2f657aa2e70f9c7d": {
+"best_lat": 615,
+"first_seen": "2026-12-09",
+"host": "168.138.43.75",
+"last_seen": "2026-12-09",
+"port": 80,
+"proto": "vmess",
+"times_seen": 1
+},
+"2f6997273c16aa54": {
+"best_lat": 463,
+"first_seen": "2026-12-09",
+"host": "starlink-us7.6send.com",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"311f43929fad16b8": {
+"best_lat": 910,
+"first_seen": "2026-12-09",
+"host": "202.146.222.89",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"3193902b6b5b616d": {
+"best_lat": 604,
+"first_seen": "2026-12-09",
+"host": "47.89.232.46",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"3213c048bb68a738": {
+"best_lat": 504,
+"first_seen": "2026-12-09",
+"host": "128.254.186.163",
+"last_seen": "2026-12-09",
+"port": 13337,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"323f3305e390c36b": {
+"best_lat": 555,
+"first_seen": "2026-12-09",
+"host": "5.129.235.85",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
 "327659bf20cddee9": {
 "best_lat": 4472,
 "first_seen": "2026-12-09",
@@ -132,6 +1014,42 @@
 "last_seen": "2026-12-09",
 "port": 8443,
 "proto": "vmess",
+"times_seen": 1
+},
+"327a6e3ea9b7f274": {
+"best_lat": 130,
+"first_seen": "2026-12-09",
+"host": "66.70.179.198",
+"last_seen": "2026-12-09",
+"port": 8446,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"32cb27400dbdae0d": {
+"best_lat": 1063,
+"first_seen": "2026-12-09",
+"host": "152-69-231-175.liao.kdns.fr",
+"last_seen": "2026-12-09",
+"port": 50160,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"335344ddb02acb71": {
+"best_lat": 788,
+"first_seen": "2026-12-09",
+"host": "129.159.156.109",
+"last_seen": "2026-12-09",
+"port": 50160,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"33b073551ef1e50a": {
+"best_lat": 512,
+"first_seen": "2026-12-09",
+"host": "198.247.124.187",
+"last_seen": "2026-12-09",
+"port": 23456,
+"proto": "hysteria2",
 "times_seen": 1
 },
 "343d7317bd0bff14": {
@@ -143,6 +1061,105 @@
 "proto": "vless",
 "times_seen": 1
 },
+"353b19d112637d46": {
+"best_lat": 1497,
+"first_seen": "2026-12-09",
+"host": "credit.last-man-app.tokenized.name",
+"last_seen": "2026-12-09",
+"port": 31502,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"3583e0d32f3a9626": {
+"best_lat": 913,
+"first_seen": "2026-12-09",
+"host": "202.146.222.29",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"35b91b2956b0446b": {
+"best_lat": 857,
+"first_seen": "2026-12-09",
+"host": "16.192.160.83",
+"last_seen": "2026-12-09",
+"port": 21652,
+"proto": "ss",
+"times_seen": 1
+},
+"363657434f57c323": {
+"best_lat": 355,
+"first_seen": "2026-12-09",
+"host": "82.38.31.219",
+"last_seen": "2026-12-09",
+"port": 8080,
+"proto": "ss",
+"times_seen": 1
+},
+"36867f6fbb42b9c1": {
+"best_lat": 906,
+"first_seen": "2026-12-09",
+"host": "152.69.231.175",
+"last_seen": "2026-12-09",
+"port": 50160,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"3706aa7373166ac3": {
+"best_lat": 487,
+"first_seen": "2026-12-09",
+"host": "52.57.105.218",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "ss",
+"times_seen": 1
+},
+"37ae1f29e94800db": {
+"best_lat": 836,
+"first_seen": "2026-12-09",
+"host": "68.183.227.236",
+"last_seen": "2026-12-09",
+"port": 8080,
+"proto": "ss",
+"times_seen": 1
+},
+"37b73941964f8d2b": {
+"best_lat": 643,
+"first_seen": "2026-12-09",
+"host": "129.225.181.46",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"37ce08e699e6ab67": {
+"best_lat": 904,
+"first_seen": "2026-12-09",
+"host": "202.146.222.54",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"38578094f6e53b7b": {
+"best_lat": 840,
+"first_seen": "2026-12-09",
+"host": "49.254.204.134",
+"last_seen": "2026-12-09",
+"port": 1774,
+"proto": "ss",
+"times_seen": 1
+},
+"38656799b7a6e0b7": {
+"best_lat": 438,
+"first_seen": "2026-12-09",
+"host": "45.139.196.56",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
 "396d0ae28dd7be3b": {
 "best_lat": 3868,
 "first_seen": "2026-12-09",
@@ -150,6 +1167,60 @@
 "last_seen": "2026-12-09",
 "port": 443,
 "proto": "vless",
+"times_seen": 1
+},
+"3a488d09378a5a24": {
+"best_lat": 358,
+"first_seen": "2026-12-09",
+"host": "18.130.13.61",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "ss",
+"times_seen": 1
+},
+"3a6ca5cf29b3cc06": {
+"best_lat": 462,
+"first_seen": "2026-12-09",
+"host": "13.36.234.11",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"3a9b1cf4b1769bfd": {
+"best_lat": 955,
+"first_seen": "2026-12-09",
+"host": "152.67.200.82",
+"last_seen": "2026-12-09",
+"port": 50160,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"3ad7641ca1987169": {
+"best_lat": 591,
+"first_seen": "2026-12-09",
+"host": "leviko-ch4663.shopingggg.ir",
+"last_seen": "2026-12-09",
+"port": 19999,
+"proto": "ss",
+"times_seen": 1
+},
+"3b0fb4a3eb8f518c": {
+"best_lat": 759,
+"first_seen": "2026-12-09",
+"host": "vpn-tw-002.fastervpn.world",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"3b1e05f3b13ef6ed": {
+"best_lat": 139,
+"first_seen": "2026-12-09",
+"host": "3.16.50.88",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
 "times_seen": 1
 },
 "3b204aca6359349d": {
@@ -161,6 +1232,15 @@
 "proto": "vmess",
 "times_seen": 1
 },
+"3b55e1f558da7df3": {
+"best_lat": 1548,
+"first_seen": "2026-12-09",
+"host": "8.211.48.219",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "ss",
+"times_seen": 1
+},
 "3b6e551a106a146d": {
 "best_lat": 536,
 "first_seen": "2026-12-09",
@@ -168,6 +1248,60 @@
 "last_seen": "2026-12-09",
 "port": 443,
 "proto": "vmess",
+"times_seen": 1
+},
+"3b8e4580df6c73b2": {
+"best_lat": 550,
+"first_seen": "2026-12-09",
+"host": "194.180.174.129",
+"last_seen": "2026-12-09",
+"port": 8477,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"3b8eae5a366a341c": {
+"best_lat": 856,
+"first_seen": "2026-12-09",
+"host": "152.67.115.203",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"3c0566f1bf74ff94": {
+"best_lat": 1204,
+"first_seen": "2026-12-09",
+"host": "starlink-ft.251313.xyz",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"3cdd1baada697a2d": {
+"best_lat": 501,
+"first_seen": "2026-12-09",
+"host": "212.227.235.66",
+"last_seen": "2026-12-09",
+"port": 8444,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"3d1d039a022a708f": {
+"best_lat": 682,
+"first_seen": "2026-12-09",
+"host": "de.masikvpn.lol",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"3dbd8ed10558ed67": {
+"best_lat": 462,
+"first_seen": "2026-12-09",
+"host": "62.210.7.139",
+"last_seen": "2026-12-09",
+"port": 60111,
+"proto": "hysteria2",
 "times_seen": 1
 },
 "3e107bb937a6505b": {
@@ -179,6 +1313,24 @@
 "proto": "vless",
 "times_seen": 1
 },
+"3ea5c82b715ac1a0": {
+"best_lat": 604,
+"first_seen": "2026-12-09",
+"host": "131.123.42.245",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"3f9102b4afc5b654": {
+"best_lat": 1753,
+"first_seen": "2026-12-09",
+"host": "51.79.64.198",
+"last_seen": "2026-12-09",
+"port": 8119,
+"proto": "ss",
+"times_seen": 1
+},
 "3fcaf5bbdc36ff6e": {
 "best_lat": 3301,
 "first_seen": "2026-12-09",
@@ -186,6 +1338,33 @@
 "last_seen": "2026-12-09",
 "port": 8443,
 "proto": "vmess",
+"times_seen": 1
+},
+"3ff5add67f1ceecc": {
+"best_lat": 1492,
+"first_seen": "2026-12-09",
+"host": "img.chesslore.wiki",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"4010b8d6b43c45a4": {
+"best_lat": 4001,
+"first_seen": "2026-12-09",
+"host": "104.24.0.1",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vless",
+"times_seen": 1
+},
+"40257b92a4c65045": {
+"best_lat": 333,
+"first_seen": "2026-12-09",
+"host": "5.188.181.201",
+"last_seen": "2026-12-09",
+"port": 9005,
+"proto": "ss",
 "times_seen": 1
 },
 "422bd8ea6de6f546": {
@@ -197,6 +1376,78 @@
 "proto": "vless",
 "times_seen": 1
 },
+"44288adead0980c8": {
+"best_lat": 2949,
+"first_seen": "2026-12-09",
+"host": "starlink-tw4.251313.xyz",
+"last_seen": "2026-12-09",
+"port": 15710,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"4433da6aaeffed5d": {
+"best_lat": 452,
+"first_seen": "2026-12-09",
+"host": "62.210.147.2",
+"last_seen": "2026-12-09",
+"port": 43115,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"444416aa4748e78b": {
+"best_lat": 1163,
+"first_seen": "2026-12-09",
+"host": "99.86.77.14",
+"last_seen": "2026-12-09",
+"port": 80,
+"proto": "vless",
+"times_seen": 1
+},
+"44c12d55d610d903": {
+"best_lat": 694,
+"first_seen": "2026-12-09",
+"host": "leviko-es6634.shopingggg.ir",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "ss",
+"times_seen": 1
+},
+"45290f4d9e1dff0a": {
+"best_lat": 1626,
+"first_seen": "2026-12-09",
+"host": "2.26.96.162",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"45e4bd0b377f36e7": {
+"best_lat": 733,
+"first_seen": "2026-12-09",
+"host": "vpn-tw-002.fastervpn.world",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"47b914f5677136d2": {
+"best_lat": 902,
+"first_seen": "2026-12-09",
+"host": "18.143.172.78",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"47ed76cd9bc206a4": {
+"best_lat": 719,
+"first_seen": "2026-12-09",
+"host": "103.88.243.142",
+"last_seen": "2026-12-09",
+"port": 11592,
+"proto": "hysteria2",
+"times_seen": 1
+},
 "4821a9860f8f3590": {
 "best_lat": 3249,
 "first_seen": "2026-12-09",
@@ -204,6 +1455,105 @@
 "last_seen": "2026-12-09",
 "port": 443,
 "proto": "vmess",
+"times_seen": 1
+},
+"48b427cc94d77926": {
+"best_lat": 468,
+"first_seen": "2026-12-09",
+"host": "128.254.186.38",
+"last_seen": "2026-12-09",
+"port": 13337,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"48b58b2baa461aad": {
+"best_lat": 342,
+"first_seen": "2026-12-09",
+"host": "5.188.181.201",
+"last_seen": "2026-12-09",
+"port": 9037,
+"proto": "ss",
+"times_seen": 1
+},
+"48e187f0b4292e6d": {
+"best_lat": 1038,
+"first_seen": "2026-12-09",
+"host": "152.67.200.82",
+"last_seen": "2026-12-09",
+"port": 50160,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"48f0b45977a43e2f": {
+"best_lat": 2520,
+"first_seen": "2026-12-09",
+"host": "185.156.44.99",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"490cdb808f7af1e7": {
+"best_lat": 915,
+"first_seen": "2026-12-09",
+"host": "202.146.222.89",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"497c914684af4a86": {
+"best_lat": 507,
+"first_seen": "2026-12-09",
+"host": "185.135.86.175",
+"last_seen": "2026-12-09",
+"port": 9086,
+"proto": "ss",
+"times_seen": 1
+},
+"49b68209e2056fab": {
+"best_lat": 733,
+"first_seen": "2026-12-09",
+"host": "81.177.219.15",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"49d83ccb6899623e": {
+"best_lat": 747,
+"first_seen": "2026-12-09",
+"host": "66.94.121.46",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"4a7d30f7a024fd01": {
+"best_lat": 340,
+"first_seen": "2026-12-09",
+"host": "109.201.152.181",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "ss",
+"times_seen": 1
+},
+"4b77502a6b91a4d9": {
+"best_lat": 472,
+"first_seen": "2026-12-09",
+"host": "179.254.186.152",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"4c601037a27c1871": {
+"best_lat": 730,
+"first_seen": "2026-12-09",
+"host": "vpn-tw-002.fastervpn.world",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
 "times_seen": 1
 },
 "4c6e835a7ce100dd": {
@@ -215,6 +1565,33 @@
 "proto": "vless",
 "times_seen": 1
 },
+"4ce0e963f208ec9f": {
+"best_lat": 789,
+"first_seen": "2026-12-09",
+"host": "vpn-tw-002.fastervpn.world",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"4d4e1a09968c5c2b": {
+"best_lat": 767,
+"first_seen": "2026-12-09",
+"host": "132.226.226.189",
+"last_seen": "2026-12-09",
+"port": 50160,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"4d525e8f5b92b49b": {
+"best_lat": 618,
+"first_seen": "2026-12-09",
+"host": "51.15.16.68",
+"last_seen": "2026-12-09",
+"port": 8445,
+"proto": "hysteria2",
+"times_seen": 1
+},
 "4dfa0d3a7548bbac": {
 "best_lat": 4354,
 "first_seen": "2026-12-09",
@@ -222,6 +1599,51 @@
 "last_seen": "2026-12-09",
 "port": 443,
 "proto": "vless",
+"times_seen": 1
+},
+"4e05ca168b32d03a": {
+"best_lat": 450,
+"first_seen": "2026-12-09",
+"host": "195.238.126.20",
+"last_seen": "2026-12-09",
+"port": 9086,
+"proto": "ss",
+"times_seen": 1
+},
+"4e2a0767b03f661c": {
+"best_lat": 123,
+"first_seen": "2026-12-09",
+"host": "138.197.141.58",
+"last_seen": "2026-12-09",
+"port": 8080,
+"proto": "ss",
+"times_seen": 1
+},
+"4eb71f40b450ee78": {
+"best_lat": 1115,
+"first_seen": "2026-12-09",
+"host": "starlink-sa.251313.xyz",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"4ecf21636c86f35b": {
+"best_lat": 729,
+"first_seen": "2026-12-09",
+"host": "103.115.109.49",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"4f40ea658f5ada5c": {
+"best_lat": 726,
+"first_seen": "2026-12-09",
+"host": "starlink-it1.251313.xyz",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
 "times_seen": 1
 },
 "4fd20f8792c7042d": {
@@ -233,6 +1655,96 @@
 "proto": "vless",
 "times_seen": 1
 },
+"4ff6e9bf7c278789": {
+"best_lat": 1041,
+"first_seen": "2026-12-09",
+"host": "68.183.227.4",
+"last_seen": "2026-12-09",
+"port": 8080,
+"proto": "ss",
+"times_seen": 1
+},
+"5040bae4c44984ac": {
+"best_lat": 387,
+"first_seen": "2026-12-09",
+"host": "18.132.35.164",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "ss",
+"times_seen": 1
+},
+"512ba10c75b5f37d": {
+"best_lat": 3441,
+"first_seen": "2026-12-09",
+"host": "2.26.96.162",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"519d1aca61c26603": {
+"best_lat": 962,
+"first_seen": "2026-12-09",
+"host": "152.67.200.82",
+"last_seen": "2026-12-09",
+"port": 50160,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"528c156f6ad143ae": {
+"best_lat": 1669,
+"first_seen": "2026-12-09",
+"host": "168.138.43.75",
+"last_seen": "2026-12-09",
+"port": 80,
+"proto": "vmess",
+"times_seen": 1
+},
+"52a5e0fff8771eec": {
+"best_lat": 907,
+"first_seen": "2026-12-09",
+"host": "202.146.222.29",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"52f399ba38802c8f": {
+"best_lat": 709,
+"first_seen": "2026-12-09",
+"host": "103.88.243.142",
+"last_seen": "2026-12-09",
+"port": 11592,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"5349607d1910ca1f": {
+"best_lat": 586,
+"first_seen": "2026-12-09",
+"host": "62.210.124.146",
+"last_seen": "2026-12-09",
+"port": 22000,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"53b9918306aa8c8b": {
+"best_lat": 914,
+"first_seen": "2026-12-09",
+"host": "202.146.222.29",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"547f8ecdaa2adf02": {
+"best_lat": 292,
+"first_seen": "2026-12-09",
+"host": "38.107.236.166",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "vless",
+"times_seen": 1
+},
 "54b942bb75a505b5": {
 "best_lat": 344,
 "first_seen": "2026-12-09",
@@ -240,6 +1752,600 @@
 "last_seen": "2026-12-09",
 "port": 2096,
 "proto": "vless",
+"times_seen": 1
+},
+"54deecce2b8c9aad": {
+"best_lat": 377,
+"first_seen": "2026-12-09",
+"host": "51.44.86.236",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "ss",
+"times_seen": 1
+},
+"54fcd182c4b0c709": {
+"best_lat": 465,
+"first_seen": "2026-12-09",
+"host": "8.209.249.205",
+"last_seen": "2026-12-09",
+"port": 5555,
+"proto": "ss",
+"times_seen": 1
+},
+"55513b77206e71f3": {
+"best_lat": 719,
+"first_seen": "2026-12-09",
+"host": "47.74.40.77",
+"last_seen": "2026-12-09",
+"port": 5555,
+"proto": "ss",
+"times_seen": 1
+},
+"5584494f5d5deb11": {
+"best_lat": 752,
+"first_seen": "2026-12-09",
+"host": "103.115.109.49",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"560554f7818a3a76": {
+"best_lat": 731,
+"first_seen": "2026-12-09",
+"host": "160.187.100.109",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"56458cf2644df8f9": {
+"best_lat": 2675,
+"first_seen": "2026-12-09",
+"host": "31.57.248.176",
+"last_seen": "2026-12-09",
+"port": 50160,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"56ffa443a727b752": {
+"best_lat": 795,
+"first_seen": "2026-12-09",
+"host": "152.32.254.68",
+"last_seen": "2026-12-09",
+"port": 5010,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"58a55266f73c1560": {
+"best_lat": 1061,
+"first_seen": "2026-12-09",
+"host": "99.86.77.16",
+"last_seen": "2026-12-09",
+"port": 80,
+"proto": "vless",
+"times_seen": 1
+},
+"58c23f83c8917ddc": {
+"best_lat": 422,
+"first_seen": "2026-12-09",
+"host": "63.33.206.146",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "ss",
+"times_seen": 1
+},
+"58cfbd2c4b0e468a": {
+"best_lat": 929,
+"first_seen": "2026-12-09",
+"host": "202.146.222.89",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"592f81d5d47228d5": {
+"best_lat": 568,
+"first_seen": "2026-12-09",
+"host": "169.150.210.233",
+"last_seen": "2026-12-09",
+"port": 8080,
+"proto": "ss",
+"times_seen": 1
+},
+"59415d9397606c3a": {
+"best_lat": 853,
+"first_seen": "2026-12-09",
+"host": "8.216.1.127",
+"last_seen": "2026-12-09",
+"port": 5555,
+"proto": "ss",
+"times_seen": 1
+},
+"595df7715a89cc9b": {
+"best_lat": 469,
+"first_seen": "2026-12-09",
+"host": "128.254.186.213",
+"last_seen": "2026-12-09",
+"port": 13337,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"59f9309d2c135601": {
+"best_lat": 478,
+"first_seen": "2026-12-09",
+"host": "128.254.186.163",
+"last_seen": "2026-12-09",
+"port": 13337,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"5b53de6d2483806c": {
+"best_lat": 768,
+"first_seen": "2026-12-09",
+"host": "200.165.228.30",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"5bfc62f8a3814281": {
+"best_lat": 505,
+"first_seen": "2026-12-09",
+"host": "185.135.86.175",
+"last_seen": "2026-12-09",
+"port": 9094,
+"proto": "ss",
+"times_seen": 1
+},
+"5c1b9f24cac18d2d": {
+"best_lat": 645,
+"first_seen": "2026-12-09",
+"host": "starlink-uk.251313.xyz",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"5c49ea8f585cbb28": {
+"best_lat": 451,
+"first_seen": "2026-12-09",
+"host": "35.180.127.140",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "ss",
+"times_seen": 1
+},
+"5c70cb0907bdd72e": {
+"best_lat": 998,
+"first_seen": "2026-12-09",
+"host": "194.61.31.126",
+"last_seen": "2026-12-09",
+"port": 8446,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"5cb892468272d7d7": {
+"best_lat": 631,
+"first_seen": "2026-12-09",
+"host": "leviko-fr2471.shopingggg.ir",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "ss",
+"times_seen": 1
+},
+"5cbfa17d23a84ebd": {
+"best_lat": 954,
+"first_seen": "2026-12-09",
+"host": "152.67.200.82",
+"last_seen": "2026-12-09",
+"port": 50160,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"5e25cea332001dff": {
+"best_lat": 593,
+"first_seen": "2026-12-09",
+"host": "98.98.142.161",
+"last_seen": "2026-12-09",
+"port": 8080,
+"proto": "ss",
+"times_seen": 1
+},
+"5e81a52dcaf80c39": {
+"best_lat": 2134,
+"first_seen": "2026-12-09",
+"host": "8.209.247.109",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"5e9ad4cb32a465e9": {
+"best_lat": 892,
+"first_seen": "2026-12-09",
+"host": "202.146.222.89",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"5ea7cf5c397050fa": {
+"best_lat": 3380,
+"first_seen": "2026-12-09",
+"host": "104.18.0.1",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "vmess",
+"times_seen": 1
+},
+"5ebe4331d8ab7464": {
+"best_lat": 3628,
+"first_seen": "2026-12-09",
+"host": "172.67.161.144",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "vmess",
+"times_seen": 1
+},
+"5edee34f898df5e9": {
+"best_lat": 335,
+"first_seen": "2026-12-09",
+"host": "5.188.181.201",
+"last_seen": "2026-12-09",
+"port": 9003,
+"proto": "ss",
+"times_seen": 1
+},
+"5f1d3a7899b0d0af": {
+"best_lat": 2669,
+"first_seen": "2026-12-09",
+"host": "8.211.175.236",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"5f7ee9b2d2a845ff": {
+"best_lat": 468,
+"first_seen": "2026-12-09",
+"host": "128.254.186.222",
+"last_seen": "2026-12-09",
+"port": 13337,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"60115041d7a6890d": {
+"best_lat": 519,
+"first_seen": "2026-12-09",
+"host": "185.135.86.175",
+"last_seen": "2026-12-09",
+"port": 9017,
+"proto": "ss",
+"times_seen": 1
+},
+"601cd2ebda4b6152": {
+"best_lat": 910,
+"first_seen": "2026-12-09",
+"host": "202.146.222.174",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"613a611deb98d87b": {
+"best_lat": 459,
+"first_seen": "2026-12-09",
+"host": "153.52.144.32",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"61f1d842a8396f90": {
+"best_lat": 1176,
+"first_seen": "2026-12-09",
+"host": "buch-3.turbo-tunnel.com",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"63bb2f5068df33e6": {
+"best_lat": 244,
+"first_seen": "2026-12-09",
+"host": "38.76.150.108",
+"last_seen": "2026-12-09",
+"port": 36712,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"63de9325ad8ca134": {
+"best_lat": 136,
+"first_seen": "2026-12-09",
+"host": "169.197.140.247",
+"last_seen": "2026-12-09",
+"port": 19999,
+"proto": "ss",
+"times_seen": 1
+},
+"63e52b1cce99c057": {
+"best_lat": 894,
+"first_seen": "2026-12-09",
+"host": "202.146.222.89",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"648c5afe7ea05609": {
+"best_lat": 342,
+"first_seen": "2026-12-09",
+"host": "5.188.181.201",
+"last_seen": "2026-12-09",
+"port": 9000,
+"proto": "ss",
+"times_seen": 1
+},
+"64bdce537d7366a5": {
+"best_lat": 831,
+"first_seen": "2026-12-09",
+"host": "68.183.235.122",
+"last_seen": "2026-12-09",
+"port": 8080,
+"proto": "ss",
+"times_seen": 1
+},
+"64d7292254d07600": {
+"best_lat": 4331,
+"first_seen": "2026-12-09",
+"host": "51.15.19.206",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"653d50d28e7e6195": {
+"best_lat": 4793,
+"first_seen": "2026-12-09",
+"host": "bg-sof-01.theunknows.com",
+"last_seen": "2026-12-09",
+"port": 444,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"6614793c3f5244e6": {
+"best_lat": 734,
+"first_seen": "2026-12-09",
+"host": "160.187.100.109",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"66225abc43685d57": {
+"best_lat": 508,
+"first_seen": "2026-12-09",
+"host": "91.201.65.122",
+"last_seen": "2026-12-09",
+"port": 9070,
+"proto": "ss",
+"times_seen": 1
+},
+"6634d90aadaab0f8": {
+"best_lat": 263,
+"first_seen": "2026-12-09",
+"host": "107.151.182.253",
+"last_seen": "2026-12-09",
+"port": 8080,
+"proto": "ss",
+"times_seen": 1
+},
+"66371895252261a5": {
+"best_lat": 904,
+"first_seen": "2026-12-09",
+"host": "202.146.222.29",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"67373a029f2244c5": {
+"best_lat": 1529,
+"first_seen": "2026-12-09",
+"host": "47.91.15.175",
+"last_seen": "2026-12-09",
+"port": 5555,
+"proto": "ss",
+"times_seen": 1
+},
+"67513683a46faccb": {
+"best_lat": 520,
+"first_seen": "2026-12-09",
+"host": "91.201.65.122",
+"last_seen": "2026-12-09",
+"port": 9039,
+"proto": "ss",
+"times_seen": 1
+},
+"676f2a2848b67dd6": {
+"best_lat": 795,
+"first_seen": "2026-12-09",
+"host": "104.165.205.42",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"683ea81a2ac6bf33": {
+"best_lat": 1123,
+"first_seen": "2026-12-09",
+"host": "starlink-in2.251313.xyz",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"6901cc22b189c617": {
+"best_lat": 1262,
+"first_seen": "2026-12-09",
+"host": "natures.mywire.org",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"69232e6febf13f0d": {
+"best_lat": 962,
+"first_seen": "2026-12-09",
+"host": "179.61.138.145",
+"last_seen": "2026-12-09",
+"port": 36264,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"692bc82741840b45": {
+"best_lat": 224,
+"first_seen": "2026-12-09",
+"host": "138.199.42.68",
+"last_seen": "2026-12-09",
+"port": 8080,
+"proto": "ss",
+"times_seen": 1
+},
+"698e3f17d63392bd": {
+"best_lat": 908,
+"first_seen": "2026-12-09",
+"host": "202.146.222.174",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"69adb175ab43de86": {
+"best_lat": 1034,
+"first_seen": "2026-12-09",
+"host": "128.1.186.73",
+"last_seen": "2026-12-09",
+"port": 8080,
+"proto": "ss",
+"times_seen": 1
+},
+"69c874493ad1fb4c": {
+"best_lat": 316,
+"first_seen": "2026-12-09",
+"host": "5.188.181.201",
+"last_seen": "2026-12-09",
+"port": 9027,
+"proto": "ss",
+"times_seen": 1
+},
+"6a6aea14cae6446c": {
+"best_lat": 676,
+"first_seen": "2026-12-09",
+"host": "54.247.209.202",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "ss",
+"times_seen": 1
+},
+"6a7c4b457391fb97": {
+"best_lat": 924,
+"first_seen": "2026-12-09",
+"host": "202.146.222.29",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"6aabe82895f4e843": {
+"best_lat": 691,
+"first_seen": "2026-12-09",
+"host": "8.216.4.146",
+"last_seen": "2026-12-09",
+"port": 5555,
+"proto": "ss",
+"times_seen": 1
+},
+"6b2486f324f9a944": {
+"best_lat": 516,
+"first_seen": "2026-12-09",
+"host": "62.210.7.139",
+"last_seen": "2026-12-09",
+"port": 60111,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"6b4e86c83fc22e37": {
+"best_lat": 918,
+"first_seen": "2026-12-09",
+"host": "202.146.222.29",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"6c087d6c8a1675fa": {
+"best_lat": 492,
+"first_seen": "2026-12-09",
+"host": "128.254.186.57",
+"last_seen": "2026-12-09",
+"port": 13337,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"6c80332ec92dc731": {
+"best_lat": 2007,
+"first_seen": "2026-12-09",
+"host": "ru1.olympicvpn.online",
+"last_seen": "2026-12-09",
+"port": 2090,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"6d7229d27a0fe673": {
+"best_lat": 171,
+"first_seen": "2026-12-09",
+"host": "98.98.79.198",
+"last_seen": "2026-12-09",
+"port": 8080,
+"proto": "ss",
+"times_seen": 1
+},
+"6dce2f147089c52b": {
+"best_lat": 584,
+"first_seen": "2026-12-09",
+"host": "146.70.46.199",
+"last_seen": "2026-12-09",
+"port": 8080,
+"proto": "ss",
+"times_seen": 1
+},
+"6ec79d5a60047362": {
+"best_lat": 895,
+"first_seen": "2026-12-09",
+"host": "202.146.222.174",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"6edf99a2a9e30245": {
+"best_lat": 364,
+"first_seen": "2026-12-09",
+"host": "193.29.139.132",
+"last_seen": "2026-12-09",
+"port": 8080,
+"proto": "ss",
+"times_seen": 1
+},
+"6f060dd3d1604b0a": {
+"best_lat": 2133,
+"first_seen": "2026-12-09",
+"host": "31.57.248.176",
+"last_seen": "2026-12-09",
+"port": 50160,
+"proto": "hysteria2",
 "times_seen": 1
 },
 "6f5d706e9a0d764c": {
@@ -260,6 +2366,60 @@
 "proto": "vmess",
 "times_seen": 1
 },
+"71586041e9db5e98": {
+"best_lat": 927,
+"first_seen": "2026-12-09",
+"host": "starlink-br.251313.xyz",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"71a8559d659118cc": {
+"best_lat": 951,
+"first_seen": "2026-12-09",
+"host": "202.146.222.89",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"7387853b7d75e10c": {
+"best_lat": 178,
+"first_seen": "2026-12-09",
+"host": "163.245.208.219",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"73dd686fb88a5b46": {
+"best_lat": 2535,
+"first_seen": "2026-12-09",
+"host": "179.254.94.184",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"74350b5db35c4c6e": {
+"best_lat": 517,
+"first_seen": "2026-12-09",
+"host": "185.135.86.175",
+"last_seen": "2026-12-09",
+"port": 9033,
+"proto": "ss",
+"times_seen": 1
+},
+"74740033863c4e99": {
+"best_lat": 533,
+"first_seen": "2026-12-09",
+"host": "95.216.27.15",
+"last_seen": "2026-12-09",
+"port": 8444,
+"proto": "hysteria2",
+"times_seen": 1
+},
 "748d2e8bc397082d": {
 "best_lat": 3028,
 "first_seen": "2026-12-09",
@@ -267,6 +2427,33 @@
 "last_seen": "2026-12-09",
 "port": 8443,
 "proto": "vmess",
+"times_seen": 1
+},
+"74ec7242b28f5450": {
+"best_lat": 913,
+"first_seen": "2026-12-09",
+"host": "202.146.222.89",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"750b61c0c2f48161": {
+"best_lat": 898,
+"first_seen": "2026-12-09",
+"host": "202.146.222.89",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"7625f058661b4b0a": {
+"best_lat": 469,
+"first_seen": "2026-12-09",
+"host": "128.254.186.82",
+"last_seen": "2026-12-09",
+"port": 13337,
+"proto": "hysteria2",
 "times_seen": 1
 },
 "76c18b90f84ed12d": {
@@ -278,6 +2465,15 @@
 "proto": "vmess",
 "times_seen": 1
 },
+"77001db873ad8857": {
+"best_lat": 906,
+"first_seen": "2026-12-09",
+"host": "202.146.222.174",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
 "7716a3747f0874ae": {
 "best_lat": 4326,
 "first_seen": "2026-12-09",
@@ -287,6 +2483,15 @@
 "proto": "vmess",
 "times_seen": 1
 },
+"7735205b30292e7e": {
+"best_lat": 886,
+"first_seen": "2026-12-09",
+"host": "84.247.155.196",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "ss",
+"times_seen": 1
+},
 "77373bd1dcc5a53c": {
 "best_lat": 3040,
 "first_seen": "2026-12-09",
@@ -294,6 +2499,15 @@
 "last_seen": "2026-12-09",
 "port": 2083,
 "proto": "vless",
+"times_seen": 1
+},
+"77f9358becb30779": {
+"best_lat": 471,
+"first_seen": "2026-12-09",
+"host": "128.254.186.82",
+"last_seen": "2026-12-09",
+"port": 13337,
+"proto": "hysteria2",
 "times_seen": 1
 },
 "7824f3720ba3c55a": {
@@ -314,6 +2528,24 @@
 "proto": "vless",
 "times_seen": 1
 },
+"790b8849b0544902": {
+"best_lat": 408,
+"first_seen": "2026-12-09",
+"host": "51.89.194.151",
+"last_seen": "2026-12-09",
+"port": 8444,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"791ec0d3fa3f4bbe": {
+"best_lat": 359,
+"first_seen": "2026-12-09",
+"host": "82.38.31.218",
+"last_seen": "2026-12-09",
+"port": 8080,
+"proto": "ss",
+"times_seen": 1
+},
 "79fef4f9c41b2ce1": {
 "best_lat": 4767,
 "first_seen": "2026-12-09",
@@ -321,6 +2553,78 @@
 "last_seen": "2026-12-09",
 "port": 8443,
 "proto": "vmess",
+"times_seen": 1
+},
+"7a1bd1c249954506": {
+"best_lat": 733,
+"first_seen": "2026-12-09",
+"host": "vpn-tw-002.fastervpn.world",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"7b322453de1073ac": {
+"best_lat": 327,
+"first_seen": "2026-12-09",
+"host": "5.188.181.201",
+"last_seen": "2026-12-09",
+"port": 9020,
+"proto": "ss",
+"times_seen": 1
+},
+"7b6e42f1a7d95db8": {
+"best_lat": 532,
+"first_seen": "2026-12-09",
+"host": "91.201.65.122",
+"last_seen": "2026-12-09",
+"port": 9059,
+"proto": "ss",
+"times_seen": 1
+},
+"7bb3658bc0ace56d": {
+"best_lat": 513,
+"first_seen": "2026-12-09",
+"host": "47.89.232.46",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"7bdca496f29eb5d2": {
+"best_lat": 480,
+"first_seen": "2026-12-09",
+"host": "128.254.186.213",
+"last_seen": "2026-12-09",
+"port": 13337,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"7be010bcc599b9f7": {
+"best_lat": 788,
+"first_seen": "2026-12-09",
+"host": "152.70.237.123",
+"last_seen": "2026-12-09",
+"port": 2053,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"7cf3cfbaa92a0893": {
+"best_lat": 788,
+"first_seen": "2026-12-09",
+"host": "16.192.160.83",
+"last_seen": "2026-12-09",
+"port": 21653,
+"proto": "ss",
+"times_seen": 1
+},
+"7d0988d0fa3dc318": {
+"best_lat": 940,
+"first_seen": "2026-12-09",
+"host": "starlink-sg6.6send.com",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
 "times_seen": 1
 },
 "7d3cf123ce29dc87": {
@@ -333,12 +2637,39 @@
 "times_seen": 1
 },
 "7dab539796476d43": {
-"best_lat": 4750,
+"best_lat": 2980,
 "first_seen": "2026-12-09",
 "host": "104.16.252.55",
 "last_seen": "2026-12-09",
 "port": 8443,
 "proto": "vmess",
+"times_seen": 2
+},
+"7dd2299040b94790": {
+"best_lat": 975,
+"first_seen": "2026-12-09",
+"host": "16.192.160.83",
+"last_seen": "2026-12-09",
+"port": 21656,
+"proto": "ss",
+"times_seen": 1
+},
+"7e283d5ac12a3aaf": {
+"best_lat": 470,
+"first_seen": "2026-12-09",
+"host": "108.181.122.170",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "ss",
+"times_seen": 1
+},
+"7ed970b1f0736dde": {
+"best_lat": 3106,
+"first_seen": "2026-12-09",
+"host": "status.kwaratskhelia.top",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
 "times_seen": 1
 },
 "7fbca2809130fcc4": {
@@ -350,6 +2681,60 @@
 "proto": "vless",
 "times_seen": 1
 },
+"805e96ef87e9c8c5": {
+"best_lat": 902,
+"first_seen": "2026-12-09",
+"host": "202.146.222.174",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"80dd2411bbb4ff4b": {
+"best_lat": 402,
+"first_seen": "2026-12-09",
+"host": "51.89.194.151",
+"last_seen": "2026-12-09",
+"port": 8445,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"811baf805d780160": {
+"best_lat": 1867,
+"first_seen": "2026-12-09",
+"host": "81.177.219.15",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"813004330f82cbe2": {
+"best_lat": 720,
+"first_seen": "2026-12-09",
+"host": "103.88.243.142",
+"last_seen": "2026-12-09",
+"port": 11592,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"813de5823f353e87": {
+"best_lat": 913,
+"first_seen": "2026-12-09",
+"host": "16.192.160.83",
+"last_seen": "2026-12-09",
+"port": 21655,
+"proto": "ss",
+"times_seen": 1
+},
+"8209cc339764191d": {
+"best_lat": 1085,
+"first_seen": "2026-12-09",
+"host": "starlink-hk3.251313.xyz",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
 "82bf3f0bd199e53a": {
 "best_lat": 3630,
 "first_seen": "2026-12-09",
@@ -357,6 +2742,96 @@
 "last_seen": "2026-12-09",
 "port": 8443,
 "proto": "vmess",
+"times_seen": 2
+},
+"838f55fb7a6c5b38": {
+"best_lat": 314,
+"first_seen": "2026-12-09",
+"host": "138.199.43.159",
+"last_seen": "2026-12-09",
+"port": 8080,
+"proto": "ss",
+"times_seen": 1
+},
+"8396a7ecd90816ed": {
+"best_lat": 728,
+"first_seen": "2026-12-09",
+"host": "103.115.109.49",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"841a1ca9d8322ae0": {
+"best_lat": 388,
+"first_seen": "2026-12-09",
+"host": "13.36.234.143",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "ss",
+"times_seen": 1
+},
+"8447fe574cc51979": {
+"best_lat": 1846,
+"first_seen": "2026-12-09",
+"host": "starlink-ft.251313.xyz",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"8462c26974c8e828": {
+"best_lat": 980,
+"first_seen": "2026-12-09",
+"host": "vpn-tw-002.fastervpn.world",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"84b966dbaed76121": {
+"best_lat": 512,
+"first_seen": "2026-12-09",
+"host": "n-eu-kdcs.cedarloopsync.com",
+"last_seen": "2026-12-09",
+"port": 8444,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"84f2b9e0d6c9e7a1": {
+"best_lat": 659,
+"first_seen": "2026-12-09",
+"host": "129.225.181.46",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"85ef88e62996898d": {
+"best_lat": 503,
+"first_seen": "2026-12-09",
+"host": "31.58.118.183",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"866cc8f1b726d8ec": {
+"best_lat": 550,
+"first_seen": "2026-12-09",
+"host": "5.129.235.85",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"869add338d580ca8": {
+"best_lat": 511,
+"first_seen": "2026-12-09",
+"host": "213.183.63.60",
+"last_seen": "2026-12-09",
+"port": 9098,
+"proto": "ss",
 "times_seen": 1
 },
 "8770104fa17ec34b": {
@@ -368,6 +2843,42 @@
 "proto": "vless",
 "times_seen": 1
 },
+"87f05c5339d5584c": {
+"best_lat": 913,
+"first_seen": "2026-12-09",
+"host": "202.146.222.29",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"885b1f7053dd91e1": {
+"best_lat": 624,
+"first_seen": "2026-12-09",
+"host": "3.36.122.11",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "ss",
+"times_seen": 1
+},
+"8862f23aa5cbfb57": {
+"best_lat": 374,
+"first_seen": "2026-12-09",
+"host": "35.180.62.188",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "ss",
+"times_seen": 1
+},
+"88a5eca9f3dc3041": {
+"best_lat": 946,
+"first_seen": "2026-12-09",
+"host": "46.250.240.80",
+"last_seen": "2026-12-09",
+"port": 8445,
+"proto": "hysteria2",
+"times_seen": 1
+},
 "88ae0c657c93ceb5": {
 "best_lat": 3432,
 "first_seen": "2026-12-09",
@@ -375,6 +2886,132 @@
 "last_seen": "2026-12-09",
 "port": 8443,
 "proto": "vmess",
+"times_seen": 1
+},
+"88eb931390c770e3": {
+"best_lat": 985,
+"first_seen": "2026-12-09",
+"host": "152.67.200.82",
+"last_seen": "2026-12-09",
+"port": 50160,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"89373af7cb7b29a4": {
+"best_lat": 4221,
+"first_seen": "2026-12-09",
+"host": "51.15.19.206",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"89a79baa7554f42b": {
+"best_lat": 4212,
+"first_seen": "2026-12-09",
+"host": "200.165.228.30",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"8bb7dc84bfa576d8": {
+"best_lat": 893,
+"first_seen": "2026-12-09",
+"host": "202.146.222.29",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"8bd8a8742fc36776": {
+"best_lat": 917,
+"first_seen": "2026-12-09",
+"host": "202.146.222.174",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"8c302f2119779f1e": {
+"best_lat": 477,
+"first_seen": "2026-12-09",
+"host": "128.254.186.213",
+"last_seen": "2026-12-09",
+"port": 13337,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"8c42e686c7856c35": {
+"best_lat": 728,
+"first_seen": "2026-12-09",
+"host": "103.115.109.49",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"8c7df764c8595f7b": {
+"best_lat": 1220,
+"first_seen": "2026-12-09",
+"host": "152.67.200.82",
+"last_seen": "2026-12-09",
+"port": 50160,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"8d13fe787ff3e2be": {
+"best_lat": 1060,
+"first_seen": "2026-12-09",
+"host": "99.86.77.80",
+"last_seen": "2026-12-09",
+"port": 80,
+"proto": "vless",
+"times_seen": 1
+},
+"8d4e84aa4f3905a4": {
+"best_lat": 896,
+"first_seen": "2026-12-09",
+"host": "202.146.222.29",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"8dc027bd2692cbbe": {
+"best_lat": 629,
+"first_seen": "2026-12-09",
+"host": "129.225.181.46",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"8e01a72283fb499e": {
+"best_lat": 441,
+"first_seen": "2026-12-09",
+"host": "195.238.126.20",
+"last_seen": "2026-12-09",
+"port": 9068,
+"proto": "ss",
+"times_seen": 1
+},
+"8e5e887df8520509": {
+"best_lat": 310,
+"first_seen": "2026-12-09",
+"host": "198.244.202.215",
+"last_seen": "2026-12-09",
+"port": 19999,
+"proto": "ss",
+"times_seen": 1
+},
+"8e7f0c0de3ef0fcc": {
+"best_lat": 695,
+"first_seen": "2026-12-09",
+"host": "185.255.94.2",
+"last_seen": "2026-12-09",
+"port": 444,
+"proto": "hysteria2",
 "times_seen": 1
 },
 "8edf437a63025f71": {
@@ -386,6 +3023,33 @@
 "proto": "vmess",
 "times_seen": 1
 },
+"8f55d6d9312ed517": {
+"best_lat": 242,
+"first_seen": "2026-12-09",
+"host": "38.76.150.108",
+"last_seen": "2026-12-09",
+"port": 36712,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"8f78a2f58f03a4d0": {
+"best_lat": 446,
+"first_seen": "2026-12-09",
+"host": "146.103.102.187",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"8fae6f5cb6572187": {
+"best_lat": 896,
+"first_seen": "2026-12-09",
+"host": "202.146.222.29",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
 "8fe142e808435d02": {
 "best_lat": 4194,
 "first_seen": "2026-12-09",
@@ -395,6 +3059,51 @@
 "proto": "vmess",
 "times_seen": 1
 },
+"90205290b631d148": {
+"best_lat": 2308,
+"first_seen": "2026-12-09",
+"host": "48.102.143.105",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"9066edef09282bbf": {
+"best_lat": 2199,
+"first_seen": "2026-12-09",
+"host": "104.16.4.103",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vless",
+"times_seen": 1
+},
+"90a7af63f109b35c": {
+"best_lat": 892,
+"first_seen": "2026-12-09",
+"host": "202.146.222.174",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"90ed558dff3f4424": {
+"best_lat": 343,
+"first_seen": "2026-12-09",
+"host": "64.83.0.161",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"91951bed5760bfbb": {
+"best_lat": 944,
+"first_seen": "2026-12-09",
+"host": "66.90.116.144",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
 "91db4bc351342c61": {
 "best_lat": 3373,
 "first_seen": "2026-12-09",
@@ -402,6 +3111,24 @@
 "last_seen": "2026-12-09",
 "port": 443,
 "proto": "vless",
+"times_seen": 1
+},
+"91f5d1227b9f5dde": {
+"best_lat": 787,
+"first_seen": "2026-12-09",
+"host": "152.70.237.123",
+"last_seen": "2026-12-09",
+"port": 2053,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"920df64fd36b80ec": {
+"best_lat": 443,
+"first_seen": "2026-12-09",
+"host": "45.139.196.53",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
 "times_seen": 1
 },
 "92c836586e8e9d76": {
@@ -422,6 +3149,51 @@
 "proto": "vmess",
 "times_seen": 1
 },
+"9358407b097b04ac": {
+"best_lat": 3548,
+"first_seen": "2026-12-09",
+"host": "48.102.130.17",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"944cbfe9e8aa715f": {
+"best_lat": 1416,
+"first_seen": "2026-12-09",
+"host": "8.211.175.236",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"945829f756f28983": {
+"best_lat": 904,
+"first_seen": "2026-12-09",
+"host": "202.146.222.89",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"946b1154b05443df": {
+"best_lat": 889,
+"first_seen": "2026-12-09",
+"host": "starlink-ma.251313.xyz",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"948cedf577c1d788": {
+"best_lat": 739,
+"first_seen": "2026-12-09",
+"host": "160.187.100.109",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
 "9495ea4402955698": {
 "best_lat": 4873,
 "first_seen": "2026-12-09",
@@ -438,6 +3210,33 @@
 "last_seen": "2026-12-09",
 "port": 8443,
 "proto": "vmess",
+"times_seen": 1
+},
+"950365451fed2ab9": {
+"best_lat": 724,
+"first_seen": "2026-12-09",
+"host": "tr-bur-02.theunknows.com",
+"last_seen": "2026-12-09",
+"port": 444,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"95272c8e8cb5bd0e": {
+"best_lat": 745,
+"first_seen": "2026-12-09",
+"host": "vpn-tw-002.fastervpn.world",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"9604967784b2f422": {
+"best_lat": 433,
+"first_seen": "2026-12-09",
+"host": "89.163.239.238",
+"last_seen": "2026-12-09",
+"port": 8444,
+"proto": "hysteria2",
 "times_seen": 1
 },
 "963f15787a9c61cf": {
@@ -467,6 +3266,60 @@
 "proto": "vless",
 "times_seen": 1
 },
+"98d0480d46e3dba8": {
+"best_lat": 792,
+"first_seen": "2026-12-09",
+"host": "vpn-tw-002.fastervpn.world",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"99fbd92fbf4a68be": {
+"best_lat": 766,
+"first_seen": "2026-12-09",
+"host": "132.226.226.189",
+"last_seen": "2026-12-09",
+"port": 50160,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"9ad479ba0c7259c8": {
+"best_lat": 725,
+"first_seen": "2026-12-09",
+"host": "5.129.235.85",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"9af99de43a517671": {
+"best_lat": 461,
+"first_seen": "2026-12-09",
+"host": "195.238.126.20",
+"last_seen": "2026-12-09",
+"port": 9008,
+"proto": "ss",
+"times_seen": 1
+},
+"9b03049b7db9f802": {
+"best_lat": 621,
+"first_seen": "2026-12-09",
+"host": "66.94.121.46",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"9b632c465b5da4a9": {
+"best_lat": 392,
+"first_seen": "2026-12-09",
+"host": "82.38.31.189",
+"last_seen": "2026-12-09",
+"port": 8080,
+"proto": "ss",
+"times_seen": 1
+},
 "9b876912a4fe888e": {
 "best_lat": 3031,
 "first_seen": "2026-12-09",
@@ -474,6 +3327,42 @@
 "last_seen": "2026-12-09",
 "port": 2083,
 "proto": "vless",
+"times_seen": 1
+},
+"9bdae3fa031ef02a": {
+"best_lat": 228,
+"first_seen": "2026-12-09",
+"host": "185.18.250.2",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vless",
+"times_seen": 1
+},
+"9c59e33665e7a9a1": {
+"best_lat": 650,
+"first_seen": "2026-12-09",
+"host": "129.225.181.46",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"9c65e3f976c3effb": {
+"best_lat": 468,
+"first_seen": "2026-12-09",
+"host": "47.245.42.226",
+"last_seen": "2026-12-09",
+"port": 5555,
+"proto": "ss",
+"times_seen": 1
+},
+"9c69438925efb7ec": {
+"best_lat": 2107,
+"first_seen": "2026-12-09",
+"host": "starlink-ft.251313.xyz",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
 "times_seen": 1
 },
 "9c9aad612e5a1883": {
@@ -485,6 +3374,42 @@
 "proto": "vmess",
 "times_seen": 1
 },
+"9d6071455940ab7b": {
+"best_lat": 384,
+"first_seen": "2026-12-09",
+"host": "217.30.10.44",
+"last_seen": "2026-12-09",
+"port": 9062,
+"proto": "ss",
+"times_seen": 1
+},
+"9dacd29d0cbf7d12": {
+"best_lat": 365,
+"first_seen": "2026-12-09",
+"host": "47.245.173.25",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "ss",
+"times_seen": 1
+},
+"9e092200449cf22a": {
+"best_lat": 5439,
+"first_seen": "2026-12-09",
+"host": "8.211.56.98",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "ss",
+"times_seen": 1
+},
+"9e31fbb6badafd82": {
+"best_lat": 1151,
+"first_seen": "2026-12-09",
+"host": "starlink-ft.251313.xyz",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
 "9e6db6cf35b94c3b": {
 "best_lat": 3039,
 "first_seen": "2026-12-09",
@@ -492,6 +3417,42 @@
 "last_seen": "2026-12-09",
 "port": 2083,
 "proto": "vless",
+"times_seen": 1
+},
+"9ebe9d421e37d7e3": {
+"best_lat": 606,
+"first_seen": "2026-12-09",
+"host": "91.211.27.231",
+"last_seen": "2026-12-09",
+"port": 42848,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"9f2a794762f35579": {
+"best_lat": 584,
+"first_seen": "2026-12-09",
+"host": "146.70.20.147",
+"last_seen": "2026-12-09",
+"port": 8080,
+"proto": "ss",
+"times_seen": 1
+},
+"a0b95b4930fb6116": {
+"best_lat": 410,
+"first_seen": "2026-12-09",
+"host": "8.209.65.34",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "ss",
+"times_seen": 1
+},
+"a0feee3c73b3122a": {
+"best_lat": 1592,
+"first_seen": "2026-12-09",
+"host": "sin1.nihaoschool.space",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
 "times_seen": 1
 },
 "a113ff16c01fee6a": {
@@ -503,6 +3464,69 @@
 "proto": "vmess",
 "times_seen": 1
 },
+"a12c20e46163dd19": {
+"best_lat": 2134,
+"first_seen": "2026-12-09",
+"host": "138.2.73.238",
+"last_seen": "2026-12-09",
+"port": 50160,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"a2306639794702c9": {
+"best_lat": 901,
+"first_seen": "2026-12-09",
+"host": "202.146.222.29",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"a301455e2364f111": {
+"best_lat": 500,
+"first_seen": "2026-12-09",
+"host": "140.238.213.114",
+"last_seen": "2026-12-09",
+"port": 50160,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"a306ea0dda67b649": {
+"best_lat": 902,
+"first_seen": "2026-12-09",
+"host": "202.146.222.29",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"a35d604f1e2d607b": {
+"best_lat": 496,
+"first_seen": "2026-12-09",
+"host": "128.254.186.213",
+"last_seen": "2026-12-09",
+"port": 13337,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"a3c090f5da9fdaa8": {
+"best_lat": 639,
+"first_seen": "2026-12-09",
+"host": "starlink-fr2.251313.xyz",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"a3c7915da1664ffa": {
+"best_lat": 921,
+"first_seen": "2026-12-09",
+"host": "202.146.222.29",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
 "a41002368ae4dac1": {
 "best_lat": 4493,
 "first_seen": "2026-12-09",
@@ -510,6 +3534,51 @@
 "last_seen": "2026-12-09",
 "port": 443,
 "proto": "vless",
+"times_seen": 1
+},
+"a41a15a42196eda5": {
+"best_lat": 930,
+"first_seen": "2026-12-09",
+"host": "13.212.215.138",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"a439190eaa14d07b": {
+"best_lat": 2194,
+"first_seen": "2026-12-09",
+"host": "168.138.43.75",
+"last_seen": "2026-12-09",
+"port": 80,
+"proto": "vmess",
+"times_seen": 1
+},
+"a44ea775a581342b": {
+"best_lat": 3292,
+"first_seen": "2026-12-09",
+"host": "172.64.80.1",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "vmess",
+"times_seen": 1
+},
+"a4d422de367a8e89": {
+"best_lat": 831,
+"first_seen": "2026-12-09",
+"host": "128.199.172.224",
+"last_seen": "2026-12-09",
+"port": 8080,
+"proto": "ss",
+"times_seen": 1
+},
+"a4dbb7f2c29f2c6b": {
+"best_lat": 853,
+"first_seen": "2026-12-09",
+"host": "nl.masikvpn.lol",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
 "times_seen": 1
 },
 "a6a129734a86a917": {
@@ -530,6 +3599,15 @@
 "proto": "vmess",
 "times_seen": 1
 },
+"a80aaa806194163e": {
+"best_lat": 2090,
+"first_seen": "2026-12-09",
+"host": "8.211.175.236",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "hysteria2",
+"times_seen": 1
+},
 "a870af5a5e25733a": {
 "best_lat": 598,
 "first_seen": "2026-12-09",
@@ -537,6 +3615,24 @@
 "last_seen": "2026-12-09",
 "port": 443,
 "proto": "vmess",
+"times_seen": 1
+},
+"a987649b1cd276fc": {
+"best_lat": 445,
+"first_seen": "2026-12-09",
+"host": "171.22.183.158",
+"last_seen": "2026-12-09",
+"port": 42848,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"a9a1c726c926820a": {
+"best_lat": 437,
+"first_seen": "2026-12-09",
+"host": "50.7.38.243",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
 "times_seen": 1
 },
 "ab27fa7b476ae6d0": {
@@ -548,6 +3644,33 @@
 "proto": "vmess",
 "times_seen": 1
 },
+"ab3ccd18289a8baa": {
+"best_lat": 283,
+"first_seen": "2026-12-09",
+"host": "79.110.53.169",
+"last_seen": "2026-12-09",
+"port": 8080,
+"proto": "ss",
+"times_seen": 1
+},
+"ab7ec0f5822db57b": {
+"best_lat": 332,
+"first_seen": "2026-12-09",
+"host": "5.188.181.201",
+"last_seen": "2026-12-09",
+"port": 9040,
+"proto": "ss",
+"times_seen": 1
+},
+"ab95817b6eb10445": {
+"best_lat": 917,
+"first_seen": "2026-12-09",
+"host": "202.146.222.174",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
 "ac4f6d66ac7bdc67": {
 "best_lat": 3056,
 "first_seen": "2026-12-09",
@@ -555,6 +3678,24 @@
 "last_seen": "2026-12-09",
 "port": 2083,
 "proto": "vless",
+"times_seen": 1
+},
+"ac8a418f260ac9e1": {
+"best_lat": 498,
+"first_seen": "2026-12-09",
+"host": "152.67.75.161",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"ad057e8ab485f034": {
+"best_lat": 335,
+"first_seen": "2026-12-09",
+"host": "5.188.181.201",
+"last_seen": "2026-12-09",
+"port": 9025,
+"proto": "ss",
 "times_seen": 1
 },
 "ad63d09b0a458617": {
@@ -566,6 +3707,42 @@
 "proto": "vless",
 "times_seen": 1
 },
+"aeb65461f8876a6a": {
+"best_lat": 742,
+"first_seen": "2026-12-09",
+"host": "103.115.109.49",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"aec643b16f2cda64": {
+"best_lat": 520,
+"first_seen": "2026-12-09",
+"host": "91.201.65.122",
+"last_seen": "2026-12-09",
+"port": 9097,
+"proto": "ss",
+"times_seen": 1
+},
+"afc34895911a1711": {
+"best_lat": 597,
+"first_seen": "2026-12-09",
+"host": "promo.betust.net",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"afda0295f84fa47a": {
+"best_lat": 544,
+"first_seen": "2026-12-09",
+"host": "128.254.186.163",
+"last_seen": "2026-12-09",
+"port": 13337,
+"proto": "hysteria2",
+"times_seen": 1
+},
 "b0b686253f4f79e7": {
 "best_lat": 619,
 "first_seen": "2026-12-09",
@@ -573,6 +3750,33 @@
 "last_seen": "2026-12-09",
 "port": 443,
 "proto": "vmess",
+"times_seen": 1
+},
+"b0c3594effcc3b96": {
+"best_lat": 741,
+"first_seen": "2026-12-09",
+"host": "103.115.109.49",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"b0c5c397a9b4e65d": {
+"best_lat": 4006,
+"first_seen": "2026-12-09",
+"host": "31.57.248.176",
+"last_seen": "2026-12-09",
+"port": 50160,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"b1573881e47f2908": {
+"best_lat": 529,
+"first_seen": "2026-12-09",
+"host": "145.79.177.201",
+"last_seen": "2026-12-09",
+"port": 8388,
+"proto": "ss",
 "times_seen": 1
 },
 "b16302786ff0e220": {
@@ -584,6 +3788,33 @@
 "proto": "vmess",
 "times_seen": 1
 },
+"b1c02a6d80521384": {
+"best_lat": 636,
+"first_seen": "2026-12-09",
+"host": "dc1.evilnet.lat",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"b1ed089ec97d033f": {
+"best_lat": 767,
+"first_seen": "2026-12-09",
+"host": "vpn-tw-002.fastervpn.world",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"b2b427cf2ccbdde8": {
+"best_lat": 797,
+"first_seen": "2026-12-09",
+"host": "vpn-tw-002.fastervpn.world",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
 "b2f48d3d56690cf7": {
 "best_lat": 4015,
 "first_seen": "2026-12-09",
@@ -591,6 +3822,312 @@
 "last_seen": "2026-12-09",
 "port": 443,
 "proto": "vless",
+"times_seen": 1
+},
+"b30f5e2f99f86ea5": {
+"best_lat": 2687,
+"first_seen": "2026-12-09",
+"host": "179.254.94.184",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"b34f0ed80a801b57": {
+"best_lat": 264,
+"first_seen": "2026-12-09",
+"host": "107.155.57.11",
+"last_seen": "2026-12-09",
+"port": 8080,
+"proto": "ss",
+"times_seen": 1
+},
+"b3975b7b20b3dd1f": {
+"best_lat": 377,
+"first_seen": "2026-12-09",
+"host": "217.30.10.44",
+"last_seen": "2026-12-09",
+"port": 9095,
+"proto": "ss",
+"times_seen": 1
+},
+"b3f0ec0cede0505d": {
+"best_lat": 707,
+"first_seen": "2026-12-09",
+"host": "tr-bur-01.theunknows.com",
+"last_seen": "2026-12-09",
+"port": 444,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"b4fbbc1f528f1997": {
+"best_lat": 444,
+"first_seen": "2026-12-09",
+"host": "195.238.126.20",
+"last_seen": "2026-12-09",
+"port": 9001,
+"proto": "ss",
+"times_seen": 1
+},
+"b536c0975402bf59": {
+"best_lat": 1048,
+"first_seen": "2026-12-09",
+"host": "8.211.131.30",
+"last_seen": "2026-12-09",
+"port": 5555,
+"proto": "ss",
+"times_seen": 1
+},
+"b5e4385ee123807e": {
+"best_lat": 2023,
+"first_seen": "2026-12-09",
+"host": "104.25.0.1",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vmess",
+"times_seen": 1
+},
+"b65a77d5a01cff74": {
+"best_lat": 530,
+"first_seen": "2026-12-09",
+"host": "91.201.65.122",
+"last_seen": "2026-12-09",
+"port": 9092,
+"proto": "ss",
+"times_seen": 1
+},
+"b6ff0eddb28ff5e0": {
+"best_lat": 906,
+"first_seen": "2026-12-09",
+"host": "152.69.231.175",
+"last_seen": "2026-12-09",
+"port": 50160,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"b74deccffa2fe9e4": {
+"best_lat": 895,
+"first_seen": "2026-12-09",
+"host": "152.69.231.175",
+"last_seen": "2026-12-09",
+"port": 50160,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"b7c79df7a48c9ab5": {
+"best_lat": 480,
+"first_seen": "2026-12-09",
+"host": "128.254.186.163",
+"last_seen": "2026-12-09",
+"port": 13337,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"b866c3980a2a9aaa": {
+"best_lat": 477,
+"first_seen": "2026-12-09",
+"host": "128.254.186.82",
+"last_seen": "2026-12-09",
+"port": 13337,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"b8d66b8184eb6453": {
+"best_lat": 584,
+"first_seen": "2026-12-09",
+"host": "47.245.133.61",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "ss",
+"times_seen": 1
+},
+"b940065c67203233": {
+"best_lat": 473,
+"first_seen": "2026-12-09",
+"host": "128.254.186.146",
+"last_seen": "2026-12-09",
+"port": 13337,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"b9f625f052772765": {
+"best_lat": 189,
+"first_seen": "2026-12-09",
+"host": "us-ewr-01.theunknows.com",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"ba11fa4aa4f81840": {
+"best_lat": 644,
+"first_seen": "2026-12-09",
+"host": "129.225.181.46",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"ba2854ab30698314": {
+"best_lat": 281,
+"first_seen": "2026-12-09",
+"host": "172.233.129.172",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vless",
+"times_seen": 1
+},
+"ba2b315646b67503": {
+"best_lat": 2147,
+"first_seen": "2026-12-09",
+"host": "47.91.31.150",
+"last_seen": "2026-12-09",
+"port": 5555,
+"proto": "ss",
+"times_seen": 1
+},
+"babcaf3824ad8d8c": {
+"best_lat": 444,
+"first_seen": "2026-12-09",
+"host": "45.139.196.59",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"bb1fdaceaf614054": {
+"best_lat": 1690,
+"first_seen": "2026-12-09",
+"host": "47.245.40.193",
+"last_seen": "2026-12-09",
+"port": 5555,
+"proto": "ss",
+"times_seen": 1
+},
+"bb9e8a63cd99a196": {
+"best_lat": 1244,
+"first_seen": "2026-12-09",
+"host": "starlink-hk2.251313.xyz",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"bbbd42caa8207555": {
+"best_lat": 583,
+"first_seen": "2026-12-09",
+"host": "13.124.183.182",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "ss",
+"times_seen": 1
+},
+"bc12f1b50d2d644e": {
+"best_lat": 750,
+"first_seen": "2026-12-09",
+"host": "103.115.109.49",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"bdd5eaf4c5521081": {
+"best_lat": 4888,
+"first_seen": "2026-12-09",
+"host": "104.18.37.127",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vless",
+"times_seen": 1
+},
+"be726e768cca23d5": {
+"best_lat": 785,
+"first_seen": "2026-12-09",
+"host": "152.70.237.123",
+"last_seen": "2026-12-09",
+"port": 2053,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"be763b2bcecdec62": {
+"best_lat": 731,
+"first_seen": "2026-12-09",
+"host": "vpn-tw-002.fastervpn.world",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"be7cb43624598f0a": {
+"best_lat": 502,
+"first_seen": "2026-12-09",
+"host": "201.58.184.209",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"bf8e4349c7603b6b": {
+"best_lat": 838,
+"first_seen": "2026-12-09",
+"host": "37.252.17.252",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"bf8f99d2c5310c1c": {
+"best_lat": 896,
+"first_seen": "2026-12-09",
+"host": "13.212.58.68",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"bfa39c469d0aa9cb": {
+"best_lat": 1001,
+"first_seen": "2026-12-09",
+"host": "81.177.219.9",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"bfa5248bfa6047e8": {
+"best_lat": 892,
+"first_seen": "2026-12-09",
+"host": "202.146.222.174",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"bffe422fbcd3d2ff": {
+"best_lat": 726,
+"first_seen": "2026-12-09",
+"host": "103.115.109.49",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"c06e4705faec0c79": {
+"best_lat": 264,
+"first_seen": "2026-12-09",
+"host": "23.251.121.242",
+"last_seen": "2026-12-09",
+"port": 8080,
+"proto": "ss",
+"times_seen": 1
+},
+"c11f93914dc8331e": {
+"best_lat": 448,
+"first_seen": "2026-12-09",
+"host": "195.238.126.20",
+"last_seen": "2026-12-09",
+"port": 9011,
+"proto": "ss",
 "times_seen": 1
 },
 "c194e36564270e48": {
@@ -602,6 +4139,24 @@
 "proto": "vless",
 "times_seen": 1
 },
+"c244360f529f7ded": {
+"best_lat": 574,
+"first_seen": "2026-12-09",
+"host": "146.70.46.214",
+"last_seen": "2026-12-09",
+"port": 8080,
+"proto": "ss",
+"times_seen": 1
+},
+"c2473840c0308228": {
+"best_lat": 6556,
+"first_seen": "2026-12-09",
+"host": "51.222.155.32",
+"last_seen": "2026-12-09",
+"port": 5003,
+"proto": "ss",
+"times_seen": 1
+},
 "c24ab9fed084db8c": {
 "best_lat": 3094,
 "first_seen": "2026-12-09",
@@ -611,6 +4166,15 @@
 "proto": "vless",
 "times_seen": 1
 },
+"c2b339744bdda56a": {
+"best_lat": 946,
+"first_seen": "2026-12-09",
+"host": "46.250.240.80",
+"last_seen": "2026-12-09",
+"port": 8444,
+"proto": "hysteria2",
+"times_seen": 1
+},
 "c2b87df087ed1170": {
 "best_lat": 564,
 "first_seen": "2026-12-09",
@@ -618,6 +4182,42 @@
 "last_seen": "2026-12-09",
 "port": 443,
 "proto": "vmess",
+"times_seen": 1
+},
+"c2f93a0f237f3625": {
+"best_lat": 586,
+"first_seen": "2026-12-09",
+"host": "177.3.209.210",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"c3595c99e3251912": {
+"best_lat": 602,
+"first_seen": "2026-12-09",
+"host": "leviko-gb7091.shopingggg.ir",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "ss",
+"times_seen": 1
+},
+"c3e1969996bbeb89": {
+"best_lat": 734,
+"first_seen": "2026-12-09",
+"host": "103.115.109.49",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"c416b424f27f0f89": {
+"best_lat": 872,
+"first_seen": "2026-12-09",
+"host": "8.216.18.170",
+"last_seen": "2026-12-09",
+"port": 5555,
+"proto": "ss",
 "times_seen": 1
 },
 "c443213142a783fb": {
@@ -638,6 +4238,51 @@
 "proto": "vmess",
 "times_seen": 1
 },
+"c4c375debdc8ec47": {
+"best_lat": 928,
+"first_seen": "2026-12-09",
+"host": "202.146.222.174",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"c4e8af5ea0e2f066": {
+"best_lat": 273,
+"first_seen": "2026-12-09",
+"host": "107.155.57.51",
+"last_seen": "2026-12-09",
+"port": 8080,
+"proto": "ss",
+"times_seen": 1
+},
+"c53df40a24d6c04e": {
+"best_lat": 501,
+"first_seen": "2026-12-09",
+"host": "140.238.213.114",
+"last_seen": "2026-12-09",
+"port": 50160,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"c5dcd7972c17659e": {
+"best_lat": 359,
+"first_seen": "2026-12-09",
+"host": "starlink-ca.251313.xyz",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"c679f7b83f31525f": {
+"best_lat": 978,
+"first_seen": "2026-12-09",
+"host": "152.67.200.82",
+"last_seen": "2026-12-09",
+"port": 50160,
+"proto": "hysteria2",
+"times_seen": 1
+},
 "c702d5caa8b370e5": {
 "best_lat": 2075,
 "first_seen": "2026-12-09",
@@ -645,6 +4290,96 @@
 "last_seen": "2026-12-09",
 "port": 8443,
 "proto": "vmess",
+"times_seen": 1
+},
+"c838f2b65b26e954": {
+"best_lat": 362,
+"first_seen": "2026-12-09",
+"host": "47.91.91.123",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "ss",
+"times_seen": 1
+},
+"c93aad58f2748cdf": {
+"best_lat": 2007,
+"first_seen": "2026-12-09",
+"host": "138.2.73.238",
+"last_seen": "2026-12-09",
+"port": 50160,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"c9896b2e01cf6439": {
+"best_lat": 732,
+"first_seen": "2026-12-09",
+"host": "nl.minon.pro",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"c9abc8b1bdf60a53": {
+"best_lat": 907,
+"first_seen": "2026-12-09",
+"host": "152.69.231.175",
+"last_seen": "2026-12-09",
+"port": 50160,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"ca67a68d14748f0d": {
+"best_lat": 2868,
+"first_seen": "2026-12-09",
+"host": "185.156.44.99",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"ca7127edd34bdb81": {
+"best_lat": 3071,
+"first_seen": "2026-12-09",
+"host": "104.21.91.53",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "vmess",
+"times_seen": 1
+},
+"cb65dc645c9db195": {
+"best_lat": 450,
+"first_seen": "2026-12-09",
+"host": "108.129.120.200",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "ss",
+"times_seen": 1
+},
+"cb903ebab3250796": {
+"best_lat": 135,
+"first_seen": "2026-12-09",
+"host": "3.16.50.88",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"cc2b16db2a6db065": {
+"best_lat": 786,
+"first_seen": "2026-12-09",
+"host": "ee.minonvpn.com",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"cc2c4681d9fa21c9": {
+"best_lat": 1331,
+"first_seen": "2026-12-09",
+"host": "47.74.49.154",
+"last_seen": "2026-12-09",
+"port": 5555,
+"proto": "ss",
 "times_seen": 1
 },
 "ccb869c622f9ef70": {
@@ -656,6 +4391,24 @@
 "proto": "vless",
 "times_seen": 1
 },
+"ccf68befd576902d": {
+"best_lat": 444,
+"first_seen": "2026-12-09",
+"host": "108.181.124.226",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "ss",
+"times_seen": 1
+},
+"cf0b76a5f028a149": {
+"best_lat": 412,
+"first_seen": "2026-12-09",
+"host": "8.209.96.89",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "ss",
+"times_seen": 1
+},
 "cf5f4adf90827172": {
 "best_lat": 4515,
 "first_seen": "2026-12-09",
@@ -663,6 +4416,96 @@
 "last_seen": "2026-12-09",
 "port": 8443,
 "proto": "vmess",
+"times_seen": 1
+},
+"cf9a1d9d7519b772": {
+"best_lat": 503,
+"first_seen": "2026-12-09",
+"host": "8.211.63.223",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "ss",
+"times_seen": 1
+},
+"cfb4bdddf0c37777": {
+"best_lat": 3786,
+"first_seen": "2026-12-09",
+"host": "104.17.77.77",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "vmess",
+"times_seen": 1
+},
+"cfe4fcf586e75f02": {
+"best_lat": 850,
+"first_seen": "2026-12-09",
+"host": "72.5.43.195",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"d05c5315f0c6dc50": {
+"best_lat": 511,
+"first_seen": "2026-12-09",
+"host": "213.183.63.60",
+"last_seen": "2026-12-09",
+"port": 9066,
+"proto": "ss",
+"times_seen": 1
+},
+"d13fa73847486f77": {
+"best_lat": 542,
+"first_seen": "2026-12-09",
+"host": "146.70.61.18",
+"last_seen": "2026-12-09",
+"port": 8080,
+"proto": "ss",
+"times_seen": 1
+},
+"d16eebacf2c89b2d": {
+"best_lat": 967,
+"first_seen": "2026-12-09",
+"host": "vpn-hk-004.fastervpn.world",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"d4237e6f6b972f3c": {
+"best_lat": 480,
+"first_seen": "2026-12-09",
+"host": "128.254.186.80",
+"last_seen": "2026-12-09",
+"port": 13337,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"d4de9fcfa687d000": {
+"best_lat": 374,
+"first_seen": "2026-12-09",
+"host": "108.129.75.177",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "ss",
+"times_seen": 1
+},
+"d4ee15629244b4e0": {
+"best_lat": 478,
+"first_seen": "2026-12-09",
+"host": "151.244.72.56",
+"last_seen": "2026-12-09",
+"port": 8444,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"d5da9433e1b0c49f": {
+"best_lat": 743,
+"first_seen": "2026-12-09",
+"host": "vpn-tw-002.fastervpn.world",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
 "times_seen": 1
 },
 "d65c919df49ce22d": {
@@ -674,6 +4517,33 @@
 "proto": "vmess",
 "times_seen": 1
 },
+"d6e5209d0b2fc328": {
+"best_lat": 3742,
+"first_seen": "2026-12-09",
+"host": "104.21.57.84",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "vmess",
+"times_seen": 1
+},
+"d77ff5479cabd0f1": {
+"best_lat": 467,
+"first_seen": "2026-12-09",
+"host": "128.254.186.146",
+"last_seen": "2026-12-09",
+"port": 13337,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"d7a639e467c209fa": {
+"best_lat": 737,
+"first_seen": "2026-12-09",
+"host": "103.115.109.49",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
 "d8bd65af5e4fa1eb": {
 "best_lat": 2804,
 "first_seen": "2026-12-09",
@@ -681,6 +4551,42 @@
 "last_seen": "2026-12-09",
 "port": 443,
 "proto": "vless",
+"times_seen": 1
+},
+"d8c905282e65b956": {
+"best_lat": 775,
+"first_seen": "2026-12-09",
+"host": "193.122.106.29",
+"last_seen": "2026-12-09",
+"port": 20000,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"d8cd853b65358f55": {
+"best_lat": 466,
+"first_seen": "2026-12-09",
+"host": "8.209.196.11",
+"last_seen": "2026-12-09",
+"port": 5555,
+"proto": "ss",
+"times_seen": 1
+},
+"d925ce46fc63f174": {
+"best_lat": 520,
+"first_seen": "2026-12-09",
+"host": "185.135.86.175",
+"last_seen": "2026-12-09",
+"port": 9036,
+"proto": "ss",
+"times_seen": 1
+},
+"d97526dbcd82c099": {
+"best_lat": 469,
+"first_seen": "2026-12-09",
+"host": "62.210.7.139",
+"last_seen": "2026-12-09",
+"port": 60111,
+"proto": "hysteria2",
 "times_seen": 1
 },
 "da8d6dcf3384cd59": {
@@ -692,6 +4598,33 @@
 "proto": "vless",
 "times_seen": 1
 },
+"dbf771b189efabbc": {
+"best_lat": 1400,
+"first_seen": "2026-12-09",
+"host": "104.26.0.1",
+"last_seen": "2026-12-09",
+"port": 2052,
+"proto": "vless",
+"times_seen": 1
+},
+"dc98cc3057a0ad92": {
+"best_lat": 515,
+"first_seen": "2026-12-09",
+"host": "185.135.86.175",
+"last_seen": "2026-12-09",
+"port": 9082,
+"proto": "ss",
+"times_seen": 1
+},
+"dc993429d5b85b6f": {
+"best_lat": 925,
+"first_seen": "2026-12-09",
+"host": "202.146.222.89",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
 "dd2578f4dca6db57": {
 "best_lat": 558,
 "first_seen": "2026-12-09",
@@ -699,6 +4632,33 @@
 "last_seen": "2026-12-09",
 "port": 443,
 "proto": "vmess",
+"times_seen": 1
+},
+"de086a431932acd3": {
+"best_lat": 155,
+"first_seen": "2026-12-09",
+"host": "66.163.125.120",
+"last_seen": "2026-12-09",
+"port": 19999,
+"proto": "ss",
+"times_seen": 1
+},
+"dea9045e9b0f4e91": {
+"best_lat": 1676,
+"first_seen": "2026-12-09",
+"host": "starlink-ft.251313.xyz",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"def2087fab8927cd": {
+"best_lat": 463,
+"first_seen": "2026-12-09",
+"host": "128.254.186.163",
+"last_seen": "2026-12-09",
+"port": 13337,
+"proto": "hysteria2",
 "times_seen": 1
 },
 "df4fc5a7f9e960a5": {
@@ -710,6 +4670,42 @@
 "proto": "vless",
 "times_seen": 1
 },
+"e07a59dc41a5a2af": {
+"best_lat": 1385,
+"first_seen": "2026-12-09",
+"host": "hy2.u-xo.ru",
+"last_seen": "2026-12-09",
+"port": 25443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"e10d690f05550efa": {
+"best_lat": 515,
+"first_seen": "2026-12-09",
+"host": "128.254.186.190",
+"last_seen": "2026-12-09",
+"port": 13337,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"e1e8dbdc7e63a62e": {
+"best_lat": 478,
+"first_seen": "2026-12-09",
+"host": "128.254.186.82",
+"last_seen": "2026-12-09",
+"port": 13337,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"e28720e9a7c5ee4d": {
+"best_lat": 113,
+"first_seen": "2026-12-09",
+"host": "66.154.102.29",
+"last_seen": "2026-12-09",
+"port": 8444,
+"proto": "hysteria2",
+"times_seen": 1
+},
 "e331189285bff3a2": {
 "best_lat": 5044,
 "first_seen": "2026-12-09",
@@ -717,6 +4713,60 @@
 "last_seen": "2026-12-09",
 "port": 443,
 "proto": "vless",
+"times_seen": 1
+},
+"e341f9cd0200a101": {
+"best_lat": 675,
+"first_seen": "2026-12-09",
+"host": "51.15.16.68",
+"last_seen": "2026-12-09",
+"port": 8447,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"e35fe314d25d40cc": {
+"best_lat": 460,
+"first_seen": "2026-12-09",
+"host": "13.36.234.11",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"e3d8c59570dee08c": {
+"best_lat": 494,
+"first_seen": "2026-12-09",
+"host": "leviko-it5734.shopingggg.ir",
+"last_seen": "2026-12-09",
+"port": 19999,
+"proto": "ss",
+"times_seen": 1
+},
+"e406e66de0df1c7e": {
+"best_lat": 3811,
+"first_seen": "2026-12-09",
+"host": "104.27.0.1",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "vmess",
+"times_seen": 1
+},
+"e45c72778cb40b7b": {
+"best_lat": 832,
+"first_seen": "2026-12-09",
+"host": "68.183.227.45",
+"last_seen": "2026-12-09",
+"port": 8080,
+"proto": "ss",
+"times_seen": 1
+},
+"e4d84ef9fe9f9fcc": {
+"best_lat": 1422,
+"first_seen": "2026-12-09",
+"host": "200.165.228.30",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
 "times_seen": 1
 },
 "e4f25dd127cd0699": {
@@ -728,6 +4778,69 @@
 "proto": "vless",
 "times_seen": 1
 },
+"e5367950b5f10023": {
+"best_lat": 496,
+"first_seen": "2026-12-09",
+"host": "uk-tube-01.stre4m.net",
+"last_seen": "2026-12-09",
+"port": 13337,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"e5d8319d02fdf4ed": {
+"best_lat": 380,
+"first_seen": "2026-12-09",
+"host": "95.182.81.188",
+"last_seen": "2026-12-09",
+"port": 302,
+"proto": "ss",
+"times_seen": 1
+},
+"e67a95e46fb7c579": {
+"best_lat": 458,
+"first_seen": "2026-12-09",
+"host": "8.209.245.25",
+"last_seen": "2026-12-09",
+"port": 5555,
+"proto": "ss",
+"times_seen": 1
+},
+"e6f5e6ef0750b429": {
+"best_lat": 1358,
+"first_seen": "2026-12-09",
+"host": "credit.last-man-app.tokenized.name",
+"last_seen": "2026-12-09",
+"port": 31503,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"e7089ff296de49ec": {
+"best_lat": 486,
+"first_seen": "2026-12-09",
+"host": "uk-tube-01.stre4m.net",
+"last_seen": "2026-12-09",
+"port": 13337,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"e7403f1b3e259e72": {
+"best_lat": 469,
+"first_seen": "2026-12-09",
+"host": "128.254.186.146",
+"last_seen": "2026-12-09",
+"port": 13337,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"e7c74e5b34ece803": {
+"best_lat": 480,
+"first_seen": "2026-12-09",
+"host": "128.254.186.38",
+"last_seen": "2026-12-09",
+"port": 13337,
+"proto": "hysteria2",
+"times_seen": 1
+},
 "e7e99f1900c65949": {
 "best_lat": 2900,
 "first_seen": "2026-12-09",
@@ -735,6 +4848,69 @@
 "last_seen": "2026-12-09",
 "port": 443,
 "proto": "vless",
+"times_seen": 1
+},
+"e823493a3e1a11ff": {
+"best_lat": 484,
+"first_seen": "2026-12-09",
+"host": "128.254.186.113",
+"last_seen": "2026-12-09",
+"port": 13337,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"e8319cf1a7f13801": {
+"best_lat": 916,
+"first_seen": "2026-12-09",
+"host": "84.247.155.196",
+"last_seen": "2026-12-09",
+"port": 80,
+"proto": "ss",
+"times_seen": 1
+},
+"e844d5649f04c9f4": {
+"best_lat": 463,
+"first_seen": "2026-12-09",
+"host": "starlink-us8.6send.com",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"e90d61d5b28104f7": {
+"best_lat": 723,
+"first_seen": "2026-12-09",
+"host": "vpn-tw-002.fastervpn.world",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"e94c89b1588eb1d6": {
+"best_lat": 755,
+"first_seen": "2026-12-09",
+"host": "152.70.237.123",
+"last_seen": "2026-12-09",
+"port": 2053,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"e9ad3a71d22e0cfc": {
+"best_lat": 513,
+"first_seen": "2026-12-09",
+"host": "5.129.235.85",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"e9bdaee488eb1ee3": {
+"best_lat": 599,
+"first_seen": "2026-12-09",
+"host": "150.230.229.100",
+"last_seen": "2026-12-09",
+"port": 20000,
+"proto": "hysteria2",
 "times_seen": 1
 },
 "ea0cc70ebfe33cf0": {
@@ -746,6 +4922,114 @@
 "proto": "vless",
 "times_seen": 1
 },
+"ea10ebb634fcd8e9": {
+"best_lat": 483,
+"first_seen": "2026-12-09",
+"host": "128.254.186.146",
+"last_seen": "2026-12-09",
+"port": 13337,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"ead35aeb6124da1d": {
+"best_lat": 459,
+"first_seen": "2026-12-09",
+"host": "13.36.234.11",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"eb0d85f0ac949b77": {
+"best_lat": 1036,
+"first_seen": "2026-12-09",
+"host": "66.94.121.46",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"eb5123291d81a4b3": {
+"best_lat": 649,
+"first_seen": "2026-12-09",
+"host": "8.211.132.94",
+"last_seen": "2026-12-09",
+"port": 5555,
+"proto": "ss",
+"times_seen": 1
+},
+"ed86a99bd4ae5b9f": {
+"best_lat": 486,
+"first_seen": "2026-12-09",
+"host": "82.38.31.190",
+"last_seen": "2026-12-09",
+"port": 8080,
+"proto": "ss",
+"times_seen": 1
+},
+"ed87aab45238e37a": {
+"best_lat": 904,
+"first_seen": "2026-12-09",
+"host": "152.69.231.175",
+"last_seen": "2026-12-09",
+"port": 50160,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"edadbec6b0624639": {
+"best_lat": 539,
+"first_seen": "2026-12-09",
+"host": "47.89.232.46",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"eee785cdd1bb7a2a": {
+"best_lat": 768,
+"first_seen": "2026-12-09",
+"host": "81.177.219.15",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"ef811a1ec10ff642": {
+"best_lat": 3806,
+"first_seen": "2026-12-09",
+"host": "8.216.9.217",
+"last_seen": "2026-12-09",
+"port": 5555,
+"proto": "ss",
+"times_seen": 1
+},
+"efa9d2912cbffd47": {
+"best_lat": 1020,
+"first_seen": "2026-12-09",
+"host": "starlink-in2.251313.xyz",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"f01a2be5deb979fa": {
+"best_lat": 1044,
+"first_seen": "2026-12-09",
+"host": "128.1.186.132",
+"last_seen": "2026-12-09",
+"port": 8080,
+"proto": "ss",
+"times_seen": 1
+},
+"f028ab37fb71dec2": {
+"best_lat": 2246,
+"first_seen": "2026-12-09",
+"host": "185.156.44.99",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
 "f12da6900864185f": {
 "best_lat": 4224,
 "first_seen": "2026-12-09",
@@ -753,6 +5037,15 @@
 "last_seen": "2026-12-09",
 "port": 8443,
 "proto": "vmess",
+"times_seen": 1
+},
+"f13ac1772eb30ef2": {
+"best_lat": 556,
+"first_seen": "2026-12-09",
+"host": "62.210.7.139",
+"last_seen": "2026-12-09",
+"port": 60111,
+"proto": "hysteria2",
 "times_seen": 1
 },
 "f14222d2d35f9131": {
@@ -764,6 +5057,141 @@
 "proto": "vless",
 "times_seen": 1
 },
+"f1846a8081f20cc7": {
+"best_lat": 246,
+"first_seen": "2026-12-09",
+"host": "79.110.54.250",
+"last_seen": "2026-12-09",
+"port": 8080,
+"proto": "ss",
+"times_seen": 1
+},
+"f1924e42fd9371b8": {
+"best_lat": 366,
+"first_seen": "2026-12-09",
+"host": "15.188.78.227",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "ss",
+"times_seen": 1
+},
+"f1da6ed966befd11": {
+"best_lat": 1895,
+"first_seen": "2026-12-09",
+"host": "8.211.57.14",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "ss",
+"times_seen": 1
+},
+"f1f8b78a0ee53d8a": {
+"best_lat": 387,
+"first_seen": "2026-12-09",
+"host": "13.38.64.168",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "ss",
+"times_seen": 1
+},
+"f23b0d22207c5b08": {
+"best_lat": 3714,
+"first_seen": "2026-12-09",
+"host": "31.57.248.176",
+"last_seen": "2026-12-09",
+"port": 50160,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"f28222eb233713a6": {
+"best_lat": 774,
+"first_seen": "2026-12-09",
+"host": "152.70.237.123",
+"last_seen": "2026-12-09",
+"port": 2053,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"f28a219c375991ce": {
+"best_lat": 1358,
+"first_seen": "2026-12-09",
+"host": "8.211.175.236",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"f38b2b43e97299fc": {
+"best_lat": 615,
+"first_seen": "2026-12-09",
+"host": "98.98.207.163",
+"last_seen": "2026-12-09",
+"port": 8080,
+"proto": "ss",
+"times_seen": 1
+},
+"f3edbcc581bdc9e6": {
+"best_lat": 372,
+"first_seen": "2026-12-09",
+"host": "18.171.57.134",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "ss",
+"times_seen": 1
+},
+"f474e131b4ba0410": {
+"best_lat": 556,
+"first_seen": "2026-12-09",
+"host": "91.201.65.122",
+"last_seen": "2026-12-09",
+"port": 9050,
+"proto": "ss",
+"times_seen": 1
+},
+"f4b0110e98270807": {
+"best_lat": 809,
+"first_seen": "2026-12-09",
+"host": "132.226.226.189",
+"last_seen": "2026-12-09",
+"port": 50160,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"f4fbff863d24ade2": {
+"best_lat": 434,
+"first_seen": "2026-12-09",
+"host": "195.238.126.20",
+"last_seen": "2026-12-09",
+"port": 9045,
+"proto": "ss",
+"times_seen": 1
+},
+"f5aeb3a65df4e662": {
+"best_lat": 2678,
+"first_seen": "2026-12-09",
+"host": "138.2.73.238",
+"last_seen": "2026-12-09",
+"port": 50160,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"f5c779e3ee08126e": {
+"best_lat": 628,
+"first_seen": "2026-12-09",
+"host": "5.129.235.85",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"f73d509e369eba28": {
+"best_lat": 3657,
+"first_seen": "2026-12-09",
+"host": "104.24.0.1",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "vmess",
+"times_seen": 1
+},
 "f821f8034dc7917e": {
 "best_lat": 2925,
 "first_seen": "2026-12-09",
@@ -771,6 +5199,15 @@
 "last_seen": "2026-12-09",
 "port": 8443,
 "proto": "vmess",
+"times_seen": 1
+},
+"f848a8755a1a3ca0": {
+"best_lat": 772,
+"first_seen": "2026-12-09",
+"host": "103.115.109.49",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
 "times_seen": 1
 },
 "f8d09d4afa668279": {
@@ -791,6 +5228,15 @@
 "proto": "vless",
 "times_seen": 1
 },
+"f9cdf7dadfb51b21": {
+"best_lat": 1350,
+"first_seen": "2026-12-09",
+"host": "89.125.70.146",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
 "faaacae62c8fe6ef": {
 "best_lat": 862,
 "first_seen": "2026-12-09",
@@ -809,6 +5255,24 @@
 "proto": "vmess",
 "times_seen": 1
 },
+"fb09120169f1d9f4": {
+"best_lat": 721,
+"first_seen": "2026-12-09",
+"host": "103.115.109.49",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"fb24da98dbd0ccac": {
+"best_lat": 363,
+"first_seen": "2026-12-09",
+"host": "47.245.174.67",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "ss",
+"times_seen": 1
+},
 "fb310e54c15508e3": {
 "best_lat": 3035,
 "first_seen": "2026-12-09",
@@ -816,6 +5280,24 @@
 "last_seen": "2026-12-09",
 "port": 2083,
 "proto": "vless",
+"times_seen": 1
+},
+"fc2b63d6a286667a": {
+"best_lat": 382,
+"first_seen": "2026-12-09",
+"host": "217.30.10.44",
+"last_seen": "2026-12-09",
+"port": 9071,
+"proto": "ss",
+"times_seen": 1
+},
+"fc3c117176ee6001": {
+"best_lat": 897,
+"first_seen": "2026-12-09",
+"host": "202.146.222.174",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
 "times_seen": 1
 },
 "fc5eb03cc0bfa169": {
@@ -827,6 +5309,33 @@
 "proto": "vless",
 "times_seen": 1
 },
+"fc689c7765691e39": {
+"best_lat": 595,
+"first_seen": "2026-12-09",
+"host": "5.129.235.85",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"fc8bc18d89fda9f9": {
+"best_lat": 2868,
+"first_seen": "2026-12-09",
+"host": "47.245.160.112",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "ss",
+"times_seen": 1
+},
+"fd3326c5689ba846": {
+"best_lat": 1649,
+"first_seen": "2026-12-09",
+"host": "credit.last-man-app.tokenized.name",
+"last_seen": "2026-12-09",
+"port": 31506,
+"proto": "hysteria2",
+"times_seen": 1
+},
 "fd99d2c503b98272": {
 "best_lat": 4194,
 "first_seen": "2026-12-09",
@@ -834,6 +5343,51 @@
 "last_seen": "2026-12-09",
 "port": 8443,
 "proto": "vmess",
+"times_seen": 1
+},
+"fddcaf8acc565582": {
+"best_lat": 573,
+"first_seen": "2026-12-09",
+"host": "91.211.27.231",
+"last_seen": "2026-12-09",
+"port": 42848,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"fe5c253704e6f293": {
+"best_lat": 738,
+"first_seen": "2026-12-09",
+"host": "starlink-jp3.1card.cc",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"fe7b6fa10e73b84d": {
+"best_lat": 889,
+"first_seen": "2026-12-09",
+"host": "202.146.222.29",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"feda18d2679699e6": {
+"best_lat": 720,
+"first_seen": "2026-12-09",
+"host": "se.masikvpn.lol",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
+"times_seen": 1
+},
+"ff3b9c6bc5381e68": {
+"best_lat": 689,
+"first_seen": "2026-12-09",
+"host": "starlink-de2.251313.xyz",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "hysteria2",
 "times_seen": 1
 }
 }
