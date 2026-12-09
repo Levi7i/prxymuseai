@@ -1,0 +1,839 @@
+{
+"0118086ccb0be94a": {
+"best_lat": 187,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vless",
+"times_seen": 1
+},
+"012de7401afa6c19": {
+"best_lat": 3368,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "vmess",
+"times_seen": 1
+},
+"0204f25ec3c86371": {
+"best_lat": 5550,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vless",
+"times_seen": 1
+},
+"091d9ef26b94ddc7": {
+"best_lat": 4309,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "vmess",
+"times_seen": 1
+},
+"0db0ea9ad505c628": {
+"best_lat": 3823,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vmess",
+"times_seen": 1
+},
+"0de221bc0d4ecf04": {
+"best_lat": 599,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vmess",
+"times_seen": 1
+},
+"109af56d417a6c98": {
+"best_lat": 4294,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "vmess",
+"times_seen": 1
+},
+"1c2698dfbe36d5b3": {
+"best_lat": 3638,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "vmess",
+"times_seen": 1
+},
+"1c4442200eb759ad": {
+"best_lat": 4271,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "vmess",
+"times_seen": 1
+},
+"1d0448d79264e29a": {
+"best_lat": 5014,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vless",
+"times_seen": 1
+},
+"1db0eef93683db28": {
+"best_lat": 614,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vmess",
+"times_seen": 1
+},
+"1ede539833b9b572": {
+"best_lat": 3722,
+"first_seen": "2026-12-09",
+"host": "104.26.0.1",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "vmess",
+"times_seen": 1
+},
+"21a7ef38d40d9402": {
+"best_lat": 470,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vless",
+"times_seen": 1
+},
+"253887ee51743b50": {
+"best_lat": 2775,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "vmess",
+"times_seen": 1
+},
+"327659bf20cddee9": {
+"best_lat": 4472,
+"first_seen": "2026-12-09",
+"host": "104.18.37.116",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "vmess",
+"times_seen": 1
+},
+"343d7317bd0bff14": {
+"best_lat": 1079,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vless",
+"times_seen": 1
+},
+"396d0ae28dd7be3b": {
+"best_lat": 3868,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vless",
+"times_seen": 1
+},
+"3b204aca6359349d": {
+"best_lat": 7002,
+"first_seen": "2026-12-09",
+"host": "172.67.187.145",
+"last_seen": "2026-12-09",
+"port": 80,
+"proto": "vmess",
+"times_seen": 1
+},
+"3b6e551a106a146d": {
+"best_lat": 536,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vmess",
+"times_seen": 1
+},
+"3e107bb937a6505b": {
+"best_lat": 2948,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vless",
+"times_seen": 1
+},
+"3fcaf5bbdc36ff6e": {
+"best_lat": 3301,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "vmess",
+"times_seen": 1
+},
+"422bd8ea6de6f546": {
+"best_lat": 2902,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vless",
+"times_seen": 1
+},
+"4821a9860f8f3590": {
+"best_lat": 3249,
+"first_seen": "2026-12-09",
+"host": "188.114.96.3",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vmess",
+"times_seen": 1
+},
+"4c6e835a7ce100dd": {
+"best_lat": 3066,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 2083,
+"proto": "vless",
+"times_seen": 1
+},
+"4dfa0d3a7548bbac": {
+"best_lat": 4354,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vless",
+"times_seen": 1
+},
+"4fd20f8792c7042d": {
+"best_lat": 2894,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vless",
+"times_seen": 1
+},
+"54b942bb75a505b5": {
+"best_lat": 344,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 2096,
+"proto": "vless",
+"times_seen": 1
+},
+"6f5d706e9a0d764c": {
+"best_lat": 2854,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "vmess",
+"times_seen": 1
+},
+"7063c14e6e66bf64": {
+"best_lat": 3026,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "vmess",
+"times_seen": 1
+},
+"748d2e8bc397082d": {
+"best_lat": 3028,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "vmess",
+"times_seen": 1
+},
+"76c18b90f84ed12d": {
+"best_lat": 3114,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "vmess",
+"times_seen": 1
+},
+"7716a3747f0874ae": {
+"best_lat": 4326,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "vmess",
+"times_seen": 1
+},
+"77373bd1dcc5a53c": {
+"best_lat": 3040,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 2083,
+"proto": "vless",
+"times_seen": 1
+},
+"7824f3720ba3c55a": {
+"best_lat": 3828,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vless",
+"times_seen": 1
+},
+"78d4499147199a0e": {
+"best_lat": 376,
+"first_seen": "2026-12-09",
+"host": "154.197.64.252",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vless",
+"times_seen": 1
+},
+"79fef4f9c41b2ce1": {
+"best_lat": 4767,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "vmess",
+"times_seen": 1
+},
+"7d3cf123ce29dc87": {
+"best_lat": 3762,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vless",
+"times_seen": 1
+},
+"7dab539796476d43": {
+"best_lat": 4750,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "vmess",
+"times_seen": 1
+},
+"7fbca2809130fcc4": {
+"best_lat": 4869,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vless",
+"times_seen": 1
+},
+"82bf3f0bd199e53a": {
+"best_lat": 3630,
+"first_seen": "2026-12-09",
+"host": "104.18.0.181",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "vmess",
+"times_seen": 1
+},
+"8770104fa17ec34b": {
+"best_lat": 3034,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 2083,
+"proto": "vless",
+"times_seen": 1
+},
+"88ae0c657c93ceb5": {
+"best_lat": 3432,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "vmess",
+"times_seen": 1
+},
+"8edf437a63025f71": {
+"best_lat": 2689,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "vmess",
+"times_seen": 1
+},
+"8fe142e808435d02": {
+"best_lat": 4194,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "vmess",
+"times_seen": 1
+},
+"91db4bc351342c61": {
+"best_lat": 3373,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vless",
+"times_seen": 1
+},
+"92c836586e8e9d76": {
+"best_lat": 960,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vless",
+"times_seen": 1
+},
+"93533866b92de7d8": {
+"best_lat": 3570,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "vmess",
+"times_seen": 1
+},
+"9495ea4402955698": {
+"best_lat": 4873,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "vmess",
+"times_seen": 1
+},
+"94c2316cde190a7e": {
+"best_lat": 4191,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "vmess",
+"times_seen": 1
+},
+"963f15787a9c61cf": {
+"best_lat": 3040,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 2083,
+"proto": "vless",
+"times_seen": 1
+},
+"9776250452a280cd": {
+"best_lat": 328,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vless",
+"times_seen": 1
+},
+"97c5d251c152b146": {
+"best_lat": 7007,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vless",
+"times_seen": 1
+},
+"9b876912a4fe888e": {
+"best_lat": 3031,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 2083,
+"proto": "vless",
+"times_seen": 1
+},
+"9c9aad612e5a1883": {
+"best_lat": 4802,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "vmess",
+"times_seen": 1
+},
+"9e6db6cf35b94c3b": {
+"best_lat": 3039,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 2083,
+"proto": "vless",
+"times_seen": 1
+},
+"a113ff16c01fee6a": {
+"best_lat": 4153,
+"first_seen": "2026-12-09",
+"host": "104.17.0.1",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "vmess",
+"times_seen": 1
+},
+"a41002368ae4dac1": {
+"best_lat": 4493,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vless",
+"times_seen": 1
+},
+"a6a129734a86a917": {
+"best_lat": 283,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vless",
+"times_seen": 1
+},
+"a7db42d720eacc1c": {
+"best_lat": 3980,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "vmess",
+"times_seen": 1
+},
+"a870af5a5e25733a": {
+"best_lat": 598,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vmess",
+"times_seen": 1
+},
+"ab27fa7b476ae6d0": {
+"best_lat": 5089,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "vmess",
+"times_seen": 1
+},
+"ac4f6d66ac7bdc67": {
+"best_lat": 3056,
+"first_seen": "2026-12-09",
+"host": "172.64.150.205",
+"last_seen": "2026-12-09",
+"port": 2083,
+"proto": "vless",
+"times_seen": 1
+},
+"ad63d09b0a458617": {
+"best_lat": 1223,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 2087,
+"proto": "vless",
+"times_seen": 1
+},
+"b0b686253f4f79e7": {
+"best_lat": 619,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vmess",
+"times_seen": 1
+},
+"b16302786ff0e220": {
+"best_lat": 534,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vmess",
+"times_seen": 1
+},
+"b2f48d3d56690cf7": {
+"best_lat": 4015,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vless",
+"times_seen": 1
+},
+"c194e36564270e48": {
+"best_lat": 2361,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vless",
+"times_seen": 1
+},
+"c24ab9fed084db8c": {
+"best_lat": 3094,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 2083,
+"proto": "vless",
+"times_seen": 1
+},
+"c2b87df087ed1170": {
+"best_lat": 564,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vmess",
+"times_seen": 1
+},
+"c443213142a783fb": {
+"best_lat": 2636,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "vmess",
+"times_seen": 1
+},
+"c48fa27865b4878d": {
+"best_lat": 592,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vmess",
+"times_seen": 1
+},
+"c702d5caa8b370e5": {
+"best_lat": 2075,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "vmess",
+"times_seen": 1
+},
+"ccb869c622f9ef70": {
+"best_lat": 2942,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vless",
+"times_seen": 1
+},
+"cf5f4adf90827172": {
+"best_lat": 4515,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "vmess",
+"times_seen": 1
+},
+"d65c919df49ce22d": {
+"best_lat": 3710,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "vmess",
+"times_seen": 1
+},
+"d8bd65af5e4fa1eb": {
+"best_lat": 2804,
+"first_seen": "2026-12-09",
+"host": "104.16.10.185",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vless",
+"times_seen": 1
+},
+"da8d6dcf3384cd59": {
+"best_lat": 203,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vless",
+"times_seen": 1
+},
+"dd2578f4dca6db57": {
+"best_lat": 558,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vmess",
+"times_seen": 1
+},
+"df4fc5a7f9e960a5": {
+"best_lat": 2114,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vless",
+"times_seen": 1
+},
+"e331189285bff3a2": {
+"best_lat": 5044,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vless",
+"times_seen": 1
+},
+"e4f25dd127cd0699": {
+"best_lat": 3847,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vless",
+"times_seen": 1
+},
+"e7e99f1900c65949": {
+"best_lat": 2900,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vless",
+"times_seen": 1
+},
+"ea0cc70ebfe33cf0": {
+"best_lat": 3131,
+"first_seen": "2026-12-09",
+"host": "188.114.99.137",
+"last_seen": "2026-12-09",
+"port": 2083,
+"proto": "vless",
+"times_seen": 1
+},
+"f12da6900864185f": {
+"best_lat": 4224,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "vmess",
+"times_seen": 1
+},
+"f14222d2d35f9131": {
+"best_lat": 5468,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vless",
+"times_seen": 1
+},
+"f821f8034dc7917e": {
+"best_lat": 2925,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "vmess",
+"times_seen": 1
+},
+"f8d09d4afa668279": {
+"best_lat": 2415,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vless",
+"times_seen": 1
+},
+"f91b89dae3096593": {
+"best_lat": 3047,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 2083,
+"proto": "vless",
+"times_seen": 1
+},
+"faaacae62c8fe6ef": {
+"best_lat": 862,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 2053,
+"proto": "vless",
+"times_seen": 1
+},
+"facb5ba0d961bc3b": {
+"best_lat": 4210,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "vmess",
+"times_seen": 1
+},
+"fb310e54c15508e3": {
+"best_lat": 3035,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 2083,
+"proto": "vless",
+"times_seen": 1
+},
+"fc5eb03cc0bfa169": {
+"best_lat": 347,
+"first_seen": "2026-12-09",
+"host": "104.25.36.131",
+"last_seen": "2026-12-09",
+"port": 443,
+"proto": "vless",
+"times_seen": 1
+},
+"fd99d2c503b98272": {
+"best_lat": 4194,
+"first_seen": "2026-12-09",
+"host": "104.16.252.55",
+"last_seen": "2026-12-09",
+"port": 8443,
+"proto": "vmess",
+"times_seen": 1
+}
+}
