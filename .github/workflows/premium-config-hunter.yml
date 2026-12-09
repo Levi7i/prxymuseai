@@ -1,0 +1,142 @@
+name: 🏆 Premium Config Hunter
+
+# Deep-harvests public VLESS/VMess/Trojan (WebSocket only), Shadowsocks and
+# Hysteria2 configs from all over GitHub, then proves the fastest ones with
+# real traffic through sing-box. Results land in the run's Artifacts, and
+# (optionally) are committed to results/ in this repo.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Hunting mode"
+        type: choice
+        default: everything
+        options:
+          - everything          # premium + long-lived + custom IP, all of it
+          - premium-hunt        # lowest latency + highest speed first
+          - long-lived-30d      # configs proven alive 30+ days first
+          - custom-ip-focus     # only WS configs that work via your custom IP
+      duration_minutes:
+        description: "How deep to hunt (minutes of GitHub compute)"
+        type: choice
+        default: "180"
+        options: ["30", "60", "120", "180", "300"]
+      custom_address_ip:
+        description: "Custom address IP/domain for VLESS+VMess+Trojan WS only (comma-separate several, leave empty to skip)"
+        type: string
+        default: ""
+      protocols:
+        description: "Protocols to hunt"
+        type: choice
+        default: all
+        options: [all, ws-trio, hy2-ss]
+      top_per_protocol:
+        description: "Best configs to keep per protocol"
+        type: choice
+        default: "50"
+        options: ["20", "50", "100", "200"]
+      max_latency_ms:
+        description: "Premium latency bar, ms (measured from GitHub runner)"
+        type: choice
+        default: "400"
+        options: ["200", "300", "400", "600", "1000"]
+      min_speed_mbps:
+        description: "Premium speed bar, Mbps (Shadowsocks/Hysteria2 must beat 1.5x this)"
+        type: choice
+        default: "20"
+        options: ["10", "20", "30", "50", "100"]
+      min_age_days:
+        description: "Minimum proven age for long_lived.txt"
+        type: choice
+        default: "30"
+        options: ["7", "14", "30", "45"]
+      extra_sources:
+        description: "Extra subscription URLs to scrape (comma-separated, optional)"
+        type: string
+        default: ""
+      commit_results:
+        description: "Commit results + history ledger back to this repo"
+        type: boolean
+        default: true
+
+  # Optional automatic runs: remove the # below to hunt every day at 03:00 UTC.
+  # WARNING on a private repo: each 180-min run uses 180 of your 2,000 free
+  # minutes/month, so daily 3-hour runs will exhaust the free tier.
+  # schedule:
+  #   - cron: "0 3 * * *"
+
+permissions:
+  contents: write        # only used to commit results/ + the history ledger
+
+concurrency:
+  group: premium-config-hunter
+  cancel-in-progress: false
+
+jobs:
+  hunt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Get the hunter code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install helpers (PyYAML for Clash sources, sing-box test engine)
+        run: |
+          pip install --quiet pyyaml
+          URL=$(curl -s https://api.github.com/repos/SagerNet/sing-box/releases/latest \
+            | grep -o '"browser_download_url": *"[^"]*linux-amd64.tar.gz"' \
+            | head -1 | cut -d'"' -f4)
+          echo "sing-box: $URL"
+          curl -sL "$URL" -o /tmp/sing-box.tar.gz
+          tar -xzf /tmp/sing-box.tar.gz -C /tmp
+          sudo install -m 755 /tmp/sing-box-*/sing-box /usr/local/bin/sing-box
+          sing-box version
+
+      - name: 🏆 Hunt (harvest → filter → real-traffic test → speed → stability)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SINGBOX_BIN: sing-box
+        run: |
+          python3 hunter/harvester.py \
+            --mode "${{ inputs.mode || 'everything' }}" \
+            --duration-minutes "${{ inputs.duration_minutes || '180' }}" \
+            --custom-ips "${{ inputs.custom_address_ip }}" \
+            --protocols "${{ inputs.protocols || 'all' }}" \
+            --top-per-protocol "${{ inputs.top_per_protocol || '50' }}" \
+            --max-latency-ms "${{ inputs.max_latency_ms || '400' }}" \
+            --min-speed-mbps "${{ inputs.min_speed_mbps || '20' }}" \
+            --min-age-days "${{ inputs.min_age_days || '30' }}" \
+            --extra-sources "${{ inputs.extra_sources }}" \
+            --sources hunter/sources.txt \
+            --ledger hunter/history-ledger.json \
+            --outdir output
+
+      - name: Upload results (download these from the run page)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: premium-configs-${{ github.run_number }}
+          path: output/
+          retention-days: 30
+          if-no-files-found: warn
+
+      - name: Commit results + history ledger (builds the 30-day memory)
+        if: ${{ inputs.commit_results != false }}
+        run: |
+          mkdir -p results
+          cp -f output/*.txt output/report.md output/report.csv results/ 2>/dev/null || true
+          git config user.name "config-hunter"
+          git config user.email "config-hunter@users.noreply.github.com"
+          git add results hunter/history-ledger.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "Nothing new to commit."
+          else
+            git commit -m "🏆 Premium configs $(date -u +%F)"
+            git push
+          fi
