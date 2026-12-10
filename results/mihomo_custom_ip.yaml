@@ -1,0 +1,1611 @@
+proxies:
+  - name: "🏆-#1-A-VLESS-92ms-164Mbps-US"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "aebe5a70-0ca3-46ce-8208-8b5bab1346ce"
+    tls: true
+    servername: "rAyAn-007.nAsTaRaN.DpDnS.OrG"
+    sni: "rAyAn-007.nAsTaRaN.DpDnS.OrG"
+    skip-cert-verify: true
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "rayan-007.nastaran.dpdns.org"
+  - name: "🏆-#2-A-VLESS-94ms-59Mbps-US"
+    server: "104.16.252.55"
+    port: 2096
+    udp: true
+    type: "vless"
+    uuid: "b9ede7a5-5b4b-4aee-ac37-2c307e587e47"
+    tls: true
+    servername: "courses.mftplus.qzz.io"
+    sni: "courses.mftplus.qzz.io"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/eyJqdW5rIjoidVkzQm1ROUg4dyIsInByb3RvY29sIjoidmwiLCJtb2RlIjoicHJveHlpcCIsInBhbmVsSVBzIjpbXX0"
+      headers:
+        Host: "courses.mftplus.qzz.io"
+  - name: "🏆-#3-S-PREMIUM-TROJAN-369ms-79Mbps-US"
+    server: "104.16.252.55"
+    port: 8443
+    udp: true
+    type: "trojan"
+    password: "ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f"
+    tls: true
+    servername: "jiangjc.pages.dev"
+    sni: "jiangjc.pages.dev"
+    skip-cert-verify: true
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "jiangjc.pages.dev"
+  - name: "🏆-#4-B-VLESS-401ms-62Mbps-US"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "65d3f9b3-d289-4a8e-9c87-90bba156de30"
+    tls: true
+    servername: "ld.235231.xyz"
+    sni: "ld.235231.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/fp=chrome"
+      headers:
+        Host: "ld.235231.xyz"
+  - name: "🏆-#5-A-VLESS-259ms-178Mbps-GB"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "aebe5a70-0ca3-46ce-8208-8b5bab1346ce"
+    tls: true
+    servername: "rAyAn-007.nAsTaRaN.DpDnS.OrG"
+    sni: "rAyAn-007.nAsTaRaN.DpDnS.OrG"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "rayan-007.nastaran.dpdns.org"
+  - name: "🏆-#6-S-PREMIUM-VLESS-235ms-146Mbps-US"
+    server: "104.16.252.55"
+    port: 8443
+    udp: true
+    type: "vless"
+    uuid: "70bd7e36-518b-4ff7-a185-9085d220bdda"
+    tls: true
+    servername: "dry-snow-82af.xncncnxnnsnz.workers.dev"
+    sni: "dry-snow-82af.xncncnxnnsnz.workers.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "dry-snow-82af.xncncnxnnsnz.workers.dev"
+  - name: "🏆-#7-A-VLESS-217ms-183Mbps-US"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "aebe5a70-0ca3-46ce-8208-8b5bab1346ce"
+    tls: true
+    servername: "rAyAn-007.nAsTaRaN.DpDnS.OrG"
+    sni: "rAyAn-007.nAsTaRaN.DpDnS.OrG"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/fp=chrome"
+      headers:
+        Host: "rAyAn-007.nAsTaRaN.DpDnS.OrG"
+  - name: "🏆-#8-B-VLESS-510ms-122Mbps-US"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "5f11c240-89df-494c-9c81-8b619023bb58"
+    tls: true
+    servername: "789156.xyz"
+    sni: "789156.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "789156.xyz"
+  - name: "🏆-#9-S-PREMIUM-VLESS-321ms-57Mbps-US"
+    server: "104.16.252.55"
+    port: 2083
+    udp: true
+    type: "vless"
+    uuid: "f81540ad-60b1-4217-ac84-60489b09d0aa"
+    tls: true
+    servername: "panel-silence.snqko10.workers.dev"
+    sni: "panel-silence.snqko10.workers.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "panel-silence.snqko10.workers.dev"
+  - name: "🏆-#10-B-TROJAN-467ms-54Mbps-DE"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "trojan"
+    password: "bpb-trojan"
+    tls: true
+    servername: "kargar001.pages.dev"
+    sni: "kargar001.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/tr"
+      headers:
+        Host: "kargar001.pages.dev"
+  - name: "🏆-#11-B-VLESS-480ms-47Mbps-GB"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "4d945644-69ab-47e0-98b3-d43a6313135d"
+    tls: true
+    servername: "mhoX6Xz96zGe3qv5HISuFj9B.paGeS.DEV"
+    sni: "mhoX6Xz96zGe3qv5HISuFj9B.paGeS.DEV"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/vl/SaXqikbSPA3ImtmZKAFin"
+      headers:
+        Host: "mhoX6Xz96zGe3qv5HISuFj9B.paGeS.DEV"
+  - name: "🏆-#12-B-VLESS-402ms-72Mbps-CA"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "5f11c240-89df-494c-9c81-8b619023bb58"
+    tls: true
+    servername: "789156.xyz"
+    sni: "789156.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/fp=chrome"
+      headers:
+        Host: "789156.xyz"
+  - name: "🏆-#13-B-VLESS-452ms-59Mbps-DE"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "4d945644-69ab-47e0-98b3-d43a6313135d"
+    tls: true
+    servername: "mhoX6Xz96zGe3qv5HISuFj9B.paGeS.DEV"
+    sni: "mhoX6Xz96zGe3qv5HISuFj9B.paGeS.DEV"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/vl/SaXqikbSPA3ImtmZKAFin"
+      headers:
+        Host: "mhoX6Xz96zGe3qv5HISuFj9B.paGeS.DEV"
+  - name: "🏆-#14-B-VLESS-410ms-60Mbps-DE"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "ac532d5e-2b9c-45a2-85df-37b3b74cffde"
+    tls: true
+    servername: "fast-route-4aa49d-gw.staging-api-05a87c.workers.dev"
+    sni: "fast-route-4aa49d-gw.staging-api-05a87c.workers.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/9dffa10cc2d3b317"
+      headers:
+        Host: "fast-route-4aa49d-gw.staging-api-05a87c.workers.dev"
+  - name: "🏆-#15-S-PREMIUM-VLESS-380ms-94Mbps-NL"
+    server: "104.16.252.55"
+    port: 8443
+    udp: true
+    type: "vless"
+    uuid: "f81540ad-60b1-4217-ac84-60489b09d0aa"
+    tls: true
+    servername: "panel-silence.snqko10.workers.dev"
+    sni: "panel-silence.snqko10.workers.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "panel-silence.snqko10.workers.dev"
+  - name: "🏆-#16-A-VLESS-364ms-42Mbps-US"
+    server: "104.16.252.55"
+    port: 2096
+    udp: true
+    type: "vless"
+    uuid: "b9ede7a5-5b4b-4aee-ac37-2c307e587e47"
+    tls: true
+    servername: "courses.mftplus.qzz.io"
+    sni: "courses.mftplus.qzz.io"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/eyJqdW5rIjoidVkzQm1ROUg4dyIsInByb3RvY29sIjoidmwiLCJtb2RlIjoicHJveHlpcCIsInBhbmVsSVBzIjpbXX0="
+      headers:
+        Host: "courses.mftplus.qzz.io"
+  - name: "🏆-#17-B-VLESS-457ms-76Mbps-NL"
+    server: "104.16.252.55"
+    port: 2096
+    udp: true
+    type: "vless"
+    uuid: "f81540ad-60b1-4217-ac84-60489b09d0aa"
+    tls: true
+    servername: "panel-silence.snqko10.workers.dev"
+    sni: "panel-silence.snqko10.workers.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: ""
+      headers:
+        Host: "panel-silence.snqko10.workers.dev"
+  - name: "🏆-#18-B-VLESS-602ms-54Mbps-DE"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "ccaa9413-2163-466e-a915-29c215b0be0a"
+    tls: true
+    servername: "nEtRa-28e601.rUZgArSiS053GmAIlCoMsaccOunT.WORKERs.DEV"
+    sni: "nEtRa-28e601.rUZgArSiS053GmAIlCoMsaccOunT.WORKERs.DEV"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/vl/D1utewa490l8iCymueVABy77F5t"
+      headers:
+        Host: "netra-28e601.ruzgarsis053gmailcomsaccount.workers.dev"
+  - name: "🏆-#19-B-VLESS-428ms-40Mbps-DE"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "51c5a070-39ff-43fd-ac53-597bb7e7ff3d"
+    tls: true
+    servername: "fast-route-4aa49d-gw.staging-api-05a87c.workers.dev"
+    sni: "fast-route-4aa49d-gw.staging-api-05a87c.workers.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/9dffa10cc2d3b317"
+      headers:
+        Host: "fast-route-4aa49d-gw.staging-api-05a87c.workers.dev"
+  - name: "🏆-#20-A-VLESS-349ms-US"
+    server: "104.16.252.55"
+    port: 2053
+    udp: true
+    type: "vless"
+    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
+    tls: true
+    servername: "vp11.1145678.xyz"
+    sni: "vp11.1145678.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/videos/forum"
+      headers:
+        Host: "vp11.1145678.xyz"
+  - name: "🏆-#21-B-VLESS-475ms-33Mbps-DE"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "b9ede7a5-5b4b-4aee-ac37-2c307e587e47"
+    tls: true
+    servername: "courses.mftplus.qzz.io"
+    sni: "courses.mftplus.qzz.io"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/eyJqdW5rIjoidVkzQm1ROUg4dyIsInByb3RvY29sIjoidmwiLCJtb2RlIjoicHJveHlpcCIsInBhbmVsSVBzIjpbXX0="
+      headers:
+        Host: "courses.mftplus.qzz.io"
+  - name: "🏆-#22-B-VLESS-436ms-42Mbps-FI"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "4d945644-69ab-47e0-98b3-d43a6313135d"
+    tls: true
+    servername: "mhox6xz96zge3qv5hisufj9b.pages.dev"
+    sni: "mhox6xz96zge3qv5hisufj9b.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/vl/SaXqikbSPA3ImtmZKAFin"
+      headers:
+        Host: "mhox6xz96zge3qv5hisufj9b.pages.dev"
+  - name: "🏆-#23-B-VLESS-664ms-58Mbps-US"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "5eae7479-a9e0-46e7-af35-0bf270fcf92b"
+    tls: true
+    servername: "cdn1.salamfox.ir"
+    sni: "cdn1.salamfox.ir"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/5eae7479-a9e0-46e7-af35-0bf270fcf92b"
+      headers:
+        Host: "cdn1.salamfox.ir"
+  - name: "🏆-#24-A-VLESS-385ms-US"
+    server: "104.16.252.55"
+    port: 8443
+    udp: true
+    type: "vless"
+    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
+    tls: true
+    servername: "vp17.1145678.xyz"
+    sni: "vp17.1145678.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/class/toolfp=chrome"
+      headers:
+        Host: "vp17.1145678.xyz"
+  - name: "🏆-#25-A-VLESS-399ms-US"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
+    tls: true
+    servername: "vp5.1145678.xyz"
+    sni: "vp5.1145678.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/servicefp=chrome"
+      headers:
+        Host: "vp5.1145678.xyz"
+  - name: "🏆-#26-B-VLESS-519ms-48Mbps-NL"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "2b985fc4-7112-4165-af5f-a94ccaabe5f7"
+    tls: true
+    servername: "super-union-c1de.tyjdt4yy.workers.dev"
+    sni: "super-union-c1de.tyjdt4yy.workers.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "super-union-c1de.tyjdt4yy.workers.dev"
+  - name: "🏆-#27-B-VLESS-409ms-US"
+    server: "104.16.252.55"
+    port: 2083
+    udp: true
+    type: "vless"
+    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
+    tls: true
+    servername: "vp14.1145678.xyz"
+    sni: "vp14.1145678.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/community/redirect.html"
+      headers:
+        Host: "vp14.1145678.xyz"
+  - name: "🏆-#28-B-VLESS-428ms-US"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "2cf94f4d-9d5b-49ca-81a3-ddc0529a2dac"
+    tls: true
+    servername: "web-tomcat.pages.dev"
+    sni: "web-tomcat.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "web-tomcat.pages.dev"
+  - name: "🏆-#29-B-VLESS-477ms-29Mbps-DE"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "b2f2f9f2-1864-48ea-839b-22815faff1f1"
+    tls: true
+    servername: "stf839dvvyog9d2qa4-b8z6ahgn7b7qi.pages.dev"
+    sni: "stf839dvvyog9d2qa4-b8z6ahgn7b7qi.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/pRXE5ot0RZaQSr7B"
+      headers:
+        Host: "stf839dvvyog9d2qa4-b8z6ahgn7b7qi.pages.dev"
+  - name: "🏆-#30-B-VLESS-453ms-US"
+    server: "104.16.252.55"
+    port: 2096
+    udp: true
+    type: "vless"
+    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
+    tls: true
+    servername: "vp13.1145678.xyz"
+    sni: "vp13.1145678.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/index/contentfp=chrome"
+      headers:
+        Host: "vp13.1145678.xyz"
+  - name: "🏆-#31-A-VLESS-339ms-US"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "cced2d3b-9840-4579-a6b3-5de365f3bf50"
+    tls: true
+    servername: "wallweb6.pages.dev"
+    sni: "wallweb6.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/fp=chrome"
+      headers:
+        Host: "wallweb6.pages.dev"
+  - name: "🏆-#32-B-VLESS-467ms-US"
+    server: "104.16.252.55"
+    port: 2087
+    udp: true
+    type: "vless"
+    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
+    tls: true
+    servername: "vp2.1145678.xyz"
+    sni: "vp2.1145678.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/out"
+      headers:
+        Host: "vp2.1145678.xyz"
+  - name: "🏆-#33-B-VLESS-468ms-US"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "af51de90-852d-4eb6-a0c3-9ecca170385e"
+    tls: true
+    servername: "wallweb-av6.pages.dev"
+    sni: "wallweb-av6.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "wallweb-av6.pages.dev"
+  - name: "🏆-#34-A-VLESS-395ms-US"
+    server: "104.16.252.55"
+    port: 2053
+    udp: true
+    type: "vless"
+    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
+    tls: true
+    servername: "vp21.1145678.xyz"
+    sni: "vp21.1145678.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/items/downloads"
+      headers:
+        Host: "vp21.1145678.xyz"
+  - name: "🏆-#35-B-VLESS-479ms-US"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "e53eacb6-cd30-4964-a57c-febcb5151b98"
+    tls: true
+    servername: "wallweb-4r0.pages.dev"
+    sni: "wallweb-4r0.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "wallweb-4r0.pages.dev"
+  - name: "🏆-#36-B-VLESS-420ms-US"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
+    tls: true
+    servername: "vp10.pages.dev"
+    sni: "vp10.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/fp=chrome"
+      headers:
+        Host: "vp10.pages.dev"
+  - name: "🏆-#37-B-VLESS-428ms-US"
+    server: "104.16.252.55"
+    port: 2083
+    udp: true
+    type: "vless"
+    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
+    tls: true
+    servername: "vp7.1145678.xyz"
+    sni: "vp7.1145678.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/events/class"
+      headers:
+        Host: "vp7.1145678.xyz"
+  - name: "🏆-#38-B-VMESS-548ms-US"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vmess"
+    uuid: "6a89a215-22bf-4bd7-9642-b95b2e09583a"
+    cipher: "auto"
+    alterId: 0
+    tls: true
+    servername: "guanwang.awsno.com"
+    sni: "guanwang.awsno.com"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/hls/cctv5phd.m3u8"
+      headers:
+        Host: "guanwang.awsno.com"
+  - name: "🏆-#39-B-VLESS-430ms-US"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
+    tls: true
+    servername: "vp10.pages.dev"
+    sni: "vp10.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "vp10.pages.dev"
+  - name: "🏆-#40-B-VLESS-543ms-US"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "8895be79-9817-4011-b81a-14a35a3d328e"
+    tls: true
+    servername: "wallweb-boi.pages.dev"
+    sni: "wallweb-boi.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "wallweb-boi.pages.dev"
+  - name: "🏆-#41-B-VLESS-469ms-US"
+    server: "104.16.252.55"
+    port: 2087
+    udp: true
+    type: "vless"
+    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
+    tls: true
+    servername: "vp3.1145678.xyz"
+    sni: "vp3.1145678.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/new/comics"
+      headers:
+        Host: "vp3.1145678.xyz"
+  - name: "🏆-#42-B-VLESS-684ms-51Mbps-NL"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "83fa2b85-20ae-4905-ae8d-1f5487918612"
+    tls: true
+    servername: "crazy.nursatkurylys.kz"
+    sni: "crazy.nursatkurylys.kz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/api/v4/f9853951e81cad0a"
+      headers:
+        Host: "crazy.nursatkurylys.kz"
+  - name: "🏆-#43-B-VLESS-489ms-US"
+    server: "104.16.252.55"
+    port: 2096
+    udp: true
+    type: "vless"
+    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
+    tls: true
+    servername: "vp9.1145678.xyz"
+    sni: "vp9.1145678.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/thread/list"
+      headers:
+        Host: "vp9.1145678.xyz"
+  - name: "🏆-#44-A-VLESS-360ms-US"
+    server: "104.16.252.55"
+    port: 2083
+    udp: true
+    type: "vless"
+    uuid: "2b8738de-1af5-4267-b101-c05707769ed4"
+    tls: true
+    servername: "fans.liverpool.qzz.io"
+    sni: "fans.liverpool.qzz.io"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/eyJqdW5rIjoiY0Y0cENQUmxsNyIsInByb3RvY29sIjoidmwiLCJtb2RlIjoicHJveHlpcCIsInBhbmVsSVBzIjpbXX0="
+      headers:
+        Host: "fans.liverpool.qzz.io"
+  - name: "🏆-#45-B-VLESS-510ms-US"
+    server: "104.16.252.55"
+    port: 2087
+    udp: true
+    type: "vless"
+    uuid: "bf14dc50-e9f2-49fd-8642-620446edeafb"
+    tls: true
+    servername: "v7-e4v.pages.dev"
+    sni: "v7-e4v.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "v7-e4v.pages.dev"
+  - name: "🏆-#46-A-VLESS-377ms-US"
+    server: "104.16.252.55"
+    port: 2083
+    udp: true
+    type: "vless"
+    uuid: "d342d11e-d424-4583-b36e-524ab1f0afa4"
+    tls: true
+    servername: "newwk1.f1w.de5.net"
+    sni: "newwk1.f1w.de5.net"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "newwk1.f1w.de5.net"
+  - name: "🏆-#47-B-VLESS-782ms-50Mbps-US"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "bc591bd5-3fc9-9f3e-b194-939100000004"
+    tls: true
+    servername: "flow-turbo-727.deloy10120.workers.dev"
+    sni: "flow-turbo-727.deloy10120.workers.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/sync"
+      headers:
+        Host: "flow-turbo-727.deloy10120.workers.dev"
+  - name: "🏆-#48-A-VLESS-330ms-US"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
+    tls: true
+    servername: "vp22.1145678.xyz"
+    sni: "vp22.1145678.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/m/club/seasonsfp=chrome"
+      headers:
+        Host: "vp22.1145678.xyz"
+  - name: "🏆-#49-B-VLESS-729ms-43Mbps-DE"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "dd2525ab-e5b7-58c4-a9b4-511100000001"
+    tls: true
+    servername: "xtdp.akaram-5624-cba.workers.dev"
+    sni: "xtdp.akaram-5624-cba.workers.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/sync"
+      headers:
+        Host: "xtdp.akaram-5624-cba.workers.dev"
+  - name: "🏆-#50-B-VLESS-470ms-US"
+    server: "104.16.252.55"
+    port: 2096
+    udp: true
+    type: "vless"
+    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
+    tls: true
+    servername: "vp13.1145678.xyz"
+    sni: "vp13.1145678.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "vp13.1145678.xyz"
+  - name: "🏆-#51-B-VLESS-477ms-US"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
+    tls: true
+    servername: "v2n6.11676767.xyz"
+    sni: "v2n6.11676767.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/ranking/htm"
+      headers:
+        Host: "v2n6.11676767.xyz"
+  - name: "🏆-#52-A-VLESS-370ms-US"
+    server: "104.16.252.55"
+    port: 2083
+    udp: true
+    type: "vless"
+    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
+    tls: true
+    servername: "vp25.1145678.xyz"
+    sni: "vp25.1145678.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/comics/ads/thread"
+      headers:
+        Host: "vp25.1145678.xyz"
+  - name: "🏆-#53-A-VLESS-377ms-US"
+    server: "104.16.252.55"
+    port: 2083
+    udp: true
+    type: "vless"
+    uuid: "bf14dc50-e9f2-49fd-8642-620446edeafb"
+    tls: true
+    servername: "v4-77j.pages.dev"
+    sni: "v4-77j.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/fp=chrome"
+      headers:
+        Host: "v4-77j.pages.dev"
+  - name: "🏆-#54-B-VLESS-600ms-46Mbps-NL"
+    server: "104.16.252.55"
+    port: 8443
+    udp: true
+    type: "vless"
+    uuid: "c9dbf14a-cf9c-4faf-97ee-52fc460b3edc"
+    tls: true
+    servername: "working.betti1.workers.dev"
+    sni: "working.betti1.workers.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "working.betti1.workers.dev"
+  - name: "🏆-#55-B-VLESS-452ms-US"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "fcead694-2e27-4eeb-8836-9d4acf3e028b"
+    tls: true
+    servername: "ws.liuzedong.ltd"
+    sni: "ws.liuzedong.ltd"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/ws"
+      headers:
+        Host: "ws.liuzedong.ltd"
+  - name: "🏆-#56-B-VLESS-447ms-DE"
+    server: "104.16.252.55"
+    port: 2053
+    udp: true
+    type: "vless"
+    uuid: "2b8738de-1af5-4267-b101-c05707769ed4"
+    tls: true
+    servername: "FaNs.livErpoOl.qZZ.io"
+    sni: "FaNs.livErpoOl.qZZ.io"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/eyJqdW5rIjoiZXlpMnFWRURmWkp5ZCIsInByb3RvY29sIjoidmwiLCJtb2RlIjoicHJveHlpcCIsInBhbmVsSVBzIjpbXX0="
+      headers:
+        Host: "fans.liverpool.qzz.io"
+  - name: "🏆-#57-B-VLESS-471ms-US"
+    server: "104.16.252.55"
+    port: 2083
+    udp: true
+    type: "vless"
+    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
+    tls: true
+    servername: "vp25.1145678.xyz"
+    sni: "vp25.1145678.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/comics/ads/threadfp=chrome"
+      headers:
+        Host: "vp25.1145678.xyz"
+  - name: "🏆-#58-B-VLESS-422ms-US"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
+    tls: true
+    servername: "vp5.1145678.xyz"
+    sni: "vp5.1145678.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/servicefp=chromefp=chrome"
+      headers:
+        Host: "vp5.1145678.xyz"
+  - name: "🏆-#59-B-VLESS-422ms-US"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "5e610f80-fc6a-479d-8621-b672355b96a1"
+    tls: true
+    servername: "cf-1rm.pages.dev"
+    sni: "cf-1rm.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/fp=chrome"
+      headers:
+        Host: "cf-1rm.pages.dev"
+  - name: "🏆-#60-B-VLESS-402ms-US"
+    server: "104.16.252.55"
+    port: 8443
+    udp: true
+    type: "vless"
+    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
+    tls: true
+    servername: "vp17.1145678.xyz"
+    sni: "vp17.1145678.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/class/tool"
+      headers:
+        Host: "vp17.1145678.xyz"
+  - name: "🏆-#61-B-VLESS-798ms-43Mbps-CH"
+    server: "104.16.252.55"
+    port: 2053
+    udp: true
+    type: "vless"
+    uuid: "b5bf9485-f066-448d-afb6-ad4a003573cd"
+    tls: true
+    servername: "d-ch2.mixerobxod.site"
+    sni: "d-ch2.mixerobxod.site"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/e836aaccf195"
+      headers:
+        Host: "d-ch2.mixerobxod.site"
+  - name: "🏆-#62-B-VLESS-423ms-US"
+    server: "104.16.252.55"
+    port: 2083
+    udp: true
+    type: "vless"
+    uuid: "bf14dc50-e9f2-49fd-8642-620446edeafb"
+    tls: true
+    servername: "v2-eh2.pages.dev"
+    sni: "v2-eh2.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/fp=chromefp=chrome"
+      headers:
+        Host: "v2-eh2.pages.dev"
+  - name: "🏆-#63-B-VLESS-435ms-US"
+    server: "104.16.252.55"
+    port: 2053
+    udp: true
+    type: "vless"
+    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
+    tls: true
+    servername: "vp4.1145678.xyz"
+    sni: "vp4.1145678.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/wenku/comics"
+      headers:
+        Host: "vp4.1145678.xyz"
+  - name: "🏆-#64-B-VLESS-443ms-US"
+    server: "104.16.252.55"
+    port: 8443
+    udp: true
+    type: "vless"
+    uuid: "1753c03f-39c4-4bf2-ae83-38e90c847e8e"
+    tls: true
+    servername: "ydyg0908.mynameiszt.eu.org"
+    sni: "ydyg0908.mynameiszt.eu.org"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "ydyg0908.mynameiszt.eu.org"
+  - name: "🏆-#65-B-VLESS-406ms-US"
+    server: "104.16.252.55"
+    port: 2083
+    udp: true
+    type: "vless"
+    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
+    tls: true
+    servername: "vp14.1145678.xyz"
+    sni: "vp14.1145678.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/community/redirect.htmlfp=chrome"
+      headers:
+        Host: "vp14.1145678.xyz"
+  - name: "🏆-#66-B-VLESS-442ms-US"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
+    tls: true
+    servername: "v2n1.11676767.xyz"
+    sni: "v2n1.11676767.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/static/cart"
+      headers:
+        Host: "v2n1.11676767.xyz"
+  - name: "🏆-#67-B-VLESS-490ms-DE"
+    server: "104.16.252.55"
+    port: 2083
+    udp: true
+    type: "vless"
+    uuid: "2b8738de-1af5-4267-b101-c05707769ed4"
+    tls: true
+    servername: "fans.liverpool.qzz.io"
+    sni: "fans.liverpool.qzz.io"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/eyJqdW5rIjoiY0Y0cENQUmxsNyIsInByb3RvY29sIjoidmwiLCJtb2RlIjoicHJveHlpcCIsInBhbmVsSVBzIjpbXX0="
+      headers:
+        Host: "fans.liverpool.qzz.io"
+  - name: "🏆-#68-B-VLESS-443ms-US"
+    server: "104.16.252.55"
+    port: 2053
+    udp: true
+    type: "vless"
+    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
+    tls: true
+    servername: "vp21.1145678.xyz"
+    sni: "vp21.1145678.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/items/downloadsfp=chrome"
+      headers:
+        Host: "vp21.1145678.xyz"
+  - name: "🏆-#69-B-VLESS-457ms-US"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "49e72868-abfd-4557-b474-6777853a9c8d"
+    tls: true
+    servername: "wallwebb33p08.wallwebvycxcl.workers.dev"
+    sni: "wallwebb33p08.wallwebvycxcl.workers.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/fp=chrome"
+      headers:
+        Host: "wallwebb33p08.wallwebvycxcl.workers.dev"
+  - name: "🏆-#70-B-VLESS-517ms-US"
+    server: "104.16.252.55"
+    port: 2083
+    udp: true
+    type: "vless"
+    uuid: "bf14dc50-e9f2-49fd-8642-620446edeafb"
+    tls: true
+    servername: "v2-eh2.pages.dev"
+    sni: "v2-eh2.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/fp=chrome"
+      headers:
+        Host: "v2-eh2.pages.dev"
+  - name: "🏆-#71-A-VLESS-240ms-US"
+    server: "104.16.252.55"
+    port: 2083
+    udp: true
+    type: "vless"
+    uuid: "d342d11e-d424-4583-b36e-524ab1f0afa4"
+    tls: true
+    servername: "newwk1.f1w.de5.net"
+    sni: "newwk1.f1w.de5.net"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "newwk1.f1w.de5.net"
+  - name: "🏆-#72-B-VLESS-462ms-US"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
+    tls: true
+    servername: "v2n6.11676767.xyz"
+    sni: "v2n6.11676767.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/ranking/htmfp=chrome"
+      headers:
+        Host: "v2n6.11676767.xyz"
+  - name: "🏆-#73-B-VLESS-457ms-US"
+    server: "104.16.252.55"
+    port: 2096
+    udp: true
+    type: "vless"
+    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
+    tls: true
+    servername: "vp8.1145678.xyz"
+    sni: "vp8.1145678.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/p"
+      headers:
+        Host: "vp8.1145678.xyz"
+  - name: "🏆-#74-B-VLESS-466ms-US"
+    server: "104.16.252.55"
+    port: 2096
+    udp: true
+    type: "vless"
+    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
+    tls: true
+    servername: "vp9.1145678.xyz"
+    sni: "vp9.1145678.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/thread/listfp=chrome"
+      headers:
+        Host: "vp9.1145678.xyz"
+  - name: "🏆-#75-B-VLESS-471ms-US"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
+    tls: true
+    servername: "vp22.1145678.xyz"
+    sni: "vp22.1145678.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/playlist"
+      headers:
+        Host: "vp22.1145678.xyz"
+  - name: "🏆-#76-B-VLESS-482ms-US"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
+    tls: true
+    servername: "vp22.1145678.xyz"
+    sni: "vp22.1145678.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/m/club/seasons"
+      headers:
+        Host: "vp22.1145678.xyz"
+  - name: "🏆-#77-B-VLESS-486ms-US"
+    server: "104.16.252.55"
+    port: 2087
+    udp: true
+    type: "vless"
+    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
+    tls: true
+    servername: "vp4.1145678.xyz"
+    sni: "vp4.1145678.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/blogs/go/posts"
+      headers:
+        Host: "vp4.1145678.xyz"
+  - name: "🏆-#78-B-VLESS-468ms-US"
+    server: "104.16.252.55"
+    port: 2087
+    udp: true
+    type: "vless"
+    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
+    tls: true
+    servername: "vp3.1145678.xyz"
+    sni: "vp3.1145678.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/new/comicsfp=chrome"
+      headers:
+        Host: "vp3.1145678.xyz"
+  - name: "🏆-#79-B-VLESS-494ms-US"
+    server: "104.16.252.55"
+    port: 2087
+    udp: true
+    type: "vless"
+    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
+    tls: true
+    servername: "vp2.1145678.xyz"
+    sni: "vp2.1145678.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/outfp=chrome"
+      headers:
+        Host: "vp2.1145678.xyz"
+  - name: "🏆-#80-B-VLESS-492ms-US"
+    server: "104.16.252.55"
+    port: 2053
+    udp: true
+    type: "vless"
+    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
+    tls: true
+    servername: "vp7.1145678.xyz"
+    sni: "vp7.1145678.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/question/watch"
+      headers:
+        Host: "vp7.1145678.xyz"
+  - name: "🏆-#81-A-VLESS-364ms-US"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "85550ebf-fd43-42dd-9801-bda528fea2fc"
+    tls: true
+    servername: "wallweb5.pages.dev"
+    sni: "wallweb5.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/fp=chrome"
+      headers:
+        Host: "wallweb5.pages.dev"
+  - name: "🏆-#82-B-VLESS-463ms-US"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "8895be79-9817-4011-b81a-14a35a3d328e"
+    tls: true
+    servername: "wallweb-boi.pages.dev"
+    sni: "wallweb-boi.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/fp=chrome"
+      headers:
+        Host: "wallweb-boi.pages.dev"
+  - name: "🏆-#83-B-VLESS-507ms-US"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "af51de90-852d-4eb6-a0c3-9ecca170385e"
+    tls: true
+    servername: "wallweb-av6.pages.dev"
+    sni: "wallweb-av6.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/fp=chrome"
+      headers:
+        Host: "wallweb-av6.pages.dev"
+  - name: "🏆-#84-B-VLESS-553ms-DE"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "f2a73750-3087-48ff-a763-1348c15dce68"
+    tls: true
+    servername: "rAyAn-007.mAxImA.DpDnS.OrG"
+    sni: "rAyAn-007.mAxImA.DpDnS.OrG"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "rAyAn-007.mAxImA.DpDnS.OrG"
+  - name: "🏆-#85-B-VLESS-523ms-US"
+    server: "104.16.252.55"
+    port: 2087
+    udp: true
+    type: "vless"
+    uuid: "bf14dc50-e9f2-49fd-8642-620446edeafb"
+    tls: true
+    servername: "v7-e4v.pages.dev"
+    sni: "v7-e4v.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/fp=chromefp=chrome"
+      headers:
+        Host: "v7-e4v.pages.dev"
+  - name: "🏆-#86-B-VMESS-1991ms-US"
+    server: "104.16.252.55"
+    port: 8443
+    udp: true
+    type: "vmess"
+    uuid: "60441548-b68e-43b2-8191-e3b884be4b3c"
+    cipher: "auto"
+    alterId: 0
+    tls: true
+    servername: "v2ray1.dozapp.xyz"
+    sni: "v2ray1.dozapp.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/lMnsZUN4/"
+      headers:
+        Host: "v2ray1.dozapp.xyz"
+  - name: "🏆-#87-B-VLESS-536ms-US"
+    server: "104.16.252.55"
+    port: 2096
+    udp: true
+    type: "vless"
+    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
+    tls: true
+    servername: "vp8.1145678.xyz"
+    sni: "vp8.1145678.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/pfp=chrome"
+      headers:
+        Host: "vp8.1145678.xyz"
+  - name: "🏆-#88-B-VLESS-556ms-US"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
+    tls: true
+    servername: "vp7.1145678.xyz"
+    sni: "vp7.1145678.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/images"
+      headers:
+        Host: "vp7.1145678.xyz"
+  - name: "🏆-#89-B-VLESS-573ms-US"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
+    tls: true
+    servername: "v1n6.11676767.xyz"
+    sni: "v1n6.11676767.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/documents/document/ad"
+      headers:
+        Host: "v1n6.11676767.xyz"
+  - name: "🏆-#90-B-TROJAN-658ms-NL"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "trojan"
+    password: "uFepQ5r4JSusbY"
+    tls: true
+    servername: "floral-grass-aa1e.dianawpewpek1.workers.dev"
+    sni: "floral-grass-aa1e.dianawpewpek1.workers.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "floral-grass-aa1e.dianawpewpek1.workers.dev"
+  - name: "🏆-#91-B-VLESS-618ms-US"
+    server: "104.16.252.55"
+    port: 2053
+    udp: true
+    type: "vless"
+    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
+    tls: true
+    servername: "vp2.1145678.xyz"
+    sni: "vp2.1145678.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/gif"
+      headers:
+        Host: "vp2.1145678.xyz"
+  - name: "🏆-#92-B-VLESS-624ms-US"
+    server: "104.16.252.55"
+    port: 2096
+    udp: true
+    type: "vless"
+    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
+    tls: true
+    servername: "vp13.1145678.xyz"
+    sni: "vp13.1145678.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/index/content"
+      headers:
+        Host: "vp13.1145678.xyz"
+  - name: "🏆-#93-B-VLESS-826ms-US"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "a8b1d666-d3ba-4b17-90c4-ba7514c74f78"
+    tls: true
+    servername: "xstack.mahanfixe.workers.dev"
+    sni: "xstack.mahanfixe.workers.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/xiron"
+      headers:
+        Host: "xstack.mahanfixe.workers.dev"
+  - name: "🏆-#94-B-VLESS-1293ms-SG"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "20e565e1-3858-40bf-94e8-4ec9624fc985"
+    tls: true
+    servername: "wallweb8.pages.dev"
+    sni: "wallweb8.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "wallweb8.pages.dev"
+  - name: "🏆-#95-B-VMESS-3648ms-SG"
+    server: "104.16.252.55"
+    port: 8443
+    udp: true
+    type: "vmess"
+    uuid: "bd67fcd2-ec34-40a6-aac6-67731f2d7011"
+    cipher: "auto"
+    alterId: 0
+    tls: true
+    servername: "matrix.phonicsindia.mobi"
+    sni: "matrix.phonicsindia.mobi"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "matrix.phonicsindia.mobi"
+  - name: "🏆-#96-B-VLESS-795ms-20Mbps-JP"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "ee1075f8-9e83-45d5-969d-8fd7c122d4af"
+    tls: true
+    servername: "oracle.585456.xyz"
+    sni: "oracle.585456.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/oracle-ws"
+      headers:
+        Host: "oracle.585456.xyz"
+  - name: "🏆-#97-B-VLESS-502ms-DE"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "f2a73750-3087-48ff-a763-1348c15dce68"
+    tls: true
+    servername: "rAyAn-007.mAxImA.DpDnS.OrG"
+    sni: "rAyAn-007.mAxImA.DpDnS.OrG"
+    skip-cert-verify: true
+    network: "ws"
+    ws-opts:
+      path: "/XIXVPN"
+      headers:
+        Host: "rAyAn-007.mAxImA.DpDnS.OrG"
+  - name: "🏆-#98-B-VLESS-483ms-US"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "d342d11e-d424-4583-b36e-524ab1f0afa4"
+    tls: true
+    servername: "edg-2oo.pages.dev"
+    sni: "edg-2oo.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/fp=chrome"
+      headers:
+        Host: "edg-2oo.pages.dev"
+  - name: "🏆-#99-B-VLESS-841ms-US"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "bc591bd5-3fc9-9f3e-b194-939100000004"
+    tls: true
+    servername: "flow-turbo-727.deloy10120.workers.dev"
+    sni: "flow-turbo-727.deloy10120.workers.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "flow-turbo-727.deloy10120.workers.dev"
+  - name: "🏆-#100-B-VLESS-986ms-GB"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "443b1e88-41fa-43bb-ff6c-982544254b74"
+    tls: true
+    servername: "wandering-river-cd33.mramezanian1375.workers.dev"
+    sni: "wandering-river-cd33.mramezanian1375.workers.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/87fab74555d6e093"
+      headers:
+        Host: "wandering-river-cd33.mramezanian1375.workers.dev"
+proxy-groups:
+  - name: "🏆 CUSTOM IP"
+    type: "select"
+    proxies:
+      - "🏆-#1-A-VLESS-92ms-164Mbps-US"
+      - "🏆-#2-A-VLESS-94ms-59Mbps-US"
+      - "🏆-#3-S-PREMIUM-TROJAN-369ms-79Mbps-US"
+      - "🏆-#4-B-VLESS-401ms-62Mbps-US"
+      - "🏆-#5-A-VLESS-259ms-178Mbps-GB"
+      - "🏆-#6-S-PREMIUM-VLESS-235ms-146Mbps-US"
+      - "🏆-#7-A-VLESS-217ms-183Mbps-US"
+      - "🏆-#8-B-VLESS-510ms-122Mbps-US"
+      - "🏆-#9-S-PREMIUM-VLESS-321ms-57Mbps-US"
+      - "🏆-#10-B-TROJAN-467ms-54Mbps-DE"
+      - "🏆-#11-B-VLESS-480ms-47Mbps-GB"
+      - "🏆-#12-B-VLESS-402ms-72Mbps-CA"
+      - "🏆-#13-B-VLESS-452ms-59Mbps-DE"
+      - "🏆-#14-B-VLESS-410ms-60Mbps-DE"
+      - "🏆-#15-S-PREMIUM-VLESS-380ms-94Mbps-NL"
+      - "🏆-#16-A-VLESS-364ms-42Mbps-US"
+      - "🏆-#17-B-VLESS-457ms-76Mbps-NL"
+      - "🏆-#18-B-VLESS-602ms-54Mbps-DE"
+      - "🏆-#19-B-VLESS-428ms-40Mbps-DE"
+      - "🏆-#20-A-VLESS-349ms-US"
+      - "🏆-#21-B-VLESS-475ms-33Mbps-DE"
+      - "🏆-#22-B-VLESS-436ms-42Mbps-FI"
+      - "🏆-#23-B-VLESS-664ms-58Mbps-US"
+      - "🏆-#24-A-VLESS-385ms-US"
+      - "🏆-#25-A-VLESS-399ms-US"
+      - "🏆-#26-B-VLESS-519ms-48Mbps-NL"
+      - "🏆-#27-B-VLESS-409ms-US"
+      - "🏆-#28-B-VLESS-428ms-US"
+      - "🏆-#29-B-VLESS-477ms-29Mbps-DE"
+      - "🏆-#30-B-VLESS-453ms-US"
+      - "🏆-#31-A-VLESS-339ms-US"
+      - "🏆-#32-B-VLESS-467ms-US"
+      - "🏆-#33-B-VLESS-468ms-US"
+      - "🏆-#34-A-VLESS-395ms-US"
+      - "🏆-#35-B-VLESS-479ms-US"
+      - "🏆-#36-B-VLESS-420ms-US"
+      - "🏆-#37-B-VLESS-428ms-US"
+      - "🏆-#38-B-VMESS-548ms-US"
+      - "🏆-#39-B-VLESS-430ms-US"
+      - "🏆-#40-B-VLESS-543ms-US"
+      - "🏆-#41-B-VLESS-469ms-US"
+      - "🏆-#42-B-VLESS-684ms-51Mbps-NL"
+      - "🏆-#43-B-VLESS-489ms-US"
+      - "🏆-#44-A-VLESS-360ms-US"
+      - "🏆-#45-B-VLESS-510ms-US"
+      - "🏆-#46-A-VLESS-377ms-US"
+      - "🏆-#47-B-VLESS-782ms-50Mbps-US"
+      - "🏆-#48-A-VLESS-330ms-US"
+      - "🏆-#49-B-VLESS-729ms-43Mbps-DE"
+      - "🏆-#50-B-VLESS-470ms-US"
+      - "🏆-#51-B-VLESS-477ms-US"
+      - "🏆-#52-A-VLESS-370ms-US"
+      - "🏆-#53-A-VLESS-377ms-US"
+      - "🏆-#54-B-VLESS-600ms-46Mbps-NL"
+      - "🏆-#55-B-VLESS-452ms-US"
+      - "🏆-#56-B-VLESS-447ms-DE"
+      - "🏆-#57-B-VLESS-471ms-US"
+      - "🏆-#58-B-VLESS-422ms-US"
+      - "🏆-#59-B-VLESS-422ms-US"
+      - "🏆-#60-B-VLESS-402ms-US"
+      - "🏆-#61-B-VLESS-798ms-43Mbps-CH"
+      - "🏆-#62-B-VLESS-423ms-US"
+      - "🏆-#63-B-VLESS-435ms-US"
+      - "🏆-#64-B-VLESS-443ms-US"
+      - "🏆-#65-B-VLESS-406ms-US"
+      - "🏆-#66-B-VLESS-442ms-US"
+      - "🏆-#67-B-VLESS-490ms-DE"
+      - "🏆-#68-B-VLESS-443ms-US"
+      - "🏆-#69-B-VLESS-457ms-US"
+      - "🏆-#70-B-VLESS-517ms-US"
+      - "🏆-#71-A-VLESS-240ms-US"
+      - "🏆-#72-B-VLESS-462ms-US"
+      - "🏆-#73-B-VLESS-457ms-US"
+      - "🏆-#74-B-VLESS-466ms-US"
+      - "🏆-#75-B-VLESS-471ms-US"
+      - "🏆-#76-B-VLESS-482ms-US"
+      - "🏆-#77-B-VLESS-486ms-US"
+      - "🏆-#78-B-VLESS-468ms-US"
+      - "🏆-#79-B-VLESS-494ms-US"
+      - "🏆-#80-B-VLESS-492ms-US"
+      - "🏆-#81-A-VLESS-364ms-US"
+      - "🏆-#82-B-VLESS-463ms-US"
+      - "🏆-#83-B-VLESS-507ms-US"
+      - "🏆-#84-B-VLESS-553ms-DE"
+      - "🏆-#85-B-VLESS-523ms-US"
+      - "🏆-#86-B-VMESS-1991ms-US"
+      - "🏆-#87-B-VLESS-536ms-US"
+      - "🏆-#88-B-VLESS-556ms-US"
+      - "🏆-#89-B-VLESS-573ms-US"
+      - "🏆-#90-B-TROJAN-658ms-NL"
+      - "🏆-#91-B-VLESS-618ms-US"
+      - "🏆-#92-B-VLESS-624ms-US"
+      - "🏆-#93-B-VLESS-826ms-US"
+      - "🏆-#94-B-VLESS-1293ms-SG"
+      - "🏆-#95-B-VMESS-3648ms-SG"
+      - "🏆-#96-B-VLESS-795ms-20Mbps-JP"
+      - "🏆-#97-B-VLESS-502ms-DE"
+      - "🏆-#98-B-VLESS-483ms-US"
+      - "🏆-#99-B-VLESS-841ms-US"
+      - "🏆-#100-B-VLESS-986ms-GB"

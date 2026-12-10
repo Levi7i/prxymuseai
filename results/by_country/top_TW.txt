@@ -1,0 +1,10 @@
+hy2://H7mP2xY9kJ4nQ8wR5tF6vB3z@103.115.109.49:443?insecure=1&sni=https#%F0%9F%8F%86%231-B-HYSTERIA2-795ms-24Mbps-14d-old-TW
+hy2://H7mP2xY9kJ4nQ8wR5tF6vB3z@160.187.100.109:443?insecure=1&sni=off#%F0%9F%8F%86%232-B-HYSTERIA2-815ms-23Mbps-14d-old-TW
+hy2://H7mP2xY9kJ4nQ8wR5tF6vB3z@103.115.109.49:443?insecure=1&sni=https%253a%252f%252ft.me%252fwangcai2%25f0%259f%2587%25a8%25f0%259f%2587%25b3#%F0%9F%8F%86%233-B-HYSTERIA2-802ms-30d-old-TW
+hy2://H7mP2xY9kJ4nQ8wR5tF6vB3z@103.115.109.49:443?insecure=1&sni=https%3A#%F0%9F%8F%86%234-B-HYSTERIA2-807ms-45d-old-TW
+hy2://H7mP2xY9kJ4nQ8wR5tF6vB3z@103.115.109.49:443/?insecure=1&sni=https%3A%2F%2Ft.me%2Foneclickvpnkeys#%F0%9F%8F%86%235-B-HYSTERIA2-789ms-45d-old-TW
+hy2://H7mP2xY9kJ4nQ8wR5tF6vB3z@160.187.100.109:443?insecure=1&sni=127.0.0.1#%F0%9F%8F%86%236-B-HYSTERIA2-803ms-30d-old-TW
+hy2://H7mP2xY9kJ4nQ8wR5tF6vB3z@vpn-tw-002.fastervpn.world:443/?insecure=1&sni=127.0.0.1#%F0%9F%8F%86%237-B-HYSTERIA2-853ms-45d-old-TW
+hy2://H7mP2xY9kJ4nQ8wR5tF6vB3z@160.187.100.109:443?insecure=1&sni=vpn-tw-002.fastervpn.world#%F0%9F%8F%86%238-B-HYSTERIA2-787ms-45d-old-TW
+hy2://H7mP2xY9kJ4nQ8wR5tF6vB3z@vpn-tw-002.fastervpn.world:443?insecure=1&sni=css.rbxcdn.com#%F0%9F%8F%86%239-B-HYSTERIA2-818ms-45d-old-TW
+hy2://H7mP2xY9kJ4nQ8wR5tF6vB3z@vpn-tw-002.fastervpn.world:443?insecure=1&sni=google.com#%F0%9F%8F%86%2310-B-HYSTERIA2-818ms-30d-old-TW
