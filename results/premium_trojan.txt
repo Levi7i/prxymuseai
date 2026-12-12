@@ -1,2 +1,1 @@
-trojan://ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f@104.16.252.55:8443?allowInsecure=1&sni=jiangjc.pages.dev&type=ws&host=jiangjc.pages.dev&path=%2F#%F0%9F%8F%86%231-S-PREMIUM-TROJAN-WS-369ms-79Mbps-45d-old-US-via-104.16.252.55
-trojan://ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f@www.wto.org:8443?allowInsecure=1&sni=jiangjc.pages.dev&type=ws&host=jiangjc.pages.dev&path=/#%F0%9F%8F%86%232-S-PREMIUM-TROJAN-WS-234ms-28Mbps-45d-old-US
+trojan://00..Bia-Pain-Bache..00@172.66.0.157:443?path=%2F%3Fed%3D2560&security=tls&host=lively-dust-9341.juyrlbdkpibq.workers.dev&fp=chrome&type=ws&sni=lively-dust-9341.juyrlbdkpibq.workers.dev#%F0%9F%8F%86%231-A-TROJAN-WS-300ms-US-via-172.66.0.157
