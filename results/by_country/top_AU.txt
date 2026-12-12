@@ -1,2 +1,5 @@
-hysteria2://633bc3be486b646190661ac2387c150a@152.67.115.203:443?sni=www.bing.com&insecure=1&obfs=salamander&obfs-password=850a3fb1cd33a28f12d837578ae1a2e7#%F0%9F%8F%86%231-B-HYSTERIA2-933ms-45d-old-AU
-hysteria2://b42d90fa667942aebc734d60@159.13.55.48:20000?sni=hy2-au2.whuiy.xyz&obfs=salamander&obfs-password=b42d90fa667942aebc734d60#%F0%9F%8F%86%232-B-HYSTERIA2-932ms-21d-old-AU
+hysteria2://633bc3be486b646190661ac2387c150a@152.67.115.203:443?insecure=1&obfs=salamander&obfs-password=850a3fb1cd33a28f12d837578ae1a2e7&sni=www.bing.com#%F0%9F%8F%86%231-B-HYSTERIA2-933ms-45d-old-AU
+hysteria2://b42d90fa667942aebc734d60@159.13.55.48:20000?sni=hy2-au2.whuiy.xyz&obfs=salamander&obfs-password=b42d90fa667942aebc734d60#%F0%9F%8F%86%232-B-HYSTERIA2-928ms-21d-old-AU
+hy2://capadm107b6b31%3Ax9lCXcevA4axCKSgEcx3iJIR@46.250.240.80:8444?sni=vpn.local&insecure=1&obfs=salamander&obfs-password=dAvsa04Tjjfej8zK#%F0%9F%8F%86%233-B-HYSTERIA2-1031ms-7d-old-AU
+hy2://capadm107b6b31%3Ax9lCXcevA4axCKSgEcx3iJIR@46.250.240.80:8445?sni=vpn.local&insecure=1&obfs=salamander&obfs-password=dAvsa04Tjjfej8zK#%F0%9F%8F%86%234-B-HYSTERIA2-1026ms-AU
+hy2://capadm107b6b31%3Ax9lCXcevA4axCKSgEcx3iJIR@46.250.240.80:8446?sni=vpn.local&insecure=1&obfs=salamander&obfs-password=dAvsa04Tjjfej8zK#%F0%9F%8F%86%235-B-HYSTERIA2-1016ms-AU

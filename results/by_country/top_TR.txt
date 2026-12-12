@@ -1,5 +1,4 @@
-ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpUMTk5TUNub2daQktpMFFKZGNTZ1Vub0wzVTl3bDd0MQ@tr.subscriptionservice.ir:2089#%F0%9F%8F%86%231-B-SS-1406ms-14d-old-TR
-vless://4f0a9990-90f4-44a4-ba9c-ea0ebc0a9e18@104.16.252.55:443?insecure=0&sni=direct-turkey.gamecenter-apple.info&fp=ios&alpn=http%2F1.1&path=%2F2PDrNF7CCXQrRUSXflJ1Mw3l&allowInsecure=0&type=ws&security=tls&host=direct-turkey.gamecenter-apple.info&encryption=none#%F0%9F%8F%86%232-B-VLESS-WS-1288ms-TR-via-104.16.252.55
-ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpieGF0RnYwV1ZXNTlIZ0RuWjJpSkdNSGRYYXd6VC1GSA@tr.subscriptionservice.ir:2089#%F0%9F%8F%86%233-B-SS-4259ms-7d-old-TR
-ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpUMTk5TUNub2daQktpMFFKZGNTZ1Vub0wzVTl3bDd0MQ@107.161.174.215:2089#%F0%9F%8F%86%234-B-SS-1220ms-TR
-ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpieGF0RnYwV1ZXNTlIZ0RuWjJpSkdNSGRYYXd6VC1GSA@107.161.174.215:2089#%F0%9F%8F%86%235-B-SS-1298ms-TR
+ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpUMTk5TUNub2daQktpMFFKZGNTZ1Vub0wzVTl3bDd0MQ@tr.subscriptionservice.ir:2089#%F0%9F%8F%86%231-B-SS-3763ms-14d-old-TR
+ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpieGF0RnYwV1ZXNTlIZ0RuWjJpSkdNSGRYYXd6VC1GSA@tr.subscriptionservice.ir:2089#%F0%9F%8F%86%232-B-SS-2881ms-7d-old-TR
+ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpUMTk5TUNub2daQktpMFFKZGNTZ1Vub0wzVTl3bDd0MQ@45.92.219.110:2089#%F0%9F%8F%86%233-B-SS-2934ms-TR
+ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpieGF0RnYwV1ZXNTlIZ0RuWjJpSkdNSGRYYXd6VC1GSA==@45.92.219.110:2089#%F0%9F%8F%86%234-B-SS-6433ms-TR

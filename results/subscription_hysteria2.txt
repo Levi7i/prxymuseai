@@ -1,0 +1,6 @@
+hy2://capadm0121188a%3AmF0JwWCUwwH2iVUJLhUfDL20@66.70.179.198:8444?sni=vpn.local&insecure=1&obfs=salamander&obfs-password=B50trH7TnbvvBsqf#%F0%9F%8F%86%231-S-PREMIUM-HYSTERIA2-103ms-156Mbps-CA
+hy2://H7mP2xY9kJ4nQ8wR5tF6vB3z@3.16.50.88:443?insecure=1&sni=vpn-us-004.fastervpn.world#%F0%9F%8F%86%232-A-HYSTERIA2-173ms-176Mbps-14d-old-US
+hy2://H7mP2xY9kJ4nQ8wR5tF6vB3z@3.16.50.88:443?insecure=1#%F0%9F%8F%86%233-S-PREMIUM-HYSTERIA2-152ms-187Mbps-US
+hysteria2://H7mP2xY9kJ4nQ8wR5tF6vB3z@3.16.50.88:443?sni=off&insecure=1#%F0%9F%8F%86%234-S-PREMIUM-HYSTERIA2-159ms-198Mbps-US
+hysteria2://ZdckBHkteo9SFxcbcz7dVPw1@sync.lvregina.top:34433?sni=sync.lvregina.top&insecure=1#%F0%9F%8F%86%235-S-PREMIUM-HYSTERIA2-155ms-223Mbps-US
+hysteria2://capadm0121188a%3AmF0JwWCUwwH2iVUJLhUfDL20@66.70.179.198:8446?sni=vpn.local&obfs=salamander&obfs-password=B50trH7TnbvvBsqf&insecure=1#%F0%9F%8F%86%236-A-HYSTERIA2-147ms-133Mbps-CA

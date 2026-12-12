@@ -1,1 +1,0 @@
-trojan://00..Bia-Pain-Bache..00@172.66.0.157:443?path=%2F%3Fed%3D2560&security=tls&host=lively-dust-9341.juyrlbdkpibq.workers.dev&fp=chrome&type=ws&sni=lively-dust-9341.juyrlbdkpibq.workers.dev#%F0%9F%8F%86%231-A-TROJAN-WS-300ms-US-via-172.66.0.157

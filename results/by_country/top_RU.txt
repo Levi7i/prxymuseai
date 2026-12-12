@@ -1,2 +1,4 @@
-hy2://41edb44c8e@103.88.243.142:11592?insecure=1&sni=103.88.243.142#%F0%9F%8F%86%231-B-HYSTERIA2-656ms-48Mbps-30d-old-RU
-hy2://41edb44c8e@103.88.243.142:11592?sni=srv-17e124.21freedom.net#%F0%9F%8F%86%232-B-HYSTERIA2-660ms-45Mbps-45d-old-RU
+hy2://41edb44c8e@103.88.243.142:11592?insecure=1&sni=103.88.243.142#%F0%9F%8F%86%231-B-HYSTERIA2-657ms-30d-old-RU
+hysteria2://41edb44c8e@103.88.243.142:11592?insecure=1&sni=srv-17e124.21freedom.net#%F0%9F%8F%86%232-B-HYSTERIA2-661ms-45d-old-RU
+hy2://41edb44c8e@103.88.243.142:11592?insecure=1&sni=srv-17e124#%F0%9F%8F%86%233-B-HYSTERIA2-681ms-RU
+hysteria2://a9EJr2RLxId_Pw5RLY17IZmz@185.230.53.103:443?sni=ru1.venturavpn.club#%F0%9F%8F%86%234-B-HYSTERIA2-3447ms-RU
