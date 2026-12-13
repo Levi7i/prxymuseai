@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Premium Config Hunter v2.1
-=========================
+Premium Config Hunter v2.2 (Pakistan 4G profile)
+=================================================
 Deep-harvests public VLESS / VMess / Trojan / Shadowsocks / Hysteria2 configs
 from GitHub, then proves which ones are actually fast by sending real traffic
 through every candidate with sing-box.
@@ -68,7 +68,8 @@ def make_cfg(proto, uri, host, port, outbound, transport="", tls=False,
                 exit_asn="", exit_org="", age_days=0, prior_times_seen=0,
                 prior_best_lat=None, dead_count=0, is_new=True, priority=0,
                 server_age_days=0, score=0, tier="", custom_ip="", origin_host=host,
-                cdn_score=0, custom_variant_kind="")
+                cdn_score=0, custom_variant_kind="", route_score=None,
+                transport_score=None, score_profile="")
 
 def tls_block(security, sni, insecure, fp="", alpn=""):
     if security not in ("tls", "reality"):
@@ -1295,6 +1296,174 @@ def write_import_exports(outdir, cfgs, singbox_name, clash_names,
         with open(os.path.join(outdir, fname), "w") as f:
             f.write(clash_text)
 
+# --------------------------------------------------------------------------
+# Pakistan 4G profile (Telenor / Ufone)
+#
+# A GitHub runner is NOT in Pakistan and is NOT on Telenor or Ufone, so its
+# raw ping mostly measures "how close is this server to GitHub?" -- which is
+# why the old ranking put US servers on top. This profile does not fake a
+# Pakistan ping. Instead it (1) makes sure servers on routes that are
+# normally good from Pakistan actually reach the speed/stability tests,
+# (2) stops giving extra credit for server speeds a slow 4G line can never
+# use, (3) weights staying alive and steady much more than headline speed,
+# and (4) writes a small, diverse shortlist for the only test that can
+# measure Telenor/Ufone routing for real: the user's own phone.
+# --------------------------------------------------------------------------
+PAKISTAN_4G_PROFILE = "pakistan-4g-telenor-ufone"
+STANDARD_PROFILE = "standard-github"
+
+# Route points /30 by exit country. This is a routing prior, not a promised
+# ping: Gulf and Singapore are normally Pakistan's shortest international
+# routes, western Europe is longer but usually well peered, and North
+# America is a backup. India is deliberately NOT scored like a neighbour,
+# because Pakistan<->India traffic is often routed indirectly.
+PAKISTAN_ROUTE_SCORE = {}
+for _points, _codes in (
+        (30, "PK"), (29, "AE OM"), (28, "QA BH KW"), (27, "SA"),
+        (26, "SG"), (25, "MY"), (23, "IN"), (22, "LK BD NP TH IR"),
+        (21, "ID VN HK TR"), (20, "TW EG IL JO LB CY"),
+        (18, "DE NL FR BE CH AT IT"), (17, "GB IE PL CZ HU SK JP KR KZ"),
+        (16, "ES PT BG RO RS HR SI LT LV EE UA RU"), (15, "FI SE NO DK AL GR"),
+        (11, "AU ZA NZ"), (8, "US"), (7, "CA"), (4, "BR MX AR CL CO PE")):
+    for _cc in _codes.split():
+        PAKISTAN_ROUTE_SCORE[_cc] = _points
+
+def exit_country_code(c):
+    cc = (c.get("exit_country")
+          or (c.get("exit_loc") or "").split("/")[0]).strip().upper()
+    return cc if len(cc) == 2 and cc.isalpha() else ""
+
+def pakistan_route_score(c):
+    cc = exit_country_code(c)
+    # Unknown country gets a neutral score: it is neither rewarded as
+    # nearby nor thrown away, because the trace lookup can simply fail.
+    score = PAKISTAN_ROUTE_SCORE.get(cc, 12 if not cc else 10)
+    if c.get("custom_ip"):
+        # The first hop is the supplied (usually anycast/CDN) address, which
+        # from Pakistan normally lands on a nearby edge -- but the origin
+        # behind it can still be far away, so this is a floor, not full marks.
+        score = max(score, 19)
+    c["route_score"] = score
+    return score
+
+def carrier_transport_score(c):
+    """How friendly the transport/port is likely to be on mobile data /5.
+
+    No claim is made that Telenor or Ufone blocks a particular protocol.
+    TLS WebSocket on 443 looks most like ordinary HTTPS; Shadowsocks has low
+    overhead; Hysteria2 is excellent on a lossy line when UDP is left alone,
+    but mobile networks are the place UDP is most often shaped, so it is kept
+    in the mix without being assumed to win.
+    """
+    port = int(c.get("port") or 0)
+    if c["proto"] == "hysteria2":
+        score = 3.5 if port == 443 else 3.0
+    elif c.get("transport") == "ws" and c.get("tls"):
+        score = 5.0 if port == 443 else 4.5 if port in CF_HTTPS_PORTS else 3.5
+    elif c.get("transport") == "ws":
+        score = 3.5 if port == 80 else 3.0
+    elif c["proto"] == "ss":
+        score = 4.5 if port == 443 else 3.5 if port in (80, 8443) else 2.5
+    else:
+        score = 3.0
+    c["transport_score"] = score
+    return score
+
+def _reliability(c):
+    probes = c.get("probes") or 0
+    ok = c.get("probe_ok", c.get("ok_rounds", 0))
+    reliability = (ok / probes) if probes else (1.0 if ok else 0.0)
+    if c.get("stability_ok") is False:
+        reliability *= 0.5
+    return reliability
+
+def pakistan_prelim_key(c):
+    """Order before speed testing. Runner latency is only the last
+    tie-breaker, so it compares similar routes with each other instead of
+    letting a US server knock every Singapore server out of the final."""
+    return (-pakistan_route_score(c), -_reliability(c),
+            c["jitter"] if c.get("jitter") is not None else 999,
+            c.get("lat") or 99999)
+
+def select_pakistan_finalists(alive, wanted, custom_finalists):
+    """Speed-test finalists for Pakistan, not for the GitHub runner.
+
+    The old code took the lowest runner-latency configs per protocol, so in
+    the 2026-12-12 run every Singapore/Hong Kong/Taiwan/Japan config was
+    eliminated before the speed test. Here each protocol and each country
+    keeps its best, one host cannot fill the list, and the best Pakistan
+    routes are tested first if the time budget runs short.
+    """
+    chosen, seen = [], set()
+    host_counts = collections.Counter()
+    def add(cfgs, limit=None, cap_host=3):
+        added = 0
+        for c in cfgs:
+            if limit is not None and added >= limit:
+                break
+            if c["fingerprint"] in seen:
+                continue
+            host = (c.get("host") or "").lower()
+            if not c.get("custom_ip") and host_counts[host] >= cap_host:
+                continue
+            seen.add(c["fingerprint"])
+            host_counts[host] += 1
+            chosen.append(c)
+            added += 1
+    add(custom_finalists, cap_host=999)
+    ordered = sorted([c for c in alive if not c.get("custom_ip")],
+                     key=pakistan_prelim_key)
+    for proto in wanted:
+        add([c for c in ordered if c["proto"] == proto], limit=50)
+    by_country = collections.defaultdict(list)
+    for c in ordered:
+        by_country[exit_country_code(c)].append(c)
+    for cc in sorted(by_country,
+                     key=lambda cc: -PAKISTAN_ROUTE_SCORE.get(cc, 12)):
+        add(by_country[cc], limit=5)
+    add([c for c in ordered if c["age_days"] >= 30], limit=50)
+    custom = [c for c in chosen if c.get("custom_ip")]
+    general = sorted([c for c in chosen if not c.get("custom_ip")],
+                     key=pakistan_prelim_key)
+    return custom + general
+
+def pakistan_4g_shortlist(ranked, limit=20):
+    """A phone-sized shortlist with real fallbacks: not 20 copies of one
+    server, one country or one protocol, so one bad Telenor/Ufone route
+    does not kill the whole list. Caps are relaxed rather than returning a
+    short list when the harvest was thin."""
+    chosen, seen = [], set()
+    hosts, countries, protos = (collections.Counter() for _ in range(3))
+    for cap_host, cap_country, cap_proto in ((2, 6, 8), (3, 10, 20),
+                                             (999, 999, 999)):
+        for c in ranked:
+            if len(chosen) >= limit:
+                return chosen
+            host = (c.get("host") or "").lower()
+            cc = exit_country_code(c) or "?"
+            if (c["fingerprint"] in seen or hosts[host] >= cap_host
+                    or countries[cc] >= cap_country
+                    or protos[c["proto"]] >= cap_proto):
+                continue
+            seen.add(c["fingerprint"])
+            hosts[host] += 1
+            countries[cc] += 1
+            protos[c["proto"]] += 1
+            chosen.append(c)
+    return chosen
+
+PAKISTAN_SCORE_FORMULA = (
+    "Pakistan 4G score /100 = route from Pakistan 30 (Gulf/Singapore best, "
+    "western Europe next, North America only a backup) + reliability across "
+    "all probes 20 + jitter 10 + download 15 (FULL marks at 25 Mbps -- a "
+    "900 Mbps server earns nothing extra on slow 4G) + upload 4 (full at "
+    "8 Mbps) + latency under load 4 + mobile-friendly transport/port 5 + "
+    "proven age 7 + seen-in-many-sources trust 3 + not-extremely-slow-to-"
+    "answer 2. The GitHub runner's raw ping is deliberately almost ignored: "
+    "it measures distance to GitHub, not distance to Pakistan, and no "
+    "Pakistan ping is invented. Unmeasured speed/upload/loaded latency "
+    "score a low neutral value, never a faked fast one.")
+
 SCORE_FORMULA = (
     "Score /100 = latency 30 + download speed 25 + upload 5 + jitter 8 + "
     "reliability (successful probes / all probes, halved if the stability "
@@ -1303,7 +1472,53 @@ SCORE_FORMULA = (
     "neutral half when they could not be measured (marked '-' in the "
     "report) -- unmeasured is never faked as fast or slow.")
 
-def score_cfg(c, max_lat, min_speed):
+def score_cfg_pakistan_4g(c):
+    c["score_profile"] = PAKISTAN_4G_PROFILE
+    route = pakistan_route_score(c)
+    reliability = _reliability(c)
+    jitter_score = max(0, 10 * (1 - (c.get("jitter") or 0) / 120))
+    spd = c.get("speed_mbps") or 0
+    # Full marks at 25 Mbps down / 8 Mbps up. Above that the 4G line, not
+    # the server, is the bottleneck -- and the runner-to-server path also
+    # flatters servers that merely sit near GitHub.
+    spd_score = 15 * min(spd, 25) / 25 if spd else 3.0
+    up = c.get("upload_mbps") or 0
+    up_score = 4 * min(up, 8) / 8 if up else 1.5
+    loaded = c.get("loaded_lat_ms")
+    if loaded and c.get("lat"):
+        ratio = loaded / max(c["lat"], 1)
+        loaded_score = max(0, 4 * (1 - (ratio - 1) / 4))
+    else:
+        loaded_score = 2.0                      # neutral: not measured
+    lat = c.get("lat") or 99999
+    # Only an extreme answer time loses anything. A Singapore server taking
+    # ~900 ms for a full HTTPS request FROM A US RUNNER is not a slow server.
+    responsive = 2.0 if lat <= 1500 else 1.0 if lat <= 3000 else 0.0
+    # Failures are punished extra (reliability ** 1.5): on unstable 4G a
+    # server that already drops probes on a fast wired runner will feel
+    # much worse on the phone, so it must not ride its country into the top.
+    c["score"] = round(route + 20 * reliability ** 1.5 + jitter_score + spd_score
+                       + up_score + loaded_score + carrier_transport_score(c)
+                       + 7 * min(c["age_days"], 30) / 30
+                       + min(3, c.get("source_count", 0) / 30)
+                       + responsive, 1)
+    loss = c.get("loss_rate")
+    if (c["score"] >= 75 and spd >= 12 and c["ok_rounds"] >= 3
+            and (loss is None or loss <= 0.2)
+            and c.get("stability_ok") is not False):
+        c["tier"] = "S-PREMIUM"
+    elif (c["score"] >= 60 and c["ok_rounds"] >= 2
+            and (loss is None or loss <= 0.34)
+            and c.get("stability_ok") is not False):
+        c["tier"] = "A"
+    elif c["ok_rounds"] >= 1:
+        c["tier"] = "B"
+    return c
+
+def score_cfg(c, max_lat, min_speed, profile=STANDARD_PROFILE):
+    if profile == PAKISTAN_4G_PROFILE:
+        return score_cfg_pakistan_4g(c)
+    c["score_profile"] = STANDARD_PROFILE
     lat = c["lat"] or 9999
     lat_score = max(0, 30 * (1 - lat / (max_lat * 2)))
     jit_score = max(0, 8 - (c["jitter"] or 0) / 12.5)
@@ -1343,10 +1558,15 @@ def score_cfg(c, max_lat, min_speed):
 
 def display_name(c, rank):
     bits = [f"#{rank}", c["tier"] or "OK", c["proto"].upper()]
-    if c["lat"]:
-        bits.append(f"{round(c['lat'])}ms")
-    if c["speed_mbps"]:
-        bits.append(f"{round(c['speed_mbps'])}Mbps")
+    if c.get("score_profile") == PAKISTAN_4G_PROFILE:
+        # No runner ms/Mbps in the name: "936ms" for Singapore was the
+        # distance to GitHub, and would only mislead on the phone.
+        bits.append(f"PK4G-{round(c['score'])}")
+    else:
+        if c["lat"]:
+            bits.append(f"{round(c['lat'])}ms")
+        if c["speed_mbps"]:
+            bits.append(f"{round(c['speed_mbps'])}Mbps")
     loc = c.get("exit_country") or (c["exit_loc"].split("/")[0] if c["exit_loc"] else "")
     if loc:
         bits.append(loc)
@@ -1452,10 +1672,13 @@ def renamed_uri(c, rank):
     bits = [f"#{rank}", c["tier"] or "OK", c["proto"].upper()]
     if c["transport"] == "ws":
         bits.append("WS")
-    if c["lat"]:
-        bits.append(f"{round(c['lat'])}ms")
-    if c["speed_mbps"]:
-        bits.append(f"{round(c['speed_mbps'])}Mbps")
+    if c.get("score_profile") == PAKISTAN_4G_PROFILE:
+        bits.append(f"PK4G-{round(c['score'])}")
+    else:
+        if c["lat"]:
+            bits.append(f"{round(c['lat'])}ms")
+        if c["speed_mbps"]:
+            bits.append(f"{round(c['speed_mbps'])}Mbps")
     if c["age_days"] >= 7:
         bits.append(f"{c['age_days']}d-old")
     if c["exit_loc"]:
@@ -1475,6 +1698,9 @@ def renamed_uri(c, rank):
 
 def write_outputs(outdir, ranked, args, stats, source_yield):
     os.makedirs(outdir, exist_ok=True)
+    profile = getattr(args, "internet_profile", STANDARD_PROFILE)
+    pk_shortlist = (pakistan_4g_shortlist(ranked)
+                    if profile == PAKISTAN_4G_PROFILE else [])
     def dump(name, cfgs):
         lines = [renamed_uri(c, i + 1) for i, c in enumerate(cfgs)]
         with open(os.path.join(outdir, name), "w") as f:
@@ -1520,6 +1746,12 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
     write_sub("subscription.txt", premium)
     write_sub("subscription_base64.txt", premium, b64=True)
     write_sub("subscription_top20.txt", ranked[:20])
+    if profile == PAKISTAN_4G_PROFILE:
+        # The file to actually put on the phone: 20 at most, with different
+        # hosts/countries/protocols so one bad carrier route is not fatal.
+        dump("pakistan_4g_top20.txt", pk_shortlist)
+        write_sub("subscription_pakistan_4g.txt", pk_shortlist)
+        write_sub("subscription_pakistan_4g_base64.txt", pk_shortlist, b64=True)
     for proto in ALL_PROTOS:
         pc = [c for c in premium if c["proto"] == proto][:args.top_per_protocol]
         write_sub(f"subscription_{proto}.txt", pc)
@@ -1582,7 +1814,8 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
                     "speed_mbps", "upload_mbps", "stability_ok", "age_days",
                     "server_age_days", "exit_ip", "exit_country", "exit_asn",
                     "exit_org", "exit_loc", "custom_ip",
-                    "sources_seen", "score", "uri"])
+                    "sources_seen", "score", "internet_profile",
+                    "pakistan_route_score", "transport_score", "uri"])
         for i, c in enumerate(ranked):
             w.writerow([i + 1, c["tier"], c["proto"], c["transport"], c["host"],
                         c["port"], round(c["lat"]) if c["lat"] else "",
@@ -1595,9 +1828,13 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
                         c["age_days"], c["server_age_days"], c["exit_ip"],
                         c.get("exit_country", ""), c.get("exit_asn", ""),
                         c.get("exit_org", ""), c["exit_loc"], c["custom_ip"],
-                        c["source_count"], c["score"], renamed_uri(c, i + 1)])
+                        c["source_count"], c["score"], profile,
+                        c.get("route_score") if c.get("route_score") is not None else "",
+                        c.get("transport_score") if c.get("transport_score") is not None else "",
+                        renamed_uri(c, i + 1)])
     elapsed_min = round((time.time() - START) / 60, 1)
-    lines = ["# 🏆 Premium Config Hunter v2.1 — report", "",
+    lines = ["# 🏆 Premium Config Hunter v2.2 — report", "",
+             f"**Internet profile: {profile}**", "",
              f"Run finished {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')} "
              f"in {elapsed_min} minutes (you chose {args.duration_minutes} minutes; "
              f"testing stops early enough to always leave time to write these files).",
@@ -1607,11 +1844,13 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
              "180-minute hunt uses ~720/month; 60 minutes every 2 days uses "
              "~900/month. Do NOT run 180 minutes daily on a private repo "
              "(~5,400/month).", "",
-             "## How the score works", "", SCORE_FORMULA, ""]
+             "## How the score works", "",
+             PAKISTAN_SCORE_FORMULA if profile == PAKISTAN_4G_PROFILE
+             else SCORE_FORMULA, ""]
     for k, v in stats.items():
         lines.append(f"- **{k}:** {v}")
     lines += ["", "## Top 30 (real traffic tested through sing-box)", "",
-              "| # | Tier | Proto | Latency | Jitter | Loss | Loaded | Down | Up | Age | Exit | Score |",
+              "| # | Tier | Proto | Runner latency | Jitter | Loss | Loaded | Down | Up | Age | Exit | Score |",
               "|---|------|-------|---------|--------|------|--------|------|----|-----|------|-------|"]
     for i, c in enumerate(ranked[:30]):
         loss = f"{round(c['loss_rate']*100)}%" if c.get("loss_rate") is not None else "-"
@@ -1624,6 +1863,25 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
     lines += ["", "'-' means not measured (e.g. upload endpoint refused, or the "
               "download finished before a loaded-latency probe could run) — "
               "never invented."]
+    if profile == PAKISTAN_4G_PROFILE:
+        lines += ["", "## 🇵🇰 The last test can only happen on your phone", "",
+                  f"Import **`pakistan_4g_top20.txt`** ({len(pk_shortlist)} "
+                  "configs, mixed hosts/countries/protocols) -- not the "
+                  "whole harvest. GitHub is not in Pakistan and is not on "
+                  "Telenor or Ufone, so it can prove a server is alive, "
+                  "steady and on a good route from Pakistan, but it cannot "
+                  "measure your SIM's routing, signal or congestion.", "",
+                  "1. On **Telenor** data (Wi-Fi off), URL-test the list "
+                  "2-3 times. Keep the ones that succeed every time, not "
+                  "the one lucky lowest ping.",
+                  "2. Switch to **Ufone** and do the same. The winner can "
+                  "genuinely be different on each SIM.",
+                  "3. Use your top 3-5 stable ones. If Hysteria2 is dead "
+                  "or crawling on one SIM but Shadowsocks/WS works, that "
+                  "SIM is shaping UDP -- just use the TCP ones there.",
+                  "4. Ignore the Runner latency column when comparing "
+                  "countries: a big number for Singapore means far from "
+                  "GitHub, not far from you.", ""]
     # ---- custom-IP funnel: target, per-IP counts, honest shortfall ----
     funnel = getattr(args, "custom_funnel", None) or {}
     invalid_ips = getattr(args, "custom_ips_invalid", None) or []
@@ -1785,6 +2043,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--duration-minutes", type=int, default=180)
     ap.add_argument("--mode", default="everything")
+    ap.add_argument("--internet-profile", default=PAKISTAN_4G_PROFILE,
+                    choices=[PAKISTAN_4G_PROFILE, STANDARD_PROFILE],
+                    help="rank for Pakistan 4G (default) or the old "
+                         "GitHub-runner ranking")
     ap.add_argument("--custom-ips", default="")
     ap.add_argument("--custom-ip-target", type=int, default=50,
                     help="proven-working custom-IP configs to hunt for")
@@ -1848,7 +2110,8 @@ def main():
     seeds = order_sources_by_yield(seeds, ledger)  # best sources first
 
     # ---- Round 1: seed sources + catalog expansion (sources of sources) ----
-    log(f"Mode={args.mode} duration={args.duration_minutes}min "
+    log(f"Mode={args.mode} internet={args.internet_profile} "
+        f"duration={args.duration_minutes}min "
         f"custom_ips={args.custom_ips or '-'} "
         f"custom_ip_target={args.custom_ip_target if args.custom_ips else '-'} "
         f"protocols={wanted}")
@@ -2004,30 +2267,48 @@ def main():
     custom_finalists = sorted([c for c in alive if c["custom_ip"]],
                               key=lambda c: c["lat"] or 9999)
     custom_finalists = custom_finalists[:max(50, args.custom_ip_target)]
-    finalists = list(custom_finalists)   # speed-test custom winners first
-    for proto in wanted:
-        finalists += [c for c in alive if c["proto"] == proto][:70]
-    finalists += [c for c in alive if c["age_days"] >= 30][:50]
-    finalists = list({c["fingerprint"]: c for c in finalists}.values())
+    if args.internet_profile == PAKISTAN_4G_PROFILE:
+        finalists = select_pakistan_finalists(alive, wanted, custom_finalists)
+    else:
+        finalists = list(custom_finalists)   # speed-test custom winners first
+        for proto in wanted:
+            finalists += [c for c in alive if c["proto"] == proto][:70]
+        finalists += [c for c in alive if c["age_days"] >= 30][:50]
+        finalists = list({c["fingerprint"]: c for c in finalists}.values())
     log(f"Speed-testing {len(finalists)} finalists")
     test_speed(finalists, t_speed)
 
     # ---- Stability re-test: finalists must still work near the end ----
     if time.time() < deadline_all - 300 and finalists:
-        log("Stability re-test of finalists")
+        # On unstable 4G, "still alive and steady" matters more than one
+        # fast moment, so the Pakistan profile probes finalists 4 more
+        # times instead of 2 (7 real probes in total for a finalist).
+        stability_rounds = (4 if args.internet_profile == PAKISTAN_4G_PROFILE
+                            else 2)
+        log(f"Stability re-test of finalists x{stability_rounds}")
+        before = {c["fingerprint"]: (c.get("probes", 0), c.get("probe_ok", 0))
+                  for c in finalists}
         # samples/probes accumulate, so loss+jitter include the re-test
-        retest = test_latency(finalists, deadline_all - reserve, rounds=2,
-                              label="stability")
-        ok = {c["fingerprint"] for c in retest}
+        test_latency(finalists, deadline_all - reserve,
+                     rounds=stability_rounds, label="stability")
         for c in finalists:
-            c["stability_ok"] = c["fingerprint"] in ok
-            if not c["stability_ok"]:
+            probes_before, ok_before = before[c["fingerprint"]]
+            if c.get("probes", 0) == probes_before:
+                c["stability_ok"] = None    # time ran out: not measured
+            else:
+                # Must succeed AGAIN now. (The old check only asked whether
+                # it had ever succeeded, so a config that died during the
+                # run could still be marked stable.)
+                c["stability_ok"] = c.get("probe_ok", 0) > ok_before
+            if c["stability_ok"] is False:
                 c["ok_rounds"] = min(c["ok_rounds"], 1)   # died during the run
-        stats["finalists_still_alive_at_end"] = len(ok)
+        stats["finalists_still_alive_at_end"] = sum(
+            1 for c in finalists if c.get("stability_ok"))
 
     # ---- Score, rank, output ----
     for c in alive:
-        score_cfg(c, args.max_latency_ms, args.min_speed_mbps)
+        score_cfg(c, args.max_latency_ms, args.min_speed_mbps,
+                  profile=args.internet_profile)
     ranked = sorted(alive, key=lambda c: -c["score"])
     if args.mode == "long-lived-30d":
         ranked.sort(key=lambda c: (-(c["age_days"] >= 30), -c["score"]))
@@ -2043,6 +2324,9 @@ def main():
     enrich_exit_info(ranked, deadline_all)   # exit country/ASN/org, best-effort
     stats["elapsed_minutes"] = round((time.time() - START) / 60, 1)
     stats["chosen_duration_minutes"] = args.duration_minutes
+    stats["internet_profile"] = args.internet_profile
+    if args.internet_profile == PAKISTAN_4G_PROFILE:
+        stats["pakistan_4g_phone_shortlist"] = len(pakistan_4g_shortlist(ranked))
     stats["premium_S_or_A"] = sum(1 for c in ranked if c["tier"] in ("S-PREMIUM", "A"))
     stats["long_lived_30d_alive"] = sum(1 for c in ranked if c["age_days"] >= 30)
     if args.custom_ips:
