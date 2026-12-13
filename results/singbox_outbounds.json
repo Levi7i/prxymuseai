@@ -1,306 +1,3800 @@
 [
  {
-  "type": "vless",
-  "server": "172.66.0.157",
+  "type": "shadowsocks",
+  "server": "129.150.59.74",
+  "server_port": 14384,
+  "method": "2022-blake3-aes-256-gcm",
+  "password": "sUR6Ny8Y6PSvHhl/DUxconwxg6VZyFdsdfaVCvEatJo=:7bTEhHgpErKiRjE1ega+H6pcpJsNLFB0CjQseujAHrA=",
+  "tag": "\ud83c\udfc6-#1-S-PREMIUM-SS-PK4G-91-SG"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "128.1.186.73",
+  "server_port": 8080,
+  "method": "rc4-md5",
+  "password": "14fFPrbezE3HDZzsMOr6",
+  "tag": "\ud83c\udfc6-#2-S-PREMIUM-SS-PK4G-90-SG"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "149.88.107.74",
+  "server_port": 19999,
+  "method": "aes-256-gcm",
+  "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+  "tag": "\ud83c\udfc6-#3-S-PREMIUM-SS-PK4G-89-SG"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "149.88.107.47",
+  "server_port": 19999,
+  "method": "aes-256-gcm",
+  "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+  "tag": "\ud83c\udfc6-#4-S-PREMIUM-SS-PK4G-88-SG"
+ },
+ {
+  "type": "hysteria2",
+  "server": "13.212.58.68",
   "server_port": 443,
-  "uuid": "49788819-8727-41dc-8b9d-221e45e8ef3c",
+  "password": "qQe1z5kU8kN6SlKnDt9Ru3Qp",
   "tls": {
    "enabled": true,
-   "server_name": "youtube-user1980ai.894565.xyz",
-   "insecure": false,
-   "utls": {
-    "enabled": true,
-    "fingerprint": "chrome"
-   }
-  },
-  "transport": {
-   "type": "ws",
-   "path": "/youtube-user1980ai",
-   "headers": {
-    "Host": "youtube-user1980ai.894565.xyz"
-   }
-  },
-  "tag": "\ud83c\udfc6-#1-S-PREMIUM-VLESS-PK4G-79-US"
- },
- {
-  "type": "vless",
-  "server": "172.66.0.157",
-  "server_port": 443,
-  "uuid": "99324a44-8702-4a01-a400-cecddd6e2e0b",
-  "tls": {
-   "enabled": true,
-   "server_name": "v2raycdn.dpdns.org",
-   "insecure": false,
-   "alpn": [
-    "http/1.1"
-   ],
-   "utls": {
-    "enabled": true,
-    "fingerprint": "chrome"
-   }
-  },
-  "transport": {
-   "type": "ws",
-   "path": "/",
-   "headers": {
-    "Host": "v2raycdn.dpdns.org"
-   }
-  },
-  "tag": "\ud83c\udfc6-#2-S-PREMIUM-VLESS-PK4G-75-NL"
- },
- {
-  "type": "vless",
-  "server": "172.66.0.157",
-  "server_port": 2083,
-  "uuid": "1d7177e4-bd16-455e-888d-3ae272ddf52a",
-  "tls": {
-   "enabled": true,
-   "server_name": "us-dl2.fileuscloud.xyz",
-   "insecure": false,
-   "utls": {
-    "enabled": true,
-    "fingerprint": "safari"
-   }
-  },
-  "transport": {
-   "type": "ws",
-   "path": "/uslag",
-   "headers": {
-    "Host": "us-dl2.fileuscloud.xyz"
-   }
-  },
-  "tag": "\ud83c\udfc6-#3-A-VLESS-PK4G-74-US"
- },
- {
-  "type": "vless",
-  "server": "172.66.0.157",
-  "server_port": 8443,
-  "uuid": "7967bf59-57e3-4cde-9898-527b0fe60022",
-  "tls": {
-   "enabled": true,
-   "server_name": "speed.dulacloud.store",
-   "insecure": false,
-   "utls": {
-    "enabled": true,
-    "fingerprint": "chrome"
-   }
-  },
-  "transport": {
-   "type": "ws",
-   "path": "/dula",
-   "headers": {
-    "Host": "speed.dulacloud.store"
-   }
-  },
-  "tag": "\ud83c\udfc6-#4-A-VLESS-PK4G-71-SG"
- },
- {
-  "type": "vless",
-  "server": "172.66.0.157",
-  "server_port": 80,
-  "uuid": "cac6ec8f-99f0-44c5-814f-2f3f65e4db74",
-  "transport": {
-   "type": "ws",
-   "path": "/dula",
-   "headers": {
-    "Host": "speed.dulacloud.store"
-   }
-  },
-  "tag": "\ud83c\udfc6-#5-A-VLESS-PK4G-68-SG"
- },
- {
-  "type": "vless",
-  "server": "172.66.0.157",
-  "server_port": 80,
-  "uuid": "cac6ec8f-99f0-44c5-814f-2f3f65e4db74",
-  "transport": {
-   "type": "ws",
-   "path": "/dula",
-   "headers": {
-    "Host": "speed.dulacloud.store"
-   }
-  },
-  "tag": "\ud83c\udfc6-#6-A-VLESS-PK4G-67-SG"
- },
- {
-  "type": "vless",
-  "server": "172.66.0.157",
-  "server_port": 443,
-  "uuid": "1f43201f-a694-4175-bf02-7403987c198b",
-  "tls": {
-   "enabled": true,
-   "server_name": "fl5ixis.offzaim.online",
-   "insecure": false,
-   "alpn": [
-    "http/1.1"
-   ],
-   "utls": {
-    "enabled": true,
-    "fingerprint": "firefox"
-   }
-  },
-  "transport": {
-   "type": "ws",
-   "path": "/d7fd595cfc",
-   "headers": {
-    "Host": "fl5ixis.offzaim.online"
-   }
-  },
-  "tag": "\ud83c\udfc6-#7-A-VLESS-PK4G-64-FI"
- },
- {
-  "type": "vless",
-  "server": "172.66.0.157",
-  "server_port": 443,
-  "uuid": "bf14dc50-e9f2-49fd-8642-620446edeafb",
-  "tls": {
-   "enabled": true,
-   "server_name": "v1-24z.pages.dev",
-   "insecure": false,
-   "utls": {
-    "enabled": true,
-    "fingerprint": "chrome"
-   }
-  },
-  "transport": {
-   "type": "ws",
-   "path": "/",
-   "headers": {
-    "Host": "v1-24z.pages.dev"
-   }
-  },
-  "tag": "\ud83c\udfc6-#8-A-VLESS-PK4G-63-US"
- },
- {
-  "type": "vless",
-  "server": "172.66.0.157",
-  "server_port": 443,
-  "uuid": "4e4f1f70-5e56-4a76-bb9d-db087f4690c4",
-  "tls": {
-   "enabled": true,
-   "server_name": "jp3.yohototo.top",
-   "insecure": false,
-   "utls": {
-    "enabled": true,
-    "fingerprint": "chrome"
-   }
-  },
-  "transport": {
-   "type": "ws",
-   "path": "/tyxyws",
-   "headers": {
-    "Host": "jp3.yohototo.top"
-   }
-  },
-  "tag": "\ud83c\udfc6-#9-A-VLESS-PK4G-63-JP"
- },
- {
-  "type": "vmess",
-  "server": "172.66.0.157",
-  "server_port": 443,
-  "uuid": "6a89a215-22bf-4bd7-9642-b95b2e09583a",
-  "security": "auto",
-  "alter_id": 0,
-  "tls": {
-   "enabled": true,
-   "server_name": "guanwang.awsno.com",
-   "insecure": false,
-   "utls": {
-    "enabled": true,
-    "fingerprint": "chrome"
-   }
-  },
-  "transport": {
-   "type": "ws",
-   "path": "/hls/cctv5phd.m3u8",
-   "headers": {
-    "Host": "guanwang.awsno.com"
-   }
-  },
-  "tag": "\ud83c\udfc6-#10-A-VMESS-PK4G-62-US"
- },
- {
-  "type": "vless",
-  "server": "172.66.0.157",
-  "server_port": 443,
-  "uuid": "23e11949-b10b-415a-a49f-08ba12f21ff4",
-  "tls": {
-   "enabled": true,
-   "server_name": "vless.041620.xyz",
+   "server_name": "vpn-sg-001.fastervpn.world",
    "insecure": true,
-   "utls": {
-    "enabled": true,
-    "fingerprint": "chrome"
-   }
+   "alpn": [
+    "h3"
+   ]
   },
-  "transport": {
-   "type": "ws",
-   "path": "/",
-   "headers": {
-    "Host": "vless.041620.xyz"
-   }
-  },
-  "tag": "\ud83c\udfc6-#11-A-VLESS-PK4G-62-US"
+  "tag": "\ud83c\udfc6-#5-S-PREMIUM-HYSTERIA2-PK4G-88-SG"
  },
  {
-  "type": "vless",
-  "server": "172.66.0.157",
-  "server_port": 2053,
-  "uuid": "bf14dc50-e9f2-49fd-8642-620446edeafb",
+  "type": "hysteria2",
+  "server": "202.146.222.174",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
   "tls": {
    "enabled": true,
-   "server_name": "v1-24z.pages.dev",
+   "server_name": "https://t.me/wangcai2",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#6-S-PREMIUM-HYSTERIA2-PK4G-86-HK"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "68.183.227.4",
+  "server_port": 8080,
+  "method": "rc4-md5",
+  "password": "14fFPrbezE3HDZzsMOr6",
+  "tag": "\ud83c\udfc6-#7-S-PREMIUM-SS-PK4G-86-SG"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "109.201.152.181",
+  "server_port": 443,
+  "method": "aes-128-cfb",
+  "password": "shadowsocks",
+  "tag": "\ud83c\udfc6-#8-S-PREMIUM-SS-PK4G-86-NL"
+ },
+ {
+  "type": "hysteria2",
+  "server": "13.36.234.11",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "13.36.234.11",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#9-S-PREMIUM-HYSTERIA2-PK4G-86-FR"
+ },
+ {
+  "type": "hysteria2",
+  "server": "160.187.100.109",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "vpn-tw-002.fastervpn.world",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#10-S-PREMIUM-HYSTERIA2-PK4G-86-TW"
+ },
+ {
+  "type": "hysteria2",
+  "server": "50.7.38.243",
+  "server_port": 443,
+  "password": "d4ca9415f0eac7897472e1e5b86d2e96",
+  "tls": {
+   "enabled": true,
+   "server_name": "promo.betust.net",
    "insecure": false,
-   "utls": {
-    "enabled": true,
-    "fingerprint": "chrome"
-   }
+   "alpn": [
+    "h3"
+   ]
   },
-  "transport": {
-   "type": "ws",
-   "path": "/",
-   "headers": {
-    "Host": "v1-24z.pages.dev"
-   }
-  },
-  "tag": "\ud83c\udfc6-#12-A-VLESS-PK4G-62-US"
+  "tag": "\ud83c\udfc6-#11-S-PREMIUM-HYSTERIA2-PK4G-86-NL"
  },
  {
-  "type": "vless",
-  "server": "172.66.0.157",
+  "type": "hysteria2",
+  "server": "13.36.234.11",
   "server_port": 443,
-  "uuid": "7b102311-43fd-4e8f-877e-8090623c101d",
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
   "tls": {
    "enabled": true,
-   "server_name": "vp49.cc.cd",
-   "insecure": false
+   "server_name": "vpn-fr-001.fastervpn.world",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
   },
-  "transport": {
-   "type": "ws",
-   "path": "/Telegram\ud83c\udde8\ud83c\uddf3+@WangCai2",
-   "headers": {
-    "Host": "vp49.cc.cd"
-   }
-  },
-  "tag": "\ud83c\udfc6-#13-A-VLESS-PK4G-61-US"
+  "tag": "\ud83c\udfc6-#12-S-PREMIUM-HYSTERIA2-PK4G-86-FR"
  },
  {
-  "type": "vless",
-  "server": "172.66.0.157",
+  "type": "shadowsocks",
+  "server": "68.183.235.240",
+  "server_port": 8080,
+  "method": "rc4-md5",
+  "password": "14fFPrbezE3HDZzsMOr6",
+  "tag": "\ud83c\udfc6-#13-S-PREMIUM-SS-PK4G-86-SG"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "68.183.227.236",
+  "server_port": 8080,
+  "method": "rc4-md5",
+  "password": "14fFPrbezE3HDZzsMOr6",
+  "tag": "\ud83c\udfc6-#14-S-PREMIUM-SS-PK4G-85-SG"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "185.176.204.18",
+  "server_port": 19999,
+  "method": "aes-256-gcm",
+  "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+  "tag": "\ud83c\udfc6-#15-S-PREMIUM-SS-PK4G-85-DE"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "68.183.235.122",
+  "server_port": 8080,
+  "method": "rc4-md5",
+  "password": "14fFPrbezE3HDZzsMOr6",
+  "tag": "\ud83c\udfc6-#16-S-PREMIUM-SS-PK4G-85-SG"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "23.166.88.127",
+  "server_port": 19999,
+  "method": "aes-256-gcm",
+  "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+  "tag": "\ud83c\udfc6-#17-S-PREMIUM-SS-PK4G-85-CH"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "79.137.99.183",
+  "server_port": 19999,
+  "method": "aes-256-gcm",
+  "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+  "tag": "\ud83c\udfc6-#18-S-PREMIUM-SS-PK4G-85-FR"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "128.199.172.224",
+  "server_port": 8080,
+  "method": "rc4-md5",
+  "password": "14fFPrbezE3HDZzsMOr6",
+  "tag": "\ud83c\udfc6-#19-S-PREMIUM-SS-PK4G-85-SG"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "23.166.88.189",
+  "server_port": 19999,
+  "method": "aes-256-gcm",
+  "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+  "tag": "\ud83c\udfc6-#20-S-PREMIUM-SS-PK4G-85-CH"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "68.183.227.45",
+  "server_port": 8080,
+  "method": "rc4-md5",
+  "password": "14fFPrbezE3HDZzsMOr6",
+  "tag": "\ud83c\udfc6-#21-S-PREMIUM-SS-PK4G-84-SG"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "82.110.60.9",
+  "server_port": 19999,
+  "method": "aes-256-gcm",
+  "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+  "tag": "\ud83c\udfc6-#22-S-PREMIUM-SS-PK4G-84-AT"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "172.99.189.142",
+  "server_port": 19999,
+  "method": "aes-256-gcm",
+  "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+  "tag": "\ud83c\udfc6-#23-S-PREMIUM-SS-PK4G-84-FR"
+ },
+ {
+  "type": "hysteria2",
+  "server": "160.187.100.109",
   "server_port": 443,
-  "uuid": "7b102311-43fd-4e8f-877e-8090623c101d",
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
   "tls": {
    "enabled": true,
-   "server_name": "vp56.cc.cd",
-   "insecure": false
+   "server_name": "127.0.0.1",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
   },
-  "transport": {
-   "type": "ws",
-   "path": "/Telegram\ud83c\udde8\ud83c\uddf3+@WangCai2",
-   "headers": {
-    "Host": "vp56.cc.cd"
-   }
+  "tag": "\ud83c\udfc6-#24-S-PREMIUM-HYSTERIA2-PK4G-84-TW"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "23.162.152.22",
+  "server_port": 19999,
+  "method": "aes-256-gcm",
+  "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+  "tag": "\ud83c\udfc6-#25-S-PREMIUM-SS-PK4G-84-FR"
+ },
+ {
+  "type": "hysteria2",
+  "server": "138.2.73.238",
+  "server_port": 50160,
+  "password": "f87376e17da040ed04c9665ce8972930",
+  "tls": {
+   "enabled": true,
+   "server_name": "www.bing.com",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
   },
-  "tag": "\ud83c\udfc6-#14-A-VLESS-PK4G-60-US"
+  "tag": "\ud83c\udfc6-#26-S-PREMIUM-HYSTERIA2-PK4G-84-SG"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "128.1.186.132",
+  "server_port": 8080,
+  "method": "rc4-md5",
+  "password": "14fFPrbezE3HDZzsMOr6",
+  "tag": "\ud83c\udfc6-#27-S-PREMIUM-SS-PK4G-84-SG"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "169.150.210.233",
+  "server_port": 8080,
+  "method": "rc4-md5",
+  "password": "14fFPrbezE3HDZzsMOr6",
+  "tag": "\ud83c\udfc6-#28-S-PREMIUM-SS-PK4G-83-DE"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "167.17.64.22",
+  "server_port": 19999,
+  "method": "aes-256-gcm",
+  "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+  "tag": "\ud83c\udfc6-#29-S-PREMIUM-SS-PK4G-83-FR"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "38.109.228.110",
+  "server_port": 19999,
+  "method": "aes-256-gcm",
+  "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+  "tag": "\ud83c\udfc6-#30-S-PREMIUM-SS-PK4G-82-FR"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "202.50.253.54",
+  "server_port": 19999,
+  "method": "aes-256-gcm",
+  "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+  "tag": "\ud83c\udfc6-#31-S-PREMIUM-SS-PK4G-82-IT"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "57.131.27.21",
+  "server_port": 8388,
+  "method": "aes-256-gcm",
+  "password": "itzvpn@321",
+  "tag": "\ud83c\udfc6-#32-S-PREMIUM-SS-PK4G-82-IT"
+ },
+ {
+  "type": "hysteria2",
+  "server": "51.15.16.68",
+  "server_port": 8444,
+  "password": "capadmae6e0190:moJK4Js1rEdUv1eWIqyjX1QB",
+  "tls": {
+   "enabled": true,
+   "server_name": "vpn.local",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "obfs": {
+   "type": "salamander",
+   "password": "HVD1C0uyo38mMz8B"
+  },
+  "tag": "\ud83c\udfc6-#33-S-PREMIUM-HYSTERIA2-PK4G-82-NL"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "98.98.142.161",
+  "server_port": 8080,
+  "method": "rc4-md5",
+  "password": "14fFPrbezE3HDZzsMOr6",
+  "tag": "\ud83c\udfc6-#34-S-PREMIUM-SS-PK4G-82-GB"
+ },
+ {
+  "type": "hysteria2",
+  "server": "66.90.116.144",
+  "server_port": 443,
+  "password": "ff7af332-575f-4078-b4cc-0c6945a90fa6",
+  "tls": {
+   "enabled": true,
+   "server_name": "app.streamru30.net",
+   "insecure": false,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#35-S-PREMIUM-HYSTERIA2-PK4G-82-SG"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "151.241.19.36",
+  "server_port": 19999,
+  "method": "aes-256-gcm",
+  "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+  "tag": "\ud83c\udfc6-#36-S-PREMIUM-SS-PK4G-81-NL"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "167.17.64.175",
+  "server_port": 19999,
+  "method": "aes-256-gcm",
+  "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+  "tag": "\ud83c\udfc6-#37-S-PREMIUM-SS-PK4G-81-FR"
+ },
+ {
+  "type": "hysteria2",
+  "server": "185.156.44.99",
+  "server_port": 443,
+  "password": "gf1:gfhysteria2024",
+  "tls": {
+   "enabled": true,
+   "server_name": "css.rbxcdn.com",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#38-S-PREMIUM-HYSTERIA2-PK4G-81-RO"
+ },
+ {
+  "type": "hysteria2",
+  "server": "62.210.147.2",
+  "server_port": 43115,
+  "password": "github.com/Alvin9999-newpac/fanqiang",
+  "tls": {
+   "enabled": true,
+   "server_name": "www.microsoft.com",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#39-S-PREMIUM-HYSTERIA2-PK4G-80-FR"
+ },
+ {
+  "type": "hysteria2",
+  "server": "152.67.75.161",
+  "server_port": 443,
+  "password": "3a702d4d1de4949005d8431220e040fb",
+  "tls": {
+   "enabled": true,
+   "server_name": "www.bing.com",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "obfs": {
+   "type": "salamander",
+   "password": "c13f29db6a638ad2b211b9ce2669ef27"
+  },
+  "tag": "\ud83c\udfc6-#40-S-PREMIUM-HYSTERIA2-PK4G-80-CH"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "82.38.31.62",
+  "server_port": 8080,
+  "method": "chacha20-ietf-poly1305",
+  "password": "oZIoA69Q8yhcQV8ka3Pa3A",
+  "tag": "\ud83c\udfc6-#41-S-PREMIUM-SS-PK4G-80-NL"
+ },
+ {
+  "type": "hysteria2",
+  "server": "promo.betust.net",
+  "server_port": 443,
+  "password": "d4ca9415f0eac7897472e1e5b86d2e96",
+  "tls": {
+   "enabled": true,
+   "server_name": "promo.betust.net",
+   "insecure": false,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#42-S-PREMIUM-HYSTERIA2-PK4G-80-NL"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "138.199.55.243",
+  "server_port": 19999,
+  "method": "aes-256-gcm",
+  "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+  "tag": "\ud83c\udfc6-#43-S-PREMIUM-SS-PK4G-80-SE"
+ },
+ {
+  "type": "hysteria2",
+  "server": "vpn-hk-004.fastervpn.world",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "vpn-hk-004.fastervpn.world",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#44-S-PREMIUM-HYSTERIA2-PK4G-80-HK"
+ },
+ {
+  "type": "hysteria2",
+  "server": "202.146.222.174",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "https%253a%252f%252ft.me%252foneclickvpnkeys",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#45-S-PREMIUM-HYSTERIA2-PK4G-80-HK"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "8.216.17.86",
+  "server_port": 6666,
+  "method": "aes-256-gcm",
+  "password": "123456",
+  "tag": "\ud83c\udfc6-#46-S-PREMIUM-SS-PK4G-79-JP"
+ },
+ {
+  "type": "hysteria2",
+  "server": "31.56.184.37",
+  "server_port": 37447,
+  "password": "4e6e5846-ba8a-4282-8ba4-83f7512ea07a",
+  "tls": {
+   "enabled": true,
+   "server_name": "sin.wolfrzb.com",
+   "insecure": false,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#47-S-PREMIUM-HYSTERIA2-PK4G-79-SG"
+ },
+ {
+  "type": "hysteria2",
+  "server": "51.15.16.68",
+  "server_port": 8445,
+  "password": "capadmae6e0190:moJK4Js1rEdUv1eWIqyjX1QB",
+  "tls": {
+   "enabled": true,
+   "server_name": "vpn.local",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "obfs": {
+   "type": "salamander",
+   "password": "HVD1C0uyo38mMz8B"
+  },
+  "tag": "\ud83c\udfc6-#48-S-PREMIUM-HYSTERIA2-PK4G-79-NL"
+ },
+ {
+  "type": "hysteria2",
+  "server": "82.24.142.18",
+  "server_port": 443,
+  "password": "0debbafb-d40b-43ec-81e8-1d2566d714c1",
+  "tls": {
+   "enabled": true,
+   "server_name": "fr3.umarketvpn.pro",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#49-S-PREMIUM-HYSTERIA2-PK4G-79-FR"
+ },
+ {
+  "type": "hysteria2",
+  "server": "vpn-tw-002.fastervpn.world",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "whatsapp.com",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#50-S-PREMIUM-HYSTERIA2-PK4G-78-TW"
+ },
+ {
+  "type": "hysteria2",
+  "server": "185.156.44.99",
+  "server_port": 443,
+  "password": "gf1:gfhysteria2024",
+  "tls": {
+   "enabled": true,
+   "server_name": "www.amazon.com",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#51-S-PREMIUM-HYSTERIA2-PK4G-78-RO"
+ },
+ {
+  "type": "hysteria2",
+  "server": "51.77.217.70",
+  "server_port": 8444,
+  "password": "capadma26f24cf:FJh3guz0LQX3EXu2KugIilZh",
+  "tls": {
+   "enabled": true,
+   "server_name": "vpn.local",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "obfs": {
+   "type": "salamander",
+   "password": "4ZK10qYjPHLxpNwQ"
+  },
+  "tag": "\ud83c\udfc6-#52-S-PREMIUM-HYSTERIA2-PK4G-78-FR"
+ },
+ {
+  "type": "hysteria2",
+  "server": "103.115.109.49",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "https",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#53-S-PREMIUM-HYSTERIA2-PK4G-78-TW"
+ },
+ {
+  "type": "hysteria2",
+  "server": "103.115.109.49",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "off",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#54-S-PREMIUM-HYSTERIA2-PK4G-78-TW"
+ },
+ {
+  "type": "hysteria2",
+  "server": "103.115.109.49",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "https%253a%252f%252ft.me%252foneclickvpnkeys",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#55-S-PREMIUM-HYSTERIA2-PK4G-78-TW"
+ },
+ {
+  "type": "hysteria2",
+  "server": "vpn-tw-002.fastervpn.world",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "google.com",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#56-S-PREMIUM-HYSTERIA2-PK4G-78-TW"
+ },
+ {
+  "type": "hysteria2",
+  "server": "192.253.229.199",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "vpn-hk-004.fastervpn.world",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#57-S-PREMIUM-HYSTERIA2-PK4G-78-HK"
+ },
+ {
+  "type": "hysteria2",
+  "server": "13.36.234.11",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "off",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#58-S-PREMIUM-HYSTERIA2-PK4G-78-FR"
+ },
+ {
+  "type": "hysteria2",
+  "server": "62.210.124.146",
+  "server_port": 22000,
+  "password": "dongtaiwang.com",
+  "tls": {
+   "enabled": true,
+   "server_name": "www.microsoft.com",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#59-S-PREMIUM-HYSTERIA2-PK4G-77-FR"
+ },
+ {
+  "type": "hysteria2",
+  "server": "160.187.100.109",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "160.187.100.109",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#60-S-PREMIUM-HYSTERIA2-PK4G-77-TW"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "195.238.126.84",
+  "server_port": 9039,
+  "method": "aes-256-cfb",
+  "password": "qYEN5HX4JKeVCdEC",
+  "tag": "\ud83c\udfc6-#61-S-PREMIUM-SS-PK4G-77-LT"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "108.181.121.178",
+  "server_port": 443,
+  "method": "chacha20-ietf-poly1305",
+  "password": "WSyL4XTwNsdv",
+  "tag": "\ud83c\udfc6-#62-S-PREMIUM-SS-PK4G-77-ES"
+ },
+ {
+  "type": "hysteria2",
+  "server": "51.89.194.151",
+  "server_port": 8445,
+  "password": "capadm402393c2:nAtbMaTZhREvAsAS1afUty5W",
+  "tls": {
+   "enabled": true,
+   "server_name": "vpn.local",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "obfs": {
+   "type": "salamander",
+   "password": "rmPifBmgj3g17UcS"
+  },
+  "tag": "\ud83c\udfc6-#63-S-PREMIUM-HYSTERIA2-PK4G-77-GB"
+ },
+ {
+  "type": "hysteria2",
+  "server": "fr3.umarketvpn.pro",
+  "server_port": 443,
+  "password": "0debbafb-d40b-43ec-81e8-1d2566d714c1",
+  "tls": {
+   "enabled": true,
+   "server_name": "fr3.umarketvpn.pro",
+   "insecure": false,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#64-S-PREMIUM-HYSTERIA2-PK4G-77-FR"
+ },
+ {
+  "type": "hysteria2",
+  "server": "51.89.194.151",
+  "server_port": 8444,
+  "password": "capadm402393c2:nAtbMaTZhREvAsAS1afUty5W",
+  "tls": {
+   "enabled": true,
+   "server_name": "vpn.local",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "obfs": {
+   "type": "salamander",
+   "password": "rmPifBmgj3g17UcS"
+  },
+  "tag": "\ud83c\udfc6-#65-S-PREMIUM-HYSTERIA2-PK4G-77-GB"
+ },
+ {
+  "type": "hysteria2",
+  "server": "202.146.222.174",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "https%253a%252f%252ft.me%252fwangcai2%25f0%259f%2587%25a8%25f0%259f%2587%25b3",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#66-S-PREMIUM-HYSTERIA2-PK4G-76-HK"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "82.38.31.183",
+  "server_port": 8080,
+  "method": "chacha20-ietf-poly1305",
+  "password": "k1dBOmOB4oqi7Ump37a1bQ",
+  "tag": "\ud83c\udfc6-#67-S-PREMIUM-SS-PK4G-76-NL"
+ },
+ {
+  "type": "hysteria2",
+  "server": "vpn-tw-002.fastervpn.world",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "vpn-tw-002.fastervpn.world%255cu0026insecure%253d1%255cu0026allowinsecure%253d1",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#68-S-PREMIUM-HYSTERIA2-PK4G-76-TW"
+ },
+ {
+  "type": "hysteria2",
+  "server": "140.238.213.114",
+  "server_port": 50160,
+  "password": "84a506ca5aca505696a454d828420b3f",
+  "tls": {
+   "enabled": true,
+   "server_name": "www.bing.com",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#69-S-PREMIUM-HYSTERIA2-PK4G-76-CH"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "43.206.212.100",
+  "server_port": 443,
+  "method": "aes-256-cfb",
+  "password": "amazonskr05",
+  "tag": "\ud83c\udfc6-#70-S-PREMIUM-SS-PK4G-76-JP"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "13.231.222.151",
+  "server_port": 443,
+  "method": "aes-256-cfb",
+  "password": "amazonskr05",
+  "tag": "\ud83c\udfc6-#71-S-PREMIUM-SS-PK4G-76-JP"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "13.114.133.3",
+  "server_port": 443,
+  "method": "aes-256-cfb",
+  "password": "amazonskr05",
+  "tag": "\ud83c\udfc6-#72-S-PREMIUM-SS-PK4G-76-JP"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "149.88.106.73",
+  "server_port": 19999,
+  "method": "aes-256-gcm",
+  "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+  "tag": "\ud83c\udfc6-#73-A-SS-PK4G-76-SG"
+ },
+ {
+  "type": "hysteria2",
+  "server": "51.89.194.151",
+  "server_port": 8446,
+  "password": "capadm402393c2:nAtbMaTZhREvAsAS1afUty5W",
+  "tls": {
+   "enabled": true,
+   "server_name": "vpn.local",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "obfs": {
+   "type": "salamander",
+   "password": "rmPifBmgj3g17UcS"
+  },
+  "tag": "\ud83c\udfc6-#74-S-PREMIUM-HYSTERIA2-PK4G-76-GB"
+ },
+ {
+  "type": "hysteria2",
+  "server": "5.129.235.85",
+  "server_port": 443,
+  "password": "gf1:gfhysteria2024",
+  "tls": {
+   "enabled": true,
+   "server_name": "www.linux.com",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#75-S-PREMIUM-HYSTERIA2-PK4G-76-NL"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "82.38.31.165",
+  "server_port": 443,
+  "method": "chacha20-ietf-poly1305",
+  "password": "oZIoA69Q8yhcQV8ka3Pa3A",
+  "tag": "\ud83c\udfc6-#76-S-PREMIUM-SS-PK4G-76-NL"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "151.241.19.29",
+  "server_port": 19999,
+  "method": "aes-256-gcm",
+  "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+  "tag": "\ud83c\udfc6-#77-S-PREMIUM-SS-PK4G-76-NL"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "149.88.106.74",
+  "server_port": 19999,
+  "method": "aes-256-gcm",
+  "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+  "tag": "\ud83c\udfc6-#78-A-SS-PK4G-76-SG"
+ },
+ {
+  "type": "hysteria2",
+  "server": "193.122.106.29",
+  "server_port": 20000,
+  "password": "C0DD7bgChaltqnh/T2az6ijM",
+  "tls": {
+   "enabled": true,
+   "server_name": "hy2-kr.whuiy.xyz",
+   "insecure": false,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "obfs": {
+   "type": "salamander",
+   "password": "C0DD7bgChaltqnh/T2az6ijM"
+  },
+  "tag": "\ud83c\udfc6-#79-S-PREMIUM-HYSTERIA2-PK4G-76-KR"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "193.29.139.147",
+  "server_port": 8080,
+  "method": "chacha20-ietf-poly1305",
+  "password": "k1dBOmOB4oqi7Ump37a1bQ",
+  "tag": "\ud83c\udfc6-#80-S-PREMIUM-SS-PK4G-76-NL"
+ },
+ {
+  "type": "hysteria2",
+  "server": "185.156.44.99",
+  "server_port": 443,
+  "password": "gf1:gfhysteria2024",
+  "tls": {
+   "enabled": true,
+   "server_name": "185.156.44.99",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#81-A-HYSTERIA2-PK4G-75-RO"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "82.38.31.200",
+  "server_port": 8080,
+  "method": "chacha20-ietf-poly1305",
+  "password": "k1dBOmOB4oqi7Ump37a1bQ",
+  "tag": "\ud83c\udfc6-#82-A-SS-PK4G-74-NL"
+ },
+ {
+  "type": "hysteria2",
+  "server": "152.32.254.68",
+  "server_port": 5010,
+  "password": "eBTe6Ax2pUts8oMEWoYVDfnSlHfkLffQ",
+  "tls": {
+   "enabled": true,
+   "server_name": "152.32.254.68",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "obfs": {
+   "type": "salamander",
+   "password": "7M4RXPFcQyQEGbkxBPfXo4bilMhCW2U9"
+  },
+  "tag": "\ud83c\udfc6-#83-A-HYSTERIA2-PK4G-74-HK"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "193.29.139.234",
+  "server_port": 8080,
+  "method": "chacha20-ietf-poly1305",
+  "password": "4a2rfixophdjffa8KVA4Aa",
+  "tag": "\ud83c\udfc6-#84-A-SS-PK4G-74-NL"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "82.38.31.39",
+  "server_port": 8080,
+  "method": "chacha20-ietf-poly1305",
+  "password": "oZIoA69Q8yhcQV8ka3Pa3A",
+  "tag": "\ud83c\udfc6-#85-A-SS-PK4G-74-NL"
+ },
+ {
+  "type": "hysteria2",
+  "server": "159.13.55.48",
+  "server_port": 20000,
+  "password": "b42d90fa667942aebc734d60",
+  "tls": {
+   "enabled": true,
+   "server_name": "hy2-au2.whuiy.xyz",
+   "insecure": false,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "obfs": {
+   "type": "salamander",
+   "password": "b42d90fa667942aebc734d60"
+  },
+  "tag": "\ud83c\udfc6-#86-A-HYSTERIA2-PK4G-74-AU"
+ },
+ {
+  "type": "hysteria2",
+  "server": "152.67.115.203",
+  "server_port": 443,
+  "password": "633bc3be486b646190661ac2387c150a",
+  "tls": {
+   "enabled": true,
+   "server_name": "www.bing.com",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "obfs": {
+   "type": "salamander",
+   "password": "850a3fb1cd33a28f12d837578ae1a2e7"
+  },
+  "tag": "\ud83c\udfc6-#87-A-HYSTERIA2-PK4G-74-AU"
+ },
+ {
+  "type": "hysteria2",
+  "server": "138.2.89.249",
+  "server_port": 443,
+  "password": "d042d150716709bb778cc73889cddb02",
+  "tls": {
+   "enabled": true,
+   "server_name": "www.bing.com",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "obfs": {
+   "type": "salamander",
+   "password": "309502c4a8df10b46fb976d4a8c43f42"
+  },
+  "tag": "\ud83c\udfc6-#88-A-HYSTERIA2-PK4G-74-SG"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "23.162.152.245",
+  "server_port": 443,
+  "method": "chacha20-ietf-poly1305",
+  "password": "ySGkGhr2sKHV",
+  "tag": "\ud83c\udfc6-#89-A-SS-PK4G-73-FR"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "38.143.66.146",
+  "server_port": 19999,
+  "method": "aes-256-gcm",
+  "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+  "tag": "\ud83c\udfc6-#90-A-SS-PK4G-73-US"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "107.151.182.197",
+  "server_port": 8080,
+  "method": "rc4-md5",
+  "password": "14fFPrbezE3HDZzsMOr6",
+  "tag": "\ud83c\udfc6-#91-A-SS-PK4G-73-US"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "38.64.138.135",
+  "server_port": 19999,
+  "method": "aes-256-gcm",
+  "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+  "tag": "\ud83c\udfc6-#92-A-SS-PK4G-73-US"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "82.38.31.182",
+  "server_port": 8080,
+  "method": "chacha20-ietf-poly1305",
+  "password": "k1dBOmOB4oqi7Ump37a1bQ",
+  "tag": "\ud83c\udfc6-#93-A-SS-PK4G-73-NL"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "82.38.31.202",
+  "server_port": 8080,
+  "method": "chacha20-ietf-poly1305",
+  "password": "k1dBOmOB4oqi7Ump37a1bQ",
+  "tag": "\ud83c\udfc6-#94-A-SS-PK4G-73-NL"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "82.38.31.198",
+  "server_port": 8080,
+  "method": "chacha20-ietf-poly1305",
+  "password": "k1dBOmOB4oqi7Ump37a1bQ",
+  "tag": "\ud83c\udfc6-#95-A-SS-PK4G-73-NL"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "82.38.31.203",
+  "server_port": 8080,
+  "method": "chacha20-ietf-poly1305",
+  "password": "k1dBOmOB4oqi7Ump37a1bQ",
+  "tag": "\ud83c\udfc6-#96-A-SS-PK4G-73-NL"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "82.38.31.199",
+  "server_port": 8080,
+  "method": "chacha20-ietf-poly1305",
+  "password": "k1dBOmOB4oqi7Ump37a1bQ",
+  "tag": "\ud83c\udfc6-#97-A-SS-PK4G-73-NL"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "82.38.31.204",
+  "server_port": 8080,
+  "method": "chacha20-ietf-poly1305",
+  "password": "k1dBOmOB4oqi7Ump37a1bQ",
+  "tag": "\ud83c\udfc6-#98-A-SS-PK4G-73-NL"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "82.38.31.184",
+  "server_port": 8080,
+  "method": "chacha20-ietf-poly1305",
+  "password": "k1dBOmOB4oqi7Ump37a1bQ",
+  "tag": "\ud83c\udfc6-#99-A-SS-PK4G-73-NL"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "82.38.31.66",
+  "server_port": 8080,
+  "method": "chacha20-ietf-poly1305",
+  "password": "oZIoA69Q8yhcQV8ka3Pa3A",
+  "tag": "\ud83c\udfc6-#100-A-SS-PK4G-73-NL"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "82.38.31.61",
+  "server_port": 8080,
+  "method": "chacha20-ietf-poly1305",
+  "password": "oZIoA69Q8yhcQV8ka3Pa3A",
+  "tag": "\ud83c\udfc6-#101-A-SS-PK4G-73-NL"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "82.38.31.210",
+  "server_port": 8080,
+  "method": "chacha20-ietf-poly1305",
+  "password": "k1dBOmOB4oqi7Ump37a1bQ",
+  "tag": "\ud83c\udfc6-#102-A-SS-PK4G-73-NL"
+ },
+ {
+  "type": "hysteria2",
+  "server": "31.77.248.102",
+  "server_port": 8443,
+  "password": "9ebeee3c-d294-4bef-9592-362bad1f6d71",
+  "tls": {
+   "enabled": true,
+   "server_name": "fi.casaiberica.xyz",
+   "insecure": false,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#103-A-HYSTERIA2-PK4G-72-FI"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "82.38.31.201",
+  "server_port": 8080,
+  "method": "chacha20-ietf-poly1305",
+  "password": "k1dBOmOB4oqi7Ump37a1bQ",
+  "tag": "\ud83c\udfc6-#104-A-SS-PK4G-72-NL"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "82.38.31.218",
+  "server_port": 8080,
+  "method": "chacha20-ietf-poly1305",
+  "password": "k1dBOmOB4oqi7Ump37a1bQ",
+  "tag": "\ud83c\udfc6-#105-A-SS-PK4G-72-NL"
+ },
+ {
+  "type": "hysteria2",
+  "server": "5.129.235.85",
+  "server_port": 443,
+  "password": "gf1:gfhysteria2024",
+  "tls": {
+   "enabled": true,
+   "server_name": "vk.com",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#106-A-HYSTERIA2-PK4G-72-NL"
+ },
+ {
+  "type": "hysteria2",
+  "server": "95.216.27.15",
+  "server_port": 8444,
+  "password": "capadm258b1ab7:C4wYg47vEaPHbS7sk8CVhbXO",
+  "tls": {
+   "enabled": true,
+   "server_name": "vpn.local",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "obfs": {
+   "type": "salamander",
+   "password": "RdUhzis2KPCYxV3y"
+  },
+  "tag": "\ud83c\udfc6-#107-A-HYSTERIA2-PK4G-72-FI"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "108.181.133.138",
+  "server_port": 443,
+  "method": "chacha20-ietf-poly1305",
+  "password": "H12pAAJYL",
+  "tag": "\ud83c\udfc6-#108-A-SS-PK4G-72-US"
+ },
+ {
+  "type": "hysteria2",
+  "server": "129.159.156.109",
+  "server_port": 50160,
+  "password": "f25f19f29ce3fb53a35bf1b35b452a43",
+  "tls": {
+   "enabled": true,
+   "server_name": "www.bing.com",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#109-A-HYSTERIA2-PK4G-72-IL"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "172.237.73.233",
+  "server_port": 1081,
+  "method": "chacha20-ietf-poly1305",
+  "password": "-W2B5aIckISJpMBMz-NaTw",
+  "tag": "\ud83c\udfc6-#110-A-SS-PK4G-72-SG"
+ },
+ {
+  "type": "hysteria2",
+  "server": "95.216.27.15",
+  "server_port": 8447,
+  "password": "capadm258b1ab7:C4wYg47vEaPHbS7sk8CVhbXO",
+  "tls": {
+   "enabled": true,
+   "server_name": "vpn.local",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "obfs": {
+   "type": "salamander",
+   "password": "RdUhzis2KPCYxV3y"
+  },
+  "tag": "\ud83c\udfc6-#111-A-HYSTERIA2-PK4G-71-FI"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "137.184.174.93",
+  "server_port": 8080,
+  "method": "rc4-md5",
+  "password": "14fFPrbezE3HDZzsMOr6",
+  "tag": "\ud83c\udfc6-#112-A-SS-PK4G-71-CA"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "138.197.141.58",
+  "server_port": 8080,
+  "method": "rc4-md5",
+  "password": "14fFPrbezE3HDZzsMOr6",
+  "tag": "\ud83c\udfc6-#113-A-SS-PK4G-71-CA"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "193.29.139.223",
+  "server_port": 8080,
+  "method": "chacha20-ietf-poly1305",
+  "password": "k1dBOmOB4oqi7Ump37a1bQ",
+  "tag": "\ud83c\udfc6-#114-A-SS-PK4G-71-NL"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "102.37.156.224",
+  "server_port": 443,
+  "method": "chacha20-ietf-poly1305",
+  "password": "aduB9HGxQHjA2SBMRjkHX6",
+  "tag": "\ud83c\udfc6-#115-A-SS-PK4G-71-ZA"
+ },
+ {
+  "type": "hysteria2",
+  "server": "146.103.102.187",
+  "server_port": 443,
+  "password": "9acefc01-f649-42f8-a09e-9d62414f140b",
+  "tls": {
+   "enabled": true,
+   "server_name": "docs.blog-forme.ru",
+   "insecure": false,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#116-A-HYSTERIA2-PK4G-71-NL"
+ },
+ {
+  "type": "hysteria2",
+  "server": "202.146.222.89",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "202.146.222.89",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#117-A-HYSTERIA2-PK4G-71-HK"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "91.201.65.122",
+  "server_port": 9039,
+  "method": "aes-256-cfb",
+  "password": "qYEN5HX4JKeVCdEC",
+  "tag": "\ud83c\udfc6-#118-A-SS-PK4G-71-IT"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "193.29.139.235",
+  "server_port": 443,
+  "method": "chacha20-ietf-poly1305",
+  "password": "oZIoA69Q8yhcQV8ka3Pa3A",
+  "tag": "\ud83c\udfc6-#119-A-SS-PK4G-71-NL"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "sg.sth-outline.giize.com",
+  "server_port": 1081,
+  "method": "chacha20-ietf-poly1305",
+  "password": "vuguVfag2Zt5GjVeOGAp4A",
+  "tag": "\ud83c\udfc6-#120-A-SS-PK4G-70-SG"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "213.176.92.148",
+  "server_port": 40647,
+  "method": "aes-256-gcm",
+  "password": "DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=",
+  "tag": "\ud83c\udfc6-#121-A-SS-PK4G-70-FI"
+ },
+ {
+  "type": "hysteria2",
+  "server": "202.146.222.29",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "202.146.222.29",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#122-A-HYSTERIA2-PK4G-70-HK"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "sg.sth-outline.giize.com",
+  "server_port": 1081,
+  "method": "chacha20-ietf-poly1305",
+  "password": "mXUlAb2kektPns0ThbCPmA",
+  "tag": "\ud83c\udfc6-#123-A-SS-PK4G-70-SG"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "sg.sth-outline.giize.com",
+  "server_port": 1081,
+  "method": "chacha20-ietf-poly1305",
+  "password": "-W2B5aIckISJpMBMz-NaTw",
+  "tag": "\ud83c\udfc6-#124-A-SS-PK4G-70-SG"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "47.250.112.63",
+  "server_port": 443,
+  "method": "aes-256-cfb",
+  "password": "amazonskr05",
+  "tag": "\ud83c\udfc6-#125-A-SS-PK4G-70-MY"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "192.99.151.230",
+  "server_port": 8388,
+  "method": "aes-256-gcm",
+  "password": "itzvpn@321",
+  "tag": "\ud83c\udfc6-#126-A-SS-PK4G-70-CA"
+ },
+ {
+  "type": "hysteria2",
+  "server": "5.129.235.85",
+  "server_port": 443,
+  "password": "gf1:gfhysteria2024",
+  "tls": {
+   "enabled": true,
+   "server_name": "5.129.235.85",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#127-A-HYSTERIA2-PK4G-70-NL"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "82.38.31.190",
+  "server_port": 8080,
+  "method": "chacha20-ietf-poly1305",
+  "password": "k1dBOmOB4oqi7Ump37a1bQ",
+  "tag": "\ud83c\udfc6-#128-A-SS-PK4G-70-NL"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "216.172.144.199",
+  "server_port": 40643,
+  "method": "chacha20-ietf-poly1305",
+  "password": "Xd4G9xn7AgT88msCYC9MZfavMUqd3dWFNAvswi6KfaD9YcexptMbPn4cSECEMzDgvAMomAWJHyweqJer99ssMVYGH6TK8k4c",
+  "tag": "\ud83c\udfc6-#129-A-SS-PK4G-70-NL"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "195.238.126.20",
+  "server_port": 9078,
+  "method": "aes-256-cfb",
+  "password": "JCJpbRbQZNw9XFZG",
+  "tag": "\ud83c\udfc6-#130-A-SS-PK4G-70-LT"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "172.237.73.233",
+  "server_port": 1081,
+  "method": "chacha20-ietf-poly1305",
+  "password": "vuguVfag2Zt5GjVeOGAp4A",
+  "tag": "\ud83c\udfc6-#131-A-SS-PK4G-70-SG"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "51.222.136.236",
+  "server_port": 8882,
+  "method": "aes-256-gcm",
+  "password": "kDWvXYZoTBcGkC4",
+  "tag": "\ud83c\udfc6-#132-A-SS-PK4G-69-CA"
+ },
+ {
+  "type": "hysteria2",
+  "server": "202.146.222.29",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "off",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#133-A-HYSTERIA2-PK4G-69-HK"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "193.29.139.168",
+  "server_port": 8080,
+  "method": "chacha20-ietf-poly1305",
+  "password": "QCXDxuDlTTMD7jtgHUjIoj",
+  "tag": "\ud83c\udfc6-#134-A-SS-PK4G-69-NL"
+ },
+ {
+  "type": "hysteria2",
+  "server": "103.115.109.49",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "https://t.me/oneclickvpnkeys",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#135-A-HYSTERIA2-PK4G-69-TW"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "202.50.253.45",
+  "server_port": 19999,
+  "method": "aes-256-gcm",
+  "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+  "tag": "\ud83c\udfc6-#136-A-SS-PK4G-68-IT"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "202.50.253.18",
+  "server_port": 19999,
+  "method": "aes-256-gcm",
+  "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+  "tag": "\ud83c\udfc6-#137-A-SS-PK4G-68-IT"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "193.29.139.132",
+  "server_port": 8080,
+  "method": "chacha20-ietf-poly1305",
+  "password": "k1dBOmOB4oqi7Ump37a1bQ",
+  "tag": "\ud83c\udfc6-#138-A-SS-PK4G-68-NL"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "202.50.253.99",
+  "server_port": 19999,
+  "method": "aes-256-gcm",
+  "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+  "tag": "\ud83c\udfc6-#139-A-SS-PK4G-68-IT"
+ },
+ {
+  "type": "hysteria2",
+  "server": "vpn-tw-002.fastervpn.world",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "vpn-tw-002.fastervpn.world",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#140-A-HYSTERIA2-PK4G-68-TW"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "193.29.139.198",
+  "server_port": 8080,
+  "method": "chacha20-ietf-poly1305",
+  "password": "k1dBOmOB4oqi7Ump37a1bQ",
+  "tag": "\ud83c\udfc6-#141-A-SS-PK4G-68-NL"
+ },
+ {
+  "type": "hysteria2",
+  "server": "202.146.222.89",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "vk.com",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#142-A-HYSTERIA2-PK4G-68-HK"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "202.50.253.72",
+  "server_port": 19999,
+  "method": "aes-256-gcm",
+  "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+  "tag": "\ud83c\udfc6-#143-A-SS-PK4G-68-IT"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "202.50.253.63",
+  "server_port": 19999,
+  "method": "aes-256-gcm",
+  "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+  "tag": "\ud83c\udfc6-#144-A-SS-PK4G-68-IT"
+ },
+ {
+  "type": "hysteria2",
+  "server": "57.131.38.163",
+  "server_port": 8444,
+  "password": "capadm7792ee98:bcyrI3aUI0DywVcBD169DxfA",
+  "tls": {
+   "enabled": true,
+   "server_name": "vpn.local",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "obfs": {
+   "type": "salamander",
+   "password": "gRYeRyVrYOvGGOxi"
+  },
+  "tag": "\ud83c\udfc6-#145-A-HYSTERIA2-PK4G-68-IT"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "202.50.253.27",
+  "server_port": 19999,
+  "method": "aes-256-gcm",
+  "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+  "tag": "\ud83c\udfc6-#146-A-SS-PK4G-68-IT"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "202.50.253.90",
+  "server_port": 19999,
+  "method": "aes-256-gcm",
+  "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+  "tag": "\ud83c\udfc6-#147-A-SS-PK4G-68-IT"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "202.50.253.36",
+  "server_port": 19999,
+  "method": "aes-256-gcm",
+  "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+  "tag": "\ud83c\udfc6-#148-A-SS-PK4G-68-IT"
+ },
+ {
+  "type": "hysteria2",
+  "server": "202.146.222.174",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "202.146.222.174",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#149-A-HYSTERIA2-PK4G-68-HK"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "102.133.165.160",
+  "server_port": 16233,
+  "method": "chacha20-ietf-poly1305",
+  "password": "Xsy8Ox4yOV3xLlpxtjzs3X",
+  "tag": "\ud83c\udfc6-#150-A-SS-PK4G-68-ZA"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "202.50.253.81",
+  "server_port": 19999,
+  "method": "aes-256-gcm",
+  "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+  "tag": "\ud83c\udfc6-#151-A-SS-PK4G-68-IT"
+ },
+ {
+  "type": "hysteria2",
+  "server": "138.2.73.238",
+  "server_port": 50160,
+  "password": "f87376e17da040ed04c9665ce8972930",
+  "tls": {
+   "enabled": true,
+   "server_name": "138.2.73.238",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#152-A-HYSTERIA2-PK4G-68-SG"
+ },
+ {
+  "type": "hysteria2",
+  "server": "62.210.7.139",
+  "server_port": 60111,
+  "password": "github.com/Alvin9999-newpac/fanqiang",
+  "tls": {
+   "enabled": true,
+   "server_name": "62.210.7.139",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#153-A-HYSTERIA2-PK4G-67-FR"
+ },
+ {
+  "type": "hysteria2",
+  "server": "202.146.222.174",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "t.me",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#154-A-HYSTERIA2-PK4G-67-HK"
+ },
+ {
+  "type": "hysteria2",
+  "server": "171.22.183.158",
+  "server_port": 42848,
+  "password": "04920673-035c-410d-94e4-5b1469d3fb6f",
+  "tls": {
+   "enabled": true,
+   "server_name": "171.22.183.158",
+   "insecure": false,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#155-A-HYSTERIA2-PK4G-67-NL"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "194.38.23.137",
+  "server_port": 51348,
+  "method": "chacha20-ietf-poly1305",
+  "password": "QYJcu51mjvGy20DYyGj9RPWcXKw0FNYTDWNU3e",
+  "tag": "\ud83c\udfc6-#156-A-SS-PK4G-67-UA"
+ },
+ {
+  "type": "hysteria2",
+  "server": "140.238.213.114",
+  "server_port": 50160,
+  "password": "84a506ca5aca505696a454d828420b3f",
+  "tls": {
+   "enabled": true,
+   "server_name": "off",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#157-A-HYSTERIA2-PK4G-67-CH"
+ },
+ {
+  "type": "hysteria2",
+  "server": "202.146.222.29",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "https://t.me/wangcai2",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#158-A-HYSTERIA2-PK4G-66-HK"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "198.244.202.215",
+  "server_port": 19999,
+  "method": "aes-256-gcm",
+  "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+  "tag": "\ud83c\udfc6-#159-A-SS-PK4G-66-GB"
+ },
+ {
+  "type": "hysteria2",
+  "server": "vpn-tw-002.fastervpn.world",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "speedtest.tinkoff.ru",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#160-A-HYSTERIA2-PK4G-66-TW"
+ },
+ {
+  "type": "hysteria2",
+  "server": "150.230.229.100",
+  "server_port": 20000,
+  "password": "CyG0RFxMjzs41uQD4OLuHQ==",
+  "tls": {
+   "enabled": true,
+   "server_name": "hy2-br2.whuiy.xyz",
+   "insecure": false,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "obfs": {
+   "type": "salamander",
+   "password": "CyG0RFxMjzs41uQD4OLuHQ=="
+  },
+  "tag": "\ud83c\udfc6-#161-A-HYSTERIA2-PK4G-66-BR"
+ },
+ {
+  "type": "hysteria2",
+  "server": "66.70.179.198",
+  "server_port": 8446,
+  "password": "capadm0121188a:mF0JwWCUwwH2iVUJLhUfDL20",
+  "tls": {
+   "enabled": true,
+   "server_name": "vpn.local",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "obfs": {
+   "type": "salamander",
+   "password": "B50trH7TnbvvBsqf"
+  },
+  "tag": "\ud83c\udfc6-#162-A-HYSTERIA2-PK4G-66-CA"
+ },
+ {
+  "type": "hysteria2",
+  "server": "vpn-tw-002.fastervpn.world",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "127.0.0.1",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#163-A-HYSTERIA2-PK4G-66-TW"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "185.135.86.175",
+  "server_port": 9033,
+  "method": "aes-256-cfb",
+  "password": "UTJA57ypk2XKQpnm",
+  "tag": "\ud83c\udfc6-#164-A-SS-PK4G-66-LV"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "195.238.126.20",
+  "server_port": 9068,
+  "method": "aes-256-cfb",
+  "password": "mwgRg9hRq3b4Qnwb",
+  "tag": "\ud83c\udfc6-#165-A-SS-PK4G-66-LT"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "5.188.181.201",
+  "server_port": 9041,
+  "method": "aes-256-cfb",
+  "password": "U6qnYRhfyDmn8sgn",
+  "tag": "\ud83c\udfc6-#166-A-SS-PK4G-66-ES"
+ },
+ {
+  "type": "hysteria2",
+  "server": "138.2.73.238",
+  "server_port": 50160,
+  "password": "f87376e17da040ed04c9665ce8972930",
+  "tls": {
+   "enabled": true,
+   "server_name": "off",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#167-A-HYSTERIA2-PK4G-66-SG"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "213.183.63.60",
+  "server_port": 9064,
+  "method": "aes-256-cfb",
+  "password": "cp8pRSUAyLhTfVWH",
+  "tag": "\ud83c\udfc6-#168-A-SS-PK4G-66-BG"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "146.70.20.147",
+  "server_port": 8080,
+  "method": "rc4-md5",
+  "password": "14fFPrbezE3HDZzsMOr6",
+  "tag": "\ud83c\udfc6-#169-A-SS-PK4G-66-DE"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "5.188.181.201",
+  "server_port": 9003,
+  "method": "aes-256-cfb",
+  "password": "JdmRK9gMEqFgs8nP",
+  "tag": "\ud83c\udfc6-#170-A-SS-PK4G-66-ES"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "5.188.181.201",
+  "server_port": 9027,
+  "method": "aes-256-cfb",
+  "password": "EXN3S3eQpjE7EJu8",
+  "tag": "\ud83c\udfc6-#171-A-SS-PK4G-66-ES"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "217.30.10.44",
+  "server_port": 9052,
+  "method": "aes-256-cfb",
+  "password": "jt2ekBNc9HuVtm2a",
+  "tag": "\ud83c\udfc6-#172-A-SS-PK4G-66-PL"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "195.238.126.20",
+  "server_port": 9012,
+  "method": "aes-256-cfb",
+  "password": "xaupMUvhptwxdDUg",
+  "tag": "\ud83c\udfc6-#173-A-SS-PK4G-66-LT"
+ },
+ {
+  "type": "hysteria2",
+  "server": "202.146.222.29",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "www.bing.com",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#174-A-HYSTERIA2-PK4G-66-HK"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "217.30.10.44",
+  "server_port": 9076,
+  "method": "aes-256-cfb",
+  "password": "S2zDyyPcmZN2h8EC",
+  "tag": "\ud83c\udfc6-#175-A-SS-PK4G-65-PL"
+ },
+ {
+  "type": "hysteria2",
+  "server": "vpn-tw-002.fastervpn.world",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "vpn-tw-002.fastervpn.world\\u0026insecure=1\\u0026allowinsecure=1",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#176-A-HYSTERIA2-PK4G-65-TW"
+ },
+ {
+  "type": "hysteria2",
+  "server": "zaobasg.890718.xyz",
+  "server_port": 16435,
+  "password": "dca14e9f-0501-4b65-b740-b801c09fd80c",
+  "tls": {
+   "enabled": true,
+   "server_name": "zaobasg.890718.xyz",
+   "insecure": false,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#177-A-HYSTERIA2-PK4G-65-SG"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "217.30.10.44",
+  "server_port": 9006,
+  "method": "aes-256-cfb",
+  "password": "FAdUvMJUq5vDgKEq",
+  "tag": "\ud83c\udfc6-#178-A-SS-PK4G-65-PL"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "5.188.181.201",
+  "server_port": 9040,
+  "method": "aes-256-cfb",
+  "password": "p9z5BVADH2YFs3MN",
+  "tag": "\ud83c\udfc6-#179-A-SS-PK4G-65-ES"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "185.135.86.175",
+  "server_port": 9086,
+  "method": "aes-256-cfb",
+  "password": "37Z4TFCYhfxcpc9Q",
+  "tag": "\ud83c\udfc6-#180-A-SS-PK4G-65-LV"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "185.135.86.175",
+  "server_port": 9034,
+  "method": "aes-256-cfb",
+  "password": "Yg4MbdXFQ9HFFVY6",
+  "tag": "\ud83c\udfc6-#181-A-SS-PK4G-65-LV"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "5.188.181.201",
+  "server_port": 9019,
+  "method": "aes-256-cfb",
+  "password": "GA9KzeEgvfxNrgmM",
+  "tag": "\ud83c\udfc6-#182-A-SS-PK4G-65-ES"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "195.238.126.20",
+  "server_port": 9086,
+  "method": "aes-256-cfb",
+  "password": "37Z4TFCYhfxcpc9Q",
+  "tag": "\ud83c\udfc6-#183-A-SS-PK4G-65-LT"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "195.238.126.20",
+  "server_port": 9002,
+  "method": "aes-256-cfb",
+  "password": "b8KkNDjEd5QqFyRm",
+  "tag": "\ud83c\udfc6-#184-A-SS-PK4G-65-LT"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "185.135.86.175",
+  "server_port": 9007,
+  "method": "aes-256-cfb",
+  "password": "kSPmvwdFzGMMW5pY",
+  "tag": "\ud83c\udfc6-#185-A-SS-PK4G-65-LV"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "98.98.207.163",
+  "server_port": 8080,
+  "method": "rc4-md5",
+  "password": "14fFPrbezE3HDZzsMOr6",
+  "tag": "\ud83c\udfc6-#186-A-SS-PK4G-65-GB"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "217.30.10.44",
+  "server_port": 9099,
+  "method": "aes-256-cfb",
+  "password": "7heRqkPG3hg4UnRm",
+  "tag": "\ud83c\udfc6-#187-A-SS-PK4G-65-PL"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "217.30.10.44",
+  "server_port": 9071,
+  "method": "aes-256-cfb",
+  "password": "mENfxTFQpRKKh4As",
+  "tag": "\ud83c\udfc6-#188-A-SS-PK4G-65-PL"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "185.135.86.175",
+  "server_port": 9017,
+  "method": "aes-256-cfb",
+  "password": "HAVAdE3nXhqA5nHp",
+  "tag": "\ud83c\udfc6-#189-A-SS-PK4G-65-LV"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "217.30.10.44",
+  "server_port": 9042,
+  "method": "aes-256-cfb",
+  "password": "S7KwUu7yBy58S3Ga",
+  "tag": "\ud83c\udfc6-#190-A-SS-PK4G-65-PL"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "185.135.86.175",
+  "server_port": 9068,
+  "method": "aes-256-cfb",
+  "password": "mwgRg9hRq3b4Qnwb",
+  "tag": "\ud83c\udfc6-#191-A-SS-PK4G-65-LV"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "5.188.181.201",
+  "server_port": 9054,
+  "method": "aes-256-cfb",
+  "password": "VcFuyXvND2yQWSFY",
+  "tag": "\ud83c\udfc6-#192-A-SS-PK4G-65-ES"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "217.30.10.44",
+  "server_port": 9041,
+  "method": "aes-256-cfb",
+  "password": "U6qnYRhfyDmn8sgn",
+  "tag": "\ud83c\udfc6-#193-A-SS-PK4G-65-PL"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "5.188.181.201",
+  "server_port": 9020,
+  "method": "aes-256-cfb",
+  "password": "BNmAXXxAHYpTRdzu",
+  "tag": "\ud83c\udfc6-#194-A-SS-PK4G-65-ES"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "195.238.126.20",
+  "server_port": 9008,
+  "method": "aes-256-cfb",
+  "password": "y9VURyNzJWNRYEGQ",
+  "tag": "\ud83c\udfc6-#195-A-SS-PK4G-65-LT"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "217.30.10.44",
+  "server_port": 9063,
+  "method": "aes-256-cfb",
+  "password": "aQqJbtwFGcCCaeL3",
+  "tag": "\ud83c\udfc6-#196-A-SS-PK4G-65-PL"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "91.201.65.122",
+  "server_port": 9065,
+  "method": "aes-256-cfb",
+  "password": "PeHSHm5SqEjBuEXE",
+  "tag": "\ud83c\udfc6-#197-A-SS-PK4G-65-IT"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "57.129.113.16",
+  "server_port": 8388,
+  "method": "chacha20-ietf-poly1305",
+  "password": "NcAXc0UZI6yQJE1p8QmOv8",
+  "tag": "\ud83c\udfc6-#198-A-SS-PK4G-64-DE"
+ },
+ {
+  "type": "hysteria2",
+  "server": "202.146.222.29",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "google.com",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#199-A-HYSTERIA2-PK4G-64-HK"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "213.183.63.60",
+  "server_port": 9028,
+  "method": "aes-256-cfb",
+  "password": "9eeJ2fwnZA5Fxgz8",
+  "tag": "\ud83c\udfc6-#200-A-SS-PK4G-64-BG"
+ },
+ {
+  "type": "hysteria2",
+  "server": "128.254.186.57",
+  "server_port": 13337,
+  "password": "900c8c92-1979-4c7c-8f2f-63e87d53d8fe",
+  "tls": {
+   "enabled": true,
+   "server_name": "mother-earth.fyi",
+   "insecure": false,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#201-A-HYSTERIA2-PK4G-64-DE"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "213.183.63.60",
+  "server_port": 9061,
+  "method": "aes-256-cfb",
+  "password": "4R3hUfZ2FHhDmNcP",
+  "tag": "\ud83c\udfc6-#202-A-SS-PK4G-64-BG"
+ },
+ {
+  "type": "hysteria2",
+  "server": "152.67.200.82",
+  "server_port": 50160,
+  "password": "3d7634af8cb2c6cb4bac1c0efad8b43d",
+  "tls": {
+   "enabled": true,
+   "server_name": "whatsapp.com",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#203-A-HYSTERIA2-PK4G-64-KR"
+ },
+ {
+  "type": "hysteria2",
+  "server": "202.146.222.29",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "https3a2f2ft.me2fwangcai2efa3bfc3bcc3a1",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#204-A-HYSTERIA2-PK4G-64-HK"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "195.238.126.20",
+  "server_port": 9045,
+  "method": "aes-256-cfb",
+  "password": "Lp27rqyJq72bZsqX",
+  "tag": "\ud83c\udfc6-#205-A-SS-PK4G-64-LT"
+ },
+ {
+  "type": "hysteria2",
+  "server": "128.254.186.82",
+  "server_port": 13337,
+  "password": "900c8c92-1979-4c7c-8f2f-63e87d53d8fe",
+  "tls": {
+   "enabled": true,
+   "server_name": "127.0.0.1",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#206-A-HYSTERIA2-PK4G-64-DE"
+ },
+ {
+  "type": "hysteria2",
+  "server": "128.254.186.222",
+  "server_port": 13337,
+  "password": "900c8c92-1979-4c7c-8f2f-63e87d53d8fe",
+  "tls": {
+   "enabled": true,
+   "server_name": "mother-earth.fyi",
+   "insecure": false,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#207-A-HYSTERIA2-PK4G-64-DE"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "49.254.204.134",
+  "server_port": 1774,
+  "method": "aes-256-cfb",
+  "password": "1234!@#$",
+  "tag": "\ud83c\udfc6-#208-A-SS-PK4G-64-KR"
+ },
+ {
+  "type": "hysteria2",
+  "server": "202.146.222.174",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "https%3a%2f%2ft.me%2foneclickvpnkeys",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#209-A-HYSTERIA2-PK4G-64-HK"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "152.53.1.57",
+  "server_port": 8388,
+  "method": "chacha20-ietf-poly1305",
+  "password": "AdawffFMHymlasRb0VOP3HFf7sTG5sJx",
+  "tag": "\ud83c\udfc6-#210-A-SS-PK4G-64-AT"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "79.127.184.75",
+  "server_port": 19999,
+  "method": "aes-256-gcm",
+  "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+  "tag": "\ud83c\udfc6-#211-A-SS-PK4G-64-CH"
+ },
+ {
+  "type": "hysteria2",
+  "server": "128.254.186.163",
+  "server_port": 13337,
+  "password": "900c8c92-1979-4c7c-8f2f-63e87d53d8fe",
+  "tls": {
+   "enabled": true,
+   "server_name": "mother-earth.fyi",
+   "insecure": false,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#212-A-HYSTERIA2-PK4G-64-DE"
+ },
+ {
+  "type": "hysteria2",
+  "server": "129.225.181.46",
+  "server_port": 8443,
+  "password": "oracle_hy2_pass_2026",
+  "tls": {
+   "enabled": true,
+   "server_name": "bing.com",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#213-A-HYSTERIA2-PK4G-64-JP"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "213.183.63.60",
+  "server_port": 9029,
+  "method": "aes-256-cfb",
+  "password": "dU3DSNS8wYPXzEKw",
+  "tag": "\ud83c\udfc6-#214-A-SS-PK4G-64-BG"
+ },
+ {
+  "type": "hysteria2",
+  "server": "152.69.231.175",
+  "server_port": 50160,
+  "password": "1beb216e3f60aea9555dae60d219a5ca",
+  "tls": {
+   "enabled": true,
+   "server_name": "152-69-231-175.liao.kdns.fr",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#215-A-HYSTERIA2-PK4G-64-KR"
+ },
+ {
+  "type": "hysteria2",
+  "server": "128.254.186.38",
+  "server_port": 13337,
+  "password": "900c8c92-1979-4c7c-8f2f-63e87d53d8fe",
+  "tls": {
+   "enabled": true,
+   "server_name": "mother-earth.fyi",
+   "insecure": false,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#216-A-HYSTERIA2-PK4G-64-DE"
+ },
+ {
+  "type": "hysteria2",
+  "server": "202.146.222.174",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "vpn-hk-004.fastervpn.world",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#217-A-HYSTERIA2-PK4G-64-HK"
+ },
+ {
+  "type": "hysteria2",
+  "server": "202.146.222.174",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "off",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#218-A-HYSTERIA2-PK4G-64-HK"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "8.216.6.223",
+  "server_port": 5555,
+  "method": "aes-256-gcm",
+  "password": "123456",
+  "tag": "\ud83c\udfc6-#219-A-SS-PK4G-64-JP"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "213.183.63.60",
+  "server_port": 9049,
+  "method": "aes-256-cfb",
+  "password": "PRBf4BS2HvJqtWxY",
+  "tag": "\ud83c\udfc6-#220-A-SS-PK4G-64-BG"
+ },
+ {
+  "type": "hysteria2",
+  "server": "128.254.186.190",
+  "server_port": 13337,
+  "password": "900c8c92-1979-4c7c-8f2f-63e87d53d8fe",
+  "tls": {
+   "enabled": true,
+   "server_name": "mother-earth.fyi",
+   "insecure": false,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#221-A-HYSTERIA2-PK4G-64-DE"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "213.183.63.60",
+  "server_port": 9030,
+  "method": "aes-256-cfb",
+  "password": "GeregetR8cvQHzYr",
+  "tag": "\ud83c\udfc6-#222-A-SS-PK4G-64-BG"
+ },
+ {
+  "type": "hysteria2",
+  "server": "202.146.222.89",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "https%3a%2f%2ft.me%2fclashv8%f0%9f%87%a8%f0%9f%87%b3",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#223-A-HYSTERIA2-PK4G-64-HK"
+ },
+ {
+  "type": "hysteria2",
+  "server": "202.146.222.89",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "https%3a%2f%2ft.me%2fclashv8",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#224-A-HYSTERIA2-PK4G-64-HK"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "146.70.61.18",
+  "server_port": 8080,
+  "method": "rc4-md5",
+  "password": "14fFPrbezE3HDZzsMOr6",
+  "tag": "\ud83c\udfc6-#225-A-SS-PK4G-64-GB"
+ },
+ {
+  "type": "hysteria2",
+  "server": "202.146.222.89",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "https://t.me/clashv8\ud83c\udde8\ud83c\uddf3",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#226-A-HYSTERIA2-PK4G-64-HK"
+ },
+ {
+  "type": "hysteria2",
+  "server": "202.146.222.89",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "https%253a%252f%252ft.me%252fclashv8%25f0%259f%2587%25a8%25f0%259f%2587%25b3",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#227-A-HYSTERIA2-PK4G-64-HK"
+ },
+ {
+  "type": "hysteria2",
+  "server": "202.146.222.29",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "https://t.me/wangcai2\u2261\u0192\u00e7",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#228-A-HYSTERIA2-PK4G-64-HK"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "84.247.155.196",
+  "server_port": 80,
+  "method": "aes-256-gcm",
+  "password": "3eOFeNssde7PYYMv",
+  "tag": "\ud83c\udfc6-#229-A-SS-PK4G-64-JP"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "8.216.9.190",
+  "server_port": 5555,
+  "method": "aes-256-gcm",
+  "password": "123456",
+  "tag": "\ud83c\udfc6-#230-A-SS-PK4G-64-JP"
+ },
+ {
+  "type": "hysteria2",
+  "server": "202.146.222.29",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "speedtest.tinkoff.ru",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#231-A-HYSTERIA2-PK4G-64-HK"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "8.216.16.98",
+  "server_port": 5555,
+  "method": "aes-256-gcm",
+  "password": "123456",
+  "tag": "\ud83c\udfc6-#232-A-SS-PK4G-63-JP"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "8.216.1.127",
+  "server_port": 5555,
+  "method": "aes-256-gcm",
+  "password": "123456",
+  "tag": "\ud83c\udfc6-#233-A-SS-PK4G-63-JP"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "213.183.63.60",
+  "server_port": 9066,
+  "method": "aes-256-cfb",
+  "password": "2KUaE2a8NWTvuCZ3",
+  "tag": "\ud83c\udfc6-#234-A-SS-PK4G-63-BG"
+ },
+ {
+  "type": "hysteria2",
+  "server": "152.32.254.68",
+  "server_port": 5010,
+  "password": "eBTe6Ax2pUts8oMEWoYVDfnSlHfkLffQ",
+  "tls": {
+   "enabled": true,
+   "server_name": "127.0.0.1",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "obfs": {
+   "type": "salamander",
+   "password": "7M4RXPFcQyQEGbkxBPfXo4bilMhCW2U9"
+  },
+  "tag": "\ud83c\udfc6-#235-A-HYSTERIA2-PK4G-63-HK"
+ },
+ {
+  "type": "hysteria2",
+  "server": "202.146.222.89",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "https://t.me/clashv8\\u0001f1e8\\u0001f1f3",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#236-A-HYSTERIA2-PK4G-63-HK"
+ },
+ {
+  "type": "hysteria2",
+  "server": "202.146.222.29",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "https://t.me/wangcai2\u00f0\\x9f\\x87\u00a8\u00f0\\x9f\\x87\u00b3",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#237-A-HYSTERIA2-PK4G-63-HK"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "8.216.18.139",
+  "server_port": 5555,
+  "method": "aes-256-gcm",
+  "password": "123456",
+  "tag": "\ud83c\udfc6-#238-A-SS-PK4G-63-JP"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "84.247.155.196",
+  "server_port": 443,
+  "method": "aes-256-gcm",
+  "password": "3eOFeNssde7PYYMv",
+  "tag": "\ud83c\udfc6-#239-A-SS-PK4G-63-JP"
+ },
+ {
+  "type": "hysteria2",
+  "server": "202.146.222.29",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "https://t.me/wangcai2\u00f4\u00f8\u03c9\u00f4\u00f8\u03c9\u00f4\u00f8\u03c9\u00f4\u00f8\u03c9",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#240-A-HYSTERIA2-PK4G-63-HK"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "79.127.184.104",
+  "server_port": 19999,
+  "method": "aes-256-gcm",
+  "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+  "tag": "\ud83c\udfc6-#241-A-SS-PK4G-63-CH"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "213.183.63.60",
+  "server_port": 9085,
+  "method": "aes-256-cfb",
+  "password": "9ej82EKe2gq7gLAM",
+  "tag": "\ud83c\udfc6-#242-A-SS-PK4G-63-BG"
+ },
+ {
+  "type": "hysteria2",
+  "server": "202.146.222.29",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "https%3a%2f%2ft.me%2fwangcai2%d1%80%d2%b9%d2%af%d1%80%d2%b9%d2%af",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#243-A-HYSTERIA2-PK4G-63-HK"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "141.98.101.181",
+  "server_port": 443,
+  "method": "aes-128-gcm",
+  "password": "shadowsocks",
+  "tag": "\ud83c\udfc6-#244-A-SS-PK4G-63-GB"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "8.209.198.176",
+  "server_port": 5555,
+  "method": "aes-256-gcm",
+  "password": "123456",
+  "tag": "\ud83c\udfc6-#245-A-SS-PK4G-63-JP"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "5.188.181.201",
+  "server_port": 9031,
+  "method": "aes-256-cfb",
+  "password": "BwcAUZk8hUFAkDGN",
+  "tag": "\ud83c\udfc6-#246-A-SS-PK4G-63-ES"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "195.238.126.20",
+  "server_port": 9001,
+  "method": "aes-256-cfb",
+  "password": "UkXRsXvR6buDMG2Y",
+  "tag": "\ud83c\udfc6-#247-A-SS-PK4G-63-LT"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "47.74.18.249",
+  "server_port": 5555,
+  "method": "aes-256-gcm",
+  "password": "123456",
+  "tag": "\ud83c\udfc6-#248-A-SS-PK4G-63-JP"
+ },
+ {
+  "type": "hysteria2",
+  "server": "202.146.222.29",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "https://t.me/wangcai2\uf8ff\u00fc\u00e1\uf8ff\u00fc\u00e1",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#249-A-HYSTERIA2-PK4G-63-HK"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "8.216.18.189",
+  "server_port": 5555,
+  "method": "aes-256-gcm",
+  "password": "123456",
+  "tag": "\ud83c\udfc6-#250-A-SS-PK4G-63-JP"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "63.35.163.200",
+  "server_port": 443,
+  "method": "2022-blake3-chacha20-poly1305",
+  "password": "0F8GhH/jD27Oi+faV0xw4cNcv7VVSaXr5ZWdUxEePhE=",
+  "tag": "\ud83c\udfc6-#251-A-SS-PK4G-63-DE"
+ },
+ {
+  "type": "hysteria2",
+  "server": "202.146.222.89",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "https%3a%2f%2ft.me%2fclashv8%5cu0001f1e8%5cu0001f1f3",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#252-A-HYSTERIA2-PK4G-63-HK"
+ },
+ {
+  "type": "hysteria2",
+  "server": "202.146.222.29",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "https://t.me/wangcai2\uf8ff\u00fc\u00e1",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#253-A-HYSTERIA2-PK4G-63-HK"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "54.194.198.81",
+  "server_port": 443,
+  "method": "2022-blake3-chacha20-poly1305",
+  "password": "0F8GhH/jD27Oi+faV0xw4cNcv7VVSaXr5ZWdUxEePhE=",
+  "tag": "\ud83c\udfc6-#254-A-SS-PK4G-63-DE"
+ },
+ {
+  "type": "hysteria2",
+  "server": "202.146.222.89",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "t.me",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#255-A-HYSTERIA2-PK4G-63-HK"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "fnq1.sublinkplas.ir",
+  "server_port": 53731,
+  "method": "chacha20-ietf-poly1305",
+  "password": "6D1wvkvf0ibSoBJiHuB8MJWxJ0uZGMeo",
+  "tag": "\ud83c\udfc6-#256-A-SS-PK4G-63-FI"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "8.209.236.2",
+  "server_port": 5555,
+  "method": "aes-256-gcm",
+  "password": "123456",
+  "tag": "\ud83c\udfc6-#257-A-SS-PK4G-63-JP"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "8.216.9.41",
+  "server_port": 5555,
+  "method": "aes-256-gcm",
+  "password": "123456",
+  "tag": "\ud83c\udfc6-#258-A-SS-PK4G-63-JP"
+ },
+ {
+  "type": "hysteria2",
+  "server": "128.254.186.113",
+  "server_port": 13337,
+  "password": "900c8c92-1979-4c7c-8f2f-63e87d53d8fe",
+  "tls": {
+   "enabled": true,
+   "server_name": "mother-earth.fyi",
+   "insecure": false,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#259-A-HYSTERIA2-PK4G-63-DE"
+ },
+ {
+  "type": "hysteria2",
+  "server": "202.146.222.89",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "https://t.me/clashv8",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#260-A-HYSTERIA2-PK4G-63-HK"
+ },
+ {
+  "type": "hysteria2",
+  "server": "202.146.222.174",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "https://t.me/wangcai2\ud83c\udde8\ud83c\uddf3",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#261-A-HYSTERIA2-PK4G-62-HK"
+ },
+ {
+  "type": "hysteria2",
+  "server": "202.146.222.29",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "whatsapp.com",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#262-A-HYSTERIA2-PK4G-62-HK"
+ },
+ {
+  "type": "hysteria2",
+  "server": "202.146.222.29",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "https://t.me/wangcai2\ufffd\ufffd",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#263-A-HYSTERIA2-PK4G-62-HK"
+ },
+ {
+  "type": "hysteria2",
+  "server": "152.70.237.123",
+  "server_port": 2053,
+  "password": "maintell",
+  "tls": {
+   "enabled": true,
+   "server_name": "152.70.237.123",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#264-A-HYSTERIA2-PK4G-62-KR"
+ },
+ {
+  "type": "hysteria2",
+  "server": "uk-tube-01.stre4m.net",
+  "server_port": 13337,
+  "password": "900c8c92-1979-4c7c-8f2f-63e87d53d8fe",
+  "tls": {
+   "enabled": true,
+   "server_name": "mother-earth.fyi",
+   "insecure": false,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#265-A-HYSTERIA2-PK4G-62-DE"
+ },
+ {
+  "type": "hysteria2",
+  "server": "202.146.222.174",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "https%3a%2f%2ft.me%2fwangcai2%f0%9f%87%a8%f0%9f%87%b3",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#266-A-HYSTERIA2-PK4G-62-HK"
+ },
+ {
+  "type": "hysteria2",
+  "server": "202.146.222.29",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "https%3a%2f%2ft.me%2fwangcai2%f0%9f%87%a8%f0%9f%87%b3",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#267-A-HYSTERIA2-PK4G-62-HK"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "8.216.10.204",
+  "server_port": 5555,
+  "method": "aes-256-gcm",
+  "password": "123456",
+  "tag": "\ud83c\udfc6-#268-A-SS-PK4G-62-JP"
+ },
+ {
+  "type": "hysteria2",
+  "server": "62.210.7.139",
+  "server_port": 60111,
+  "password": "github.com/Alvin9999-newpac/fanqiang",
+  "tls": {
+   "enabled": true,
+   "server_name": "\u2026",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#269-A-HYSTERIA2-PK4G-62-FR"
+ },
+ {
+  "type": "hysteria2",
+  "server": "217.60.94.247",
+  "server_port": 443,
+  "password": "cf4bb54a-7b88-4edf-962b-8068c7ecfffa",
+  "tls": {
+   "enabled": true,
+   "server_name": "dc1.evilnet.lat",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#270-A-HYSTERIA2-PK4G-62-NL"
+ },
+ {
+  "type": "hysteria2",
+  "server": "137.131.177.121",
+  "server_port": 20000,
+  "password": "z/yIxn3sBV03PkAxbnX8rg==",
+  "tls": {
+   "enabled": true,
+   "server_name": "hy2-br.whuiy.xyz",
+   "insecure": false,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "obfs": {
+   "type": "salamander",
+   "password": "z/yIxn3sBV03PkAxbnX8rg=="
+  },
+  "tag": "\ud83c\udfc6-#271-A-HYSTERIA2-PK4G-62-BR"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "34.240.190.51",
+  "server_port": 443,
+  "method": "2022-blake3-chacha20-poly1305",
+  "password": "0F8GhH/jD27Oi+faV0xw4cNcv7VVSaXr5ZWdUxEePhE=",
+  "tag": "\ud83c\udfc6-#272-A-SS-PK4G-62-DE"
+ },
+ {
+  "type": "hysteria2",
+  "server": "103.115.109.49",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "t.me",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#273-A-HYSTERIA2-PK4G-62-TW"
+ },
+ {
+  "type": "hysteria2",
+  "server": "128.254.186.80",
+  "server_port": 13337,
+  "password": "900c8c92-1979-4c7c-8f2f-63e87d53d8fe",
+  "tls": {
+   "enabled": true,
+   "server_name": "uk-tube-01.stre4m.net",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#274-A-HYSTERIA2-PK4G-62-DE"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "108.181.124.226",
+  "server_port": 443,
+  "method": "chacha20-ietf-poly1305",
+  "password": "6daLqV3AjUb3",
+  "tag": "\ud83c\udfc6-#275-A-SS-PK4G-62-NL"
+ },
+ {
+  "type": "hysteria2",
+  "server": "51.15.16.68",
+  "server_port": 8447,
+  "password": "capadmae6e0190:moJK4Js1rEdUv1eWIqyjX1QB",
+  "tls": {
+   "enabled": true,
+   "server_name": "vpn.local",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "obfs": {
+   "type": "salamander",
+   "password": "HVD1C0uyo38mMz8B"
+  },
+  "tag": "\ud83c\udfc6-#276-A-HYSTERIA2-PK4G-62-NL"
+ },
+ {
+  "type": "hysteria2",
+  "server": "vpn-tw-002.fastervpn.world",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "t.me",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#277-A-HYSTERIA2-PK4G-62-TW"
+ },
+ {
+  "type": "hysteria2",
+  "server": "62.210.7.139",
+  "server_port": 60111,
+  "password": "github.com/Alvin9999-newpac/fanqiang",
+  "tls": {
+   "enabled": true,
+   "server_name": "css.rbxcdn.com",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#278-A-HYSTERIA2-PK4G-62-FR"
+ },
+ {
+  "type": "hysteria2",
+  "server": "103.115.109.49",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "103.115.109.49",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#279-A-HYSTERIA2-PK4G-62-TW"
+ },
+ {
+  "type": "hysteria2",
+  "server": "202.146.222.29",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "https://t.me/wangcai2\u00f0\u009f\u0087\u00a8\u00f0\u009f\u0087\u00b3",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#280-A-HYSTERIA2-PK4G-62-HK"
+ },
+ {
+  "type": "hysteria2",
+  "server": "202.146.222.29",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "https%25253a%25252f%25252ft.me%25252fwangcai2%2525c3%2525b0%25255cx9f%25255cx87%2525c2%2525a8%2525c3%2525b0%25255cx9f%25255cx87%2525c2%2525b3",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#281-A-HYSTERIA2-PK4G-62-HK"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "jp.sth-outline.giize.com",
+  "server_port": 1081,
+  "method": "chacha20-ietf-poly1305",
+  "password": "l687GgWVkR2hOKCmp799zA",
+  "tag": "\ud83c\udfc6-#282-A-SS-PK4G-62-JP"
+ },
+ {
+  "type": "hysteria2",
+  "server": "38.207.136.9",
+  "server_port": 443,
+  "password": "FuxeHy2_2026Pass",
+  "tls": {
+   "enabled": true,
+   "server_name": "jp.fuxe-source.top",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#283-A-HYSTERIA2-PK4G-62-JP"
+ },
+ {
+  "type": "hysteria2",
+  "server": "128.254.186.146",
+  "server_port": 13337,
+  "password": "900c8c92-1979-4c7c-8f2f-63e87d53d8fe",
+  "tls": {
+   "enabled": true,
+   "server_name": "off",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#284-A-HYSTERIA2-PK4G-62-DE"
+ },
+ {
+  "type": "hysteria2",
+  "server": "160.187.100.109",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "off",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#285-A-HYSTERIA2-PK4G-62-TW"
+ },
+ {
+  "type": "hysteria2",
+  "server": "vpn-tw-002.fastervpn.world",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "vk.com",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#286-A-HYSTERIA2-PK4G-62-TW"
+ },
+ {
+  "type": "hysteria2",
+  "server": "202.146.222.29",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "vk.com",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#287-A-HYSTERIA2-PK4G-62-HK"
+ },
+ {
+  "type": "hysteria2",
+  "server": "185.184.223.135",
+  "server_port": 443,
+  "password": "9df5fd4683520f3ca1b87bf140efd3e3",
+  "tls": {
+   "enabled": true,
+   "server_name": "bing.com",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#288-A-HYSTERIA2-PK4G-62-JP"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "35.180.44.17",
+  "server_port": 443,
+  "method": "2022-blake3-chacha20-poly1305",
+  "password": "+Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=",
+  "tag": "\ud83c\udfc6-#289-A-SS-PK4G-62-DE"
+ },
+ {
+  "type": "hysteria2",
+  "server": "5.129.235.85",
+  "server_port": 443,
+  "password": "gf1:gfhysteria2024",
+  "tls": {
+   "enabled": true,
+   "server_name": "t.me",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#290-A-HYSTERIA2-PK4G-62-NL"
+ },
+ {
+  "type": "hysteria2",
+  "server": "46.250.240.80",
+  "server_port": 8444,
+  "password": "capadm107b6b31:x9lCXcevA4axCKSgEcx3iJIR",
+  "tls": {
+   "enabled": true,
+   "server_name": "vpn.local",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "obfs": {
+   "type": "salamander",
+   "password": "dAvsa04Tjjfej8zK"
+  },
+  "tag": "\ud83c\udfc6-#291-A-HYSTERIA2-PK4G-62-AU"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "13.38.75.169",
+  "server_port": 443,
+  "method": "2022-blake3-chacha20-poly1305",
+  "password": "+Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=",
+  "tag": "\ud83c\udfc6-#292-A-SS-PK4G-61-DE"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "108.181.122.170",
+  "server_port": 443,
+  "method": "chacha20-ietf-poly1305",
+  "password": "CJmTCCx7Ltud",
+  "tag": "\ud83c\udfc6-#293-A-SS-PK4G-61-NL"
+ },
+ {
+  "type": "hysteria2",
+  "server": "62.210.7.139",
+  "server_port": 60111,
+  "password": "github.com/Alvin9999-newpac/fanqiang",
+  "tls": {
+   "enabled": true,
+   "server_name": "google.com",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#294-A-HYSTERIA2-PK4G-61-FR"
+ },
+ {
+  "type": "hysteria2",
+  "server": "103.115.109.49",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "https%3a",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#295-A-HYSTERIA2-PK4G-61-TW"
+ },
+ {
+  "type": "hysteria2",
+  "server": "202.146.222.174",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "https%253a%252f%252ft.me%252fwangcai2",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#296-A-HYSTERIA2-PK4G-61-HK"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "jp.sth-outline.giize.com",
+  "server_port": 1081,
+  "method": "chacha20-ietf-poly1305",
+  "password": "JGDTowVz1zQjcA3II5u6mA",
+  "tag": "\ud83c\udfc6-#297-A-SS-PK4G-61-JP"
+ },
+ {
+  "type": "hysteria2",
+  "server": "103.115.109.49",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "https%25253a",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#298-A-HYSTERIA2-PK4G-61-TW"
+ },
+ {
+  "type": "hysteria2",
+  "server": "103.115.109.49",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "https%3a%2f%2ft.me%2foneclickvpnkeys",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#299-A-HYSTERIA2-PK4G-61-TW"
+ },
+ {
+  "type": "hysteria2",
+  "server": "46.250.240.80",
+  "server_port": 8446,
+  "password": "capadm107b6b31:x9lCXcevA4axCKSgEcx3iJIR",
+  "tls": {
+   "enabled": true,
+   "server_name": "vpn.local",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "obfs": {
+   "type": "salamander",
+   "password": "dAvsa04Tjjfej8zK"
+  },
+  "tag": "\ud83c\udfc6-#300-A-HYSTERIA2-PK4G-61-AU"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "146.70.46.199",
+  "server_port": 8080,
+  "method": "rc4-md5",
+  "password": "14fFPrbezE3HDZzsMOr6",
+  "tag": "\ud83c\udfc6-#301-A-SS-PK4G-61-GB"
+ },
+ {
+  "type": "hysteria2",
+  "server": "vpn-tw-002.fastervpn.world",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "off",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#302-A-HYSTERIA2-PK4G-61-TW"
+ },
+ {
+  "type": "hysteria2",
+  "server": "31.57.248.176",
+  "server_port": 50160,
+  "password": "b0917015b656b3dd2286b5633af0c5c1",
+  "tls": {
+   "enabled": true,
+   "server_name": "www.bing.com",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#303-A-HYSTERIA2-PK4G-61-HK"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "jp.sth-outline.giize.com",
+  "server_port": 1081,
+  "method": "chacha20-ietf-poly1305",
+  "password": "r711ALsXTIQgmPTvUCqVkw",
+  "tag": "\ud83c\udfc6-#304-A-SS-PK4G-61-JP"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "35.177.221.187",
+  "server_port": 443,
+  "method": "2022-blake3-chacha20-poly1305",
+  "password": "Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4=",
+  "tag": "\ud83c\udfc6-#305-A-SS-PK4G-61-DE"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "15.237.142.154",
+  "server_port": 443,
+  "method": "2022-blake3-chacha20-poly1305",
+  "password": "+Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=",
+  "tag": "\ud83c\udfc6-#306-A-SS-PK4G-61-DE"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "82.38.31.207",
+  "server_port": 8080,
+  "method": "chacha20-ietf-poly1305",
+  "password": "k1dBOmOB4oqi7Ump37a1bQ",
+  "tag": "\ud83c\udfc6-#307-A-SS-PK4G-61-NL"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "3.79.231.35",
+  "server_port": 443,
+  "method": "2022-blake3-chacha20-poly1305",
+  "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+  "tag": "\ud83c\udfc6-#308-A-SS-PK4G-61-DE"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "82.38.31.162",
+  "server_port": 443,
+  "method": "chacha20-ietf-poly1305",
+  "password": "oZIoA69Q8yhcQV8ka3Pa3A",
+  "tag": "\ud83c\udfc6-#309-A-SS-PK4G-61-NL"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "82.38.31.156",
+  "server_port": 8080,
+  "method": "chacha20-ietf-poly1305",
+  "password": "oZIoA69Q8yhcQV8ka3Pa3A",
+  "tag": "\ud83c\udfc6-#310-A-SS-PK4G-61-NL"
+ },
+ {
+  "type": "hysteria2",
+  "server": "vpn-tw-002.fastervpn.world",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "css.rbxcdn.com",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#311-A-HYSTERIA2-PK4G-61-TW"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "82.38.31.206",
+  "server_port": 8080,
+  "method": "chacha20-ietf-poly1305",
+  "password": "k1dBOmOB4oqi7Ump37a1bQ",
+  "tag": "\ud83c\udfc6-#312-A-SS-PK4G-61-NL"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "172.237.13.73",
+  "server_port": 1081,
+  "method": "chacha20-ietf-poly1305",
+  "password": "l687GgWVkR2hOKCmp799zA",
+  "tag": "\ud83c\udfc6-#313-A-SS-PK4G-61-JP"
+ },
+ {
+  "type": "hysteria2",
+  "server": "46.250.240.80",
+  "server_port": 8445,
+  "password": "capadm107b6b31:x9lCXcevA4axCKSgEcx3iJIR",
+  "tls": {
+   "enabled": true,
+   "server_name": "vpn.local",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "obfs": {
+   "type": "salamander",
+   "password": "dAvsa04Tjjfej8zK"
+  },
+  "tag": "\ud83c\udfc6-#314-A-HYSTERIA2-PK4G-61-AU"
+ },
+ {
+  "type": "hysteria2",
+  "server": "103.115.109.49",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "https://t.me/wangcai2",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#315-A-HYSTERIA2-PK4G-61-TW"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "49.254.204.133",
+  "server_port": 1774,
+  "method": "aes-256-cfb",
+  "password": "1234!@#$",
+  "tag": "\ud83c\udfc6-#316-A-SS-PK4G-61-KR"
+ },
+ {
+  "type": "hysteria2",
+  "server": "31.58.118.183",
+  "server_port": 443,
+  "password": "cf4bb54a-7b88-4edf-962b-8068c7ecfffa",
+  "tls": {
+   "enabled": true,
+   "server_name": "dc1.evilnet.lat",
+   "insecure": false,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#317-A-HYSTERIA2-PK4G-61-NL"
+ },
+ {
+  "type": "hysteria2",
+  "server": "129.225.181.46",
+  "server_port": 8443,
+  "password": "oracle_hy2_pass_2026",
+  "tls": {
+   "enabled": true,
+   "server_name": "129.225.181.46",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#318-A-HYSTERIA2-PK4G-61-JP"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "51.44.166.110",
+  "server_port": 443,
+  "method": "2022-blake3-chacha20-poly1305",
+  "password": "+Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=",
+  "tag": "\ud83c\udfc6-#319-A-SS-PK4G-61-DE"
+ },
+ {
+  "type": "hysteria2",
+  "server": "62.210.7.139",
+  "server_port": 60111,
+  "password": "github.com/Alvin9999-newpac/fanqiang",
+  "tls": {
+   "enabled": true,
+   "server_name": "bing.com",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#320-A-HYSTERIA2-PK4G-61-FR"
+ },
+ {
+  "type": "hysteria2",
+  "server": "129.225.181.46",
+  "server_port": 8443,
+  "password": "oracle_hy2_pass_2026",
+  "tls": {
+   "enabled": true,
+   "server_name": "off,jp",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#321-A-HYSTERIA2-PK4G-61-JP"
+ },
+ {
+  "type": "hysteria2",
+  "server": "152.67.200.82",
+  "server_port": 50160,
+  "password": "3d7634af8cb2c6cb4bac1c0efad8b43d",
+  "tls": {
+   "enabled": true,
+   "server_name": "vk.com",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#322-A-HYSTERIA2-PK4G-61-KR"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "108.181.121.170",
+  "server_port": 443,
+  "method": "chacha20-ietf-poly1305",
+  "password": "qItG8SueYQcP",
+  "tag": "\ud83c\udfc6-#323-A-SS-PK4G-61-ES"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "198.98.53.130",
+  "server_port": 443,
+  "method": "chacha20-ietf-poly1305",
+  "password": "eDfN7SODQceIOmIAbtJJtK",
+  "tag": "\ud83c\udfc6-#324-A-SS-PK4G-60-US"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "54.154.184.35",
+  "server_port": 443,
+  "method": "2022-blake3-chacha20-poly1305",
+  "password": "0F8GhH/jD27Oi+faV0xw4cNcv7VVSaXr5ZWdUxEePhE=",
+  "tag": "\ud83c\udfc6-#325-A-SS-PK4G-60-DE"
+ },
+ {
+  "type": "hysteria2",
+  "server": "128.254.186.163",
+  "server_port": 13337,
+  "password": "900c8c92-1979-4c7c-8f2f-63e87d53d8fe",
+  "tls": {
+   "enabled": true,
+   "server_name": "128.254.186.163",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#326-A-HYSTERIA2-PK4G-60-DE"
+ },
+ {
+  "type": "hysteria2",
+  "server": "103.115.109.49",
+  "server_port": 443,
+  "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+  "tls": {
+   "enabled": true,
+   "server_name": "https%253a%252f%252ft.me%252fwangcai2",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#327-A-HYSTERIA2-PK4G-60-TW"
+ },
+ {
+  "type": "hysteria2",
+  "server": "128.254.186.82",
+  "server_port": 13337,
+  "password": "900c8c92-1979-4c7c-8f2f-63e87d53d8fe",
+  "tls": {
+   "enabled": true,
+   "server_name": "128.254.186.82",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#328-A-HYSTERIA2-PK4G-60-DE"
+ },
+ {
+  "type": "hysteria2",
+  "server": "129.225.181.46",
+  "server_port": 8443,
+  "password": "oracle_hy2_pass_2026",
+  "tls": {
+   "enabled": true,
+   "server_name": "bing.com%252cjp",
+   "insecure": true,
+   "alpn": [
+    "h3"
+   ]
+  },
+  "tag": "\ud83c\udfc6-#329-A-HYSTERIA2-PK4G-60-JP"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "141.98.101.178",
+  "server_port": 443,
+  "method": "aes-128-gcm",
+  "password": "shadowsocks",
+  "tag": "\ud83c\udfc6-#330-A-SS-PK4G-60-GB"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "141.98.101.182",
+  "server_port": 443,
+  "method": "aes-128-gcm",
+  "password": "shadowsocks",
+  "tag": "\ud83c\udfc6-#331-A-SS-PK4G-60-GB"
+ },
+ {
+  "type": "shadowsocks",
+  "server": "141.98.101.179",
+  "server_port": 443,
+  "method": "aes-128-gcm",
+  "password": "shadowsocks",
+  "tag": "\ud83c\udfc6-#332-A-SS-PK4G-60-GB"
  }
 ]

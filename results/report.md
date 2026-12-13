@@ -2,7 +2,7 @@
 
 **Internet profile: pakistan-4g-telenor-ufone**
 
-Run finished 2026-12-13 20:13 UTC in 107.3 minutes (you chose 180 minutes; testing stops early enough to always leave time to write these files).
+Run finished 2026-12-13 21:57 UTC in 30.8 minutes (you chose 180 minutes; testing stops early enough to always leave time to write these files).
 
 > **Minutes budget (private repo, GitHub Free):** both of your workflows share ONE pool of 2,000 free minutes/month. A weekly 180-minute hunt uses ~720/month; 60 minutes every 2 days uses ~900/month. Do NOT run 180 minutes daily on a private repo (~5,400/month).
 
@@ -10,60 +10,56 @@ Run finished 2026-12-13 20:13 UTC in 107.3 minutes (you chose 180 minutes; testi
 
 Pakistan 4G score /100 = route from Pakistan 30 (Gulf/Singapore best, western Europe next, North America only a backup) + reliability across all probes 20 + jitter 10 + download 15 (FULL marks at 25 Mbps -- a 900 Mbps server earns nothing extra on slow 4G) + upload 4 (full at 8 Mbps) + latency under load 4 + mobile-friendly transport/port 5 + proven age 7 + seen-in-many-sources trust 3 + not-extremely-slow-to-answer 2. The GitHub runner's raw ping is deliberately almost ignored: it measures distance to GitHub, not distance to Pakistan, and no Pakistan ping is invented. Unmeasured speed/upload/loaded latency score a low neutral value, never a faked fast one.
 
-- **sources_fetched:** 2977
-- **dropped_non_ws:** 3586492
-- **sources_failed:** 35
-- **unique_configs_harvested:** 147514
-- **previously_known_configs:** 212
-- **brand_new_configs:** 147302
-- **custom_ip_target:** 200
-- **custom_ip_working:** 68
-- **tcp_reachable:** 0
-- **alive_after_3_rounds:** 0
-- **finalists_still_alive_at_end:** 65
-- **elapsed_minutes:** 107.3
+- **sources_fetched:** 2970
+- **dropped_non_ws:** 3561281
+- **sources_failed:** 30
+- **unique_configs_harvested:** 17142
+- **previously_known_configs:** 960
+- **brand_new_configs:** 16182
+- **tcp_reachable:** 4925
+- **alive_after_3_rounds:** 691
+- **finalists_still_alive_at_end:** 240
+- **elapsed_minutes:** 30.8
 - **chosen_duration_minutes:** 180
 - **internet_profile:** pakistan-4g-telenor-ufone
 - **pakistan_4g_phone_shortlist:** 20
-- **premium_S_or_A:** 14
-- **long_lived_30d_alive:** 5
-- **custom_ip_premium:** 14
-- **custom_ip_target_met:** NO
+- **premium_S_or_A:** 332
+- **long_lived_30d_alive:** 301
 
 ## Top 30 (real traffic tested through sing-box)
 
 | # | Tier | Proto | Runner latency | Jitter | Loss | Loaded | Down | Up | Age | Exit | Score |
 |---|------|-------|---------|--------|------|--------|------|----|-----|------|-------|
-| 1 | S-PREMIUM | vless | 387ms | 41ms | 0% | 389 | 92.9 Mbps | 22.0 | 0d | US AS8560 | 78.6 |
-| 2 | S-PREMIUM | vless | 204ms | 512ms | 0% | 113 | 23.0 Mbps | 7.8 | 45d | NL AS14061 | 75.2 |
-| 3 | A | vless | 302ms | 58ms | 0% | - | 185.5 Mbps | 37.5 | 0d | US AS138997 | 73.9 |
-| 4 | A | vless | 1146ms | 34ms | 0% | 1100 | - Mbps | - | 0d | SG AS63949 | 71.2 |
-| 5 | A | vless | 767ms | 6ms | 0% | - | - Mbps | - | 0d | SG AS63949 | 67.6 |
-| 6 | A | vless | 766ms | 17ms | 0% | - | - Mbps | - | 0d | SG AS63949 | 66.7 |
-| 7 | A | vless | 1069ms | 216ms | 0% | 1008 | 18.2 Mbps | 5.2 | 0d | FI AS209378 | 63.6 |
-| 8 | A | vless | 265ms | 67ms | 0% | 202 | - Mbps | - | 14d | US AS13335 | 63.3 |
-| 9 | A | vless | 3060ms | 2068ms | 0% | 2203 | - Mbps | - | 45d | JP AS31898 | 62.8 |
-| 10 | A | vmess | 460ms | 545ms | 0% | - | - Mbps | - | 45d | US AS36352 | 62.5 |
-| 11 | A | vless | 149ms | 39ms | 0% | 100 | - Mbps | - | 0d | US AS13335 | 61.7 |
-| 12 | A | vless | 214ms | 37ms | 0% | 175 | - Mbps | - | 0d | US AS13335 | 61.5 |
-| 13 | A | vless | 257ms | 20ms | 0% | - | - Mbps | - | 0d | US AS13335 | 60.9 |
-| 14 | A | vless | 261ms | 30ms | 0% | - | - Mbps | - | 0d | US AS13335 | 60.1 |
-| 15 | B | vless | 272ms | 32ms | 0% | - | - Mbps | - | 0d | US AS13335 | 59.9 |
-| 16 | B | vless | 247ms | 33ms | 0% | - | - Mbps | - | 0d | US AS13335 | 59.8 |
-| 17 | B | vless | 233ms | 34ms | 0% | - | - Mbps | - | 0d | US AS13335 | 59.7 |
-| 18 | B | vless | 229ms | 35ms | 0% | - | - Mbps | - | 0d | US AS13335 | 59.6 |
-| 19 | B | vless | 230ms | 45ms | 0% | - | - Mbps | - | 0d | US AS13335 | 58.8 |
-| 20 | B | vless | 292ms | 46ms | 0% | - | - Mbps | - | 0d | US AS13335 | 58.7 |
-| 21 | B | vless | 224ms | 47ms | 0% | - | - Mbps | - | 0d | US AS13335 | 58.6 |
-| 22 | B | vless | 278ms | 48ms | 0% | - | - Mbps | - | 0d | US AS13335 | 58.6 |
-| 23 | B | vless | 228ms | 48ms | 0% | - | - Mbps | - | 0d | US AS13335 | 58.5 |
-| 24 | B | vless | 238ms | 54ms | 0% | - | - Mbps | - | 0d | US AS13335 | 58.1 |
-| 25 | B | vless | 213ms | 54ms | 0% | - | - Mbps | - | 0d | US AS13335 | 58.0 |
-| 26 | B | vless | 251ms | 55ms | 0% | - | - Mbps | - | 0d | US AS13335 | 57.9 |
-| 27 | B | vless | 290ms | 56ms | 0% | - | - Mbps | - | 0d | US AS13335 | 57.8 |
-| 28 | B | vless | 280ms | 58ms | 0% | - | - Mbps | - | 0d | US AS13335 | 57.7 |
-| 29 | B | vless | 260ms | 60ms | 0% | - | - Mbps | - | 0d | US AS13335 | 57.5 |
-| 30 | B | vless | 287ms | 61ms | 0% | - | - Mbps | - | 0d | US AS13335 | 57.4 |
+| 1 | S-PREMIUM | ss | 551ms | 12ms | 0% | 549 | 27.6 Mbps | 5.0 | 45d | SG AS31898 | 91.0 |
+| 2 | S-PREMIUM | ss | 968ms | 19ms | 0% | 955 | 26.6 Mbps | 6.8 | 45d | SG AS21859 | 90.3 |
+| 3 | S-PREMIUM | ss | 600ms | 51ms | 0% | 588 | 30.9 Mbps | 7.8 | 30d | SG AS212238 | 89.2 |
+| 4 | S-PREMIUM | ss | 592ms | 60ms | 0% | 567 | 30.0 Mbps | 7.3 | 30d | SG AS212238 | 88.2 |
+| 5 | S-PREMIUM | hysteria2 | 719ms | 4ms | 0% | 454 | 26.3 Mbps | 10.0 | 4d | SG AS16509 | 88.2 |
+| 6 | S-PREMIUM | hysteria2 | 724ms | 25ms | 0% | 438 | 25.9 Mbps | 9.5 | 30d | HK AS152194 | 86.2 |
+| 7 | S-PREMIUM | ss | 956ms | 89ms | 0% | 759 | 27.6 Mbps | 7.9 | 45d | SG AS14061 | 86.2 |
+| 8 | S-PREMIUM | ss | 472ms | 17ms | 0% | 471 | 39.2 Mbps | 10.0 | 45d | NL AS43350 | 86.1 |
+| 9 | S-PREMIUM | hysteria2 | 568ms | 5ms | 0% | 348 | 32.5 Mbps | 12.6 | 45d | FR AS16509 | 86.0 |
+| 10 | S-PREMIUM | hysteria2 | 630ms | 33ms | 0% | 399 | 26.4 Mbps | 10.8 | 45d | TW AS152179 | 85.9 |
+| 11 | S-PREMIUM | hysteria2 | 592ms | 15ms | 0% | 315 | 43.2 Mbps | 12.3 | 45d | NL AS30058 | 85.7 |
+| 12 | S-PREMIUM | hysteria2 | 570ms | 6ms | 0% | 355 | 32.1 Mbps | 12.7 | 30d | FR AS16509 | 85.5 |
+| 13 | S-PREMIUM | ss | 789ms | 84ms | 0% | 711 | 31.1 Mbps | 7.3 | 45d | SG AS14061 | 85.5 |
+| 14 | S-PREMIUM | ss | 901ms | 88ms | 0% | 957 | 30.1 Mbps | 6.7 | 45d | SG AS14061 | 85.4 |
+| 15 | S-PREMIUM | ss | 456ms | 3ms | 0% | 465 | 40.6 Mbps | 9.7 | 45d | DE AS63023 | 85.2 |
+| 16 | S-PREMIUM | ss | 790ms | 80ms | 0% | 893 | 28.5 Mbps | 7.2 | 45d | SG AS14061 | 85.1 |
+| 17 | S-PREMIUM | ss | 518ms | 6ms | 0% | 525 | 33.5 Mbps | 8.0 | 30d | CH AS63023 | 85.0 |
+| 18 | S-PREMIUM | ss | 486ms | 4ms | 0% | 507 | 39.6 Mbps | 7.6 | 30d | FR AS16276 | 84.9 |
+| 19 | S-PREMIUM | ss | 936ms | 93ms | 0% | 916 | 27.7 Mbps | 7.2 | 45d | SG AS14061 | 84.7 |
+| 20 | S-PREMIUM | ss | 520ms | 7ms | 0% | 527 | 33.1 Mbps | 7.4 | 30d | CH AS63023 | 84.6 |
+| 21 | S-PREMIUM | ss | 795ms | 94ms | 0% | 742 | 26.7 Mbps | 7.5 | 45d | SG AS14061 | 84.5 |
+| 22 | S-PREMIUM | ss | 542ms | 13ms | 0% | 548 | 35.3 Mbps | 8.3 | 45d | AT AS212238 | 84.4 |
+| 23 | S-PREMIUM | ss | 507ms | 11ms | 0% | 523 | 38.6 Mbps | 7.6 | 30d | FR AS63023 | 84.3 |
+| 24 | S-PREMIUM | hysteria2 | 679ms | 30ms | 0% | 441 | 25.7 Mbps | 9.6 | 21d | TW AS152179 | 84.1 |
+| 25 | S-PREMIUM | ss | 505ms | 18ms | 0% | 517 | 35.4 Mbps | 7.7 | 30d | FR AS63023 | 83.8 |
+| 26 | S-PREMIUM | hysteria2 | 737ms | 39ms | 0% | 399 | 29.5 Mbps | 9.8 | 4d | SG AS31898 | 83.5 |
+| 27 | S-PREMIUM | ss | 952ms | 91ms | 0% | 968 | 23.8 Mbps | 6.9 | 45d | SG AS21859 | 83.5 |
+| 28 | S-PREMIUM | ss | 798ms | 9ms | 0% | 799 | 31.8 Mbps | 8.2 | 45d | DE AS212238 | 83.1 |
+| 29 | S-PREMIUM | ss | 512ms | 32ms | 0% | 513 | 36.5 Mbps | 9.2 | 30d | FR AS63023 | 82.8 |
+| 30 | S-PREMIUM | ss | 510ms | 32ms | 0% | 524 | 37.7 Mbps | 7.1 | 30d | FR AS63023 | 82.3 |
 
 '-' means not measured (e.g. upload endpoint refused, or the download finished before a loaded-latency probe could run) — never invented.
 
@@ -77,59 +73,38 @@ Import **`pakistan_4g_top20.txt`** (20 configs, mixed hosts/countries/protocols)
 4. Ignore the Runner latency column when comparing countries: a big number for Singapore means far from GitHub, not far from you.
 
 
-## Custom IP target
-
-**Target: 200 proven-working custom-IP configs. Got: 68 — target met: NO ❌** (14 of them are S-PREMIUM/A premium; the premium subset can be smaller than the target — working-but-slower configs still count toward the target, and the list is never padded with untested or original-address configs.)
-
-| Custom IP | Reachable? | Variants tested | Working | Premium |
-|---|---|---|---|---|
-| 172.66.0.157 | yes | 73872 | 68 | 14 |
-
-**Why short:** the custom-IP time budget ran out before the target was reached.
-
-**Exact next settings to try:** mode `custom-ip-focus`, duration `180` (or `300` if your minutes allow), custom-IP target as-is, and add a second known-good CDN IP in the same box (comma-separated) — or lower the target to `20` for a quick win. Type just the IP, e.g. `104.16.1.1` — no `https://`, no port, no path.
-
-
 ## Source yield (fetched → unique → tested → premium)
 
 | Source | Fetched | Extracted | New unique | Tested | Premium |
 |--------|---------|-----------|------------|--------|---------|
-| https://raw.githubusercontent.com/mani-moh/pattn/master/subs/all.txt | 1 | 64679 | 452 | 15849 | 6 |
-| https://raw.githubusercontent.com/mani-moh/pattn/master/subs/categories/cdn-ws-grpc.txt | 1 | 42458 | 0 | 15849 | 6 |
-| https://raw.githubusercontent.com/mani-moh/pattn/master/subs/categories/cdn-ws-grpc_base64.txt | 1 | 84916 | 0 | 15849 | 6 |
-| https://raw.githubusercontent.com/mani-moh/pattn/master/subs/all_base64.txt | 1 | 104776 | 2078 | 11870 | 6 |
-| https://raw.githubusercontent.com/mani-moh/pattn/master/subs/protocols/vless.txt | 1 | 45111 | 0 | 11986 | 5 |
-| https://raw.githubusercontent.com/mani-moh/pattn/master/subs/protocols/vless_base64.txt | 1 | 90222 | 0 | 11986 | 5 |
-| https://raw.githubusercontent.com/thealiiakbarii-ai/VCC/main/configs/all.txt | 1 | 19140 | 1939 | 5930 | 5 |
-| https://raw.githubusercontent.com/MaxFreudDrethe/VCC/main/configs/all.txt | 1 | 19140 | 0 | 5930 | 5 |
-| https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-17.txt | 1 | 9995 | 69 | 891 | 5 |
-| https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/all.txt | 2 | 134514 | 0 | 12993 | 4 |
-| https://raw.githubusercontent.com/happ-tmn/happ-tmn-subscriptions/main/sub/ws.txt | 1 | 16472 | 28 | 8221 | 4 |
-| https://raw.githubusercontent.com/happ-tmn/happ-tmn-subscriptions/main/sub/all.txt | 1 | 22772 | 0 | 8221 | 4 |
-| https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/mix.txt | 1 | 39922 | 19 | 7281 | 4 |
-| https://raw.githubusercontent.com/mirrorrepomagic/free-v2ray-public-list/refs/heads/main/all_extracted_configs.txt | 1 | 31208 | 1 | 6799 | 4 |
-| https://raw.githubusercontent.com/happ-tmn/happ-tmn-subscriptions/main/sub/tls.txt | 1 | 15752 | 0 | 6772 | 4 |
-| https://raw.githubusercontent.com/mirrorrepomagic/free-v2ray-public-list/refs/heads/main/V2Ray-Config-By-EbraSha-All-Type.txt | 1 | 30717 | 0 | 6746 | 4 |
-| https://raw.githubusercontent.com/thealiiakbarii-ai/VCC/main/configs/vless.txt | 1 | 11141 | 0 | 3654 | 4 |
-| https://raw.githubusercontent.com/MaxFreudDrethe/VCC/main/configs/vless.txt | 1 | 11141 | 0 | 3654 | 4 |
-| https://raw.githubusercontent.com/rasool083/v2ray-sub/refs/heads/main/sub.txt | 1 | 39872 | 369 | 3582 | 4 |
-| https://raw.githubusercontent.com/mani-moh/pattn/master/subs/categories/iran-optimized.txt | 1 | 19910 | 0 | 3437 | 4 |
+| https://raw.githubusercontent.com/mheidari98/.proxy/main/all | 1 | 31186 | 1 | 1229 | 305 |
+| https://raw.githubusercontent.com/Egor09390/v2ray-all-authors-sub/main/all_configs.txt | 1 | 74145 | 2114 | 1807 | 280 |
+| https://raw.githubusercontent.com/Egor09390/v2ray-all-authors-sub/main/all_16_direct.txt | 1 | 74145 | 0 | 1807 | 280 |
+| https://raw.githubusercontent.com/mani-moh/pattn/master/subs/all.txt | 1 | 64679 | 2697 | 1267 | 270 |
+| https://raw.githubusercontent.com/mani-moh/pattn/master/subs/all_base64.txt | 1 | 104776 | 0 | 1218 | 265 |
+| https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/mix.txt | 1 | 116080 | 94 | 1038 | 264 |
+| https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/normal/mix.txt | 1 | 73105 | 0 | 1038 | 264 |
+| https://raw.githubusercontent.com/mani-moh/pattn/master/subs/categories/iran-optimized_base64.txt | 1 | 39820 | 0 | 912 | 249 |
+| https://raw.githubusercontent.com/mani-moh/pattn/master/subs/categories/iran-optimized.txt | 1 | 19910 | 0 | 912 | 249 |
+| https://raw.githubusercontent.com/cfifBOOM/vpn-sub/sub/ru-vpn-full.txt | 1 | 14721 | 477 | 758 | 247 |
+| https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/all.txt | 2 | 134514 | 0 | 2939 | 234 |
+| https://raw.githubusercontent.com/sakazxc1400-creator/free-vpn-sub/data/output/sub-full.txt | 1 | 4502 | 1 | 562 | 221 |
+| https://raw.githubusercontent.com/cbusifabcap/daily_free_vpn/main/sub/sub.yml | 1 | 2194 | 2 | 451 | 220 |
+| https://raw.githubusercontent.com/cbusifabcap/daily_free_vpn/main/Z.txt | 1 | 1097 | 0 | 451 | 220 |
+| https://raw.githubusercontent.com/cbusifabcap/daily_free_vpn/main/sub/URI.yml | 1 | 1097 | 0 | 451 | 220 |
+| https://raw.githubusercontent.com/LeilaoMi/AutoMergePublicNodes-Optimized/data/output/all.txt | 1 | 56052 | 1596 | 1252 | 216 |
+| https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/all/configs.txt | 1 | 10222 | 0 | 653 | 210 |
+| https://raw.githubusercontent.com/farshid78/Free-v2ray-Configs/main/all/configs.txt | 1 | 10227 | 0 | 653 | 210 |
+| https://raw.githubusercontent.com/svinakraft-maker/FlareFeed/main/public/podpiska.txt | 1 | 1449 | 0 | 440 | 206 |
+| https://raw.githubusercontent.com/mirrorrepomagic/free-v2ray-public-list/refs/heads/main/all_extracted_configs.txt | 1 | 31257 | 1 | 862 | 205 |
 
-**861 source(s) produced 0 premium configs from 20+ tested this run.** They are automatically moved to the back of the queue next run (deprioritised, not deleted). If a source you added yourself stays at zero for several runs, you can delete its line from hunter/sources.txt:
-- https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/best.txt
-- https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/v2ray.txt
-- https://raw.githubusercontent.com/barry-far/V2ray-Config/main/Splitted-By-Protocol/trojan.txt
-- https://raw.githubusercontent.com/miladtahanian/V2RayCFGDumper/main/sub.txt
-- https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/sub_merge.txt
-- https://raw.githubusercontent.com/MhdiTaheri/V2rayCollector/main/sub/mix
-- https://raw.githubusercontent.com/Arshiacomplus/v2rayExtractor/main/mix/sub.html
-- https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/sub/sub_merge.txt
-- https://raw.githubusercontent.com/barry-far/V2ray-Config/main/Splitted-By-Protocol/vmess.txt
-- https://raw.githubusercontent.com/barry-far/V2ray-Config/main/Splitted-By-Protocol/vless.txt
-- https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt
-- https://raw.githubusercontent.com/hamedcode/port-based-v2ray-configs/main/sub/trojan.txt
-- https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/all_sub.txt
-- https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/super-sub.txt
-- https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/filtered/subs/vless.txt
+**7 source(s) produced 0 premium configs from 20+ tested this run.** They are automatically moved to the back of the queue next run (deprioritised, not deleted). If a source you added yourself stays at zero for several runs, you can delete its line from hunter/sources.txt:
+- https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/filtered/subs/hysteria2.txt
+- https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/split/countries/IR.txt
+- https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/split/countries/IR.txt
+- https://raw.githubusercontent.com/mani-moh/pattn/master/subs/countries/ir.txt
+- https://raw.githubusercontent.com/mani-moh/pattn/master/subs/countries/ir_base64.txt
+- https://raw.githubusercontent.com/AmazingCoderA/PypsCFG/main/output/WhiteFiltredHy2VlessTrojan.txt
+- https://raw.githubusercontent.com/AmazingCoderA/PypsCFG/main/output/WhiteFiltredHy2VlessTrojan.b64
 
 > Latency/speed were measured from the GitHub runner (usually US/EU), so your latency from home will differ — use the ranking, then re-test the top few in your own client. Free public configs can see your traffic metadata: never use them for banking or logins you care about.
