@@ -1,419 +1,223 @@
 proxies:
-  - name: "🏆-#1-S-PREMIUM-SS-45ms-587Mbps-US"
-    server: "135.148.42.13"
-    port: 8388
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "itzvpn@321"
-  - name: "🏆-#2-S-PREMIUM-SS-105ms-858Mbps-US"
-    server: "185.230.230.18"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#3-S-PREMIUM-SS-127ms-954Mbps-US"
-    server: "45.86.51.18"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#4-S-PREMIUM-SS-65ms-552Mbps-US"
-    server: "108.181.133.138"
+  - name: "🏆-#1-S-PREMIUM-VLESS-PK4G-79-US"
+    server: "172.66.0.157"
     port: 443
     udp: true
-    type: "ss"
-    cipher: "chacha20-ietf-poly1305"
-    password: "H12pAAJYL"
-  - name: "🏆-#5-S-PREMIUM-SS-60ms-243Mbps-US"
-    server: "40.160.86.43"
-    port: 8388
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "itzvpn@321"
-  - name: "🏆-#6-S-PREMIUM-SS-150ms-388Mbps-US"
-    server: "193.151.163.18"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#7-S-PREMIUM-SS-61ms-194Mbps-US"
-    server: "38.91.100.39"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#8-S-PREMIUM-SS-97ms-228Mbps-US"
-    server: "149.40.57.134"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#9-S-PREMIUM-SS-155ms-239Mbps-US"
-    server: "216.106.178.169"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#10-S-PREMIUM-SS-92ms-196Mbps-US"
-    server: "149.40.57.138"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#11-S-PREMIUM-SS-133ms-207Mbps-US"
-    server: "67.220.73.178"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#12-S-PREMIUM-SS-165ms-216Mbps-US"
-    server: "193.151.160.18"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#13-A-SS-98ms-116Mbps-US"
-    server: "138.197.89.234"
-    port: 28960
-    udp: true
-    type: "ss"
-    cipher: "chacha20-ietf-poly1305"
-    password: "DZRy4Q3QH0jUGfKFl2jDCZ"
-  - name: "🏆-#14-S-PREMIUM-SS-142ms-228Mbps-CA"
-    server: "192.99.151.230"
-    port: 8388
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "itzvpn@321"
-  - name: "🏆-#15-A-SS-193ms-175Mbps-CA"
-    server: "138.197.141.58"
-    port: 8080
-    udp: true
-    type: "ss"
-    cipher: "rc4-md5"
-    password: "14fFPrbezE3HDZzsMOr6"
-  - name: "🏆-#16-A-SS-190ms-156Mbps-US"
-    server: "138.199.42.68"
-    port: 8080
-    udp: true
-    type: "ss"
-    cipher: "rc4-md5"
-    password: "14fFPrbezE3HDZzsMOr6"
-  - name: "🏆-#17-A-SS-195ms-170Mbps-US"
-    server: "169.197.140.247"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#18-A-SS-171ms-157Mbps-US"
-    server: "38.121.43.231"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#19-S-PREMIUM-SS-157ms-157Mbps-US"
-    server: "38.22.17.129"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#20-S-PREMIUM-SS-160ms-156Mbps-US"
-    server: "185.215.132.18"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#21-A-SS-121ms-US"
-    server: "172.111.38.72"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#22-A-SS-121ms-US"
-    server: "15.204.247.244"
-    port: 4444
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "pKEW8JPByTVTLtM"
-  - name: "🏆-#23-S-PREMIUM-SS-165ms-154Mbps-US"
-    server: "38.22.17.214"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#24-S-PREMIUM-HYSTERIA2-103ms-156Mbps-CA"
-    server: "66.70.179.198"
-    port: 8444
-    udp: true
-    type: "hysteria2"
-    password: "capadm0121188a:mF0JwWCUwwH2iVUJLhUfDL20"
-    obfs: "salamander"
-    obfs-password: "B50trH7TnbvvBsqf"
+    type: "vless"
+    uuid: "49788819-8727-41dc-8b9d-221e45e8ef3c"
     tls: true
-    servername: "vpn.local"
-    sni: "vpn.local"
-    skip-cert-verify: true
-  - name: "🏆-#25-A-SS-121ms-US"
-    server: "15.204.247.244"
+    servername: "youtube-user1980ai.894565.xyz"
+    sni: "youtube-user1980ai.894565.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/youtube-user1980ai"
+      headers:
+        Host: "youtube-user1980ai.894565.xyz"
+  - name: "🏆-#2-S-PREMIUM-VLESS-PK4G-75-NL"
+    server: "172.66.0.157"
     port: 443
     udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "pKEW8JPByTVTLtM"
-  - name: "🏆-#26-A-SS-188ms-158Mbps-US"
-    server: "38.91.107.19"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#27-A-HYSTERIA2-173ms-176Mbps-US"
-    server: "3.16.50.88"
-    port: 443
-    udp: true
-    type: "hysteria2"
-    password: "H7mP2xY9kJ4nQ8wR5tF6vB3z"
+    type: "vless"
+    uuid: "99324a44-8702-4a01-a400-cecddd6e2e0b"
     tls: true
-    servername: "vpn-us-004.fastervpn.world"
-    sni: "vpn-us-004.fastervpn.world"
-    skip-cert-verify: true
-  - name: "🏆-#28-S-PREMIUM-SS-165ms-153Mbps-US"
-    server: "38.121.43.18"
-    port: 19999
+    servername: "v2raycdn.dpdns.org"
+    sni: "v2raycdn.dpdns.org"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "v2raycdn.dpdns.org"
+  - name: "🏆-#3-A-VLESS-PK4G-74-US"
+    server: "172.66.0.157"
+    port: 2083
     udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#29-A-SS-171ms-162Mbps-US"
-    server: "38.22.17.139"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#30-A-SS-155ms-132Mbps-US"
-    server: "185.215.132.9"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#31-S-PREMIUM-HYSTERIA2-152ms-187Mbps-US"
-    server: "3.16.50.88"
-    port: 443
-    udp: true
-    type: "hysteria2"
-    password: "H7mP2xY9kJ4nQ8wR5tF6vB3z"
+    type: "vless"
+    uuid: "1d7177e4-bd16-455e-888d-3ae272ddf52a"
     tls: true
-    servername: "3.16.50.88"
-    sni: "3.16.50.88"
-    skip-cert-verify: true
-  - name: "🏆-#32-A-SS-130ms-US"
-    server: "38.128.66.32"
-    port: 19999
+    servername: "us-dl2.fileuscloud.xyz"
+    sni: "us-dl2.fileuscloud.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/uslag"
+      headers:
+        Host: "us-dl2.fileuscloud.xyz"
+  - name: "🏆-#4-A-VLESS-PK4G-71-SG"
+    server: "172.66.0.157"
+    port: 8443
     udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#33-A-SS-124ms-US"
-    server: "149.40.57.133"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#34-A-SS-149ms-US"
-    server: "38.64.138.135"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#35-S-PREMIUM-HYSTERIA2-159ms-198Mbps-US"
-    server: "3.16.50.88"
-    port: 443
-    udp: true
-    type: "hysteria2"
-    password: "H7mP2xY9kJ4nQ8wR5tF6vB3z"
+    type: "vless"
+    uuid: "7967bf59-57e3-4cde-9898-527b0fe60022"
     tls: true
-    servername: "off"
-    sni: "off"
-    skip-cert-verify: true
-  - name: "🏆-#36-A-SS-139ms-US"
-    server: "193.151.160.9"
-    port: 19999
+    servername: "speed.dulacloud.store"
+    sni: "speed.dulacloud.store"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/dula"
+      headers:
+        Host: "speed.dulacloud.store"
+  - name: "🏆-#5-A-VLESS-PK4G-68-SG"
+    server: "172.66.0.157"
+    port: 80
     udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#37-A-SS-143ms-US"
-    server: "149.40.57.135"
-    port: 19999
+    type: "vless"
+    uuid: "cac6ec8f-99f0-44c5-814f-2f3f65e4db74"
+    network: "ws"
+    ws-opts:
+      path: "/dula"
+      headers:
+        Host: "speed.dulacloud.store"
+  - name: "🏆-#6-A-VLESS-PK4G-67-SG"
+    server: "172.66.0.157"
+    port: 80
     udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#38-S-PREMIUM-HYSTERIA2-155ms-223Mbps-US"
-    server: "sync.lvregina.top"
-    port: 34433
+    type: "vless"
+    uuid: "cac6ec8f-99f0-44c5-814f-2f3f65e4db74"
+    network: "ws"
+    ws-opts:
+      path: "/dula"
+      headers:
+        Host: "speed.dulacloud.store"
+  - name: "🏆-#7-A-VLESS-PK4G-64-FI"
+    server: "172.66.0.157"
+    port: 443
     udp: true
-    type: "hysteria2"
-    password: "ZdckBHkteo9SFxcbcz7dVPw1"
+    type: "vless"
+    uuid: "1f43201f-a694-4175-bf02-7403987c198b"
     tls: true
-    servername: "sync.lvregina.top"
-    sni: "sync.lvregina.top"
-    skip-cert-verify: true
-  - name: "🏆-#39-A-SS-198ms-170Mbps-US"
-    server: "66.163.125.120"
-    port: 19999
+    servername: "fl5ixis.offzaim.online"
+    sni: "fl5ixis.offzaim.online"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/d7fd595cfc"
+      headers:
+        Host: "fl5ixis.offzaim.online"
+  - name: "🏆-#8-A-VLESS-PK4G-63-US"
+    server: "172.66.0.157"
+    port: 443
     udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#40-A-HYSTERIA2-147ms-133Mbps-CA"
-    server: "66.70.179.198"
-    port: 8446
-    udp: true
-    type: "hysteria2"
-    password: "capadm0121188a:mF0JwWCUwwH2iVUJLhUfDL20"
-    obfs: "salamander"
-    obfs-password: "B50trH7TnbvvBsqf"
+    type: "vless"
+    uuid: "bf14dc50-e9f2-49fd-8642-620446edeafb"
     tls: true
-    servername: "vpn.local"
-    sni: "vpn.local"
+    servername: "v1-24z.pages.dev"
+    sni: "v1-24z.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "v1-24z.pages.dev"
+  - name: "🏆-#9-A-VLESS-PK4G-63-JP"
+    server: "172.66.0.157"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "4e4f1f70-5e56-4a76-bb9d-db087f4690c4"
+    tls: true
+    servername: "jp3.yohototo.top"
+    sni: "jp3.yohototo.top"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/tyxyws"
+      headers:
+        Host: "jp3.yohototo.top"
+  - name: "🏆-#10-A-VMESS-PK4G-62-US"
+    server: "172.66.0.157"
+    port: 443
+    udp: true
+    type: "vmess"
+    uuid: "6a89a215-22bf-4bd7-9642-b95b2e09583a"
+    cipher: "auto"
+    alterId: 0
+    tls: true
+    servername: "guanwang.awsno.com"
+    sni: "guanwang.awsno.com"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/hls/cctv5phd.m3u8"
+      headers:
+        Host: "guanwang.awsno.com"
+  - name: "🏆-#11-A-VLESS-PK4G-62-US"
+    server: "172.66.0.157"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "23e11949-b10b-415a-a49f-08ba12f21ff4"
+    tls: true
+    servername: "vless.041620.xyz"
+    sni: "vless.041620.xyz"
     skip-cert-verify: true
-  - name: "🏆-#41-A-SS-180ms-193Mbps-CA"
-    server: "134.195.198.163"
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "vless.041620.xyz"
+  - name: "🏆-#12-A-VLESS-PK4G-62-US"
+    server: "172.66.0.157"
+    port: 2053
+    udp: true
+    type: "vless"
+    uuid: "bf14dc50-e9f2-49fd-8642-620446edeafb"
+    tls: true
+    servername: "v1-24z.pages.dev"
+    sni: "v1-24z.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "v1-24z.pages.dev"
+  - name: "🏆-#13-A-VLESS-PK4G-61-US"
+    server: "172.66.0.157"
     port: 443
     udp: true
-    type: "ss"
-    cipher: "chacha20-ietf-poly1305"
-    password: "PmCqK98WqhSC"
-  - name: "🏆-#42-A-SS-162ms-US"
-    server: "38.91.107.57"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#43-A-SS-165ms-US"
-    server: "167.88.63.39"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#44-A-SS-167ms-US"
-    server: "172.111.36.123"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#45-A-SS-171ms-US"
-    server: "167.88.63.99"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#46-A-SS-26ms-US"
-    server: "38.107.226.140"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#47-A-SS-199ms-138Mbps-US"
-    server: "108.181.88.2"
+    type: "vless"
+    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
+    tls: true
+    servername: "vp49.cc.cd"
+    sni: "vp49.cc.cd"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/Telegram🇨🇳+@WangCai2"
+      headers:
+        Host: "vp49.cc.cd"
+  - name: "🏆-#14-A-VLESS-PK4G-60-US"
+    server: "172.66.0.157"
     port: 443
     udp: true
-    type: "ss"
-    cipher: "chacha20-ietf-poly1305"
-    password: "6yzcGxLalx0T"
-  - name: "🏆-#48-A-SS-172ms-US"
-    server: "38.91.107.188"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#49-A-SS-157ms-US"
-    server: "67.220.73.247"
-    port: 443
-    udp: true
-    type: "ss"
-    cipher: "chacha20-ietf-poly1305"
-    password: "DGjtV63aPW3E"
+    type: "vless"
+    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
+    tls: true
+    servername: "vp56.cc.cd"
+    sni: "vp56.cc.cd"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/Telegram🇨🇳+@WangCai2"
+      headers:
+        Host: "vp56.cc.cd"
 proxy-groups:
   - name: "🏆 PREMIUM"
     type: "select"
     proxies:
-      - "🏆-#1-S-PREMIUM-SS-45ms-587Mbps-US"
-      - "🏆-#2-S-PREMIUM-SS-105ms-858Mbps-US"
-      - "🏆-#3-S-PREMIUM-SS-127ms-954Mbps-US"
-      - "🏆-#4-S-PREMIUM-SS-65ms-552Mbps-US"
-      - "🏆-#5-S-PREMIUM-SS-60ms-243Mbps-US"
-      - "🏆-#6-S-PREMIUM-SS-150ms-388Mbps-US"
-      - "🏆-#7-S-PREMIUM-SS-61ms-194Mbps-US"
-      - "🏆-#8-S-PREMIUM-SS-97ms-228Mbps-US"
-      - "🏆-#9-S-PREMIUM-SS-155ms-239Mbps-US"
-      - "🏆-#10-S-PREMIUM-SS-92ms-196Mbps-US"
-      - "🏆-#11-S-PREMIUM-SS-133ms-207Mbps-US"
-      - "🏆-#12-S-PREMIUM-SS-165ms-216Mbps-US"
-      - "🏆-#13-A-SS-98ms-116Mbps-US"
-      - "🏆-#14-S-PREMIUM-SS-142ms-228Mbps-CA"
-      - "🏆-#15-A-SS-193ms-175Mbps-CA"
-      - "🏆-#16-A-SS-190ms-156Mbps-US"
-      - "🏆-#17-A-SS-195ms-170Mbps-US"
-      - "🏆-#18-A-SS-171ms-157Mbps-US"
-      - "🏆-#19-S-PREMIUM-SS-157ms-157Mbps-US"
-      - "🏆-#20-S-PREMIUM-SS-160ms-156Mbps-US"
-      - "🏆-#21-A-SS-121ms-US"
-      - "🏆-#22-A-SS-121ms-US"
-      - "🏆-#23-S-PREMIUM-SS-165ms-154Mbps-US"
-      - "🏆-#24-S-PREMIUM-HYSTERIA2-103ms-156Mbps-CA"
-      - "🏆-#25-A-SS-121ms-US"
-      - "🏆-#26-A-SS-188ms-158Mbps-US"
-      - "🏆-#27-A-HYSTERIA2-173ms-176Mbps-US"
-      - "🏆-#28-S-PREMIUM-SS-165ms-153Mbps-US"
-      - "🏆-#29-A-SS-171ms-162Mbps-US"
-      - "🏆-#30-A-SS-155ms-132Mbps-US"
-      - "🏆-#31-S-PREMIUM-HYSTERIA2-152ms-187Mbps-US"
-      - "🏆-#32-A-SS-130ms-US"
-      - "🏆-#33-A-SS-124ms-US"
-      - "🏆-#34-A-SS-149ms-US"
-      - "🏆-#35-S-PREMIUM-HYSTERIA2-159ms-198Mbps-US"
-      - "🏆-#36-A-SS-139ms-US"
-      - "🏆-#37-A-SS-143ms-US"
-      - "🏆-#38-S-PREMIUM-HYSTERIA2-155ms-223Mbps-US"
-      - "🏆-#39-A-SS-198ms-170Mbps-US"
-      - "🏆-#40-A-HYSTERIA2-147ms-133Mbps-CA"
-      - "🏆-#41-A-SS-180ms-193Mbps-CA"
-      - "🏆-#42-A-SS-162ms-US"
-      - "🏆-#43-A-SS-165ms-US"
-      - "🏆-#44-A-SS-167ms-US"
-      - "🏆-#45-A-SS-171ms-US"
-      - "🏆-#46-A-SS-26ms-US"
-      - "🏆-#47-A-SS-199ms-138Mbps-US"
-      - "🏆-#48-A-SS-172ms-US"
-      - "🏆-#49-A-SS-157ms-US"
+      - "🏆-#1-S-PREMIUM-VLESS-PK4G-79-US"
+      - "🏆-#2-S-PREMIUM-VLESS-PK4G-75-NL"
+      - "🏆-#3-A-VLESS-PK4G-74-US"
+      - "🏆-#4-A-VLESS-PK4G-71-SG"
+      - "🏆-#5-A-VLESS-PK4G-68-SG"
+      - "🏆-#6-A-VLESS-PK4G-67-SG"
+      - "🏆-#7-A-VLESS-PK4G-64-FI"
+      - "🏆-#8-A-VLESS-PK4G-63-US"
+      - "🏆-#9-A-VLESS-PK4G-63-JP"
+      - "🏆-#10-A-VMESS-PK4G-62-US"
+      - "🏆-#11-A-VLESS-PK4G-62-US"
+      - "🏆-#12-A-VLESS-PK4G-62-US"
+      - "🏆-#13-A-VLESS-PK4G-61-US"
+      - "🏆-#14-A-VLESS-PK4G-60-US"

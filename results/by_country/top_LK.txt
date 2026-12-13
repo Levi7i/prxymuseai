@@ -1,2 +1,9 @@
-vless://990bf436-f1b9-4e7f-857d-14378acc4ae5@172.66.0.157:8080?host=free.nadun.store&path=%2F&security=none&sni=support.zoom.us&type=ws#%F0%9F%8F%86%231-B-VLESS-WS-1721ms-30d-old-SG-via-172.66.0.157
-vless://990bf436-f1b9-4e7f-857d-14378acc4ae5@170.114.45.6:8080?fp=unsafe&host=free.nadun.store&security=none&type=ws#%F0%9F%8F%86%232-B-VLESS-WS-1569ms-45d-old-SG
+vless://990bf436-f1b9-4e7f-857d-14378acc4ae5@172.66.0.157:8080?type=ws&security=none&sni=104.19.229.21&host=free.nadun.store&path=%2F#%F0%9F%8F%86%231-B-VLESS-WS-PK4G-55-SG-via-172.66.0.157
+vless://990bf436-f1b9-4e7f-857d-14378acc4ae5@172.66.0.157:8080?type=ws&security=none&sni=188.114.96.6&host=free.nadun.store&path=%2F#%F0%9F%8F%86%232-B-VLESS-WS-PK4G-53-SG-via-172.66.0.157
+vless://990bf436-f1b9-4e7f-857d-14378acc4ae5@172.66.0.157:8080?type=ws&security=none&sni=172.67.68.157&host=free.nadun.store&path=%2F#%F0%9F%8F%86%233-B-VLESS-WS-PK4G-50-SG-via-172.66.0.157
+vless://990bf436-f1b9-4e7f-857d-14378acc4ae5@172.66.0.157:8080?type=ws&security=none&sni=170.114.45.6&host=free.nadun.store&path=%2F#%F0%9F%8F%86%234-B-VLESS-WS-PK4G-47-SG-via-172.66.0.157
+vless://990bf436-f1b9-4e7f-857d-14378acc4ae5@172.66.0.157:8080?type=ws&security=none&sni=170.114.45.239&host=free.nadun.store&path=%2F#%F0%9F%8F%86%235-B-VLESS-WS-PK4G-46-SG-via-172.66.0.157
+vless://990bf436-f1b9-4e7f-857d-14378acc4ae5@172.66.0.157:8080?type=ws&security=none&sni=104.26.13.54&host=free.nadun.store&path=%2F#%F0%9F%8F%86%236-B-VLESS-WS-PK4G-44-SG-via-172.66.0.157
+vless://990bf436-f1b9-4e7f-857d-14378acc4ae5@172.66.0.157:8080?type=ws&security=none&sni=104.16.80.73&host=free.nadun.store&path=%2F#%F0%9F%8F%86%237-B-VLESS-WS-PK4G-44-SG-via-172.66.0.157
+vless://990bf436-f1b9-4e7f-857d-14378acc4ae5@172.66.0.157:8080?type=ws&security=none&sni=104.24.197.20&host=free.nadun.store&path=%2F#%F0%9F%8F%86%238-B-VLESS-WS-PK4G-44-SG-via-172.66.0.157
+vless://990bf436-f1b9-4e7f-857d-14378acc4ae5@172.66.0.157:8080?type=ws&security=none&sni=172.64.155.209&host=free.nadun.store&path=%2F#%F0%9F%8F%86%239-B-VLESS-WS-PK4G-40-SG-via-172.66.0.157

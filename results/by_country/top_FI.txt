@@ -1,3 +1,1 @@
-ss://YWVzLTI1Ni1nY206RGdNeXdYS3FvakhYZXVYWThoT0phWUdQRmNqd2VDSUplRDVjZGcvY1VVWT0@213.176.92.148:40647#%F0%9F%8F%86%231-B-SS-3033ms-30d-old-FI
-hysteria2://capadm258b1ab7%3AC4wYg47vEaPHbS7sk8CVhbXO@95.216.27.15:8444?insecure=1&obfs=salamander&obfs-password=RdUhzis2KPCYxV3y&sni=vpn.local#%F0%9F%8F%86%232-B-HYSTERIA2-486ms-FI
-hy2://capadm258b1ab7%3AC4wYg47vEaPHbS7sk8CVhbXO@95.216.27.15:8447?sni=vpn.local&insecure=1&obfs=salamander&obfs-password=RdUhzis2KPCYxV3y#%F0%9F%8F%86%233-B-HYSTERIA2-500ms-FI
+vless://1f43201f-a694-4175-bf02-7403987c198b@172.66.0.157:443?security=tls&sni=fl5ixis.offzaim.online&alpn=http%2F1.1&fp=firefox&type=ws&host=fl5ixis.offzaim.online&path=%2Fd7fd595cfc#%F0%9F%8F%86%231-A-VLESS-WS-PK4G-64-FI-via-172.66.0.157
