@@ -1,6 +1,6 @@
 proxies:
-  - name: "🏆-#1-S-PREMIUM-VLESS-PK4G-79-US"
-    server: "172.66.0.157"
+  - name: "🏆-#1-S-PREMIUM-VLESS-PK4G-77-US"
+    server: "162.159.134.86"
     port: 443
     udp: true
     type: "vless"
@@ -14,8 +14,23 @@ proxies:
       path: "/youtube-user1980ai"
       headers:
         Host: "youtube-user1980ai.894565.xyz"
-  - name: "🏆-#2-S-PREMIUM-VLESS-PK4G-75-NL"
-    server: "172.66.0.157"
+  - name: "🏆-#2-S-PREMIUM-VLESS-PK4G-76-US"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "43da38b6-16fa-47ee-a872-c225f6d7121c"
+    tls: true
+    servername: "senflarelink-node-85obl8.pages.dev"
+    sni: "senflarelink-node-85obl8.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "senflarelink-node-85obl8.pages.dev"
+  - name: "🏆-#3-S-PREMIUM-VLESS-PK4G-76-NL"
+    server: "162.159.134.86"
     port: 443
     udp: true
     type: "vless"
@@ -29,23 +44,195 @@ proxies:
       path: "/"
       headers:
         Host: "v2raycdn.dpdns.org"
-  - name: "🏆-#3-A-VLESS-PK4G-74-US"
-    server: "172.66.0.157"
-    port: 2083
+  - name: "🏆-#4-S-PREMIUM-VLESS-PK4G-76-US"
+    server: "162.159.134.86"
+    port: 443
     udp: true
     type: "vless"
-    uuid: "1d7177e4-bd16-455e-888d-3ae272ddf52a"
+    uuid: "43da38b6-16fa-47ee-a872-c225f6d7121c"
     tls: true
-    servername: "us-dl2.fileuscloud.xyz"
-    sni: "us-dl2.fileuscloud.xyz"
+    servername: "senflarelink-node-m4ysd9.pages.dev"
+    sni: "senflarelink-node-m4ysd9.pages.dev"
     skip-cert-verify: false
     network: "ws"
     ws-opts:
-      path: "/uslag"
+      path: "/"
       headers:
-        Host: "us-dl2.fileuscloud.xyz"
-  - name: "🏆-#4-A-VLESS-PK4G-71-SG"
-    server: "172.66.0.157"
+        Host: "senflarelink-node-m4ysd9.pages.dev"
+  - name: "🏆-#5-S-PREMIUM-VLESS-PK4G-75-US"
+    server: "162.159.134.86"
+    port: 8443
+    udp: true
+    type: "vless"
+    uuid: "950dcefa-f3b9-4046-aabc-1b9cd0144db8"
+    tls: true
+    servername: "oxkcirrh.easyiran.org"
+    sni: "oxkcirrh.easyiran.org"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "oxkcirrh.easyiran.org"
+  - name: "🏆-#6-S-PREMIUM-VLESS-PK4G-75-US"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "43da38b6-16fa-47ee-a872-c225f6d7121c"
+    tls: true
+    servername: "senflarelink-node-6fsn9b.pages.dev"
+    sni: "senflarelink-node-6fsn9b.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "senflarelink-node-6fsn9b.pages.dev"
+  - name: "🏆-#7-A-VLESS-PK4G-75-US"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "43da38b6-16fa-47ee-a872-c225f6d7121c"
+    tls: true
+    servername: "senflarelink-node-zg8qg8.pages.dev"
+    sni: "senflarelink-node-zg8qg8.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "senflarelink-node-zg8qg8.pages.dev"
+  - name: "🏆-#8-A-VLESS-PK4G-74-US"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "43da38b6-16fa-47ee-a872-c225f6d7121c"
+    tls: true
+    servername: "senflarelink-node-86rj98.pages.dev"
+    sni: "senflarelink-node-86rj98.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "senflarelink-node-86rj98.pages.dev"
+  - name: "🏆-#9-A-VLESS-PK4G-73-US"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "43da38b6-16fa-47ee-a872-c225f6d7121c"
+    tls: true
+    servername: "senflarelink-node-3g39sp.pages.dev"
+    sni: "senflarelink-node-3g39sp.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "senflarelink-node-3g39sp.pages.dev"
+  - name: "🏆-#10-A-VLESS-PK4G-73-US"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "43da38b6-16fa-47ee-a872-c225f6d7121c"
+    tls: true
+    servername: "senflarelink-node-id69yf.pages.dev"
+    sni: "senflarelink-node-id69yf.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "senflarelink-node-id69yf.pages.dev"
+  - name: "🏆-#11-A-VLESS-PK4G-73-US"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "43da38b6-16fa-47ee-a872-c225f6d7121c"
+    tls: true
+    servername: "senflarelink-node-pipkxs.pages.dev"
+    sni: "senflarelink-node-pipkxs.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "senflarelink-node-pipkxs.pages.dev"
+  - name: "🏆-#12-A-VLESS-PK4G-73-US"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "43da38b6-16fa-47ee-a872-c225f6d7121c"
+    tls: true
+    servername: "senflarelink-node-d0tqfk.pages.dev"
+    sni: "senflarelink-node-d0tqfk.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "senflarelink-node-d0tqfk.pages.dev"
+  - name: "🏆-#13-A-VLESS-PK4G-72-SG"
+    server: "162.159.134.86"
+    port: 80
+    udp: true
+    type: "vless"
+    uuid: "cac6ec8f-99f0-44c5-814f-2f3f65e4db74"
+    network: "ws"
+    ws-opts:
+      path: "/dula"
+      headers:
+        Host: "speed.dulacloud.store"
+  - name: "🏆-#14-A-VLESS-PK4G-72-US"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "43da38b6-16fa-47ee-a872-c225f6d7121c"
+    tls: true
+    servername: "senflarelink-node-pdq82z.pages.dev"
+    sni: "senflarelink-node-pdq82z.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "senflarelink-node-pdq82z.pages.dev"
+  - name: "🏆-#15-A-VLESS-PK4G-72-SG"
+    server: "162.159.134.86"
+    port: 80
+    udp: true
+    type: "vless"
+    uuid: "cac6ec8f-99f0-44c5-814f-2f3f65e4db74"
+    network: "ws"
+    ws-opts:
+      path: "/dula"
+      headers:
+        Host: "speed.dulacloud.store"
+  - name: "🏆-#16-A-VLESS-PK4G-72-US"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "43da38b6-16fa-47ee-a872-c225f6d7121c"
+    tls: true
+    servername: "senflarelink-node-mhn45m.pages.dev"
+    sni: "senflarelink-node-mhn45m.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "senflarelink-node-mhn45m.pages.dev"
+  - name: "🏆-#17-A-VLESS-PK4G-72-SG"
+    server: "162.159.134.86"
     port: 8443
     udp: true
     type: "vless"
@@ -59,75 +246,23 @@ proxies:
       path: "/dula"
       headers:
         Host: "speed.dulacloud.store"
-  - name: "🏆-#5-A-VLESS-PK4G-68-SG"
-    server: "172.66.0.157"
-    port: 80
+  - name: "🏆-#18-A-VLESS-PK4G-69-DE"
+    server: "162.159.134.86"
+    port: 2053
     udp: true
     type: "vless"
-    uuid: "cac6ec8f-99f0-44c5-814f-2f3f65e4db74"
-    network: "ws"
-    ws-opts:
-      path: "/dula"
-      headers:
-        Host: "speed.dulacloud.store"
-  - name: "🏆-#6-A-VLESS-PK4G-67-SG"
-    server: "172.66.0.157"
-    port: 80
-    udp: true
-    type: "vless"
-    uuid: "cac6ec8f-99f0-44c5-814f-2f3f65e4db74"
-    network: "ws"
-    ws-opts:
-      path: "/dula"
-      headers:
-        Host: "speed.dulacloud.store"
-  - name: "🏆-#7-A-VLESS-PK4G-64-FI"
-    server: "172.66.0.157"
-    port: 443
-    udp: true
-    type: "vless"
-    uuid: "1f43201f-a694-4175-bf02-7403987c198b"
+    uuid: "1cf2ec68-dd79-42cc-8653-55b3f01d93e6"
     tls: true
-    servername: "fl5ixis.offzaim.online"
-    sni: "fl5ixis.offzaim.online"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/d7fd595cfc"
-      headers:
-        Host: "fl5ixis.offzaim.online"
-  - name: "🏆-#8-A-VLESS-PK4G-63-US"
-    server: "172.66.0.157"
-    port: 443
-    udp: true
-    type: "vless"
-    uuid: "bf14dc50-e9f2-49fd-8642-620446edeafb"
-    tls: true
-    servername: "v1-24z.pages.dev"
-    sni: "v1-24z.pages.dev"
+    servername: "CHv0KmdVvU212fpi.lY2csGm78H.woRKErS.Dev"
+    sni: "CHv0KmdVvU212fpi.lY2csGm78H.woRKErS.Dev"
     skip-cert-verify: false
     network: "ws"
     ws-opts:
       path: "/"
       headers:
-        Host: "v1-24z.pages.dev"
-  - name: "🏆-#9-A-VLESS-PK4G-63-JP"
-    server: "172.66.0.157"
-    port: 443
-    udp: true
-    type: "vless"
-    uuid: "4e4f1f70-5e56-4a76-bb9d-db087f4690c4"
-    tls: true
-    servername: "jp3.yohototo.top"
-    sni: "jp3.yohototo.top"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/tyxyws"
-      headers:
-        Host: "jp3.yohototo.top"
-  - name: "🏆-#10-A-VMESS-PK4G-62-US"
-    server: "172.66.0.157"
+        Host: "CHv0KmdVvU212fpi.lY2csGm78H.woRKErS.Dev"
+  - name: "🏆-#19-A-VMESS-PK4G-65-US"
+    server: "162.159.134.86"
     port: 443
     udp: true
     type: "vmess"
@@ -143,8 +278,240 @@ proxies:
       path: "/hls/cctv5phd.m3u8"
       headers:
         Host: "guanwang.awsno.com"
-  - name: "🏆-#11-A-VLESS-PK4G-62-US"
-    server: "172.66.0.157"
+  - name: "🏆-#20-A-VLESS-PK4G-63-US"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "8c00ea88-31f7-445a-8f74-f6e7f03a1553"
+    tls: true
+    servername: "kuraakavaa-5l7.pages.dev"
+    sni: "kuraakavaa-5l7.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "kuraakavaa-5l7.pages.dev"
+  - name: "🏆-#21-A-VLESS-PK4G-63-US"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "57715fc4-f787-4e90-9eb2-53fa515fbf37"
+    tls: true
+    servername: "spsudu.pages.dev"
+    sni: "spsudu.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "spsudu.pages.dev"
+  - name: "🏆-#22-A-VLESS-PK4G-62-DE"
+    server: "162.159.134.86"
+    port: 2083
+    udp: true
+    type: "vless"
+    uuid: "bd6c11e0-0233-4fb1-ba97-8d5f16d7155f"
+    tls: true
+    servername: "site.check-looks.space"
+    sni: "site.check-looks.space"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "site.check-looks.space"
+  - name: "🏆-#23-B-VLESS-PK4G-60-US"
+    server: "162.159.134.86"
+    port: 8443
+    udp: true
+    type: "vless"
+    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
+    tls: true
+    servername: "v2n4.11676767.xyz"
+    sni: "v2n4.11676767.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/resource/topics"
+      headers:
+        Host: "v2n4.11676767.xyz"
+  - name: "🏆-#24-B-VLESS-PK4G-60-US"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "bf14dc50-e9f2-49fd-8642-620446edeafb"
+    tls: true
+    servername: "v1-24z.pages.dev"
+    sni: "v1-24z.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "v1-24z.pages.dev"
+  - name: "🏆-#25-B-VLESS-PK4G-59-DE"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "167d7768-2f0a-4f9d-86e0-81514362c189"
+    tls: true
+    servername: "worker3.biwir20896.workers.dev"
+    sni: "worker3.biwir20896.workers.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/LF5LdoZelHLG07nl"
+      headers:
+        Host: "worker3.biwir20896.workers.dev"
+  - name: "🏆-#26-B-VLESS-PK4G-58-US"
+    server: "162.159.134.86"
+    port: 2083
+    udp: true
+    type: "vless"
+    uuid: "cf9b375b-0eff-4762-b312-1ed73c051940"
+    tls: true
+    servername: "cf.meiqiu816.top"
+    sni: "cf.meiqiu816.top"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/cfws"
+      headers:
+        Host: "cf.meiqiu816.top"
+  - name: "🏆-#27-B-VLESS-PK4G-56-FI"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "1058c340-5e14-45ff-bd10-ebd64a225be2"
+    tls: true
+    servername: "worker3.nojisoj4574.workers.dev"
+    sni: "worker3.nojisoj4574.workers.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "worker3.nojisoj4574.workers.dev"
+  - name: "🏆-#28-B-VLESS-PK4G-56-SG"
+    server: "162.159.134.86"
+    port: 8080
+    udp: true
+    type: "vless"
+    uuid: "990bf436-f1b9-4e7f-857d-14378acc4ae5"
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "free.nadun.store"
+  - name: "🏆-#29-B-VLESS-PK4G-56-SG"
+    server: "162.159.134.86"
+    port: 8080
+    udp: true
+    type: "vless"
+    uuid: "990bf436-f1b9-4e7f-857d-14378acc4ae5"
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "free.nadun.store"
+  - name: "🏆-#30-B-VLESS-PK4G-56-US"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "b538377e-c372-414d-bd02-becfed21852f"
+    tls: true
+    servername: "shazam.wbciran.com"
+    sni: "shazam.wbciran.com"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/usiHjIz"
+      headers:
+        Host: "shazam.wbciran.com"
+  - name: "🏆-#31-B-VLESS-PK4G-56-JP"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "b538377e-c372-414d-bd02-becfed21852f"
+    tls: true
+    servername: "shazam.wbciran.com"
+    sni: "shazam.wbciran.com"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/jpyBT7v"
+      headers:
+        Host: "shazam.wbciran.com"
+  - name: "🏆-#32-B-VLESS-PK4G-56-DE"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "e7678bcb-be0c-4275-aa1d-6298324a003e"
+    tls: true
+    servername: "worker3.cidayo573832.workers.dev"
+    sni: "worker3.cidayo573832.workers.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/ZSwEHuFy9lC7zgDp"
+      headers:
+        Host: "worker3.cidayo573832.workers.dev"
+  - name: "🏆-#33-B-VLESS-PK4G-55-FI"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "1058c340-5e14-45ff-bd10-ebd64a225be2"
+    tls: true
+    servername: "worker3.nojisoj4574.workers.dev"
+    sni: "worker3.nojisoj4574.workers.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/fp=firefox"
+      headers:
+        Host: "worker3.nojisoj4574.workers.dev"
+  - name: "🏆-#34-B-VLESS-PK4G-55-DE"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "e7678bcb-be0c-4275-aa1d-6298324a003e"
+    tls: true
+    servername: "worker3.cidayo573832.workers.dev"
+    sni: "worker3.cidayo573832.workers.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "worker3.cidayo573832.workers.dev"
+  - name: "🏆-#35-B-VLESS-PK4G-55-US"
+    server: "162.159.134.86"
+    port: 8443
+    udp: true
+    type: "vless"
+    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
+    tls: true
+    servername: "v2n4.11676767.xyz"
+    sni: "v2n4.11676767.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "v2n4.11676767.xyz"
+  - name: "🏆-#36-B-VLESS-PK4G-55-US"
+    server: "162.159.134.86"
     port: 443
     udp: true
     type: "vless"
@@ -158,617 +525,23 @@ proxies:
       path: "/"
       headers:
         Host: "vless.041620.xyz"
-  - name: "🏆-#12-A-VLESS-PK4G-62-US"
-    server: "172.66.0.157"
-    port: 2053
-    udp: true
-    type: "vless"
-    uuid: "bf14dc50-e9f2-49fd-8642-620446edeafb"
-    tls: true
-    servername: "v1-24z.pages.dev"
-    sni: "v1-24z.pages.dev"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/"
-      headers:
-        Host: "v1-24z.pages.dev"
-  - name: "🏆-#13-A-VLESS-PK4G-61-US"
-    server: "172.66.0.157"
+  - name: "🏆-#37-B-VLESS-PK4G-55-DE"
+    server: "162.159.134.86"
     port: 443
     udp: true
     type: "vless"
-    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
+    uuid: "167d7768-2f0a-4f9d-86e0-81514362c189"
     tls: true
-    servername: "vp49.cc.cd"
-    sni: "vp49.cc.cd"
+    servername: "worker3.biwir20896.workers.dev"
+    sni: "worker3.biwir20896.workers.dev"
     skip-cert-verify: false
     network: "ws"
     ws-opts:
-      path: "/Telegram🇨🇳+@WangCai2"
+      path: "/LF5LdoZelHLG07nlfp=firefox"
       headers:
-        Host: "vp49.cc.cd"
-  - name: "🏆-#14-A-VLESS-PK4G-60-US"
-    server: "172.66.0.157"
-    port: 443
-    udp: true
-    type: "vless"
-    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
-    tls: true
-    servername: "vp56.cc.cd"
-    sni: "vp56.cc.cd"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/Telegram🇨🇳+@WangCai2"
-      headers:
-        Host: "vp56.cc.cd"
-  - name: "🏆-#15-B-VLESS-PK4G-60-US"
-    server: "172.66.0.157"
-    port: 443
-    udp: true
-    type: "vless"
-    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
-    tls: true
-    servername: "vp51.cc.cd"
-    sni: "vp51.cc.cd"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/Telegram🇨🇳+@WangCai2"
-      headers:
-        Host: "vp51.cc.cd"
-  - name: "🏆-#16-B-VLESS-PK4G-60-US"
-    server: "172.66.0.157"
-    port: 443
-    udp: true
-    type: "vless"
-    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
-    tls: true
-    servername: "vp48.cc.cd"
-    sni: "vp48.cc.cd"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/Telegram🇨🇳+@WangCai2"
-      headers:
-        Host: "vp48.cc.cd"
-  - name: "🏆-#17-B-VLESS-PK4G-60-US"
-    server: "172.66.0.157"
-    port: 443
-    udp: true
-    type: "vless"
-    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
-    tls: true
-    servername: "vp54.cc.cd"
-    sni: "vp54.cc.cd"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/Telegram🇨🇳+@WangCai2"
-      headers:
-        Host: "vp54.cc.cd"
-  - name: "🏆-#18-B-VLESS-PK4G-60-US"
-    server: "172.66.0.157"
-    port: 443
-    udp: true
-    type: "vless"
-    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
-    tls: true
-    servername: "vp50.cc.cd"
-    sni: "vp50.cc.cd"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/Telegram🇨🇳+@WangCai2"
-      headers:
-        Host: "vp50.cc.cd"
-  - name: "🏆-#19-B-VLESS-PK4G-59-US"
-    server: "172.66.0.157"
-    port: 443
-    udp: true
-    type: "vless"
-    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
-    tls: true
-    servername: "vp59.cc.cd"
-    sni: "vp59.cc.cd"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/Telegram🇨🇳+@WangCai2"
-      headers:
-        Host: "vp59.cc.cd"
-  - name: "🏆-#20-B-VLESS-PK4G-59-US"
-    server: "172.66.0.157"
-    port: 443
-    udp: true
-    type: "vless"
-    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
-    tls: true
-    servername: "vp63.cc.cd"
-    sni: "vp63.cc.cd"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/Telegram🇨🇳+@WangCai2"
-      headers:
-        Host: "vp63.cc.cd"
-  - name: "🏆-#21-B-VLESS-PK4G-59-US"
-    server: "172.66.0.157"
-    port: 443
-    udp: true
-    type: "vless"
-    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
-    tls: true
-    servername: "vp67.cc.cd"
-    sni: "vp67.cc.cd"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/Telegram🇨🇳+@WangCai2"
-      headers:
-        Host: "vp67.cc.cd"
-  - name: "🏆-#22-B-VLESS-PK4G-59-US"
-    server: "172.66.0.157"
-    port: 443
-    udp: true
-    type: "vless"
-    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
-    tls: true
-    servername: "vp45.cc.cd"
-    sni: "vp45.cc.cd"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/Telegram🇨🇳+@WangCai2"
-      headers:
-        Host: "vp45.cc.cd"
-  - name: "🏆-#23-B-VLESS-PK4G-58-US"
-    server: "172.66.0.157"
-    port: 443
-    udp: true
-    type: "vless"
-    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
-    tls: true
-    servername: "vp66.cc.cd"
-    sni: "vp66.cc.cd"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/Telegram🇨🇳+@WangCai2"
-      headers:
-        Host: "vp66.cc.cd"
-  - name: "🏆-#24-B-VLESS-PK4G-58-US"
-    server: "172.66.0.157"
-    port: 443
-    udp: true
-    type: "vless"
-    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
-    tls: true
-    servername: "vp65.cc.cd"
-    sni: "vp65.cc.cd"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/Telegram🇨🇳+@WangCai2"
-      headers:
-        Host: "vp65.cc.cd"
-  - name: "🏆-#25-B-VLESS-PK4G-58-US"
-    server: "172.66.0.157"
-    port: 443
-    udp: true
-    type: "vless"
-    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
-    tls: true
-    servername: "vp53.cc.cd"
-    sni: "vp53.cc.cd"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/Telegram🇨🇳+@WangCai2"
-      headers:
-        Host: "vp53.cc.cd"
-  - name: "🏆-#26-B-VLESS-PK4G-58-US"
-    server: "172.66.0.157"
-    port: 443
-    udp: true
-    type: "vless"
-    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
-    tls: true
-    servername: "vp52.cc.cd"
-    sni: "vp52.cc.cd"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/Telegram🇨🇳+@WangCai2"
-      headers:
-        Host: "vp52.cc.cd"
-  - name: "🏆-#27-B-VLESS-PK4G-58-US"
-    server: "172.66.0.157"
-    port: 443
-    udp: true
-    type: "vless"
-    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
-    tls: true
-    servername: "vp44.cc.cd"
-    sni: "vp44.cc.cd"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/Telegram🇨🇳+@WangCai2"
-      headers:
-        Host: "vp44.cc.cd"
-  - name: "🏆-#28-B-VLESS-PK4G-58-US"
-    server: "172.66.0.157"
-    port: 443
-    udp: true
-    type: "vless"
-    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
-    tls: true
-    servername: "vp60.cc.cd"
-    sni: "vp60.cc.cd"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/Telegram🇨🇳+@WangCai2"
-      headers:
-        Host: "vp60.cc.cd"
-  - name: "🏆-#29-B-VLESS-PK4G-58-US"
-    server: "172.66.0.157"
-    port: 443
-    udp: true
-    type: "vless"
-    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
-    tls: true
-    servername: "vp62.cc.cd"
-    sni: "vp62.cc.cd"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/Telegram🇨🇳+@WangCai2"
-      headers:
-        Host: "vp62.cc.cd"
-  - name: "🏆-#30-B-VLESS-PK4G-57-US"
-    server: "172.66.0.157"
-    port: 443
-    udp: true
-    type: "vless"
-    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
-    tls: true
-    servername: "vp61.cc.cd"
-    sni: "vp61.cc.cd"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/Telegram🇨🇳+@WangCai2"
-      headers:
-        Host: "vp61.cc.cd"
-  - name: "🏆-#31-B-VLESS-PK4G-57-US"
-    server: "172.66.0.157"
-    port: 443
-    udp: true
-    type: "vless"
-    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
-    tls: true
-    servername: "vp55.cc.cd"
-    sni: "vp55.cc.cd"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/Telegram🇨🇳+@WangCai2"
-      headers:
-        Host: "vp55.cc.cd"
-  - name: "🏆-#32-B-VLESS-PK4G-57-US"
-    server: "172.66.0.157"
-    port: 443
-    udp: true
-    type: "vless"
-    uuid: "39303679-4e68-4233-8def-8f4f9e48d611"
-    tls: true
-    servername: "tt-9nz.pages.dev"
-    sni: "tt-9nz.pages.dev"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/item/favourites"
-      headers:
-        Host: "tt-9nz.pages.dev"
-  - name: "🏆-#33-B-VLESS-PK4G-57-DE"
-    server: "172.66.0.157"
-    port: 2052
-    udp: true
-    type: "vless"
-    uuid: "5744e593-1cc8-48fa-b8ca-57cd494fe35b"
-    network: "ws"
-    ws-opts:
-      path: "/rain1226"
-      headers:
-        Host: "eu02.123450908.xyz"
-  - name: "🏆-#34-B-VLESS-PK4G-57-US"
-    server: "172.66.0.157"
-    port: 443
-    udp: true
-    type: "vless"
-    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
-    tls: true
-    servername: "vp46.cc.cd"
-    sni: "vp46.cc.cd"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/Telegram🇨🇳+@WangCai2"
-      headers:
-        Host: "vp46.cc.cd"
-  - name: "🏆-#35-B-VLESS-PK4G-57-US"
-    server: "172.66.0.157"
-    port: 443
-    udp: true
-    type: "vless"
-    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
-    tls: true
-    servername: "vp57.cc.cd"
-    sni: "vp57.cc.cd"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/Telegram🇨🇳+@WangCai2"
-      headers:
-        Host: "vp57.cc.cd"
-  - name: "🏆-#36-B-VLESS-PK4G-57-SG"
-    server: "172.66.0.157"
-    port: 80
-    udp: true
-    type: "vless"
-    uuid: "fdd8f4d0-4500-11ef-8227-1577c1651679"
-    network: "ws"
-    ws-opts:
-      path: "/worryfree"
-      headers:
-        Host: "sg-vless-ws.bypass.id"
-  - name: "🏆-#37-B-VLESS-PK4G-56-US"
-    server: "172.66.0.157"
-    port: 443
-    udp: true
-    type: "vless"
-    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
-    tls: true
-    servername: "vp64.cc.cd"
-    sni: "vp64.cc.cd"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/Telegram🇨🇳+@WangCai2"
-      headers:
-        Host: "vp64.cc.cd"
-  - name: "🏆-#38-B-TROJAN-PK4G-56-US"
-    server: "172.66.0.157"
-    port: 443
-    udp: true
-    type: "trojan"
-    password: "00..Bia-Pain-Bache..00"
-    tls: true
-    servername: "lively-dust-9341.juyrlbdkpibq.workers.dev"
-    sni: "lively-dust-9341.juyrlbdkpibq.workers.dev"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/"
-      headers:
-        Host: "lively-dust-9341.juyrlbdkpibq.workers.dev"
-  - name: "🏆-#39-B-VLESS-PK4G-56-SG"
-    server: "172.66.0.157"
-    port: 80
-    udp: true
-    type: "vless"
-    uuid: "fdd8f4d0-4500-11ef-8227-1577c1651679"
-    network: "ws"
-    ws-opts:
-      path: "/"
-      headers:
-        Host: "sg-vless-ws.bypass.id"
-  - name: "🏆-#40-B-VLESS-PK4G-55-DE"
-    server: "172.66.0.157"
-    port: 443
-    udp: true
-    type: "vless"
-    uuid: "adbd32cd-5086-413b-bb93-66b01ac33f7c"
-    tls: true
-    servername: "voucherportal.cleanfoodshop.org"
-    sni: "voucherportal.cleanfoodshop.org"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/media/ws/"
-      headers:
-        Host: "voucherportal.cleanfoodshop.org"
-  - name: "🏆-#41-B-VLESS-PK4G-55-DE"
-    server: "172.66.0.157"
-    port: 443
-    udp: true
-    type: "vless"
-    uuid: "af51de25-32ab-49d1-b3b1-8e22ae93b2a2"
-    tls: true
-    servername: "worker3.yeliko7287.workers.dev"
-    sni: "worker3.yeliko7287.workers.dev"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/6q9UJmS2CckAEFb1"
-      headers:
-        Host: "worker3.yeliko7287.workers.dev"
-  - name: "🏆-#42-B-VLESS-PK4G-55-LK"
-    server: "172.66.0.157"
-    port: 8080
-    udp: true
-    type: "vless"
-    uuid: "990bf436-f1b9-4e7f-857d-14378acc4ae5"
-    network: "ws"
-    ws-opts:
-      path: "/"
-      headers:
-        Host: "free.nadun.store"
-  - name: "🏆-#43-B-VLESS-PK4G-54-DE"
-    server: "172.66.0.157"
-    port: 80
-    udp: true
-    type: "vless"
-    uuid: "33ad0b97-01c5-48b0-8530-440b90e756aa"
-    network: "ws"
-    ws-opts:
-      path: "/ZSwEHuFy9lC7zgDp"
-      headers:
-        Host: "worker3.faniw6556.workers.dev"
-  - name: "🏆-#44-B-VLESS-PK4G-53-DE"
-    server: "172.66.0.157"
-    port: 80
-    udp: true
-    type: "vless"
-    uuid: "33ad0b97-01c5-48b0-8530-440b90e756aa"
-    network: "ws"
-    ws-opts:
-      path: "/"
-      headers:
-        Host: "worker3.faniw6556.workers.dev"
-  - name: "🏆-#45-B-VLESS-PK4G-53-DE"
-    server: "172.66.0.157"
-    port: 80
-    udp: true
-    type: "vless"
-    uuid: "33ad0b97-01c5-48b0-8530-440b90e756aa"
-    network: "ws"
-    ws-opts:
-      path: "/ZSwEHuFy9lC7zgDp"
-      headers:
-        Host: "worker3.faniw6556.workers.dev"
-  - name: "🏆-#46-B-VLESS-PK4G-53-LK"
-    server: "172.66.0.157"
-    port: 8080
-    udp: true
-    type: "vless"
-    uuid: "990bf436-f1b9-4e7f-857d-14378acc4ae5"
-    network: "ws"
-    ws-opts:
-      path: "/"
-      headers:
-        Host: "free.nadun.store"
-  - name: "🏆-#47-B-VLESS-PK4G-53-DE"
-    server: "172.66.0.157"
-    port: 80
-    udp: true
-    type: "vless"
-    uuid: "33ad0b97-01c5-48b0-8530-440b90e756aa"
-    network: "ws"
-    ws-opts:
-      path: "/"
-      headers:
-        Host: "worker3.faniw6556.workers.dev"
-  - name: "🏆-#48-B-VLESS-PK4G-52-JP"
-    server: "172.66.0.157"
-    port: 443
-    udp: true
-    type: "vless"
-    uuid: "4e4f1f70-5e56-4a76-bb9d-db087f4690c4"
-    tls: true
-    servername: "jp3.yohototo.top"
-    sni: "jp3.yohototo.top"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "tyxyws"
-      headers:
-        Host: "jp3.yohototo.top"
-  - name: "🏆-#49-B-VLESS-PK4G-50-LK"
-    server: "172.66.0.157"
-    port: 8080
-    udp: true
-    type: "vless"
-    uuid: "990bf436-f1b9-4e7f-857d-14378acc4ae5"
-    network: "ws"
-    ws-opts:
-      path: "/"
-      headers:
-        Host: "free.nadun.store"
-  - name: "🏆-#50-B-VLESS-PK4G-50-DE"
-    server: "172.66.0.157"
-    port: 2052
-    udp: true
-    type: "vless"
-    uuid: "5744e593-1cc8-48fa-b8ca-57cd494fe35b"
-    network: "ws"
-    ws-opts:
-      path: "/rain1226"
-      headers:
-        Host: "eu02.123450908.xyz"
-  - name: "🏆-#51-B-VLESS-PK4G-47-LK"
-    server: "172.66.0.157"
-    port: 8080
-    udp: true
-    type: "vless"
-    uuid: "990bf436-f1b9-4e7f-857d-14378acc4ae5"
-    network: "ws"
-    ws-opts:
-      path: "/"
-      headers:
-        Host: "free.nadun.store"
-  - name: "🏆-#52-B-VLESS-PK4G-46-LK"
-    server: "172.66.0.157"
-    port: 8080
-    udp: true
-    type: "vless"
-    uuid: "990bf436-f1b9-4e7f-857d-14378acc4ae5"
-    network: "ws"
-    ws-opts:
-      path: "/"
-      headers:
-        Host: "free.nadun.store"
-  - name: "🏆-#53-B-VLESS-PK4G-46-SG"
-    server: "172.66.0.157"
-    port: 80
-    udp: true
-    type: "vless"
-    uuid: "fdd8f4d0-4500-11ef-8227-1577c1651679"
-    network: "ws"
-    ws-opts:
-      path: "//worryfree"
-      headers:
-        Host: "sg-vless-ws.bypass.id"
-  - name: "🏆-#54-B-VLESS-PK4G-46-DE"
-    server: "172.66.0.157"
-    port: 2052
-    udp: true
-    type: "vless"
-    uuid: "5744e593-1cc8-48fa-b8ca-57cd494fe35b"
-    network: "ws"
-    ws-opts:
-      path: "/rain1226"
-      headers:
-        Host: "eu02.123450908.xyz"
-  - name: "🏆-#55-B-VMESS-PK4G-46-JP"
-    server: "172.66.0.157"
-    port: 80
-    udp: true
-    type: "vmess"
-    uuid: "08d8a02f-115b-484b-8055-14983e4add13"
-    cipher: "auto"
-    alterId: 0
-    network: "ws"
-    ws-opts:
-      path: "08d8a02f-115b-484b-8055-14983e4add13-vm"
-      headers:
-        Host: "cf5.634193.xyz"
-  - name: "🏆-#56-B-VLESS-PK4G-45-DE"
-    server: "172.66.0.157"
-    port: 2052
-    udp: true
-    type: "vless"
-    uuid: "5744e593-1cc8-48fa-b8ca-57cd494fe35b"
-    network: "ws"
-    ws-opts:
-      path: "/rain1226"
-      headers:
-        Host: "eu02.123450908.xyz"
-  - name: "🏆-#57-B-VMESS-PK4G-45-US"
-    server: "172.66.0.157"
+        Host: "worker3.biwir20896.workers.dev"
+  - name: "🏆-#38-B-VMESS-PK4G-55-US"
+    server: "162.159.134.86"
     port: 8443
     udp: true
     type: "vmess"
@@ -784,89 +557,94 @@ proxies:
       path: "/lMnsZUN4/"
       headers:
         Host: "v2ray1.dozapp.xyz"
-  - name: "🏆-#58-B-VLESS-PK4G-44-LK"
-    server: "172.66.0.157"
-    port: 8080
-    udp: true
-    type: "vless"
-    uuid: "990bf436-f1b9-4e7f-857d-14378acc4ae5"
-    network: "ws"
-    ws-opts:
-      path: "/"
-      headers:
-        Host: "free.nadun.store"
-  - name: "🏆-#59-B-VLESS-PK4G-44-LK"
-    server: "172.66.0.157"
-    port: 8080
-    udp: true
-    type: "vless"
-    uuid: "990bf436-f1b9-4e7f-857d-14378acc4ae5"
-    network: "ws"
-    ws-opts:
-      path: "/"
-      headers:
-        Host: "free.nadun.store"
-  - name: "🏆-#60-B-VLESS-PK4G-44-DE"
-    server: "172.66.0.157"
-    port: 2052
-    udp: true
-    type: "vless"
-    uuid: "5744e593-1cc8-48fa-b8ca-57cd494fe35b"
-    network: "ws"
-    ws-opts:
-      path: "/rain1226"
-      headers:
-        Host: "eu02.123450908.xyz"
-  - name: "🏆-#61-B-VLESS-PK4G-44-LK"
-    server: "172.66.0.157"
-    port: 8080
-    udp: true
-    type: "vless"
-    uuid: "990bf436-f1b9-4e7f-857d-14378acc4ae5"
-    network: "ws"
-    ws-opts:
-      path: "/"
-      headers:
-        Host: "free.nadun.store"
-  - name: "🏆-#62-B-VLESS-PK4G-43-DE"
-    server: "172.66.0.157"
-    port: 2052
-    udp: true
-    type: "vless"
-    uuid: "5744e593-1cc8-48fa-b8ca-57cd494fe35b"
-    network: "ws"
-    ws-opts:
-      path: "/rain1226"
-      headers:
-        Host: "eu02.123450908.xyz"
-  - name: "🏆-#63-B-VLESS-PK4G-42-DE"
-    server: "172.66.0.157"
-    port: 2052
-    udp: true
-    type: "vless"
-    uuid: "5744e593-1cc8-48fa-b8ca-57cd494fe35b"
-    network: "ws"
-    ws-opts:
-      path: "/rain1226"
-      headers:
-        Host: "eu02.123450908.xyz"
-  - name: "🏆-#64-B-VLESS-PK4G-41-DE"
-    server: "172.66.0.157"
+  - name: "🏆-#39-B-VLESS-PK4G-55-US"
+    server: "162.159.134.86"
     port: 443
     udp: true
     type: "vless"
-    uuid: "e5a563b9-fb6c-53bf-a05f-d4c4b850b3e3"
+    uuid: "39303679-4e68-4233-8def-8f4f9e48d611"
     tls: true
-    servername: "www.liftpult.pro"
-    sni: "www.liftpult.pro"
+    servername: "tt-9nz.pages.dev"
+    sni: "tt-9nz.pages.dev"
     skip-cert-verify: false
     network: "ws"
     ws-opts:
-      path: "/account/refresh/hbHdzb3l8mh4"
+      path: "/item/favourites"
       headers:
-        Host: "www.liftpult.pro"
-  - name: "🏆-#65-B-VLESS-PK4G-40-LK"
-    server: "172.66.0.157"
+        Host: "tt-9nz.pages.dev"
+  - name: "🏆-#40-B-VLESS-PK4G-55-US"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "bf14dc50-e9f2-49fd-8642-620446edeafb"
+    tls: true
+    servername: "v1-24z.pages.dev"
+    sni: "v1-24z.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/fp=chrome"
+      headers:
+        Host: "v1-24z.pages.dev"
+  - name: "🏆-#41-B-VLESS-PK4G-55-DE"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "af51de25-32ab-49d1-b3b1-8e22ae93b2a2"
+    tls: true
+    servername: "worker3.yeliko7287.workers.dev"
+    sni: "worker3.yeliko7287.workers.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/6q9UJmS2CckAEFb1"
+      headers:
+        Host: "worker3.yeliko7287.workers.dev"
+  - name: "🏆-#42-B-VLESS-PK4G-54-DE"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "167d7768-2f0a-4f9d-86e0-81514362c189"
+    tls: true
+    servername: "worker3.biwir20896.workers.dev"
+    sni: "worker3.biwir20896.workers.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/LF5LdoZelHLG07nlfp=chrome"
+      headers:
+        Host: "worker3.biwir20896.workers.dev"
+  - name: "🏆-#43-B-VLESS-PK4G-54-FI"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "1058c340-5e14-45ff-bd10-ebd64a225be2"
+    tls: true
+    servername: "worker3.nojisoj4574.workers.dev"
+    sni: "worker3.nojisoj4574.workers.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/ZSwEHuFy9lC7zgDp"
+      headers:
+        Host: "worker3.nojisoj4574.workers.dev"
+  - name: "🏆-#44-B-VLESS-PK4G-54-DE"
+    server: "162.159.134.86"
+    port: 80
+    udp: true
+    type: "vless"
+    uuid: "33ad0b97-01c5-48b0-8530-440b90e756aa"
+    network: "ws"
+    ws-opts:
+      path: "/ZSwEHuFy9lC7zgDp"
+      headers:
+        Host: "worker3.faniw6556.workers.dev"
+  - name: "🏆-#45-B-VLESS-PK4G-54-SG"
+    server: "162.159.134.86"
     port: 8080
     udp: true
     type: "vless"
@@ -876,116 +654,904 @@ proxies:
       path: "/"
       headers:
         Host: "free.nadun.store"
-  - name: "🏆-#66-B-VLESS-PK4G-40-SG"
-    server: "172.66.0.157"
+  - name: "🏆-#46-B-VLESS-PK4G-54-US"
+    server: "162.159.134.86"
+    port: 8443
+    udp: true
+    type: "vless"
+    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
+    tls: true
+    servername: "v2n4.11676767.xyz"
+    sni: "v2n4.11676767.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/resource/topicsfp=chrome"
+      headers:
+        Host: "v2n4.11676767.xyz"
+  - name: "🏆-#47-B-VLESS-PK4G-54-US"
+    server: "162.159.134.86"
+    port: 2053
+    udp: true
+    type: "vless"
+    uuid: "bf14dc50-e9f2-49fd-8642-620446edeafb"
+    tls: true
+    servername: "v1-24z.pages.dev"
+    sni: "v1-24z.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "v1-24z.pages.dev"
+  - name: "🏆-#48-B-VLESS-PK4G-53-DE"
+    server: "162.159.134.86"
+    port: 80
+    udp: true
+    type: "vless"
+    uuid: "33ad0b97-01c5-48b0-8530-440b90e756aa"
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "worker3.faniw6556.workers.dev"
+  - name: "🏆-#49-B-TROJAN-PK4G-53-US"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "trojan"
+    password: "SvCfTrojanbcdd0a945ddc"
+    tls: true
+    servername: "proxy.csctvawtfagent.com"
+    sni: "proxy.csctvawtfagent.com"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/trojan-cf"
+      headers:
+        Host: "proxy.csctvawtfagent.com"
+  - name: "🏆-#50-B-VLESS-PK4G-53-DE"
+    server: "162.159.134.86"
+    port: 80
+    udp: true
+    type: "vless"
+    uuid: "33ad0b97-01c5-48b0-8530-440b90e756aa"
+    network: "ws"
+    ws-opts:
+      path: "/ZSwEHuFy9lC7zgDp"
+      headers:
+        Host: "worker3.faniw6556.workers.dev"
+  - name: "🏆-#51-B-VLESS-PK4G-52-US"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
+    tls: true
+    servername: "vp48.cc.cd"
+    sni: "vp48.cc.cd"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/Telegram🇨🇳+@WangCai2"
+      headers:
+        Host: "vp48.cc.cd"
+  - name: "🏆-#52-B-VLESS-PK4G-52-US"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
+    tls: true
+    servername: "vp56.cc.cd"
+    sni: "vp56.cc.cd"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/Telegram🇨🇳+@WangCai2"
+      headers:
+        Host: "vp56.cc.cd"
+  - name: "🏆-#53-B-VLESS-PK4G-52-US"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
+    tls: true
+    servername: "vp59.cc.cd"
+    sni: "vp59.cc.cd"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/Telegram🇨🇳+@WangCai2"
+      headers:
+        Host: "vp59.cc.cd"
+  - name: "🏆-#54-B-VLESS-PK4G-52-US"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
+    tls: true
+    servername: "vp66.cc.cd"
+    sni: "vp66.cc.cd"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/Telegram🇨🇳+@WangCai2"
+      headers:
+        Host: "vp66.cc.cd"
+  - name: "🏆-#55-B-VLESS-PK4G-52-US"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
+    tls: true
+    servername: "vp49.cc.cd"
+    sni: "vp49.cc.cd"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/Telegram🇨🇳+@WangCai2"
+      headers:
+        Host: "vp49.cc.cd"
+  - name: "🏆-#56-B-VLESS-PK4G-52-US"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
+    tls: true
+    servername: "vp64.cc.cd"
+    sni: "vp64.cc.cd"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/Telegram🇨🇳+@WangCai2"
+      headers:
+        Host: "vp64.cc.cd"
+  - name: "🏆-#57-B-VLESS-PK4G-52-US"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
+    tls: true
+    servername: "vp51.cc.cd"
+    sni: "vp51.cc.cd"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/Telegram🇨🇳+@WangCai2"
+      headers:
+        Host: "vp51.cc.cd"
+  - name: "🏆-#58-B-VLESS-PK4G-52-US"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
+    tls: true
+    servername: "vp45.cc.cd"
+    sni: "vp45.cc.cd"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/Telegram🇨🇳+@WangCai2"
+      headers:
+        Host: "vp45.cc.cd"
+  - name: "🏆-#59-B-VLESS-PK4G-52-US"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
+    tls: true
+    servername: "vp62.cc.cd"
+    sni: "vp62.cc.cd"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/Telegram🇨🇳+@WangCai2"
+      headers:
+        Host: "vp62.cc.cd"
+  - name: "🏆-#60-B-VLESS-PK4G-52-US"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
+    tls: true
+    servername: "vp63.cc.cd"
+    sni: "vp63.cc.cd"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/Telegram🇨🇳+@WangCai2"
+      headers:
+        Host: "vp63.cc.cd"
+  - name: "🏆-#61-B-VLESS-PK4G-52-US"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
+    tls: true
+    servername: "vp67.cc.cd"
+    sni: "vp67.cc.cd"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/Telegram🇨🇳+@WangCai2"
+      headers:
+        Host: "vp67.cc.cd"
+  - name: "🏆-#62-B-VLESS-PK4G-52-US"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
+    tls: true
+    servername: "vp55.cc.cd"
+    sni: "vp55.cc.cd"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/Telegram🇨🇳+@WangCai2"
+      headers:
+        Host: "vp55.cc.cd"
+  - name: "🏆-#63-B-VLESS-PK4G-52-US"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
+    tls: true
+    servername: "vp57.cc.cd"
+    sni: "vp57.cc.cd"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/Telegram🇨🇳+@WangCai2"
+      headers:
+        Host: "vp57.cc.cd"
+  - name: "🏆-#64-B-VLESS-PK4G-52-US"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
+    tls: true
+    servername: "vp50.cc.cd"
+    sni: "vp50.cc.cd"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/Telegram🇨🇳+@WangCai2"
+      headers:
+        Host: "vp50.cc.cd"
+  - name: "🏆-#65-B-VLESS-PK4G-52-US"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
+    tls: true
+    servername: "vp53.cc.cd"
+    sni: "vp53.cc.cd"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/Telegram🇨🇳+@WangCai2"
+      headers:
+        Host: "vp53.cc.cd"
+  - name: "🏆-#66-B-VLESS-PK4G-52-US"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
+    tls: true
+    servername: "vp61.cc.cd"
+    sni: "vp61.cc.cd"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/Telegram🇨🇳+@WangCai2"
+      headers:
+        Host: "vp61.cc.cd"
+  - name: "🏆-#67-B-VLESS-PK4G-52-US"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
+    tls: true
+    servername: "vp52.cc.cd"
+    sni: "vp52.cc.cd"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/Telegram🇨🇳+@WangCai2"
+      headers:
+        Host: "vp52.cc.cd"
+  - name: "🏆-#68-B-VLESS-PK4G-52-US"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
+    tls: true
+    servername: "vp54.cc.cd"
+    sni: "vp54.cc.cd"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/Telegram🇨🇳+@WangCai2"
+      headers:
+        Host: "vp54.cc.cd"
+  - name: "🏆-#69-B-VLESS-PK4G-52-US"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
+    tls: true
+    servername: "vp60.cc.cd"
+    sni: "vp60.cc.cd"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/Telegram🇨🇳+@WangCai2"
+      headers:
+        Host: "vp60.cc.cd"
+  - name: "🏆-#70-B-VLESS-PK4G-52-US"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
+    tls: true
+    servername: "vp44.cc.cd"
+    sni: "vp44.cc.cd"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/Telegram🇨🇳+@WangCai2"
+      headers:
+        Host: "vp44.cc.cd"
+  - name: "🏆-#71-B-VLESS-PK4G-52-US"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
+    tls: true
+    servername: "vp65.cc.cd"
+    sni: "vp65.cc.cd"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/Telegram🇨🇳+@WangCai2"
+      headers:
+        Host: "vp65.cc.cd"
+  - name: "🏆-#72-B-VLESS-PK4G-52-US"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "7b102311-43fd-4e8f-877e-8090623c101d"
+    tls: true
+    servername: "vp46.cc.cd"
+    sni: "vp46.cc.cd"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/Telegram🇨🇳+@WangCai2"
+      headers:
+        Host: "vp46.cc.cd"
+  - name: "🏆-#73-B-VLESS-PK4G-52-HK"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "d394eddd-cbc3-4576-8f75-b40bde92d08e"
+    tls: true
+    servername: "guduz-tmvr.fggf2026.workers.dev"
+    sni: "guduz-tmvr.fggf2026.workers.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/stream/DEVCOP/b40bde92d08e/loc-0"
+      headers:
+        Host: "guduz-tmvr.fggf2026.workers.dev"
+  - name: "🏆-#74-B-VLESS-PK4G-52-DE"
+    server: "162.159.134.86"
+    port: 2052
+    udp: true
+    type: "vless"
+    uuid: "5744e593-1cc8-48fa-b8ca-57cd494fe35b"
+    network: "ws"
+    ws-opts:
+      path: "/rain1226"
+      headers:
+        Host: "eu02.123450908.xyz"
+  - name: "🏆-#75-B-VLESS-PK4G-52-SG"
+    server: "162.159.134.86"
+    port: 8080
+    udp: true
+    type: "vless"
+    uuid: "990bf436-f1b9-4e7f-857d-14378acc4ae5"
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "free.nadun.store"
+  - name: "🏆-#76-B-VLESS-PK4G-51-DE"
+    server: "162.159.134.86"
+    port: 2052
+    udp: true
+    type: "vless"
+    uuid: "5744e593-1cc8-48fa-b8ca-57cd494fe35b"
+    network: "ws"
+    ws-opts:
+      path: "/rain1226"
+      headers:
+        Host: "eu02.123450908.xyz"
+  - name: "🏆-#77-B-VLESS-PK4G-50-SG"
+    server: "162.159.134.86"
+    port: 8080
+    udp: true
+    type: "vless"
+    uuid: "990bf436-f1b9-4e7f-857d-14378acc4ae5"
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "free.nadun.store"
+  - name: "🏆-#78-B-VLESS-PK4G-50-SG"
+    server: "162.159.134.86"
+    port: 8080
+    udp: true
+    type: "vless"
+    uuid: "990bf436-f1b9-4e7f-857d-14378acc4ae5"
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "free.nadun.store"
+  - name: "🏆-#79-B-VLESS-PK4G-49-SG"
+    server: "162.159.134.86"
+    port: 8080
+    udp: true
+    type: "vless"
+    uuid: "990bf436-f1b9-4e7f-857d-14378acc4ae5"
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "free.nadun.store"
+  - name: "🏆-#80-B-VLESS-PK4G-49-SG"
+    server: "162.159.134.86"
+    port: 8080
+    udp: true
+    type: "vless"
+    uuid: "990bf436-f1b9-4e7f-857d-14378acc4ae5"
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "free.nadun.store"
+  - name: "🏆-#81-B-VLESS-PK4G-47-DE"
+    server: "162.159.134.86"
+    port: 2052
+    udp: true
+    type: "vless"
+    uuid: "5744e593-1cc8-48fa-b8ca-57cd494fe35b"
+    network: "ws"
+    ws-opts:
+      path: "/rain1226"
+      headers:
+        Host: "eu02.123450908.xyz"
+  - name: "🏆-#82-B-VLESS-PK4G-47-SG"
+    server: "162.159.134.86"
+    port: 8080
+    udp: true
+    type: "vless"
+    uuid: "990bf436-f1b9-4e7f-857d-14378acc4ae5"
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "free.nadun.store"
+  - name: "🏆-#83-B-VLESS-PK4G-46-US"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "43da38b6-16fa-47ee-a872-c225f6d7121c"
+    tls: true
+    servername: "senflarelink-node-z2se38.pages.dev"
+    sni: "senflarelink-node-z2se38.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "senflarelink-node-z2se38.pages.dev"
+  - name: "🏆-#84-B-VLESS-PK4G-46-DE"
+    server: "162.159.134.86"
+    port: 2052
+    udp: true
+    type: "vless"
+    uuid: "5744e593-1cc8-48fa-b8ca-57cd494fe35b"
+    network: "ws"
+    ws-opts:
+      path: "/rain1226"
+      headers:
+        Host: "eu02.123450908.xyz"
+  - name: "🏆-#85-B-VLESS-PK4G-45-SG"
+    server: "162.159.134.86"
+    port: 8080
+    udp: true
+    type: "vless"
+    uuid: "990bf436-f1b9-4e7f-857d-14378acc4ae5"
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "free.nadun.store"
+  - name: "🏆-#86-B-VLESS-PK4G-45-SG"
+    server: "162.159.134.86"
     port: 80
     udp: true
     type: "vless"
     uuid: "fdd8f4d0-4500-11ef-8227-1577c1651679"
     network: "ws"
     ws-opts:
-      path: "/%2Fworryfree"
+      path: "/worryfree"
       headers:
         Host: "sg-vless-ws.bypass.id"
-  - name: "🏆-#67-B-VLESS-PK4G-37-US"
-    server: "172.66.0.157"
+  - name: "🏆-#87-B-VLESS-PK4G-45-US"
+    server: "162.159.134.86"
     port: 443
     udp: true
     type: "vless"
-    uuid: "8c00ea88-31f7-445a-8f74-f6e7f03a1553"
+    uuid: "43da38b6-16fa-47ee-a872-c225f6d7121c"
     tls: true
-    servername: "kuraakavaa-5l7.pages.dev"
-    sni: "kuraakavaa-5l7.pages.dev"
+    servername: "senflarelink-node-dyj8jo.pages.dev"
+    sni: "senflarelink-node-dyj8jo.pages.dev"
     skip-cert-verify: false
     network: "ws"
     ws-opts:
       path: "/"
       headers:
-        Host: "kuraakavaa-5l7.pages.dev"
-  - name: "🏆-#68-B-VLESS-PK4G-34-NL"
-    server: "172.66.0.157"
-    port: 443
+        Host: "senflarelink-node-dyj8jo.pages.dev"
+  - name: "🏆-#88-B-VLESS-PK4G-44-US"
+    server: "162.159.134.86"
+    port: 2083
     udp: true
     type: "vless"
-    uuid: "c70a34a8-188e-4930-b172-0044fb46ada6"
+    uuid: "1d7177e4-bd16-455e-888d-3ae272ddf52a"
     tls: true
-    servername: "tehgaz48.ru"
-    sni: "tehgaz48.ru"
+    servername: "us-dl2.fileuscloud.xyz"
+    sni: "us-dl2.fileuscloud.xyz"
     skip-cert-verify: false
     network: "ws"
     ws-opts:
-      path: "/media/stream/6bKZgEJOL33W"
+      path: "/uslag"
       headers:
-        Host: "tehgaz48.ru"
+        Host: "us-dl2.fileuscloud.xyz"
+  - name: "🏆-#89-B-VLESS-PK4G-44-DE"
+    server: "162.159.134.86"
+    port: 80
+    udp: true
+    type: "vless"
+    uuid: "d2a90ced-5cca-485a-8d25-f3ae38049151"
+    network: "ws"
+    ws-opts:
+      path: "/PRqCczzbfWhvkKK6"
+      headers:
+        Host: "worker3.xoxid22463.workers.dev"
+  - name: "🏆-#90-B-VLESS-PK4G-44-DE"
+    server: "162.159.134.86"
+    port: 2052
+    udp: true
+    type: "vless"
+    uuid: "5744e593-1cc8-48fa-b8ca-57cd494fe35b"
+    network: "ws"
+    ws-opts:
+      path: "/rain1226"
+      headers:
+        Host: "eu02.123450908.xyz"
+  - name: "🏆-#91-B-VLESS-PK4G-43-SG"
+    server: "162.159.134.86"
+    port: 80
+    udp: true
+    type: "vless"
+    uuid: "fdd8f4d0-4500-11ef-8227-1577c1651679"
+    network: "ws"
+    ws-opts:
+      path: "//worryfree"
+      headers:
+        Host: "sg-vless-ws.bypass.id"
+  - name: "🏆-#92-B-VLESS-PK4G-43-DE"
+    server: "162.159.134.86"
+    port: 80
+    udp: true
+    type: "vless"
+    uuid: "d2a90ced-5cca-485a-8d25-f3ae38049151"
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "worker3.xoxid22463.workers.dev"
+  - name: "🏆-#93-B-VLESS-PK4G-42-DE"
+    server: "162.159.134.86"
+    port: 80
+    udp: true
+    type: "vless"
+    uuid: "d2a90ced-5cca-485a-8d25-f3ae38049151"
+    network: "ws"
+    ws-opts:
+      path: "/PRqCczzbfWhvkKK6"
+      headers:
+        Host: "worker3.xoxid22463.workers.dev"
+  - name: "🏆-#94-B-VLESS-PK4G-42-DE"
+    server: "162.159.134.86"
+    port: 80
+    udp: true
+    type: "vless"
+    uuid: "d2a90ced-5cca-485a-8d25-f3ae38049151"
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "worker3.xoxid22463.workers.dev"
+  - name: "🏆-#95-B-VLESS-PK4G-42-JP"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "4e4f1f70-5e56-4a76-bb9d-db087f4690c4"
+    tls: true
+    servername: "jp3.yohototo.top"
+    sni: "jp3.yohototo.top"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "tyxyws"
+      headers:
+        Host: "jp3.yohototo.top"
+  - name: "🏆-#96-B-VLESS-PK4G-42-DE"
+    server: "162.159.134.86"
+    port: 2052
+    udp: true
+    type: "vless"
+    uuid: "5744e593-1cc8-48fa-b8ca-57cd494fe35b"
+    network: "ws"
+    ws-opts:
+      path: "/rain1226"
+      headers:
+        Host: "eu02.123450908.xyz"
+  - name: "🏆-#97-B-VMESS-PK4G-40-US"
+    server: "162.159.134.86"
+    port: 80
+    udp: true
+    type: "vmess"
+    uuid: "0cf6d970-3f1d-4aae-a989-92a8f76ae3db"
+    cipher: "auto"
+    alterId: 0
+    network: "ws"
+    ws-opts:
+      path: "/ws"
+      headers:
+        Host: "vmess.lbw666.dpdns.org"
+  - name: "🏆-#98-B-VLESS-PK4G-40-DE"
+    server: "162.159.134.86"
+    port: 2052
+    udp: true
+    type: "vless"
+    uuid: "5744e593-1cc8-48fa-b8ca-57cd494fe35b"
+    network: "ws"
+    ws-opts:
+      path: "/rain1226"
+      headers:
+        Host: "eu02.123450908.xyz"
+  - name: "🏆-#99-B-VLESS-PK4G-36-US"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "43da38b6-16fa-47ee-a872-c225f6d7121c"
+    tls: true
+    servername: "senflarelink-node-3mhj3k.pages.dev"
+    sni: "senflarelink-node-3mhj3k.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "senflarelink-node-3mhj3k.pages.dev"
+  - name: "🏆-#100-B-VLESS-PK4G-35-DE"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "5b20b66b-5e7e-4c00-a3b0-ce5de8611c4d"
+    tls: true
+    servername: "worker3.simax49258.workers.dev"
+    sni: "worker3.simax49258.workers.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/6q9UJmS2CckAEFb1"
+      headers:
+        Host: "worker3.simax49258.workers.dev"
+  - name: "🏆-#101-B-VLESS-PK4G-35-DE"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "5b20b66b-5e7e-4c00-a3b0-ce5de8611c4d"
+    tls: true
+    servername: "worker3.simax49258.workers.dev"
+    sni: "worker3.simax49258.workers.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "worker3.simax49258.workers.dev"
+  - name: "🏆-#102-B-VLESS-PK4G-34-DE"
+    server: "162.159.134.86"
+    port: 2083
+    udp: true
+    type: "vless"
+    uuid: "982c9326-9f29-4304-9c52-3e7f89113ed1"
+    tls: true
+    servername: "K56661XBluFOAyumm.0mJtRGOAxO.woRkerS.dEv"
+    sni: "K56661XBluFOAyumm.0mJtRGOAxO.woRkerS.dEv"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "K56661XBluFOAyumm.0mJtRGOAxO.woRkerS.dEv"
+  - name: "🏆-#103-B-VLESS-PK4G-32-NL"
+    server: "162.159.134.86"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "993f6b89-0f3d-4f83-addc-b65861d9a327"
+    tls: true
+    servername: "akb-omsk.store"
+    sni: "akb-omsk.store"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/catalog/feed/Pe5mqhBZOn51"
+      headers:
+        Host: "akb-omsk.store"
+  - name: "🏆-#104-B-VMESS-PK4G-32-US"
+    server: "162.159.134.86"
+    port: 80
+    udp: true
+    type: "vmess"
+    uuid: "0cf6d970-3f1d-4aae-a989-92a8f76ae3db"
+    cipher: "auto"
+    alterId: 0
+    network: "ws"
+    ws-opts:
+      path: "/ws"
+      headers:
+        Host: "vmess.lbw666.dpdns.org"
 proxy-groups:
   - name: "🏆 CUSTOM IP"
     type: "select"
     proxies:
-      - "🏆-#1-S-PREMIUM-VLESS-PK4G-79-US"
-      - "🏆-#2-S-PREMIUM-VLESS-PK4G-75-NL"
-      - "🏆-#3-A-VLESS-PK4G-74-US"
-      - "🏆-#4-A-VLESS-PK4G-71-SG"
-      - "🏆-#5-A-VLESS-PK4G-68-SG"
-      - "🏆-#6-A-VLESS-PK4G-67-SG"
-      - "🏆-#7-A-VLESS-PK4G-64-FI"
-      - "🏆-#8-A-VLESS-PK4G-63-US"
-      - "🏆-#9-A-VLESS-PK4G-63-JP"
-      - "🏆-#10-A-VMESS-PK4G-62-US"
-      - "🏆-#11-A-VLESS-PK4G-62-US"
-      - "🏆-#12-A-VLESS-PK4G-62-US"
-      - "🏆-#13-A-VLESS-PK4G-61-US"
-      - "🏆-#14-A-VLESS-PK4G-60-US"
-      - "🏆-#15-B-VLESS-PK4G-60-US"
-      - "🏆-#16-B-VLESS-PK4G-60-US"
-      - "🏆-#17-B-VLESS-PK4G-60-US"
-      - "🏆-#18-B-VLESS-PK4G-60-US"
-      - "🏆-#19-B-VLESS-PK4G-59-US"
-      - "🏆-#20-B-VLESS-PK4G-59-US"
-      - "🏆-#21-B-VLESS-PK4G-59-US"
-      - "🏆-#22-B-VLESS-PK4G-59-US"
-      - "🏆-#23-B-VLESS-PK4G-58-US"
-      - "🏆-#24-B-VLESS-PK4G-58-US"
-      - "🏆-#25-B-VLESS-PK4G-58-US"
+      - "🏆-#1-S-PREMIUM-VLESS-PK4G-77-US"
+      - "🏆-#2-S-PREMIUM-VLESS-PK4G-76-US"
+      - "🏆-#3-S-PREMIUM-VLESS-PK4G-76-NL"
+      - "🏆-#4-S-PREMIUM-VLESS-PK4G-76-US"
+      - "🏆-#5-S-PREMIUM-VLESS-PK4G-75-US"
+      - "🏆-#6-S-PREMIUM-VLESS-PK4G-75-US"
+      - "🏆-#7-A-VLESS-PK4G-75-US"
+      - "🏆-#8-A-VLESS-PK4G-74-US"
+      - "🏆-#9-A-VLESS-PK4G-73-US"
+      - "🏆-#10-A-VLESS-PK4G-73-US"
+      - "🏆-#11-A-VLESS-PK4G-73-US"
+      - "🏆-#12-A-VLESS-PK4G-73-US"
+      - "🏆-#13-A-VLESS-PK4G-72-SG"
+      - "🏆-#14-A-VLESS-PK4G-72-US"
+      - "🏆-#15-A-VLESS-PK4G-72-SG"
+      - "🏆-#16-A-VLESS-PK4G-72-US"
+      - "🏆-#17-A-VLESS-PK4G-72-SG"
+      - "🏆-#18-A-VLESS-PK4G-69-DE"
+      - "🏆-#19-A-VMESS-PK4G-65-US"
+      - "🏆-#20-A-VLESS-PK4G-63-US"
+      - "🏆-#21-A-VLESS-PK4G-63-US"
+      - "🏆-#22-A-VLESS-PK4G-62-DE"
+      - "🏆-#23-B-VLESS-PK4G-60-US"
+      - "🏆-#24-B-VLESS-PK4G-60-US"
+      - "🏆-#25-B-VLESS-PK4G-59-DE"
       - "🏆-#26-B-VLESS-PK4G-58-US"
-      - "🏆-#27-B-VLESS-PK4G-58-US"
-      - "🏆-#28-B-VLESS-PK4G-58-US"
-      - "🏆-#29-B-VLESS-PK4G-58-US"
-      - "🏆-#30-B-VLESS-PK4G-57-US"
-      - "🏆-#31-B-VLESS-PK4G-57-US"
-      - "🏆-#32-B-VLESS-PK4G-57-US"
-      - "🏆-#33-B-VLESS-PK4G-57-DE"
-      - "🏆-#34-B-VLESS-PK4G-57-US"
-      - "🏆-#35-B-VLESS-PK4G-57-US"
-      - "🏆-#36-B-VLESS-PK4G-57-SG"
-      - "🏆-#37-B-VLESS-PK4G-56-US"
-      - "🏆-#38-B-TROJAN-PK4G-56-US"
-      - "🏆-#39-B-VLESS-PK4G-56-SG"
-      - "🏆-#40-B-VLESS-PK4G-55-DE"
+      - "🏆-#27-B-VLESS-PK4G-56-FI"
+      - "🏆-#28-B-VLESS-PK4G-56-SG"
+      - "🏆-#29-B-VLESS-PK4G-56-SG"
+      - "🏆-#30-B-VLESS-PK4G-56-US"
+      - "🏆-#31-B-VLESS-PK4G-56-JP"
+      - "🏆-#32-B-VLESS-PK4G-56-DE"
+      - "🏆-#33-B-VLESS-PK4G-55-FI"
+      - "🏆-#34-B-VLESS-PK4G-55-DE"
+      - "🏆-#35-B-VLESS-PK4G-55-US"
+      - "🏆-#36-B-VLESS-PK4G-55-US"
+      - "🏆-#37-B-VLESS-PK4G-55-DE"
+      - "🏆-#38-B-VMESS-PK4G-55-US"
+      - "🏆-#39-B-VLESS-PK4G-55-US"
+      - "🏆-#40-B-VLESS-PK4G-55-US"
       - "🏆-#41-B-VLESS-PK4G-55-DE"
-      - "🏆-#42-B-VLESS-PK4G-55-LK"
-      - "🏆-#43-B-VLESS-PK4G-54-DE"
-      - "🏆-#44-B-VLESS-PK4G-53-DE"
-      - "🏆-#45-B-VLESS-PK4G-53-DE"
-      - "🏆-#46-B-VLESS-PK4G-53-LK"
-      - "🏆-#47-B-VLESS-PK4G-53-DE"
-      - "🏆-#48-B-VLESS-PK4G-52-JP"
-      - "🏆-#49-B-VLESS-PK4G-50-LK"
-      - "🏆-#50-B-VLESS-PK4G-50-DE"
-      - "🏆-#51-B-VLESS-PK4G-47-LK"
-      - "🏆-#52-B-VLESS-PK4G-46-LK"
-      - "🏆-#53-B-VLESS-PK4G-46-SG"
-      - "🏆-#54-B-VLESS-PK4G-46-DE"
-      - "🏆-#55-B-VMESS-PK4G-46-JP"
-      - "🏆-#56-B-VLESS-PK4G-45-DE"
-      - "🏆-#57-B-VMESS-PK4G-45-US"
-      - "🏆-#58-B-VLESS-PK4G-44-LK"
-      - "🏆-#59-B-VLESS-PK4G-44-LK"
-      - "🏆-#60-B-VLESS-PK4G-44-DE"
-      - "🏆-#61-B-VLESS-PK4G-44-LK"
-      - "🏆-#62-B-VLESS-PK4G-43-DE"
-      - "🏆-#63-B-VLESS-PK4G-42-DE"
-      - "🏆-#64-B-VLESS-PK4G-41-DE"
-      - "🏆-#65-B-VLESS-PK4G-40-LK"
-      - "🏆-#66-B-VLESS-PK4G-40-SG"
-      - "🏆-#67-B-VLESS-PK4G-37-US"
-      - "🏆-#68-B-VLESS-PK4G-34-NL"
+      - "🏆-#42-B-VLESS-PK4G-54-DE"
+      - "🏆-#43-B-VLESS-PK4G-54-FI"
+      - "🏆-#44-B-VLESS-PK4G-54-DE"
+      - "🏆-#45-B-VLESS-PK4G-54-SG"
+      - "🏆-#46-B-VLESS-PK4G-54-US"
+      - "🏆-#47-B-VLESS-PK4G-54-US"
+      - "🏆-#48-B-VLESS-PK4G-53-DE"
+      - "🏆-#49-B-TROJAN-PK4G-53-US"
+      - "🏆-#50-B-VLESS-PK4G-53-DE"
+      - "🏆-#51-B-VLESS-PK4G-52-US"
+      - "🏆-#52-B-VLESS-PK4G-52-US"
+      - "🏆-#53-B-VLESS-PK4G-52-US"
+      - "🏆-#54-B-VLESS-PK4G-52-US"
+      - "🏆-#55-B-VLESS-PK4G-52-US"
+      - "🏆-#56-B-VLESS-PK4G-52-US"
+      - "🏆-#57-B-VLESS-PK4G-52-US"
+      - "🏆-#58-B-VLESS-PK4G-52-US"
+      - "🏆-#59-B-VLESS-PK4G-52-US"
+      - "🏆-#60-B-VLESS-PK4G-52-US"
+      - "🏆-#61-B-VLESS-PK4G-52-US"
+      - "🏆-#62-B-VLESS-PK4G-52-US"
+      - "🏆-#63-B-VLESS-PK4G-52-US"
+      - "🏆-#64-B-VLESS-PK4G-52-US"
+      - "🏆-#65-B-VLESS-PK4G-52-US"
+      - "🏆-#66-B-VLESS-PK4G-52-US"
+      - "🏆-#67-B-VLESS-PK4G-52-US"
+      - "🏆-#68-B-VLESS-PK4G-52-US"
+      - "🏆-#69-B-VLESS-PK4G-52-US"
+      - "🏆-#70-B-VLESS-PK4G-52-US"
+      - "🏆-#71-B-VLESS-PK4G-52-US"
+      - "🏆-#72-B-VLESS-PK4G-52-US"
+      - "🏆-#73-B-VLESS-PK4G-52-HK"
+      - "🏆-#74-B-VLESS-PK4G-52-DE"
+      - "🏆-#75-B-VLESS-PK4G-52-SG"
+      - "🏆-#76-B-VLESS-PK4G-51-DE"
+      - "🏆-#77-B-VLESS-PK4G-50-SG"
+      - "🏆-#78-B-VLESS-PK4G-50-SG"
+      - "🏆-#79-B-VLESS-PK4G-49-SG"
+      - "🏆-#80-B-VLESS-PK4G-49-SG"
+      - "🏆-#81-B-VLESS-PK4G-47-DE"
+      - "🏆-#82-B-VLESS-PK4G-47-SG"
+      - "🏆-#83-B-VLESS-PK4G-46-US"
+      - "🏆-#84-B-VLESS-PK4G-46-DE"
+      - "🏆-#85-B-VLESS-PK4G-45-SG"
+      - "🏆-#86-B-VLESS-PK4G-45-SG"
+      - "🏆-#87-B-VLESS-PK4G-45-US"
+      - "🏆-#88-B-VLESS-PK4G-44-US"
+      - "🏆-#89-B-VLESS-PK4G-44-DE"
+      - "🏆-#90-B-VLESS-PK4G-44-DE"
+      - "🏆-#91-B-VLESS-PK4G-43-SG"
+      - "🏆-#92-B-VLESS-PK4G-43-DE"
+      - "🏆-#93-B-VLESS-PK4G-42-DE"
+      - "🏆-#94-B-VLESS-PK4G-42-DE"
+      - "🏆-#95-B-VLESS-PK4G-42-JP"
+      - "🏆-#96-B-VLESS-PK4G-42-DE"
+      - "🏆-#97-B-VMESS-PK4G-40-US"
+      - "🏆-#98-B-VLESS-PK4G-40-DE"
+      - "🏆-#99-B-VLESS-PK4G-36-US"
+      - "🏆-#100-B-VLESS-PK4G-35-DE"
+      - "🏆-#101-B-VLESS-PK4G-35-DE"
+      - "🏆-#102-B-VLESS-PK4G-34-DE"
+      - "🏆-#103-B-VLESS-PK4G-32-NL"
+      - "🏆-#104-B-VMESS-PK4G-32-US"

@@ -1,5 +1,5 @@
-hysteria2://9ebeee3c-d294-4bef-9592-362bad1f6d71@31.77.248.102:8443/?sni=fi.casaiberica.xyz#%F0%9F%8F%86%231-A-HYSTERIA2-PK4G-72-FI
-hy2://capadm258b1ab7%3AC4wYg47vEaPHbS7sk8CVhbXO@95.216.27.15:8444?insecure=1&obfs=salamander&obfs-password=RdUhzis2KPCYxV3y&sni=vpn.local#%F0%9F%8F%86%232-A-HYSTERIA2-PK4G-72-FI
-hy2://capadm258b1ab7%3AC4wYg47vEaPHbS7sk8CVhbXO@95.216.27.15:8447?sni=vpn.local&insecure=1&obfs=salamander&obfs-password=RdUhzis2KPCYxV3y#%F0%9F%8F%86%233-A-HYSTERIA2-PK4G-71-FI
-ss://YWVzLTI1Ni1nY206RGdNeXdYS3FvakhYZXVYWThoT0phWUdQRmNqd2VDSUplRDVjZGcvY1VVWT0=@213.176.92.148:40647#%F0%9F%8F%86%234-A-SS-PK4G-70-30d-old-FI
-ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTo2RDF3dmt2ZjBpYlNvQkppSHVCOE1KV3hKMHVaR01lbw@fnq1.sublinkplas.ir:53731#%F0%9F%8F%86%235-A-SS-PK4G-63-FI
+hy2://capadm258b1ab7%3AC4wYg47vEaPHbS7sk8CVhbXO@95.216.27.15:8447?sni=vpn.local&insecure=1&obfs=salamander&obfs-password=RdUhzis2KPCYxV3y#%F0%9F%8F%86%231-A-HYSTERIA2-PK4G-73-FI
+hy2://capadm258b1ab7%3AC4wYg47vEaPHbS7sk8CVhbXO@95.216.27.15:8444?insecure=1&obfs=salamander&obfs-password=RdUhzis2KPCYxV3y&sni=vpn.local#%F0%9F%8F%86%232-A-HYSTERIA2-PK4G-73-FI
+vless://1058c340-5e14-45ff-bd10-ebd64a225be2@162.159.134.86:443?security=tls&type=ws&path=%2F&host=worker3.nojisoj4574.workers.dev&packetEncoding=xudp&sni=worker3.nojisoj4574.workers.dev&fp=firefox#%F0%9F%8F%86%233-B-VLESS-WS-PK4G-56-FI-via-162.159.134.86
+vless://1058c340-5e14-45ff-bd10-ebd64a225be2@162.159.134.86:443?host=worker3.nojisoj4574.workers.dev&path=%2Ffp%3Dfirefox&security=tls&sni=worker3.nojisoj4574.workers.dev&type=ws#%F0%9F%8F%86%234-B-VLESS-WS-PK4G-55-FI-via-162.159.134.86
+vless://1058c340-5e14-45ff-bd10-ebd64a225be2@162.159.134.86:443?type=ws&security=tls&sni=worker3.nojisoj4574.workers.dev&fp=firefox&host=worker3.nojisoj4574.workers.dev&path=%2FZSwEHuFy9lC7zgDp#%F0%9F%8F%86%235-B-VLESS-WS-PK4G-54-FI-via-162.159.134.86

@@ -1,0 +1,1 @@
+trojan://SvCfTrojanbcdd0a945ddc@162.159.134.86:443?security=tls&sni=proxy.csctvawtfagent.com&type=ws&host=proxy.csctvawtfagent.com&path=%2Ftrojan-cf&fp=android#%F0%9F%8F%86%231-B-TROJAN-WS-PK4G-53-US-via-162.159.134.86
