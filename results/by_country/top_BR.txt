@@ -1,2 +1,2 @@
-hysteria2://z%2FyIxn3sBV03PkAxbnX8rg%3D%3D@137.131.177.121:20000?security=tls&obfs=salamander&obfs-password=z%2FyIxn3sBV03PkAxbnX8rg%3D%3D&insecure=0&sni=hy2-br.whuiy.xyz#%F0%9F%8F%86%231-A-HYSTERIA2-PK4G-66-21d-old-BR
-hysteria2://CyG0RFxMjzs41uQD4OLuHQ==@150.230.229.100:20000?obfs=salamander&obfs-password=CyG0RFxMjzs41uQD4OLuHQ%3D%3D&sni=hy2-br2.whuiy.xyz#%F0%9F%8F%86%232-A-HYSTERIA2-PK4G-64-21d-old-BR
+hysteria2://CyG0RFxMjzs41uQD4OLuHQ==@150.230.229.100:20000?obfs=salamander&obfs-password=CyG0RFxMjzs41uQD4OLuHQ%3D%3D&sni=hy2-br2.whuiy.xyz#%F0%9F%8F%86%231-S-PREMIUM-HYSTERIA2-PK4G-76-21d-old-BR
+hysteria2://z%2FyIxn3sBV03PkAxbnX8rg%3D%3D@137.131.177.121:20000?security=tls&obfs=salamander&obfs-password=z%2FyIxn3sBV03PkAxbnX8rg%3D%3D&insecure=0&sni=hy2-br.whuiy.xyz#%F0%9F%8F%86%232-S-PREMIUM-HYSTERIA2-PK4G-75-21d-old-BR
