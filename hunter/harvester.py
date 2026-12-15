@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Premium Config Hunter v2.2 (Pakistan 4G profile)
+Premium Config Hunter v2.3 (Pakistan 4G profile, less wasted testing)
 =================================================
 Deep-harvests public VLESS / VMess / Trojan / Shadowsocks / Hysteria2 configs
 from GitHub, then proves which ones are actually fast by sending real traffic
@@ -29,7 +29,7 @@ try:
 except Exception:
     yaml = None
 
-UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) PremiumConfigHunter/2.1"}
+UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) PremiumConfigHunter/2.3"}
 SOURCE_STATS = {}  # url -> dict(fetched,failed,extracted,unique_new,dropped_non_ws,tested,premium)
 URI_RE = re.compile(r"(?:vless|vmess|trojan|ss|hysteria2|hy2)://[^\s\"'<>`\\]+", re.I)
 URL_RE = re.compile(r"https?://[^\s\"'<>`\\]+")
@@ -40,6 +40,27 @@ START = time.time()
 
 def log(*a):
     print(f"[{int(time.time()-START):5d}s]", *a, flush=True)
+
+def ensure_window(planned, minimum_seconds, hard_deadline, now=None):
+    """A phase whose planned slot was eaten by an earlier phase still gets a
+    real minimum window, but never past its hard deadline. (v2.2 bug: the
+    custom-IP hunt ran before the TCP prefilter and could finish after the
+    prefilter's fixed deadline, silently dropping every TCP config.)"""
+    now = time.time() if now is None else now
+    return min(hard_deadline, max(planned, now + minimum_seconds))
+
+def record_dead_endpoints(candidates, dead_map, today):
+    """Remember only endpoints that were actually probed and never worked.
+    v2.2 also marked configs the clock never reached, and configs sing-box
+    refused to parse, as dead -- poisoning next run's priority."""
+    marked = 0
+    for c in candidates:
+        if c.get("probes", 0) > 0 and c.get("probe_ok", 0) == 0:
+            e = dead_map.setdefault(c["endpoint"], {"count": 0, "last": today})
+            e["count"] = e.get("count", 0) + 1
+            e["last"] = today
+            marked += 1
+    return marked
 
 def b64decode_loose(s):
     s = s.strip().replace("-", "+").replace("_", "/")
@@ -852,22 +873,51 @@ async def tcp_probe(host, port, timeout=2.5):
     except Exception:
         return None
 
-def tcp_prefilter(cfgs, deadline):
+def tcp_prefilter(cfgs, deadline, stats=None, probe=None):
     """Fast TCP connect check for TCP-based configs. Hysteria2 is UDP/QUIC,
-    so it skips this and goes straight to the real sing-box test."""
+    so it skips this and goes straight to the real sing-box test.
+
+    v2.3: one probe per host:port, not per config (public lists carry huge
+    numbers of credentials on the same server, and v2.2 re-probed every
+    one); highest-priority servers first; and servers the clock never
+    reached are kept as unprobed instead of being silently called dead."""
     tcp_cfgs = [c for c in cfgs if c["proto"] != "hysteria2"]
+    by_server = collections.defaultdict(list)
+    for c in tcp_cfgs:
+        by_server[(c["host"].lower(), int(c["port"]))].append(c)
+    servers = sorted(by_server,
+                     key=lambda k: -max(c.get("priority", 0) for c in by_server[k]))
+    results, unprobed = {}, set()
+    probe = probe or tcp_probe
     async def run():
         sem = asyncio.Semaphore(400)
-        async def one(c):
+        async def one(key):
             async with sem:
                 if time.time() > deadline:
+                    unprobed.add(key)
                     return
-                c["tcp_ms"] = await tcp_probe(c["host"], c["port"])
-        await asyncio.gather(*(one(c) for c in tcp_cfgs))
+                results[key] = await probe(key[0], key[1])
+        await asyncio.gather(*(one(k) for k in servers))
     asyncio.run(run())
-    alive = [c for c in cfgs if c["proto"] == "hysteria2" or c["tcp_ms"]]
-    log(f"TCP prefilter: {len(alive)}/{len(cfgs)} reachable "
-        f"({sum(1 for c in alive if c['proto']=='hysteria2')} hysteria2 unchecked)")
+    alive = []
+    for c in cfgs:
+        if c["proto"] == "hysteria2":
+            alive.append(c)
+            continue
+        key = (c["host"].lower(), int(c["port"]))
+        c["tcp_ms"] = results.get(key)
+        c["tcp_unprobed"] = key in unprobed
+        if c["tcp_ms"] or c["tcp_unprobed"]:
+            alive.append(c)
+    if stats is not None:
+        stats["tcp_servers_unique"] = len(servers)
+        stats["tcp_servers_unprobed"] = len(unprobed)
+        stats["tcp_reachable_configs"] = sum(
+            1 for c in alive if c["proto"] != "hysteria2" and c["tcp_ms"])
+    log(f"TCP prefilter: {len(alive)}/{len(cfgs)} kept "
+        f"({len(servers)} unique servers probed once each, "
+        f"{len(unprobed)} unprobed for lack of time and kept, "
+        f"{sum(1 for c in alive if c['proto']=='hysteria2')} hysteria2 unchecked)")
     return alive
 
 # --------------------------------------------------------------------------
@@ -1128,11 +1178,14 @@ def preflight_custom_ips(ips, candidate_ports=None, timeout=2.5):
                 f"No configs can work through an unreachable IP.")
     return result
 
-def _fallback_variants(origins, ips, seen_identities, limit_origins=400):
+def _fallback_variants(origins, ips, seen_identities, limit_origins=None):
     """SNI/Host-swap and port-443 variants for promising origins whose
     base variant failed. Identity-deduped against everything tested."""
     out = []
-    for c in origins[:limit_origins]:
+    # v2.3: no hidden 400-origin cap. v2.2 reported "the whole pool,
+    # including fallbacks, ran out" while fallbacks only ever looked at
+    # the first 400 failed origins.
+    for c in (origins if limit_origins is None else origins[:limit_origins]):
         sni, host = c.get("sni") or "", c.get("host_header") or ""
         origin = c.get("origin_host") or c["host"]
         tries = []
@@ -1425,7 +1478,14 @@ def select_pakistan_finalists(alive, wanted, custom_finalists):
     custom = [c for c in chosen if c.get("custom_ip")]
     general = sorted([c for c in chosen if not c.get("custom_ip")],
                      key=pakistan_prelim_key)
-    return custom + general
+    # v2.3: interleave 2 general : 1 custom instead of speed-testing up to
+    # 200 custom-IP configs first. If the clock runs short, both lists have
+    # real speed data and the best Pakistan routes are not starved.
+    out = []
+    while general or custom:
+        out.extend(general[:2]); general = general[2:]
+        out.extend(custom[:1]); custom = custom[1:]
+    return out
 
 def pakistan_4g_shortlist(ranked, limit=20):
     """A phone-sized shortlist with real fallbacks: not 20 copies of one
@@ -1433,22 +1493,30 @@ def pakistan_4g_shortlist(ranked, limit=20):
     does not kill the whole list. Caps are relaxed rather than returning a
     short list when the harvest was thin."""
     chosen, seen = [], set()
-    hosts, countries, protos = (collections.Counter() for _ in range(3))
-    for cap_host, cap_country, cap_proto in ((2, 6, 8), (3, 10, 20),
-                                             (999, 999, 999)):
-        for c in ranked:
+    hosts, countries, protos, asns = (collections.Counter() for _ in range(4))
+    # A config that died during the run never goes on the phone list while
+    # any still-alive alternative exists (v2.2 could include it).
+    pool = [c for c in ranked if c.get("stability_ok") is not False] or ranked
+    for cap_host, cap_country, cap_proto, cap_asn in ((2, 6, 8, 5),
+                                                      (3, 10, 20, 10),
+                                                      (999, 999, 999, 999)):
+        for c in pool:
             if len(chosen) >= limit:
                 return chosen
             host = (c.get("host") or "").lower()
             cc = exit_country_code(c) or "?"
+            asn = c.get("exit_asn") or ""
             if (c["fingerprint"] in seen or hosts[host] >= cap_host
                     or countries[cc] >= cap_country
-                    or protos[c["proto"]] >= cap_proto):
+                    or protos[c["proto"]] >= cap_proto
+                    or (asn and asns[asn] >= cap_asn)):
                 continue
             seen.add(c["fingerprint"])
             hosts[host] += 1
             countries[cc] += 1
             protos[c["proto"]] += 1
+            if asn:
+                asns[asn] += 1
             chosen.append(c)
     return chosen
 
@@ -1639,6 +1707,8 @@ def enrich_exit_info(cfgs, deadline, limit=200):
     Best-effort only: any failure leaves blanks and never kills the run."""
     todo = [c for c in cfgs[:limit] if c.get("exit_ip") and not c.get("exit_asn")]
     def one(c):
+        if time.time() > deadline:   # best-effort must never eat test time
+            return
         ip = c["exit_ip"]
         try:
             data = fetch(f"https://ipwho.is/{ip}", timeout=8, json_out=True)
@@ -1661,7 +1731,7 @@ def enrich_exit_info(cfgs, deadline, limit=200):
         except Exception:
             pass
     if todo and time.time() < deadline:
-        with ThreadPoolExecutor(max_workers=8) as ex:
+        with ThreadPoolExecutor(max_workers=16) as ex:
             list(ex.map(one, todo))
     for c in cfgs:
         if not c.get("exit_country") and c.get("exit_loc"):
@@ -1806,6 +1876,17 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
     for fname in ("clash.yaml", "mihomo.yaml"):
         with open(os.path.join(outdir, fname), "w") as f:
             f.write(clash_text)
+    with open(os.path.join(outdir, "START_HERE.txt"), "w") as f:
+        if profile == PAKISTAN_4G_PROFILE:
+            f.write("START HERE\n\n1. Put pakistan_4g_top20.txt on your phone.\n"
+                    "2. Wi-Fi off. Test the list 2-3 times on Telenor, then "
+                    "2-3 times on Ufone.\n3. Keep the ones that work every "
+                    "time, not the one lucky lowest ping.\n\nEverything "
+                    "else in this folder is optional extras and details. "
+                    "report.md explains the run.\n")
+        else:
+            f.write("START HERE\n\nTry top20.txt first. report.md explains "
+                    "the run; everything else is optional extras.\n")
     # detailed report
     with open(os.path.join(outdir, "report.csv"), "w", newline="") as f:
         w = csv.writer(f)
@@ -1833,7 +1914,7 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
                         c.get("transport_score") if c.get("transport_score") is not None else "",
                         renamed_uri(c, i + 1)])
     elapsed_min = round((time.time() - START) / 60, 1)
-    lines = ["# 🏆 Premium Config Hunter v2.2 — report", "",
+    lines = ["# 🏆 Premium Config Hunter v2.3 — report", "",
              f"**Internet profile: {profile}**", "",
              f"Run finished {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')} "
              f"in {elapsed_min} minutes (you chose {args.duration_minutes} minutes; "
@@ -2123,10 +2204,16 @@ def main():
     catalog_urls = [u for u in dict.fromkeys(catalog_urls) if u not in seeds]
     if catalog_urls and not args.quick_test:
         # A catalog can list 1000+ subscription URLs; fetch them all in waves.
+        catalog_urls = order_sources_by_yield(catalog_urls, ledger)
+        stats["catalog_urls_found"] = len(catalog_urls)
         log(f"Catalog expansion: {len(catalog_urls)} subscription URLs found")
         wave = 400
-        for i in range(0, min(len(catalog_urls), 2400), wave):
+        # v2.3: no fixed 2,400-URL cap -- the harvest deadline is the limit,
+        # so a long run that harvests fast keeps digging instead of stopping
+        # at an arbitrary number and finishing an hour early.
+        for i in range(0, len(catalog_urls), wave):
             if time.time() > t_harvest:
+                stats["catalog_urls_skipped_for_time"] = len(catalog_urls) - i
                 log("Harvest time budget reached during catalog expansion")
                 break
             harvest(catalog_urls[i:i + wave], pool, stats,
@@ -2205,7 +2292,10 @@ def main():
                 t_custom = START + total * 0.52
             # never less than the general latency window if harvest ran long
             t_custom = max(t_custom, min(t_latency, time.time() + total * 0.15))
-            t_custom = min(t_custom, deadline_all - 120)
+            # Protect the general hunt: outside custom-ip-focus, the
+            # custom pipeline can never eat the last quarter of the run.
+            t_custom = min(t_custom, deadline_all - (120 if args.mode == "custom-ip-focus"
+                                                     else max(900, total * 0.25)))
             custom_alive, funnel, meta = hunt_custom_ip(
                 ws_origins, reachable_ips, args.custom_ip_target,
                 t_custom, preflight=preflight)
@@ -2233,8 +2323,14 @@ def main():
 
     # ---- TCP prefilter (general configs only; custom variants of one IP
     #      all share its reachability, so prefiltering them proves nothing)
-    cfgs = tcp_prefilter(cfgs, t_prefilter)
+    t_prefilter = ensure_window(t_prefilter, max(240, total * 0.08),
+                                deadline_all - max(600, total * 0.25))
+    cfgs = tcp_prefilter(cfgs, t_prefilter, stats=stats)
     stats["tcp_reachable"] = len(cfgs)
+    t_latency = ensure_window(t_latency, max(300, total * 0.15),
+                              deadline_all - max(420, total * 0.12))
+    t_speed = ensure_window(t_speed, max(240, total * 0.08),
+                            deadline_all - 180)
 
     # ---- Real latency test (3 rounds of actual traffic) ----
     cap = max(600, int(total / 60 * 55))        # ~55 configs/min of budget
@@ -2250,15 +2346,23 @@ def main():
             if src in SOURCE_STATS:
                 SOURCE_STATS[src]["tested"] += 1
     alive_general = test_latency(candidates, t_latency, rounds=3, label="latency")
+    # v2.3 spare-time deepening: if the first candidate cap finished early,
+    # test the next candidates instead of handing the minutes back unused.
+    tested_fps = {c["fingerprint"] for c in candidates}
+    extra = [c for c in cfgs if c["fingerprint"] not in tested_fps]
+    if extra and time.time() < t_latency - 60:
+        extra = select_candidates(extra, cap)
+        log(f"Spare time: real-traffic testing {len(extra)} more candidates")
+        alive_general += test_latency(extra, t_latency, rounds=3,
+                                      label="latency-spare")
+        candidates += extra
+        stats["spare_time_candidates_probed"] = sum(
+            1 for c in extra if c.get("probes", 0) > 0)
     stats["alive_after_3_rounds"] = len(alive_general)
-    alive_fps = {c["fingerprint"] for c in alive_general}
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     dead_map = ledger_meta(ledger)["dead_endpoints"]
-    for c in candidates:
-        if c["fingerprint"] not in alive_fps:
-            e = dead_map.setdefault(c["endpoint"], {"count": 0, "last": today})
-            e["count"] = e.get("count", 0) + 1
-            e["last"] = today
+    stats["dead_endpoints_marked"] = record_dead_endpoints(
+        candidates, dead_map, today)
     alive = list({c["fingerprint"]: c
                   for c in custom_alive + alive_general}.values())
     alive.sort(key=lambda c: c["lat"])
@@ -2277,6 +2381,21 @@ def main():
         finalists = list({c["fingerprint"]: c for c in finalists}.values())
     log(f"Speed-testing {len(finalists)} finalists")
     test_speed(finalists, t_speed)
+    finalist_fps = {c["fingerprint"] for c in finalists}
+    spare = [c for c in alive if c["fingerprint"] not in finalist_fps]
+    if spare and time.time() < t_speed - 120:
+        spare = sorted(spare, key=pakistan_prelim_key
+                       if args.internet_profile == PAKISTAN_4G_PROFILE
+                       else lambda c: c.get("lat") or 99999)[:200]
+        log(f"Spare time: speed-testing {len(spare)} more alive configs")
+        test_speed(spare, t_speed)
+        finalists += spare
+        stats["spare_time_speed_measured"] = sum(
+            1 for c in spare if c.get("speed_mbps"))
+    # Country/ASN before scoring, not after: the Pakistan route score and
+    # phone-list diversity should use the best information available.
+    enrich_exit_info(finalists, min(deadline_all - 120, time.time() + 240),
+                     limit=600)
 
     # ---- Stability re-test: finalists must still work near the end ----
     if time.time() < deadline_all - 300 and finalists:
@@ -2289,7 +2408,9 @@ def main():
         before = {c["fingerprint"]: (c.get("probes", 0), c.get("probe_ok", 0))
                   for c in finalists}
         # samples/probes accumulate, so loss+jitter include the re-test
-        test_latency(finalists, deadline_all - reserve,
+        # deadline_all already leaves the output reserve; v2.2 subtracted
+        # it a second time here.
+        test_latency(finalists, deadline_all,
                      rounds=stability_rounds, label="stability")
         for c in finalists:
             probes_before, ok_before = before[c["fingerprint"]]
