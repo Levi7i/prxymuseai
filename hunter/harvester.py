@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Premium Config Hunter v2.9 (Shadowsocks, realistically)
+Premium Config Hunter v3.0 (phone-realistic custom list)
 =================================================
 Deep-harvests public VLESS / VMess / Trojan / Shadowsocks / Hysteria2 configs
 from GitHub, then proves which ones are actually fast by sending real traffic
@@ -42,7 +42,7 @@ try:
 except Exception:
     yaml = None
 
-UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) PremiumConfigHunter/2.9"}
+UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) PremiumConfigHunter/3.0"}
 SOURCE_STATS = {}  # url -> dict(fetched,failed,extracted,unique_new,dropped_non_ws,tested,premium)
 URI_RE = re.compile(r"(?:vless|vmess|trojan|ss|hysteria2|hy2)://[^\s\"'<>`\\]+", re.I)
 URL_RE = re.compile(r"https?://[^\s\"'<>`\\]+")
@@ -181,7 +181,10 @@ def _set_transport_alpn(tls, transport):
     WebSocket ALPN rule onto gRPC (that was a v2.7 custom-variant bug)."""
     if not tls:
         return tls
-    if transport in ("ws", "httpupgrade") and tls.get("alpn"):
+    if transport in ("ws", "httpupgrade"):
+        # v3.0: always explicit. Missing ALPN means every phone app/core
+        # guesses differently (some offer h2 first); the runner must test
+        # exactly what the phone will be told to do.
         tls["alpn"] = ["http/1.1"]
     elif transport in ("grpc", "http"):
         tls["alpn"] = ["h2"]
@@ -1473,15 +1476,33 @@ def select_custom_top(custom, target, mode="auto", suspect=False,
     cf = cloudfront_working(pool)
     if mode == "cloudfront" and not any(
             _cfg_effective_cdn(c, address_plan) == "cloudflare" for c in pool):
-        return cf[:target]
+        _out, _hosts = [], set()
+        for c in cf:
+            k = (c.get("custom_ip"), str(c.get("host_header") or c.get("sni") or "").lower())
+            if k[1] and k in _hosts:
+                continue
+            _hosts.add(k); _out.append(c)
+            if len(_out) >= target:
+                break
+        return _out
     gated = sorted([c for c in pool
                     if quality_gate(c, require_sustained=not suspect)],
                    key=custom_rank_key)
-    out = gated[:target]
-    seen = {c["fingerprint"] for c in out}
-    if len(out) < target:
-        out += [c for c in cf if c["fingerprint"] not in seen][:target - len(out)]
-        seen = {c["fingerprint"] for c in out}
+    # v3.0: one config per backend host in the main list. On 2026-12-16
+    # 15 "premium" custom configs were only 10 hosts; clones of a dead
+    # or rate-limited backend die together and fake a longer list.
+    # Clones stay in custom_ip_all_working.txt.
+    out, seen, seen_hosts = [], set(), set()
+    def _take(c):
+        key = (c.get("custom_ip"), str(c.get("host_header") or c.get("sni") or "").lower())
+        if c["fingerprint"] in seen or (key[1] and key in seen_hosts):
+            return False
+        out.append(c); seen.add(c["fingerprint"]); seen_hosts.add(key)
+        return True
+    for c in gated + cf:
+        if len(out) >= target:
+            break
+        _take(c)
     # Safety net, per detected-Cloudflare address left with nothing.
     by_addr = collections.defaultdict(list)
     for c in pool:
@@ -1499,8 +1520,8 @@ def select_custom_top(custom, target, mode="auto", suspect=False,
                 break
             if c["fingerprint"] in seen:
                 continue
-            c["custom_safety_net"] = True
-            out.append(c); seen.add(c["fingerprint"])
+            if _take(c):
+                c["custom_safety_net"] = True
     return out[:target]
 
 def custom_cdn_mode(args):
@@ -1564,11 +1585,45 @@ def usable_pool(ranked, minimum=5):
         return preferred
     return preferred + [c for c in ranked if site_status(c) == "restricted"]
 
+def host_class(c):
+    h = str(c.get("host_header") or c.get("sni") or "").lower()
+    for suffix in ("workers.dev", "pages.dev", "cloudfront.net"):
+        if h == suffix or h.endswith("." + suffix):
+            return suffix
+    return "custom-domain" if h else "missing"
+
+def phone_tier(c):
+    """v3.0 phone-realistic order, from the 2026-12-16 phone evidence:
+    runner-proven is not phone-proven. The shape that worked on Pakistan
+    4G was 443 WebSocket TLS, SNI exactly = Host, valid cert, explicit
+    http/1.1. Non-443 CDN ports and exotic transports are kept, but after
+    the boring shape, never in front of it. Small sample, so this only
+    ORDERS gated configs; it excludes nothing."""
+    tls = (c.get("outbound") or {}).get("tls") or {}
+    safe = (bool(c.get("tls")) and not tls.get("insecure")
+            and str(c.get("sni") or "").lower()
+            == str(c.get("host_header") or "").lower()
+            and bool(c.get("host_header")))
+    ws = c.get("transport") == "ws" or is_ss_v2ray_ws(c)
+    port = int(c.get("port") or 0)
+    if safe and ws and port == 443 and host_class(c) == "workers.dev":
+        return 0
+    if safe and ws and port == 443:
+        return 1
+    if safe and port == 443:
+        return 2
+    if ws and port == 443:
+        return 3
+    if ws:
+        return 4
+    return 5
+
 def custom_rank_key(c):
     """Measured backend quality ONLY. No country-route prior, no custom
     floor, no TCP ping: a bad backend cannot ride its country into the top."""
     order = {"good": 0, "weak": 1, "unmeasured": 2, "restricted": 3}
-    return (0 if quality_gate(c) else 1, order[site_status(c)],
+    return (0 if quality_gate(c) else 1, phone_tier(c),
+            order[site_status(c)],
             -(c.get("quality_score") or 0),
             c.get("quality_p95_ms") or 99999,
             c.get("browsing_ms") or 99999)
@@ -2122,6 +2177,10 @@ def custom_ip_variant(cfg, custom, sni_override=None, host_override=None,
     elif tr.get("type") == "grpc":
         tr["service_name"] = cfg.get("service_name", "")
     _set_transport_alpn(v["outbound"].get("tls"), cfg.get("transport"))
+    if v["outbound"].get("tls") and not is_ss_v2ray_ws(cfg):
+        # v3.0 tested == exported: no silent core defaults.
+        _t = v["outbound"]["tls"]
+        _t.setdefault("utls", {"enabled": True, "fingerprint": "chrome"})
     tested_path = (tr.get("path") if tr.get("type") in
                    ("ws", "httpupgrade", "http") else None)
     v["host"] = custom
@@ -2169,8 +2228,12 @@ def custom_ip_variant(cfg, custom, sni_override=None, host_override=None,
                 j["path"] = tested_path  # link = what was tested (no ?ed=)
             if cfg.get("transport") == "grpc":
                 j["path"] = cfg.get("service_name", "")
-            if j.get("alpn"):
+            if cfg.get("tls"):
                 j["alpn"] = _transport_alpn(cfg.get("transport"))
+                j["fp"] = (((v["outbound"].get("tls") or {}).get("utls") or {})
+                           .get("fingerprint") or "chrome")
+            for _k in ("fragment", "ech", "fm", "packetEncoding"):
+                j.pop(_k, None)
             v["uri"] = "vmess://" + base64.b64encode(json.dumps(j).encode()).decode()
         except Exception:
             v["uri"] = cfg["uri"]
@@ -2185,9 +2248,18 @@ def custom_ip_variant(cfg, custom, sni_override=None, host_override=None,
             q["path"] = tested_path      # link = what was tested (no ?ed=)
         if cfg.get("transport") == "grpc" and cfg.get("service_name"):
             q["serviceName"] = cfg["service_name"]
-        if q.get("alpn"):
-            q["alpn"] = _transport_alpn(cfg.get("transport"))
+        # v3.0: drop parameters the tester never applied. Exporting
+        # fragment/ECH/packetEncoding the runner did not test means the
+        # phone runs a different config from the one that was proven.
+        for _k in ("fragment", "ech", "fm", "packetEncoding", "spx",
+                   "pbk", "sid", "mux", "congestion"):
+            q.pop(_k, None)
+        if cfg.get("transport") != "tcp":
+            q.pop("flow", None)
         if cfg.get("tls"):
+            q["alpn"] = _transport_alpn(cfg.get("transport"))
+            q["fp"] = (((v["outbound"].get("tls") or {}).get("utls") or {})
+                       .get("fingerprint") or "chrome")
             q["sni"] = eff_sni
         v["uri"] = head + "?" + urllib.parse.urlencode(q) + (("#" + frag) if frag else "")
     return v
@@ -3234,6 +3306,19 @@ def export_reparses(c):
             return False
         if int(back["port"]) != int(c["port"]):
             return False
+        if c.get("custom_ip"):
+            # v3.0: the exported link must re-parse to what was tested.
+            if (str(back.get("sni") or "").lower() != str(c.get("sni") or "").lower()
+                    or str(back.get("host_header") or "").lower()
+                    != str(c.get("host_header") or "").lower()):
+                return False
+            _bt = (back.get("outbound") or {}).get("tls") or {}
+            _ct = (c.get("outbound") or {}).get("tls") or {}
+            if bool(_bt) != bool(_ct):
+                return False
+            if _ct and ((_ct.get("alpn") and _bt.get("alpn") != _ct.get("alpn"))
+                        or bool(_bt.get("insecure")) != bool(_ct.get("insecure"))):
+                return False
     if c["proto"] == "ss":
         if back.get("ss_form") != (c.get("ss_form") or "plain") or int(back["port"]) != int(c["port"]) \
                 or back["host"] != c["host"]:
@@ -3460,7 +3545,7 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
                         cloudfront_tier(c) if is_cloudfront_custom(c) else "",
                         renamed_uri(c, i + 1)])
     elapsed_min = round((time.time() - START) / 60, 1)
-    lines = ["# 🏆 Premium Config Hunter v2.9 — report", "",
+    lines = ["# 🏆 Premium Config Hunter v3.0 — report", "",
              f"**Internet profile: {profile}**", "",
              f"Run finished {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')} "
              f"in {elapsed_min} minutes (you chose {args.duration_minutes} minutes; "
@@ -3476,7 +3561,7 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
              else SCORE_FORMULA, ""]
     for k, v in stats.items():
         lines.append(f"- **{k}:** {v}")
-    lines += ["", "## Transports (v2.9, measured not assumed)", "",
+    lines += ["", "## Transports (v3.0, measured not assumed)", "",
               "| Transport | Found unique | Working | Best real-delay median |",
               "|---|---:|---:|---:|"]
     for tr in ("ws", "httpupgrade", "grpc", "http", "xhttp"):
@@ -3496,7 +3581,7 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
               "traffic; the stats above show tried/proven/wins. A WebSocket "
               "server does not generally become HTTPUpgrade by changing the "
               "client -- the server must support it.",
-              "", "## Shadowsocks (v2.9, realistic)",
+              "", "## Shadowsocks (v3.0, realistic)",
               "",
               f"Plain SS found and excluded from custom address: {stats.get('ss_plain_found_excluded_custom', 0)}; "
               f"simple-obfs excluded: {stats.get('ss_simple_obfs_found_excluded_custom', 0)}; "
@@ -3512,7 +3597,7 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
     measured = [c for c in ranked if c.get("site_tested", 0) >= 4]
     if measured:
         counts = collections.Counter(site_status(c) for c in measured)
-        lines += ["", "## Real-site + quality test (v2.9)", "",
+        lines += ["", "## Real-site + quality test (v3.0)", "",
                   f"{len(measured)} finalists were asked to open "
                   f"{len(REAL_SITES)} small real pages on different "
                   f"companies/networks (no Google, no Cloudflare): "
@@ -3600,6 +3685,15 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
                   f"CloudFront tiers below fill in order, labelled, and "
                   f"nothing untested or original-address is ever used.)",
                   ""]
+        lines += [f"Custom main list by host class: "
+                  f"{dict(collections.Counter(host_class(c) for c in chosen))}; "
+                  f"by port: {dict(collections.Counter(int(c.get('port') or 0) for c in chosen))}; "
+                  f"distinct backend hosts: "
+                  f"{len({str(c.get('host_header') or '').lower() for c in chosen})}. "
+                  f"Order is phone-first (443 WebSocket TLS, SNI = Host, "
+                  f"valid certificate first), one config per backend; "
+                  f"runner-proven is not phone-proven, so test on each SIM "
+                  f"soon after the run.", ""]
         if mode != "cloudflare" or cloudfront_working(custom_ranked):
             _meta = getattr(args, "custom_meta", None) or {}
             _found = (_meta.get("cdn_classes") or {}).get("cloudfront")
@@ -4184,7 +4278,10 @@ def main():
                 # Must succeed AGAIN now. (The old check only asked whether
                 # it had ever succeeded, so a config that died during the
                 # run could still be marked stable.)
-                c["stability_ok"] = c.get("probe_ok", 0) > ok_before
+                _added = c.get("probes", 0) - probes_before
+                _ok = c.get("probe_ok", 0) - ok_before
+                # v3.0: 1 lucky probe out of 4 is not stable.
+                c["stability_ok"] = _ok * 2 >= _added and _ok > 0
             if c["stability_ok"] is False:
                 c["ok_rounds"] = min(c["ok_rounds"], 1)   # died during the run
         stats["finalists_still_alive_at_end"] = sum(
