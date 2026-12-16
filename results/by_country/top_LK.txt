@@ -1,5 +1,1 @@
-vless://990bf436-f1b9-4e7f-857d-14378acc4ae5@141.193.213.20:8080?host=free.nadun.store&security=none&sni=support.zoom.us&type=ws&path=%2F#%F0%9F%8F%86%231-B-VLESS-WS-PK4G-40-45d-old-SG-RESTRICTED-via-141.193.213.20
-vless://990bf436-f1b9-4e7f-857d-14378acc4ae5@104.16.252.55:8080?fp=chrome&host=free.nadun.store&path=%2F&security=none&type=ws#%F0%9F%8F%86%232-B-VLESS-WS-PK4G-38-45d-old-SG-RESTRICTED-via-104.16.252.55
-vless://990bf436-f1b9-4e7f-857d-14378acc4ae5@162.159.134.86:8080?fp=chrome&host=free.nadun.store&path=%2F&security=none&type=ws#%F0%9F%8F%86%233-B-VLESS-WS-PK4G-37-45d-old-SG-RESTRICTED-via-162.159.134.86
-vless://990bf436-f1b9-4e7f-857d-14378acc4ae5@141.193.213.20:8080?fp=chrome&host=free.nadun.store&path=%2F&security=none&type=ws#%F0%9F%8F%86%234-B-VLESS-WS-PK4G-36-45d-old-SG-RESTRICTED-via-141.193.213.20
-vless://990bf436-f1b9-4e7f-857d-14378acc4ae5@104.16.252.55:8080?host=free.nadun.store&security=none&sni=support.zoom.us&type=ws&path=%2F#%F0%9F%8F%86%235-B-VLESS-WS-PK4G-36-45d-old-SG-RESTRICTED-via-104.16.252.55
+vless://990bf436-f1b9-4e7f-857d-14378acc4ae5@support.zoom.us:8080?fp=chrome&host=free.nadun.store&path=%2F&security=none&type=ws#%F0%9F%8F%86%231-A-VLESS-WS-PK4G-78-45d-old-SG

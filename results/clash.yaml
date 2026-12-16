@@ -1,706 +1,536 @@
 proxies:
-  - name: "🏆-#1-S-PREMIUM-VLESS-PK4G-95-SG"
-    server: "104.17.3.81"
-    port: 443
-    udp: true
-    type: "vless"
-    uuid: "fc60147e-76b8-4bc5-b691-90b2da79e3d2"
-    tls: true
-    servername: "nautica-cff.kloningstrife002.workers.dev"
-    sni: "nautica-cff.kloningstrife002.workers.dev"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/138.2.74.219-28616"
-      headers:
-        Host: "nautica-cff.kloningstrife002.workers.dev"
-  - name: "🏆-#2-S-PREMIUM-SS-PK4G-94-NL"
+  - name: "🏆-#1-S-PREMIUM-SS-PK4G-96-NL"
     server: "82.38.31.165"
     port: 443
     udp: true
     type: "ss"
     cipher: "chacha20-ietf-poly1305"
     password: "oZIoA69Q8yhcQV8ka3Pa3A"
-  - name: "🏆-#3-S-PREMIUM-SS-PK4G-94-NL"
+  - name: "🏆-#2-S-PREMIUM-SS-PK4G-96-NL"
+    server: "109.201.152.181"
+    port: 443
+    udp: true
+    type: "ss"
+    cipher: "aes-128-cfb"
+    password: "shadowsocks"
+  - name: "🏆-#3-S-PREMIUM-SS-PK4G-96-NL"
     server: "193.29.139.235"
     port: 443
     udp: true
     type: "ss"
     cipher: "chacha20-ietf-poly1305"
     password: "oZIoA69Q8yhcQV8ka3Pa3A"
-  - name: "🏆-#4-S-PREMIUM-SS-PK4G-94-NL"
+  - name: "🏆-#4-S-PREMIUM-VLESS-WS-PK4G-96-US"
+    server: "104.16.252.55"
+    port: 2087
+    udp: true
+    type: "vless"
+    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
+    tls: true
+    servername: "vp2.1145678.xyz"
+    sni: "vp2.1145678.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/out"
+      headers:
+        Host: "vp2.1145678.xyz"
+  - name: "🏆-#5-S-PREMIUM-SS-PK4G-96-NL"
     server: "82.38.31.162"
     port: 443
     udp: true
     type: "ss"
     cipher: "chacha20-ietf-poly1305"
     password: "oZIoA69Q8yhcQV8ka3Pa3A"
-  - name: "🏆-#5-S-PREMIUM-SS-PK4G-94-FR"
-    server: "38.109.228.110"
-    port: 19999
+  - name: "🏆-#6-S-PREMIUM-HYSTERIA2-PK4G-95-NL"
+    server: "50.7.38.243"
+    port: 443
     udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#6-S-PREMIUM-SS-PK4G-94-NL"
-    server: "151.241.19.29"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#7-S-PREMIUM-VLESS-PK4G-93-DE"
-    server: "188.114.96.9"
+    type: "hysteria2"
+    password: "d4ca9415f0eac7897472e1e5b86d2e96"
+    tls: true
+    servername: "promo.betust.net"
+    sni: "promo.betust.net"
+    skip-cert-verify: false
+    alpn:
+      - "h3"
+  - name: "🏆-#7-S-PREMIUM-VLESS-WS-PK4G-95-US"
+    server: "104.16.252.55"
     port: 443
     udp: true
     type: "vless"
-    uuid: "2e305ebe-f6e6-4689-b32f-cd04ab5ff541"
+    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
     tls: true
-    servername: "IdB8ONMVbntuYT5t7t6cEJfw8vLrb.paGEs.DeV"
-    sni: "IdB8ONMVbntuYT5t7t6cEJfw8vLrb.paGEs.DeV"
+    servername: "v2n6.11676767.xyz"
+    sni: "v2n6.11676767.xyz"
     skip-cert-verify: false
     network: "ws"
     ws-opts:
-      path: "/vl/9yvcoLdzdOXLUYfH7r5gwJhu1CHrj"
+      path: "/ranking/htm"
       headers:
-        Host: "idb8onmvbntuyt5t7t6cejfw8vlrb.pages.dev"
-  - name: "🏆-#8-S-PREMIUM-SS-PK4G-93-FR"
-    server: "172.99.189.142"
+        Host: "v2n6.11676767.xyz"
+  - name: "🏆-#8-S-PREMIUM-SS-PK4G-95-FR"
+    server: "167.17.64.22"
     port: 19999
     udp: true
     type: "ss"
     cipher: "aes-256-gcm"
     password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#9-S-PREMIUM-SS-PK4G-93-NL"
-    server: "82.38.31.39"
-    port: 8080
-    udp: true
-    type: "ss"
-    cipher: "chacha20-ietf-poly1305"
-    password: "oZIoA69Q8yhcQV8ka3Pa3A"
-  - name: "🏆-#10-S-PREMIUM-VLESS-PK4G-93-DE"
-    server: "104.21.3.133"
-    port: 2083
-    udp: true
-    type: "vless"
-    uuid: "2b8738de-1af5-4267-b101-c05707769ed4"
-    tls: true
-    servername: "fans.liverpool.qzz.io"
-    sni: "fans.liverpool.qzz.io"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/eyJqdW5rIjoiY0Y0cENQUmxsNyIsInByb3RvY29sIjoidmwiLCJtb2RlIjoicHJveHlpcCIsInBhbmVsSVBzIjpbXX0="
-      headers:
-        Host: "fans.liverpool.qzz.io"
-  - name: "🏆-#11-S-PREMIUM-SS-PK4G-93-NL"
-    server: "193.29.139.147"
-    port: 8080
-    udp: true
-    type: "ss"
-    cipher: "chacha20-ietf-poly1305"
-    password: "k1dBOmOB4oqi7Ump37a1bQ"
-  - name: "🏆-#12-S-PREMIUM-SS-PK4G-93-NL"
-    server: "82.38.31.49"
-    port: 8080
-    udp: true
-    type: "ss"
-    cipher: "chacha20-ietf-poly1305"
-    password: "oZIoA69Q8yhcQV8ka3Pa3A"
-  - name: "🏆-#13-S-PREMIUM-SS-PK4G-93-ES"
-    server: "5.188.181.201"
-    port: 9003
-    udp: true
-    type: "ss"
-    cipher: "aes-256-cfb"
-    password: "JdmRK9gMEqFgs8nP"
-  - name: "🏆-#14-S-PREMIUM-SS-PK4G-93-FR"
-    server: "167.17.64.175"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#15-S-PREMIUM-SS-PK4G-93-NL"
-    server: "82.38.31.181"
-    port: 8080
-    udp: true
-    type: "ss"
-    cipher: "chacha20-ietf-poly1305"
-    password: "k1dBOmOB4oqi7Ump37a1bQ"
-  - name: "🏆-#16-S-PREMIUM-SS-PK4G-93-NL"
-    server: "151.241.19.36"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#17-S-PREMIUM-SS-PK4G-93-NL"
-    server: "82.38.31.193"
-    port: 8080
-    udp: true
-    type: "ss"
-    cipher: "chacha20-ietf-poly1305"
-    password: "k1dBOmOB4oqi7Ump37a1bQ"
-  - name: "🏆-#18-S-PREMIUM-SS-PK4G-93-DE"
-    server: "185.176.204.18"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#19-S-PREMIUM-SS-PK4G-93-NL"
-    server: "82.38.31.47"
-    port: 8080
-    udp: true
-    type: "ss"
-    cipher: "chacha20-ietf-poly1305"
-    password: "oZIoA69Q8yhcQV8ka3Pa3A"
-  - name: "🏆-#20-S-PREMIUM-SS-PK4G-93-NL"
-    server: "193.29.139.212"
-    port: 8080
-    udp: true
-    type: "ss"
-    cipher: "chacha20-ietf-poly1305"
-    password: "QCXDxuDlTTMD7jtgHUjIoj"
-  - name: "🏆-#21-S-PREMIUM-VLESS-PK4G-93-SG"
-    server: "104.25.0.1"
-    port: 8080
-    udp: true
-    type: "vless"
-    uuid: "fc60147e-76b8-4bc5-b691-90b2da79e3d2"
-    network: "ws"
-    ws-opts:
-      path: "/138.2.74.219-28616"
-      headers:
-        Host: "nautica-cff.kloningstrife002.workers.dev"
-  - name: "🏆-#22-S-PREMIUM-SS-PK4G-93-NL"
-    server: "82.38.31.192"
-    port: 8080
-    udp: true
-    type: "ss"
-    cipher: "chacha20-ietf-poly1305"
-    password: "k1dBOmOB4oqi7Ump37a1bQ"
-  - name: "🏆-#23-S-PREMIUM-SS-PK4G-93-NL"
-    server: "82.38.31.213"
-    port: 8080
-    udp: true
-    type: "ss"
-    cipher: "chacha20-ietf-poly1305"
-    password: "k1dBOmOB4oqi7Ump37a1bQ"
-  - name: "🏆-#24-S-PREMIUM-SS-PK4G-93-NL"
-    server: "82.38.31.215"
-    port: 8080
-    udp: true
-    type: "ss"
-    cipher: "chacha20-ietf-poly1305"
-    password: "k1dBOmOB4oqi7Ump37a1bQ"
-  - name: "🏆-#25-S-PREMIUM-SS-PK4G-93-NL"
-    server: "82.38.31.216"
-    port: 8080
-    udp: true
-    type: "ss"
-    cipher: "chacha20-ietf-poly1305"
-    password: "k1dBOmOB4oqi7Ump37a1bQ"
-  - name: "🏆-#26-S-PREMIUM-SS-PK4G-93-NL"
-    server: "82.38.31.46"
-    port: 8080
-    udp: true
-    type: "ss"
-    cipher: "chacha20-ietf-poly1305"
-    password: "oZIoA69Q8yhcQV8ka3Pa3A"
-  - name: "🏆-#27-S-PREMIUM-SS-PK4G-93-NL"
-    server: "82.38.31.195"
-    port: 8080
-    udp: true
-    type: "ss"
-    cipher: "chacha20-ietf-poly1305"
-    password: "k1dBOmOB4oqi7Ump37a1bQ"
-  - name: "🏆-#28-S-PREMIUM-SS-PK4G-93-NL"
-    server: "82.38.31.35"
-    port: 8080
-    udp: true
-    type: "ss"
-    cipher: "chacha20-ietf-poly1305"
-    password: "oZIoA69Q8yhcQV8ka3Pa3A"
-  - name: "🏆-#29-S-PREMIUM-SS-PK4G-93-NL"
-    server: "82.38.31.62"
-    port: 8080
-    udp: true
-    type: "ss"
-    cipher: "chacha20-ietf-poly1305"
-    password: "oZIoA69Q8yhcQV8ka3Pa3A"
-  - name: "🏆-#30-S-PREMIUM-SS-PK4G-93-NL"
-    server: "82.38.31.176"
-    port: 8080
-    udp: true
-    type: "ss"
-    cipher: "chacha20-ietf-poly1305"
-    password: "k1dBOmOB4oqi7Ump37a1bQ"
-  - name: "🏆-#31-S-PREMIUM-SS-PK4G-93-CH"
-    server: "79.127.184.104"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#32-S-PREMIUM-SS-PK4G-93-NL"
-    server: "82.38.31.205"
-    port: 8080
-    udp: true
-    type: "ss"
-    cipher: "chacha20-ietf-poly1305"
-    password: "k1dBOmOB4oqi7Ump37a1bQ"
-  - name: "🏆-#33-S-PREMIUM-SS-PK4G-93-NL"
-    server: "82.38.31.48"
-    port: 8080
-    udp: true
-    type: "ss"
-    cipher: "chacha20-ietf-poly1305"
-    password: "oZIoA69Q8yhcQV8ka3Pa3A"
-  - name: "🏆-#34-S-PREMIUM-SS-PK4G-93-FR"
+  - name: "🏆-#9-S-PREMIUM-SS-PK4G-95-FR"
     server: "23.162.152.22"
     port: 19999
     udp: true
     type: "ss"
     cipher: "aes-256-gcm"
     password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#35-S-PREMIUM-SS-PK4G-93-PL"
-    server: "217.30.10.44"
-    port: 9062
-    udp: true
-    type: "ss"
-    cipher: "aes-256-cfb"
-    password: "tkhHVxxfM2QErBWe"
-  - name: "🏆-#36-S-PREMIUM-SS-PK4G-93-PL"
-    server: "217.30.10.44"
-    port: 9099
-    udp: true
-    type: "ss"
-    cipher: "aes-256-cfb"
-    password: "7heRqkPG3hg4UnRm"
-  - name: "🏆-#37-S-PREMIUM-SS-PK4G-93-ES"
-    server: "5.188.181.201"
-    port: 9054
-    udp: true
-    type: "ss"
-    cipher: "aes-256-cfb"
-    password: "VcFuyXvND2yQWSFY"
-  - name: "🏆-#38-S-PREMIUM-SS-PK4G-93-NL"
-    server: "82.38.31.208"
-    port: 8080
-    udp: true
-    type: "ss"
-    cipher: "chacha20-ietf-poly1305"
-    password: "k1dBOmOB4oqi7Ump37a1bQ"
-  - name: "🏆-#39-S-PREMIUM-SS-PK4G-93-IT"
-    server: "202.50.253.18"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#40-S-PREMIUM-SS-PK4G-93-IT"
-    server: "202.50.253.81"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#41-S-PREMIUM-SS-PK4G-92-GB"
-    server: "198.244.201.129"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#42-S-PREMIUM-SS-PK4G-92-PL"
-    server: "217.30.10.44"
-    port: 9006
-    udp: true
-    type: "ss"
-    cipher: "aes-256-cfb"
-    password: "FAdUvMJUq5vDgKEq"
-  - name: "🏆-#43-S-PREMIUM-SS-PK4G-92-IT"
-    server: "202.50.253.72"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#44-S-PREMIUM-HYSTERIA2-PK4G-92-NL"
-    server: "5.129.235.85"
-    port: 443
-    udp: true
-    type: "hysteria2"
-    password: "gf1:gfhysteria2024"
-    tls: true
-    servername: "www.linux.com"
-    sni: "www.linux.com"
-    skip-cert-verify: true
-  - name: "🏆-#45-S-PREMIUM-SS-PK4G-92-NL"
-    server: "82.38.31.191"
-    port: 8080
-    udp: true
-    type: "ss"
-    cipher: "chacha20-ietf-poly1305"
-    password: "k1dBOmOB4oqi7Ump37a1bQ"
-  - name: "🏆-#46-S-PREMIUM-SS-PK4G-92-IT"
-    server: "202.50.253.54"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#47-S-PREMIUM-SS-PK4G-92-IT"
-    server: "202.50.253.27"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#48-S-PREMIUM-VLESS-PK4G-92-US"
-    server: "128.203.252.97"
-    port: 443
-    udp: true
-    type: "vless"
-    uuid: "5e610f80-fc6a-479d-8621-b672355b96a1"
-    tls: true
-    servername: "cf-1rm.pages.dev"
-    sni: "cf-1rm.pages.dev"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/"
-      headers:
-        Host: "cf-1rm.pages.dev"
-  - name: "🏆-#49-S-PREMIUM-SS-PK4G-92-CH"
-    server: "23.166.88.127"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#50-S-PREMIUM-SS-PK4G-92-IT"
-    server: "202.50.253.45"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#51-S-PREMIUM-SS-PK4G-92-AT"
-    server: "82.110.60.9"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#52-S-PREMIUM-SS-PK4G-92-CH"
-    server: "23.166.88.189"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#53-S-PREMIUM-SS-PK4G-92-US"
-    server: "185.230.230.18"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#54-S-PREMIUM-SS-PK4G-92-ES"
-    server: "5.188.181.201"
-    port: 9025
-    udp: true
-    type: "ss"
-    cipher: "aes-256-cfb"
-    password: "XPtzA9sCug3SPR4c"
-  - name: "🏆-#55-S-PREMIUM-SS-PK4G-92-IT"
-    server: "202.50.253.36"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#56-S-PREMIUM-SS-PK4G-92-NL"
-    server: "82.38.31.204"
-    port: 8080
-    udp: true
-    type: "ss"
-    cipher: "chacha20-ietf-poly1305"
-    password: "k1dBOmOB4oqi7Ump37a1bQ"
-  - name: "🏆-#57-S-PREMIUM-SS-PK4G-92-DE"
-    server: "146.70.20.147"
+  - name: "🏆-#10-S-PREMIUM-SS-PK4G-95-GB"
+    server: "146.70.61.18"
     port: 8080
     udp: true
     type: "ss"
     cipher: "rc4-md5"
     password: "14fFPrbezE3HDZzsMOr6"
-  - name: "🏆-#58-S-PREMIUM-VLESS-PK4G-92-US"
-    server: "162.159.152.58"
-    port: 2087
-    udp: true
-    type: "vless"
-    uuid: "51a0af77-a60c-4d9b-81a4-f50e1b38d90b"
-    tls: true
-    servername: "ns4t32a2zc38o0on-ghqgwsswrh4mqda.pages.dev"
-    sni: "ns4t32a2zc38o0on-ghqgwsswrh4mqda.pages.dev"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/"
-      headers:
-        Host: "ns4t32a2zc38o0on-ghqgwsswrh4mqda.pages.dev"
-  - name: "🏆-#59-S-PREMIUM-VLESS-PK4G-92-US"
-    server: "172.67.79.160"
-    port: 2087
-    udp: true
-    type: "vless"
-    uuid: "a4a951b9-901d-4db8-8a7d-6df82c4b5c23"
-    tls: true
-    servername: "cvhpyn.pages.dev"
-    sni: "cvhpyn.pages.dev"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/"
-      headers:
-        Host: "cvhpyn.pages.dev"
-  - name: "🏆-#60-S-PREMIUM-HYSTERIA2-PK4G-92-NL"
-    server: "171.22.183.158"
-    port: 42848
-    udp: true
-    type: "hysteria2"
-    password: "04920673-035c-410d-94e4-5b1469d3fb6f"
-    tls: true
-    servername: "171.22.183.158"
-    sni: "171.22.183.158"
-    skip-cert-verify: false
-  - name: "🏆-#61-S-PREMIUM-SS-PK4G-92-US"
-    server: "98.98.79.198"
-    port: 8080
+  - name: "🏆-#11-S-PREMIUM-SS-PK4G-95-DE"
+    server: "185.176.204.18"
+    port: 19999
     udp: true
     type: "ss"
-    cipher: "rc4-md5"
-    password: "14fFPrbezE3HDZzsMOr6"
-  - name: "🏆-#62-S-PREMIUM-VLESS-PK4G-92-US"
-    server: "104.16.251.179"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#12-S-PREMIUM-SS-PK4G-95-FR"
+    server: "167.17.64.27"
+    port: 19999
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#13-S-PREMIUM-VLESS-WS-PK4G-95-US"
+    server: "104.16.252.55"
     port: 443
     udp: true
     type: "vless"
-    uuid: "fceb3200-2516-47d2-8e28-d04ecde9427a"
+    uuid: "50414e45-4c5f-5a45-5553-862713b87b3c"
     tls: true
-    servername: "edge-fef90023.pages.dev"
-    sni: "edge-fef90023.pages.dev"
+    servername: "zgz1ane6uczs.r1mitd56-jin0bu.workers.dev"
+    sni: "zgz1ane6uczs.r1mitd56-jin0bu.workers.dev"
     skip-cert-verify: false
     network: "ws"
     ws-opts:
-      path: "/"
+      path: "/stream/PANEL_ZEUS/862713b87b3c"
       headers:
-        Host: "edge-fef90023.pages.dev"
-  - name: "🏆-#63-S-PREMIUM-SS-PK4G-92-NL"
-    server: "82.38.31.199"
+        Host: "zgz1ane6uczs.r1mitd56-jin0bu.workers.dev"
+  - name: "🏆-#14-S-PREMIUM-SS-PK4G-95-FR"
+    server: "79.137.99.183"
+    port: 19999
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#15-S-PREMIUM-SS-PK4G-94-NL"
+    server: "82.38.31.49"
     port: 8080
     udp: true
     type: "ss"
     cipher: "chacha20-ietf-poly1305"
-    password: "k1dBOmOB4oqi7Ump37a1bQ"
-  - name: "🏆-#64-S-PREMIUM-SS-PK4G-92-CA"
-    server: "134.195.198.163"
-    port: 443
+    password: "oZIoA69Q8yhcQV8ka3Pa3A"
+  - name: "🏆-#16-S-PREMIUM-VMESS-HTTPUPGRADE-PK4G-94-DE"
+    server: "91.107.169.224"
+    port: 80
+    udp: true
+    type: "vmess"
+    uuid: "014f8bf6-9221-4f99-838f-4c16ca90334f"
+    cipher: "auto"
+    alterId: 0
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "google.whatsapp.snapp.torob.basalam.dns-look.space."
+      v2ray-http-upgrade: true
+  - name: "🏆-#17-S-PREMIUM-SS-PK4G-94-NL"
+    server: "82.38.31.48"
+    port: 8080
     udp: true
     type: "ss"
     cipher: "chacha20-ietf-poly1305"
-    password: "PmCqK98WqhSC"
-  - name: "🏆-#65-S-PREMIUM-SS-PK4G-92-NL"
+    password: "oZIoA69Q8yhcQV8ka3Pa3A"
+  - name: "🏆-#18-S-PREMIUM-SS-PK4G-94-NL"
+    server: "178.83.185.156"
+    port: 8080
+    udp: true
+    type: "ss"
+    cipher: "chacha20-ietf-poly1305"
+    password: "oZIoA69Q8yhcQV8ka3Pa3A"
+  - name: "🏆-#19-S-PREMIUM-SS-PK4G-94-NL"
+    server: "82.38.31.35"
+    port: 8080
+    udp: true
+    type: "ss"
+    cipher: "chacha20-ietf-poly1305"
+    password: "oZIoA69Q8yhcQV8ka3Pa3A"
+  - name: "🏆-#20-S-PREMIUM-SS-PK4G-94-NL"
     server: "82.38.31.61"
     port: 8080
     udp: true
     type: "ss"
     cipher: "chacha20-ietf-poly1305"
     password: "oZIoA69Q8yhcQV8ka3Pa3A"
-  - name: "🏆-#66-S-PREMIUM-SS-PK4G-92-US"
-    server: "173.244.56.6"
-    port: 443
+  - name: "🏆-#21-S-PREMIUM-SS-PK4G-94-NL"
+    server: "82.38.31.156"
+    port: 8080
     udp: true
     type: "ss"
-    cipher: "aes-128-gcm"
-    password: "shadowsocks"
-  - name: "🏆-#67-S-PREMIUM-SS-PK4G-92-AT"
-    server: "152.53.1.57"
+    cipher: "chacha20-ietf-poly1305"
+    password: "oZIoA69Q8yhcQV8ka3Pa3A"
+  - name: "🏆-#22-S-PREMIUM-SS-PK4G-94-NL"
+    server: "82.38.31.47"
+    port: 8080
+    udp: true
+    type: "ss"
+    cipher: "chacha20-ietf-poly1305"
+    password: "oZIoA69Q8yhcQV8ka3Pa3A"
+  - name: "🏆-#23-S-PREMIUM-SS-PK4G-94-NL"
+    server: "82.38.31.157"
+    port: 8080
+    udp: true
+    type: "ss"
+    cipher: "chacha20-ietf-poly1305"
+    password: "oZIoA69Q8yhcQV8ka3Pa3A"
+  - name: "🏆-#24-S-PREMIUM-SS-PK4G-94-NL"
+    server: "82.38.31.39"
+    port: 8080
+    udp: true
+    type: "ss"
+    cipher: "chacha20-ietf-poly1305"
+    password: "oZIoA69Q8yhcQV8ka3Pa3A"
+  - name: "🏆-#25-S-PREMIUM-SS-PK4G-94-CH"
+    server: "23.166.88.127"
+    port: 19999
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#26-S-PREMIUM-SS-PK4G-94-FR"
+    server: "172.99.189.142"
+    port: 19999
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#27-S-PREMIUM-SS-PK4G-94-NL"
+    server: "216.172.144.199"
+    port: 40643
+    udp: true
+    type: "ss"
+    cipher: "chacha20-ietf-poly1305"
+    password: "Xd4G9xn7AgT88msCYC9MZfavMUqd3dWFNAvswi6KfaD9YcexptMbPn4cSECEMzDgvAMomAWJHyweqJer99ssMVYGH6TK8k4c"
+  - name: "🏆-#28-S-PREMIUM-SS-PK4G-94-NL"
+    server: "82.38.31.46"
+    port: 8080
+    udp: true
+    type: "ss"
+    cipher: "chacha20-ietf-poly1305"
+    password: "oZIoA69Q8yhcQV8ka3Pa3A"
+  - name: "🏆-#29-S-PREMIUM-SS-PK4G-94-NL"
+    server: "82.38.31.214"
+    port: 8080
+    udp: true
+    type: "ss"
+    cipher: "chacha20-ietf-poly1305"
+    password: "k1dBOmOB4oqi7Ump37a1bQ"
+  - name: "🏆-#30-S-PREMIUM-SS-PK4G-94-DE"
+    server: "57.129.113.16"
     port: 8388
     udp: true
     type: "ss"
     cipher: "chacha20-ietf-poly1305"
-    password: "AdawffFMHymlasRb0VOP3HFf7sTG5sJx"
-  - name: "🏆-#68-S-PREMIUM-SS-PK4G-92-US"
-    server: "149.40.57.135"
+    password: "NcAXc0UZI6yQJE1p8QmOv8"
+  - name: "🏆-#31-S-PREMIUM-SS-PK4G-94-IT"
+    server: "202.50.253.99"
     port: 19999
     udp: true
     type: "ss"
     cipher: "aes-256-gcm"
     password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#69-S-PREMIUM-SS-PK4G-91-SE"
-    server: "138.199.55.243"
+  - name: "🏆-#32-S-PREMIUM-SS-PK4G-94-IT"
+    server: "202.50.253.36"
     port: 19999
     udp: true
     type: "ss"
     cipher: "aes-256-gcm"
     password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#70-S-PREMIUM-SS-PK4G-91-LT"
-    server: "195.238.126.20"
-    port: 9002
+  - name: "🏆-#33-S-PREMIUM-SS-PK4G-94-CH"
+    server: "79.127.184.104"
+    port: 19999
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#34-S-PREMIUM-SS-PK4G-94-NL"
+    server: "82.38.31.212"
+    port: 8080
+    udp: true
+    type: "ss"
+    cipher: "chacha20-ietf-poly1305"
+    password: "k1dBOmOB4oqi7Ump37a1bQ"
+  - name: "🏆-#35-S-PREMIUM-SS-PK4G-94-IT"
+    server: "202.50.253.63"
+    port: 19999
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#36-S-PREMIUM-SS-PK4G-94-AT"
+    server: "82.110.60.9"
+    port: 19999
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#37-S-PREMIUM-SS-PK4G-94-DE"
+    server: "169.150.210.233"
+    port: 8080
+    udp: true
+    type: "ss"
+    cipher: "rc4-md5"
+    password: "14fFPrbezE3HDZzsMOr6"
+  - name: "🏆-#38-S-PREMIUM-SS-PK4G-94-IT"
+    server: "202.50.253.18"
+    port: 19999
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#39-S-PREMIUM-SS-PK4G-94-IT"
+    server: "202.50.253.27"
+    port: 19999
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#40-S-PREMIUM-SS-PK4G-94-IT"
+    server: "202.50.253.45"
+    port: 19999
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#41-S-PREMIUM-SS-PK4G-94-IT"
+    server: "202.50.253.54"
+    port: 19999
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#42-S-PREMIUM-SS-PK4G-94-IT"
+    server: "202.50.253.81"
+    port: 19999
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#43-S-PREMIUM-SS-PK4G-94-IT"
+    server: "202.50.253.72"
+    port: 19999
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#44-S-PREMIUM-SS-PK4G-94-IT"
+    server: "202.50.253.90"
+    port: 19999
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#45-S-PREMIUM-SS-PK4G-94-PL"
+    server: "217.30.10.44"
+    port: 9076
     udp: true
     type: "ss"
     cipher: "aes-256-cfb"
-    password: "b8KkNDjEd5QqFyRm"
-  - name: "🏆-#71-S-PREMIUM-SS-PK4G-91-GB"
+    password: "S2zDyyPcmZN2h8EC"
+  - name: "🏆-#46-S-PREMIUM-VLESS-WS-PK4G-94-US"
+    server: "104.16.252.55"
+    port: 2083
+    udp: true
+    type: "vless"
+    uuid: "bf14dc50-e9f2-49fd-8642-620446edeafb"
+    tls: true
+    servername: "v2-eh2.pages.dev"
+    sni: "v2-eh2.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/fp=chrome"
+      headers:
+        Host: "v2-eh2.pages.dev"
+  - name: "🏆-#47-S-PREMIUM-SS-PK4G-94-NL"
+    server: "193.29.139.168"
+    port: 8080
+    udp: true
+    type: "ss"
+    cipher: "chacha20-ietf-poly1305"
+    password: "QCXDxuDlTTMD7jtgHUjIoj"
+  - name: "🏆-#48-S-PREMIUM-SS-PK4G-94-PL"
+    server: "217.30.10.44"
+    port: 9095
+    udp: true
+    type: "ss"
+    cipher: "aes-256-cfb"
+    password: "N7j3pdTYkKmsy8CR"
+  - name: "🏆-#49-S-PREMIUM-SS-PK4G-94-GB"
     server: "146.70.46.199"
     port: 8080
     udp: true
     type: "ss"
     cipher: "rc4-md5"
     password: "14fFPrbezE3HDZzsMOr6"
-  - name: "🏆-#72-S-PREMIUM-TROJAN-PK4G-91-NL"
-    server: "www.speedtest.net"
-    port: 2083
+  - name: "🏆-#50-S-PREMIUM-SS-PK4G-93-PL"
+    server: "217.30.10.44"
+    port: 9071
+    udp: true
+    type: "ss"
+    cipher: "aes-256-cfb"
+    password: "mENfxTFQpRKKh4As"
+  - name: "🏆-#51-S-PREMIUM-TROJAN-WS-PK4G-93-DE"
+    server: "104.16.252.55"
+    port: 443
     udp: true
     type: "trojan"
-    password: "uFepQ5r4JSusbY"
+    password: "bpb-trojan"
     tls: true
-    servername: "floral-grass-aa1e.dianawpewpek1.workers.dev"
-    sni: "floral-grass-aa1e.dianawpewpek1.workers.dev"
+    servername: "kargar001.pages.dev"
+    sni: "kargar001.pages.dev"
     skip-cert-verify: false
     network: "ws"
     ws-opts:
-      path: "/"
+      path: "/tr"
       headers:
-        Host: "floral-grass-aa1e.dianawpewpek1.workers.dev"
-  - name: "🏆-#73-S-PREMIUM-SS-PK4G-91-BG"
-    server: "213.183.63.60"
-    port: 9085
+        Host: "kargar001.pages.dev"
+  - name: "🏆-#52-S-PREMIUM-SS-PK4G-93-GB"
+    server: "146.70.46.214"
+    port: 8080
     udp: true
     type: "ss"
-    cipher: "aes-256-cfb"
-    password: "9ej82EKe2gq7gLAM"
-  - name: "🏆-#74-S-PREMIUM-SS-PK4G-91-FI"
-    server: "213.176.92.148"
-    port: 40647
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY="
-  - name: "🏆-#75-S-PREMIUM-SS-PK4G-91-LT"
-    server: "195.238.126.20"
-    port: 9086
-    udp: true
-    type: "ss"
-    cipher: "aes-256-cfb"
-    password: "37Z4TFCYhfxcpc9Q"
-  - name: "🏆-#76-S-PREMIUM-SS-PK4G-91-US"
-    server: "15.204.247.206"
-    port: 4444
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "pKEW8JPByTVTLtM"
-  - name: "🏆-#77-S-PREMIUM-SS-PK4G-91-CA"
-    server: "51.222.200.165"
-    port: 5000
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "Y6R9pAtvxxzmGC"
-  - name: "🏆-#78-S-PREMIUM-SS-PK4G-91-LV"
-    server: "185.135.86.175"
-    port: 9007
-    udp: true
-    type: "ss"
-    cipher: "aes-256-cfb"
-    password: "kSPmvwdFzGMMW5pY"
-  - name: "🏆-#79-S-PREMIUM-SS-PK4G-91-US"
-    server: "15.204.246.132"
-    port: 7307
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "FoOiGlkAA9yPEGP"
-  - name: "🏆-#80-S-PREMIUM-SS-PK4G-91-DE"
-    server: "3.252.189.28"
-    port: 443
-    udp: true
-    type: "ss"
-    cipher: "2022-blake3-chacha20-poly1305"
-    password: "0F8GhH/jD27Oi+faV0xw4cNcv7VVSaXr5ZWdUxEePhE="
-  - name: "🏆-#81-S-PREMIUM-SS-PK4G-91-US"
-    server: "172.111.38.72"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#82-S-PREMIUM-VLESS-PK4G-91-US"
-    server: "104.18.41.190"
-    port: 8443
-    udp: true
-    type: "vless"
-    uuid: "767b6340-96dc-4aa0-8013-a8af7513d920"
-    tls: true
-    servername: "c7dabe95.proxy-978.pages.dev"
-    sni: "c7dabe95.proxy-978.pages.dev"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/"
-      headers:
-        Host: "c7dabe95.proxy-978.pages.dev"
-  - name: "🏆-#83-S-PREMIUM-SS-PK4G-91-DE"
-    server: "54.217.18.186"
-    port: 443
-    udp: true
-    type: "ss"
-    cipher: "2022-blake3-chacha20-poly1305"
-    password: "0F8GhH/jD27Oi+faV0xw4cNcv7VVSaXr5ZWdUxEePhE="
-  - name: "🏆-#84-S-PREMIUM-SS-PK4G-91-NL"
+    cipher: "rc4-md5"
+    password: "14fFPrbezE3HDZzsMOr6"
+  - name: "🏆-#53-S-PREMIUM-SS-PK4G-93-NL"
     server: "82.38.31.194"
     port: 8080
     udp: true
     type: "ss"
     cipher: "chacha20-ietf-poly1305"
     password: "k1dBOmOB4oqi7Ump37a1bQ"
-  - name: "🏆-#85-S-PREMIUM-SS-PK4G-91-NL"
-    server: "82.38.31.186"
+  - name: "🏆-#54-S-PREMIUM-HYSTERIA2-PK4G-93-FR"
+    server: "62.210.147.2"
+    port: 43115
+    udp: true
+    type: "hysteria2"
+    password: "github.com/Alvin9999-newpac/fanqiang"
+    tls: true
+    servername: "www.microsoft.com"
+    sni: "www.microsoft.com"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#55-S-PREMIUM-SS-PK4G-93-GB"
+    server: "98.98.142.161"
+    port: 8080
+    udp: true
+    type: "ss"
+    cipher: "rc4-md5"
+    password: "14fFPrbezE3HDZzsMOr6"
+  - name: "🏆-#56-S-PREMIUM-SS-PK4G-93-CH"
+    server: "23.166.88.189"
+    port: 19999
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#57-S-PREMIUM-SS-PK4G-93-NL"
+    server: "82.38.31.211"
     port: 8080
     udp: true
     type: "ss"
     cipher: "chacha20-ietf-poly1305"
     password: "k1dBOmOB4oqi7Ump37a1bQ"
-  - name: "🏆-#86-S-PREMIUM-HYSTERIA2-PK4G-91-NL"
-    server: "5.129.235.85"
+  - name: "🏆-#58-S-PREMIUM-HYSTERIA2-PK4G-93-NL"
+    server: "promo.betust.net"
     port: 443
     udp: true
     type: "hysteria2"
-    password: "gf1:gfhysteria2024"
+    password: "d4ca9415f0eac7897472e1e5b86d2e96"
     tls: true
-    servername: "5.129.235.85"
-    sni: "5.129.235.85"
+    servername: "promo.betust.net"
+    sni: "promo.betust.net"
     skip-cert-verify: true
-  - name: "🏆-#87-S-PREMIUM-SS-PK4G-91-SG"
-    server: "149.88.106.74"
+    alpn:
+      - "h3"
+  - name: "🏆-#59-S-PREMIUM-SS-PK4G-93-US"
+    server: "185.230.230.18"
     port: 19999
     udp: true
     type: "ss"
     cipher: "aes-256-gcm"
     password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#88-S-PREMIUM-SS-PK4G-91-US"
-    server: "149.40.57.134"
+  - name: "🏆-#60-S-PREMIUM-SS-PK4G-93-US"
+    server: "98.98.79.198"
+    port: 8080
+    udp: true
+    type: "ss"
+    cipher: "rc4-md5"
+    password: "14fFPrbezE3HDZzsMOr6"
+  - name: "🏆-#61-S-PREMIUM-SS-PK4G-93-NL"
+    server: "82.38.31.187"
+    port: 8080
+    udp: true
+    type: "ss"
+    cipher: "chacha20-ietf-poly1305"
+    password: "k1dBOmOB4oqi7Ump37a1bQ"
+  - name: "🏆-#62-S-PREMIUM-SS-PK4G-92-US"
+    server: "138.197.89.234"
+    port: 28960
+    udp: true
+    type: "ss"
+    cipher: "chacha20-ietf-poly1305"
+    password: "DZRy4Q3QH0jUGfKFl2jDCZ"
+  - name: "🏆-#63-S-PREMIUM-SS-PK4G-92-NL"
+    server: "82.38.31.213"
+    port: 8080
+    udp: true
+    type: "ss"
+    cipher: "chacha20-ietf-poly1305"
+    password: "k1dBOmOB4oqi7Ump37a1bQ"
+  - name: "🏆-#64-S-PREMIUM-SS-PK4G-92-SE"
+    server: "138.199.55.243"
     port: 19999
     udp: true
     type: "ss"
     cipher: "aes-256-gcm"
     password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#89-S-PREMIUM-VMESS-PK4G-91-US"
+  - name: "🏆-#65-S-PREMIUM-SS-PK4G-92-GB"
+    server: "98.98.207.163"
+    port: 8080
+    udp: true
+    type: "ss"
+    cipher: "rc4-md5"
+    password: "14fFPrbezE3HDZzsMOr6"
+  - name: "🏆-#66-S-PREMIUM-SS-PK4G-92-US"
+    server: "149.40.57.133"
+    port: 19999
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#67-S-PREMIUM-SS-PK4G-92-US"
+    server: "15.204.247.244"
+    port: 4444
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "pKEW8JPByTVTLtM"
+  - name: "🏆-#68-S-PREMIUM-VMESS-WS-PK4G-92-US"
     server: "107.172.3.234"
     port: 8443
     udp: true
@@ -711,233 +541,21 @@ proxies:
     network: "ws"
     ws-opts:
       path: "/609f98eb5e487534"
-  - name: "🏆-#90-S-PREMIUM-SS-PK4G-91-NL"
-    server: "82.38.31.220"
-    port: 8080
+  - name: "🏆-#69-S-PREMIUM-SS-PK4G-92-NL"
+    server: "151.241.19.29"
+    port: 19999
     udp: true
     type: "ss"
-    cipher: "chacha20-ietf-poly1305"
-    password: "k1dBOmOB4oqi7Ump37a1bQ"
-  - name: "🏆-#91-S-PREMIUM-SS-PK4G-91-LV"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#70-S-PREMIUM-SS-PK4G-92-LV"
     server: "185.135.86.175"
-    port: 9068
+    port: 9017
     udp: true
     type: "ss"
     cipher: "aes-256-cfb"
-    password: "mwgRg9hRq3b4Qnwb"
-  - name: "🏆-#92-S-PREMIUM-SS-PK4G-91-US"
-    server: "67.220.73.178"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#93-S-PREMIUM-SS-PK4G-91-NL"
-    server: "193.29.139.168"
-    port: 8080
-    udp: true
-    type: "ss"
-    cipher: "chacha20-ietf-poly1305"
-    password: "QCXDxuDlTTMD7jtgHUjIoj"
-  - name: "🏆-#94-S-PREMIUM-SS-PK4G-91-DE"
-    server: "18.184.73.95"
-    port: 443
-    udp: true
-    type: "ss"
-    cipher: "2022-blake3-chacha20-poly1305"
-    password: "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y="
-  - name: "🏆-#95-S-PREMIUM-HYSTERIA2-PK4G-91-NL"
-    server: "51.15.16.68"
-    port: 8444
-    udp: true
-    type: "hysteria2"
-    password: "capadmae6e0190:moJK4Js1rEdUv1eWIqyjX1QB"
-    obfs: "salamander"
-    obfs-password: "HVD1C0uyo38mMz8B"
-    tls: true
-    servername: "vpn.local"
-    sni: "vpn.local"
-    skip-cert-verify: true
-  - name: "🏆-#96-S-PREMIUM-SS-PK4G-91-US"
-    server: "193.151.160.9"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#97-S-PREMIUM-SS-PK4G-91-NL"
-    server: "82.38.31.219"
-    port: 8080
-    udp: true
-    type: "ss"
-    cipher: "chacha20-ietf-poly1305"
-    password: "k1dBOmOB4oqi7Ump37a1bQ"
-  - name: "🏆-#98-S-PREMIUM-SS-PK4G-91-LT"
-    server: "195.238.126.20"
-    port: 9012
-    udp: true
-    type: "ss"
-    cipher: "aes-256-cfb"
-    password: "xaupMUvhptwxdDUg"
-  - name: "🏆-#99-S-PREMIUM-SS-PK4G-91-GB"
-    server: "98.98.207.163"
-    port: 8080
-    udp: true
-    type: "ss"
-    cipher: "rc4-md5"
-    password: "14fFPrbezE3HDZzsMOr6"
-  - name: "🏆-#100-S-PREMIUM-VLESS-PK4G-91-US"
-    server: "162.159.135.234"
-    port: 2053
-    udp: true
-    type: "vless"
-    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
-    tls: true
-    servername: "vp4.1145678.xyz"
-    sni: "vp4.1145678.xyz"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/"
-      headers:
-        Host: "vp4.1145678.xyz"
-  - name: "🏆-#101-S-PREMIUM-SS-PK4G-91-DE"
-    server: "34.253.233.209"
-    port: 443
-    udp: true
-    type: "ss"
-    cipher: "2022-blake3-chacha20-poly1305"
-    password: "0F8GhH/jD27Oi+faV0xw4cNcv7VVSaXr5ZWdUxEePhE="
-  - name: "🏆-#102-S-PREMIUM-SS-PK4G-91-CH"
-    server: "79.127.184.75"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#103-S-PREMIUM-SS-PK4G-91-DE"
-    server: "54.170.182.41"
-    port: 443
-    udp: true
-    type: "ss"
-    cipher: "2022-blake3-chacha20-poly1305"
-    password: "0F8GhH/jD27Oi+faV0xw4cNcv7VVSaXr5ZWdUxEePhE="
-  - name: "🏆-#104-S-PREMIUM-SS-PK4G-91-SG"
-    server: "149.88.107.47"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#105-S-PREMIUM-VLESS-PK4G-90-US"
-    server: "104.17.28.83"
-    port: 2087
-    udp: true
-    type: "vless"
-    uuid: "099244b9-2168-4dbd-870e-cbbe9d6eb573"
-    tls: true
-    servername: "whitecreeper.pages.dev"
-    sni: "whitecreeper.pages.dev"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/"
-      headers:
-        Host: "whitecreeper.pages.dev"
-  - name: "🏆-#106-S-PREMIUM-TROJAN-PK4G-90-US"
-    server: "www.wto.org"
-    port: 8443
-    udp: true
-    type: "trojan"
-    password: "ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f"
-    tls: true
-    servername: "jiangjc.pages.dev"
-    sni: "jiangjc.pages.dev"
-    skip-cert-verify: true
-    network: "ws"
-    ws-opts:
-      path: "/"
-      headers:
-        Host: "jiangjc.pages.dev"
-  - name: "🏆-#107-S-PREMIUM-SS-PK4G-90-DE"
-    server: "3.79.231.35"
-    port: 443
-    udp: true
-    type: "ss"
-    cipher: "2022-blake3-chacha20-poly1305"
-    password: "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y="
-  - name: "🏆-#108-S-PREMIUM-SS-PK4G-90-BG"
-    server: "213.183.63.60"
-    port: 9030
-    udp: true
-    type: "ss"
-    cipher: "aes-256-cfb"
-    password: "GeregetR8cvQHzYr"
-  - name: "🏆-#109-S-PREMIUM-SS-PK4G-90-BG"
-    server: "213.183.63.60"
-    port: 9098
-    udp: true
-    type: "ss"
-    cipher: "aes-256-cfb"
-    password: "aLpQtfEZe445QyHk"
-  - name: "🏆-#110-S-PREMIUM-SS-PK4G-90-CH"
-    server: "208.69.78.133"
-    port: 443
-    udp: true
-    type: "ss"
-    cipher: "chacha20-ietf-poly1305"
-    password: "ncIkubmoDGslAA"
-  - name: "🏆-#111-S-PREMIUM-SS-PK4G-90-SG"
-    server: "149.88.107.74"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#112-S-PREMIUM-SS-PK4G-90-US"
-    server: "38.107.226.140"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#113-S-PREMIUM-TROJAN-PK4G-90-CA"
-    server: "190.93.246.83"
-    port: 443
-    udp: true
-    type: "trojan"
-    password: "GanNiNiangJiBai-Gun"
-    tls: true
-    servername: "ganniniang-hahaha.pages.dev"
-    sni: "ganniniang-hahaha.pages.dev"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/"
-      headers:
-        Host: "ganniniang-hahaha.pages.dev"
-  - name: "🏆-#114-S-PREMIUM-SS-PK4G-90-NL"
-    server: "82.38.31.218"
-    port: 8080
-    udp: true
-    type: "ss"
-    cipher: "chacha20-ietf-poly1305"
-    password: "k1dBOmOB4oqi7Ump37a1bQ"
-  - name: "🏆-#115-S-PREMIUM-SS-PK4G-90-DE"
-    server: "34.249.141.121"
-    port: 443
-    udp: true
-    type: "ss"
-    cipher: "2022-blake3-chacha20-poly1305"
-    password: "0F8GhH/jD27Oi+faV0xw4cNcv7VVSaXr5ZWdUxEePhE="
-  - name: "🏆-#116-S-PREMIUM-SS-PK4G-90-NL"
-    server: "82.38.31.198"
-    port: 8080
-    udp: true
-    type: "ss"
-    cipher: "chacha20-ietf-poly1305"
-    password: "k1dBOmOB4oqi7Ump37a1bQ"
-  - name: "🏆-#117-S-PREMIUM-HYSTERIA2-PK4G-90-FR"
+    password: "HAVAdE3nXhqA5nHp"
+  - name: "🏆-#71-S-PREMIUM-HYSTERIA2-PK4G-92-FR"
     server: "13.36.234.11"
     port: 443
     udp: true
@@ -947,236 +565,161 @@ proxies:
     servername: "13.36.234.11"
     sni: "13.36.234.11"
     skip-cert-verify: true
-  - name: "🏆-#118-S-PREMIUM-SS-PK4G-90-LV"
+    alpn:
+      - "h3"
+  - name: "🏆-#72-S-PREMIUM-SS-PK4G-92-LV"
     server: "185.135.86.175"
-    port: 9082
+    port: 9068
     udp: true
     type: "ss"
     cipher: "aes-256-cfb"
-    password: "45xgMgm386pjWjTx"
-  - name: "🏆-#119-S-PREMIUM-SS-PK4G-90-US"
-    server: "216.106.178.169"
+    password: "mwgRg9hRq3b4Qnwb"
+  - name: "🏆-#73-S-PREMIUM-SS-PK4G-92-LV"
+    server: "185.135.86.175"
+    port: 9033
+    udp: true
+    type: "ss"
+    cipher: "aes-256-cfb"
+    password: "UTJA57ypk2XKQpnm"
+  - name: "🏆-#74-S-PREMIUM-SS-PK4G-92-IT"
+    server: "91.201.65.122"
+    port: 9092
+    udp: true
+    type: "ss"
+    cipher: "aes-256-cfb"
+    password: "TyNkGmp9hs6eGpDK"
+  - name: "🏆-#75-S-PREMIUM-SS-PK4G-92-US"
+    server: "38.64.138.135"
     port: 19999
     udp: true
     type: "ss"
     cipher: "aes-256-gcm"
     password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#120-S-PREMIUM-SS-PK4G-90-US"
-    server: "138.199.42.68"
-    port: 8080
+  - name: "🏆-#76-S-PREMIUM-SS-PK4G-92-BG"
+    server: "213.183.63.60"
+    port: 9064
     udp: true
     type: "ss"
-    cipher: "rc4-md5"
-    password: "14fFPrbezE3HDZzsMOr6"
-  - name: "🏆-#121-S-PREMIUM-SS-PK4G-90-DE"
-    server: "176.34.148.10"
-    port: 443
-    udp: true
-    type: "ss"
-    cipher: "2022-blake3-chacha20-poly1305"
-    password: "0F8GhH/jD27Oi+faV0xw4cNcv7VVSaXr5ZWdUxEePhE="
-  - name: "🏆-#122-S-PREMIUM-SS-PK4G-90-CA"
-    server: "137.184.174.93"
-    port: 8080
-    udp: true
-    type: "ss"
-    cipher: "rc4-md5"
-    password: "14fFPrbezE3HDZzsMOr6"
-  - name: "🏆-#123-S-PREMIUM-HYSTERIA2-PK4G-90-US"
-    server: "34.24.25.1"
-    port: 443
-    udp: true
-    type: "hysteria2"
-    password: "8dOHZ13sx33R1/PQbhTK/w=="
-    tls: true
-    servername: "bing.com"
-    sni: "bing.com"
-    skip-cert-verify: true
-  - name: "🏆-#124-S-PREMIUM-VLESS-PK4G-90-US"
-    server: "172.66.196.248"
+    cipher: "aes-256-cfb"
+    password: "cp8pRSUAyLhTfVWH"
+  - name: "🏆-#77-S-PREMIUM-VLESS-WS-PK4G-92-DE"
+    server: "104.16.252.55"
     port: 443
     udp: true
     type: "vless"
-    uuid: "87c467e9-f0af-4b03-8fbd-65fd375d3a26"
+    uuid: "ac532d5e-2b9c-45a2-85df-37b3b74cffde"
     tls: true
-    servername: "pmpmppm.pages.dev"
-    sni: "pmpmppm.pages.dev"
+    servername: "fast-route-4aa49d-gw.staging-api-05a87c.workers.dev"
+    sni: "fast-route-4aa49d-gw.staging-api-05a87c.workers.dev"
     skip-cert-verify: false
+    alpn:
+      - "http/1.1"
     network: "ws"
     ws-opts:
-      path: "/"
+      path: "/9dffa10cc2d3b317"
       headers:
-        Host: "pmpmppm.pages.dev"
-  - name: "🏆-#125-S-PREMIUM-SS-PK4G-90-US"
-    server: "95.215.201.18"
+        Host: "fast-route-4aa49d-gw.staging-api-05a87c.workers.dev"
+  - name: "🏆-#78-S-PREMIUM-SS-PK4G-92-US"
+    server: "149.40.57.135"
     port: 19999
     udp: true
     type: "ss"
     cipher: "aes-256-gcm"
     password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#126-S-PREMIUM-HYSTERIA2-PK4G-90-NL"
-    server: "51.15.19.206"
-    port: 8443
-    udp: true
-    type: "hysteria2"
-    password: "HowdyHysteria2023w0W"
-    obfs: "salamander"
-    obfs-password: "HysteriaHowdy"
-    tls: true
-    servername: "sni-here.com"
-    sni: "sni-here.com"
-    skip-cert-verify: true
-  - name: "🏆-#127-S-PREMIUM-SS-PK4G-90-CA"
-    server: "138.197.141.58"
-    port: 8080
+  - name: "🏆-#79-S-PREMIUM-SS-PK4G-92-US"
+    server: "185.215.132.18"
+    port: 19999
     udp: true
     type: "ss"
-    cipher: "rc4-md5"
-    password: "14fFPrbezE3HDZzsMOr6"
-  - name: "🏆-#128-S-PREMIUM-VLESS-PK4G-90-US"
-    server: "172.235.51.71"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#80-S-PREMIUM-SS-PK4G-92-ES"
+    server: "5.188.181.201"
+    port: 9029
+    udp: true
+    type: "ss"
+    cipher: "aes-256-cfb"
+    password: "dU3DSNS8wYPXzEKw"
+  - name: "🏆-#81-S-PREMIUM-SS-PK4G-92-AT"
+    server: "152.53.1.57"
+    port: 8388
+    udp: true
+    type: "ss"
+    cipher: "chacha20-ietf-poly1305"
+    password: "AdawffFMHymlasRb0VOP3HFf7sTG5sJx"
+  - name: "🏆-#82-S-PREMIUM-SS-PK4G-92-LT"
+    server: "195.238.126.20"
+    port: 9078
+    udp: true
+    type: "ss"
+    cipher: "aes-256-cfb"
+    password: "JCJpbRbQZNw9XFZG"
+  - name: "🏆-#83-S-PREMIUM-SS-PK4G-92-US"
+    server: "38.121.43.225"
+    port: 19999
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#84-S-PREMIUM-SS-PK4G-92-US"
+    server: "38.22.17.139"
+    port: 19999
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#85-S-PREMIUM-SS-PK4G-92-CA"
+    server: "134.195.198.163"
+    port: 443
+    udp: true
+    type: "ss"
+    cipher: "chacha20-ietf-poly1305"
+    password: "PmCqK98WqhSC"
+  - name: "🏆-#86-S-PREMIUM-SS-PK4G-92-US"
+    server: "172.111.36.123"
+    port: 19999
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#87-S-PREMIUM-VLESS-WS-PK4G-92-US"
+    server: "104.16.252.55"
     port: 443
     udp: true
     type: "vless"
-    uuid: "3c17ead6-201a-4fba-8246-6327b911a1be"
+    uuid: "bf14dc50-e9f2-49fd-8642-620446edeafb"
     tls: true
-    servername: "itunes.apple.com"
-    sni: "itunes.apple.com"
+    servername: "v1-24z.pages.dev"
+    sni: "v1-24z.pages.dev"
     skip-cert-verify: false
     network: "ws"
     ws-opts:
-      path: "/ws"
-  - name: "🏆-#129-S-PREMIUM-VMESS-PK4G-90-DE"
-    server: "62.60.217.179"
-    port: 7777
+      path: "/fp=chrome"
+      headers:
+        Host: "v1-24z.pages.dev"
+  - name: "🏆-#88-S-PREMIUM-VLESS-GRPC-PK4G-92-SE"
+    server: "138.124.86.230"
+    port: 48115
     udp: true
-    type: "vmess"
-    uuid: "27848739-7e62-4138-9fd3-938a63964b6b"
-    cipher: "auto"
-    alterId: 0
-    network: "ws"
-    ws-opts:
-      path: "/Q61sS17DDeoyPIpT8hezRjnHxXeQobbfiuuolOY"
-  - name: "🏆-#130-S-PREMIUM-HYSTERIA2-PK4G-90-LV"
-    server: "104.165.205.42"
-    port: 8443
-    udp: true
-    type: "hysteria2"
-    password: "54d2f622-fd71-4f5f-8813-832b68f4ca3b"
+    type: "vless"
+    uuid: "b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b"
     tls: true
-    servername: "speedtestmark.com"
-    sni: "speedtestmark.com"
-    skip-cert-verify: true
-  - name: "🏆-#131-S-PREMIUM-SS-PK4G-90-US"
-    server: "107.151.182.253"
-    port: 8080
-    udp: true
-    type: "ss"
-    cipher: "rc4-md5"
-    password: "14fFPrbezE3HDZzsMOr6"
-  - name: "🏆-#132-S-PREMIUM-SS-PK4G-90-ES"
-    server: "108.181.121.178"
-    port: 443
-    udp: true
-    type: "ss"
-    cipher: "chacha20-ietf-poly1305"
-    password: "WSyL4XTwNsdv"
-  - name: "🏆-#133-S-PREMIUM-SS-PK4G-90-US"
-    server: "135.148.42.13"
-    port: 8388
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "itzvpn@321"
-  - name: "🏆-#134-S-PREMIUM-SS-PK4G-90-US"
-    server: "23.150.152.38"
+    servername: "138-124-86-230.sslip.io"
+    sni: "138-124-86-230.sslip.io"
+    skip-cert-verify: false
+    alpn:
+      - "h2"
+    network: "grpc"
+    grpc-opts:
+      grpc-service-name: "138-124-86-230-sslip-io"
+  - name: "🏆-#89-S-PREMIUM-SS-PK4G-92-US"
+    server: "38.22.17.129"
     port: 19999
     udp: true
     type: "ss"
     cipher: "aes-256-gcm"
     password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#135-S-PREMIUM-SS-PK4G-90-US"
-    server: "107.151.182.197"
-    port: 8080
-    udp: true
-    type: "ss"
-    cipher: "rc4-md5"
-    password: "14fFPrbezE3HDZzsMOr6"
-  - name: "🏆-#136-S-PREMIUM-SS-PK4G-89-US"
-    server: "38.143.66.146"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#137-S-PREMIUM-SS-PK4G-89-US"
-    server: "169.197.142.68"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#138-S-PREMIUM-SS-PK4G-89-NL"
-    server: "82.38.31.79"
-    port: 8080
-    udp: true
-    type: "ss"
-    cipher: "chacha20-ietf-poly1305"
-    password: "oZIoA69Q8yhcQV8ka3Pa3A"
-  - name: "🏆-#139-S-PREMIUM-HYSTERIA2-PK4G-89-NL"
-    server: "51.15.16.68"
-    port: 8445
-    udp: true
-    type: "hysteria2"
-    password: "capadmae6e0190:moJK4Js1rEdUv1eWIqyjX1QB"
-    obfs: "salamander"
-    obfs-password: "HVD1C0uyo38mMz8B"
-    tls: true
-    servername: "vpn.local"
-    sni: "vpn.local"
-    skip-cert-verify: true
-  - name: "🏆-#140-S-PREMIUM-SS-PK4G-89-NL"
-    server: "82.38.31.214"
-    port: 8080
-    udp: true
-    type: "ss"
-    cipher: "chacha20-ietf-poly1305"
-    password: "k1dBOmOB4oqi7Ump37a1bQ"
-  - name: "🏆-#141-S-PREMIUM-SS-PK4G-89-DE"
-    server: "57.129.113.16"
-    port: 8388
-    udp: true
-    type: "ss"
-    cipher: "chacha20-ietf-poly1305"
-    password: "NcAXc0UZI6yQJE1p8QmOv8"
-  - name: "🏆-#142-A-SS-PK4G-89-GB"
-    server: "141.98.101.178"
-    port: 443
-    udp: true
-    type: "ss"
-    cipher: "aes-128-gcm"
-    password: "shadowsocks"
-  - name: "🏆-#143-S-PREMIUM-HYSTERIA2-PK4G-89-GB"
-    server: "128.254.186.163"
-    port: 13337
-    udp: true
-    type: "hysteria2"
-    password: "900c8c92-1979-4c7c-8f2f-63e87d53d8fe"
-    tls: true
-    servername: "mother-earth.fyi"
-    sni: "mother-earth.fyi"
-    skip-cert-verify: true
-  - name: "🏆-#144-S-PREMIUM-HYSTERIA2-PK4G-89-TW"
-    server: "103.115.109.49"
-    port: 443
-    udp: true
-    type: "hysteria2"
-    password: "H7mP2xY9kJ4nQ8wR5tF6vB3z"
-    tls: true
-    servername: "https://t.me/oneclickvpnkeys"
-    sni: "https://t.me/oneclickvpnkeys"
-    skip-cert-verify: true
-  - name: "🏆-#145-S-PREMIUM-HYSTERIA2-PK4G-89-GB"
+  - name: "🏆-#90-S-PREMIUM-HYSTERIA2-PK4G-92-GB"
     server: "128.254.186.113"
     port: 13337
     udp: true
@@ -1186,182 +729,484 @@ proxies:
     servername: "mother-earth.fyi"
     sni: "mother-earth.fyi"
     skip-cert-verify: true
-  - name: "🏆-#146-S-PREMIUM-HYSTERIA2-PK4G-89-TW"
-    server: "160.187.100.109"
+    alpn:
+      - "h3"
+  - name: "🏆-#91-S-PREMIUM-SS-PK4G-91-ES"
+    server: "108.181.121.170"
     port: 443
     udp: true
-    type: "hysteria2"
-    password: "H7mP2xY9kJ4nQ8wR5tF6vB3z"
+    type: "ss"
+    cipher: "chacha20-ietf-poly1305"
+    password: "qItG8SueYQcP"
+  - name: "🏆-#92-S-PREMIUM-SS-PK4G-91-FR"
+    server: "167.17.64.175"
+    port: 19999
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#93-S-PREMIUM-VLESS-WS-PK4G-91-US"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "f0d6aa7c-0b34-4b68-9af8-1ea5e0b39bdc"
     tls: true
-    servername: "160.187.100.109"
-    sni: "160.187.100.109"
-    skip-cert-verify: true
-  - name: "🏆-#147-S-PREMIUM-HYSTERIA2-PK4G-89-HK"
-    server: "202.146.222.89"
-    port: 443
-    udp: true
-    type: "hysteria2"
-    password: "H7mP2xY9kJ4nQ8wR5tF6vB3z"
-    tls: true
-    servername: "202.146.222.89"
-    sni: "202.146.222.89"
-    skip-cert-verify: true
-  - name: "🏆-#148-S-PREMIUM-SS-PK4G-89-DE"
-    server: "18.170.35.174"
-    port: 443
-    udp: true
-    type: "ss"
-    cipher: "2022-blake3-chacha20-poly1305"
-    password: "Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4="
-  - name: "🏆-#149-S-PREMIUM-HYSTERIA2-PK4G-89-NL"
-    server: "5.129.235.85"
-    port: 443
-    udp: true
-    type: "hysteria2"
-    password: "gf1:gfhysteria2024"
-    tls: true
-    servername: "t.me"
-    sni: "t.me"
-    skip-cert-verify: true
-  - name: "🏆-#150-S-PREMIUM-SS-PK4G-89-DE"
-    server: "34.242.223.63"
-    port: 443
-    udp: true
-    type: "ss"
-    cipher: "2022-blake3-chacha20-poly1305"
-    password: "0F8GhH/jD27Oi+faV0xw4cNcv7VVSaXr5ZWdUxEePhE="
-  - name: "🏆-#151-S-PREMIUM-SS-PK4G-89-DE"
-    server: "16.60.135.193"
-    port: 443
-    udp: true
-    type: "ss"
-    cipher: "2022-blake3-chacha20-poly1305"
-    password: "Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4="
-  - name: "🏆-#152-S-PREMIUM-SS-PK4G-89-DE"
-    server: "13.38.76.129"
-    port: 443
-    udp: true
-    type: "ss"
-    cipher: "2022-blake3-chacha20-poly1305"
-    password: "+Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg="
-  - name: "🏆-#153-S-PREMIUM-VMESS-PK4G-89-JP"
-    server: "168.138.43.75"
-    port: 80
-    udp: true
-    type: "vmess"
-    uuid: "11c3627f-31e8-4695-dfbd-34076e2f1f5d"
-    cipher: "auto"
-    alterId: 0
+    servername: "ssj-wkg.pages.dev"
+    sni: "ssj-wkg.pages.dev"
+    skip-cert-verify: false
     network: "ws"
     ws-opts:
-      path: "/cctv13.m3u8"
-  - name: "🏆-#154-S-PREMIUM-SS-PK4G-89-US"
-    server: "79.110.54.250"
-    port: 8080
+      path: "/"
+      headers:
+        Host: "ssj-wkg.pages.dev"
+  - name: "🏆-#94-S-PREMIUM-VLESS-WS-PK4G-91-US"
+    server: "104.16.252.55"
+    port: 2083
     udp: true
-    type: "ss"
-    cipher: "rc4-md5"
-    password: "14fFPrbezE3HDZzsMOr6"
-  - name: "🏆-#155-S-PREMIUM-SS-PK4G-89-DE"
-    server: "54.247.229.87"
+    type: "vless"
+    uuid: "bf14dc50-e9f2-49fd-8642-620446edeafb"
+    tls: true
+    servername: "v2-eh2.pages.dev"
+    sni: "v2-eh2.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "v2-eh2.pages.dev"
+  - name: "🏆-#95-S-PREMIUM-VLESS-WS-PK4G-91-DE"
+    server: "104.16.252.55"
     port: 443
     udp: true
-    type: "ss"
-    cipher: "2022-blake3-chacha20-poly1305"
-    password: "0F8GhH/jD27Oi+faV0xw4cNcv7VVSaXr5ZWdUxEePhE="
-  - name: "🏆-#156-S-PREMIUM-SS-PK4G-89-CH"
-    server: "178.94.213.9"
+    type: "vless"
+    uuid: "51c5a070-39ff-43fd-ac53-597bb7e7ff3d"
+    tls: true
+    servername: "fast-route-4aa49d-gw.staging-api-05a87c.workers.dev"
+    sni: "fast-route-4aa49d-gw.staging-api-05a87c.workers.dev"
+    skip-cert-verify: false
+    alpn:
+      - "http/1.1"
+    network: "ws"
+    ws-opts:
+      path: "/9dffa10cc2d3b317"
+      headers:
+        Host: "fast-route-4aa49d-gw.staging-api-05a87c.workers.dev"
+  - name: "🏆-#96-S-PREMIUM-VLESS-WS-PK4G-91-DE"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "ac532d5e-2b9c-45a2-85df-37b3b74cffde"
+    tls: true
+    servername: "fast-route-4aa49d-gw.staging-api-05a87c.workers.dev"
+    sni: "fast-route-4aa49d-gw.staging-api-05a87c.workers.dev"
+    skip-cert-verify: false
+    alpn:
+      - "http/1.1"
+    network: "ws"
+    ws-opts:
+      path: "/9dffa10cc2d3b317"
+      headers:
+        Host: "fast-route-4aa49d-gw.staging-api-05a87c.workers.dev"
+  - name: "🏆-#97-S-PREMIUM-SS-PK4G-91-US"
+    server: "149.40.57.134"
     port: 19999
     udp: true
     type: "ss"
     cipher: "aes-256-gcm"
     password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#157-S-PREMIUM-SS-PK4G-89-US"
-    server: "23.251.121.242"
-    port: 8080
-    udp: true
-    type: "ss"
-    cipher: "rc4-md5"
-    password: "14fFPrbezE3HDZzsMOr6"
-  - name: "🏆-#158-S-PREMIUM-HYSTERIA2-PK4G-89-HK"
-    server: "vpn-hk-004.fastervpn.world"
-    port: 443
-    udp: true
-    type: "hysteria2"
-    password: "H7mP2xY9kJ4nQ8wR5tF6vB3z"
-    tls: true
-    servername: "vpn-hk-004.fastervpn.world"
-    sni: "vpn-hk-004.fastervpn.world"
-    skip-cert-verify: true
-  - name: "🏆-#159-S-PREMIUM-SS-PK4G-88-DE"
-    server: "3.251.73.178"
-    port: 443
-    udp: true
-    type: "ss"
-    cipher: "2022-blake3-chacha20-poly1305"
-    password: "0F8GhH/jD27Oi+faV0xw4cNcv7VVSaXr5ZWdUxEePhE="
-  - name: "🏆-#160-S-PREMIUM-HYSTERIA2-PK4G-88-CH"
-    server: "152.67.75.161"
-    port: 443
-    udp: true
-    type: "hysteria2"
-    password: "3a702d4d1de4949005d8431220e040fb"
-    obfs: "salamander"
-    obfs-password: "c13f29db6a638ad2b211b9ce2669ef27"
-    tls: true
-    servername: "152.67.75.161"
-    sni: "152.67.75.161"
-    skip-cert-verify: true
-  - name: "🏆-#161-S-PREMIUM-SS-PK4G-88-CZ"
-    server: "152.233.16.130"
+  - name: "🏆-#98-S-PREMIUM-SS-PK4G-91-US"
+    server: "38.91.107.57"
     port: 19999
     udp: true
     type: "ss"
     cipher: "aes-256-gcm"
     password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#162-S-PREMIUM-HYSTERIA2-PK4G-88-NL"
-    server: "51.15.16.68"
-    port: 8447
+  - name: "🏆-#99-S-PREMIUM-SS-PK4G-91-US"
+    server: "185.215.132.9"
+    port: 19999
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#100-S-PREMIUM-SS-PK4G-91-US"
+    server: "38.121.43.18"
+    port: 19999
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#101-S-PREMIUM-SS-PK4G-91-IT"
+    server: "91.201.65.122"
+    port: 9074
+    udp: true
+    type: "ss"
+    cipher: "aes-256-cfb"
+    password: "p5wSkb2uM3pKSS3j"
+  - name: "🏆-#102-S-PREMIUM-SS-PK4G-91-US"
+    server: "38.91.107.188"
+    port: 19999
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#103-S-PREMIUM-SS-PK4G-91-US"
+    server: "38.91.107.19"
+    port: 19999
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#104-S-PREMIUM-SS-PK4G-91-NL"
+    server: "82.38.31.181"
+    port: 8080
+    udp: true
+    type: "ss"
+    cipher: "chacha20-ietf-poly1305"
+    password: "k1dBOmOB4oqi7Ump37a1bQ"
+  - name: "🏆-#105-S-PREMIUM-HYSTERIA2-PK4G-91-DE"
+    server: "217.60.94.247"
+    port: 443
     udp: true
     type: "hysteria2"
-    password: "capadmae6e0190:moJK4Js1rEdUv1eWIqyjX1QB"
+    password: "cf4bb54a-7b88-4edf-962b-8068c7ecfffa"
+    tls: true
+    servername: "dc1.evilnet.lat"
+    sni: "dc1.evilnet.lat"
+    skip-cert-verify: false
+    alpn:
+      - "h3"
+  - name: "🏆-#106-S-PREMIUM-SS-PK4G-91-ES"
+    server: "108.181.121.178"
+    port: 443
+    udp: true
+    type: "ss"
+    cipher: "chacha20-ietf-poly1305"
+    password: "WSyL4XTwNsdv"
+  - name: "🏆-#107-S-PREMIUM-VLESS-WS-PK4G-91-US"
+    server: "172.235.50.209"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "1d53bb9d-5c26-4706-b067-a09df0d22578"
+    tls: true
+    servername: "itunes.apple.com"
+    sni: "itunes.apple.com"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/ws"
+  - name: "🏆-#108-S-PREMIUM-SS-PK4G-91-US"
+    server: "38.128.66.32"
+    port: 19999
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#109-S-PREMIUM-HYSTERIA2-PK4G-91-GB"
+    server: "128.254.186.82"
+    port: 13337
+    udp: true
+    type: "hysteria2"
+    password: "900c8c92-1979-4c7c-8f2f-63e87d53d8fe"
+    tls: true
+    servername: "127.0.0.1"
+    sni: "127.0.0.1"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#110-S-PREMIUM-SS-PK4G-91-US"
+    server: "67.220.73.178"
+    port: 19999
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#111-S-PREMIUM-SS-PK4G-91-US"
+    server: "193.151.160.9"
+    port: 19999
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#112-S-PREMIUM-SS-PK4G-91-US"
+    server: "193.151.160.18"
+    port: 19999
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#113-S-PREMIUM-SS-PK4G-91-LT"
+    server: "195.238.126.20"
+    port: 9068
+    udp: true
+    type: "ss"
+    cipher: "aes-256-cfb"
+    password: "mwgRg9hRq3b4Qnwb"
+  - name: "🏆-#114-S-PREMIUM-SS-PK4G-91-US"
+    server: "216.106.178.169"
+    port: 19999
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#115-S-PREMIUM-SS-PK4G-91-CA"
+    server: "138.197.141.58"
+    port: 8080
+    udp: true
+    type: "ss"
+    cipher: "rc4-md5"
+    password: "14fFPrbezE3HDZzsMOr6"
+  - name: "🏆-#116-S-PREMIUM-VLESS-WS-PK4G-91-US"
+    server: "104.16.252.55"
+    port: 2083
+    udp: true
+    type: "vless"
+    uuid: "bf14dc50-e9f2-49fd-8642-620446edeafb"
+    tls: true
+    servername: "v2-eh2.pages.dev"
+    sni: "v2-eh2.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/fp=chromefp=chrome"
+      headers:
+        Host: "v2-eh2.pages.dev"
+  - name: "🏆-#117-S-PREMIUM-VLESS-WS-PK4G-91-US"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "f0d6aa7c-0b34-4b68-9af8-1ea5e0b39bdc"
+    tls: true
+    servername: "ssj-wkg.pages.dev"
+    sni: "ssj-wkg.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/fp=chrome"
+      headers:
+        Host: "ssj-wkg.pages.dev"
+  - name: "🏆-#118-S-PREMIUM-VLESS-WS-PK4G-91-US"
+    server: "172.235.32.253"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "62fe4c8e-2620-478c-9c39-3d4e12848ff4"
+    tls: true
+    servername: "itunes.apple.com"
+    sni: "itunes.apple.com"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/ws"
+      headers:
+        Host: "itunes.apple.com"
+  - name: "🏆-#119-S-PREMIUM-SS-PK4G-90-US"
+    server: "84.20.27.183"
+    port: 19999
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#120-S-PREMIUM-HYSTERIA2-PK4G-90-LV"
+    server: "104.165.205.42"
+    port: 8443
+    udp: true
+    type: "hysteria2"
+    password: "54d2f622-fd71-4f5f-8813-832b68f4ca3b"
+    tls: true
+    servername: "speedtestmark.com"
+    sni: "speedtestmark.com"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#121-S-PREMIUM-SS-PK4G-90-CA"
+    server: "137.184.174.93"
+    port: 8080
+    udp: true
+    type: "ss"
+    cipher: "rc4-md5"
+    password: "14fFPrbezE3HDZzsMOr6"
+  - name: "🏆-#122-S-PREMIUM-SS-PK4G-90-US"
+    server: "162.251.62.31"
+    port: 19999
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#123-S-PREMIUM-SS-PK4G-90-SG"
+    server: "149.88.107.74"
+    port: 19999
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#124-S-PREMIUM-SS-PK4G-90-CA"
+    server: "192.99.151.230"
+    port: 8388
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "itzvpn@321"
+  - name: "🏆-#125-S-PREMIUM-SS-PK4G-90-SG"
+    server: "149.88.106.73"
+    port: 19999
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#126-S-PREMIUM-SS-PK4G-90-SG"
+    server: "149.88.106.74"
+    port: 19999
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#127-S-PREMIUM-VLESS-WS-PK4G-90-US"
+    server: "104.16.252.55"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "0ddcd1d2-7443-48e1-8c45-b3f1b3e82fbe"
+    tls: true
+    servername: "wallweb3.pages.dev"
+    sni: "wallweb3.pages.dev"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "wallweb3.pages.dev"
+  - name: "🏆-#128-S-PREMIUM-SS-PK4G-90-US"
+    server: "95.215.201.18"
+    port: 19999
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#129-S-PREMIUM-HYSTERIA2-PK4G-90-FR"
+    server: "62.210.7.139"
+    port: 60111
+    udp: true
+    type: "hysteria2"
+    password: "github.com/Alvin9999-newpac/fanqiang"
+    tls: true
+    servername: "www.bing.com"
+    sni: "www.bing.com"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#130-S-PREMIUM-SS-PK4G-90-SG"
+    server: "149.88.107.47"
+    port: 19999
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#131-S-PREMIUM-SS-PK4G-90-US"
+    server: "23.150.152.38"
+    port: 19999
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#132-S-PREMIUM-SS-PK4G-90-US"
+    server: "38.143.66.146"
+    port: 19999
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#133-S-PREMIUM-VLESS-WS-PK4G-90-US"
+    server: "104.16.252.55"
+    port: 2083
+    udp: true
+    type: "vless"
+    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
+    tls: true
+    servername: "vp14.1145678.xyz"
+    sni: "vp14.1145678.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/community/redirect.html"
+      headers:
+        Host: "vp14.1145678.xyz"
+  - name: "🏆-#134-S-PREMIUM-SS-PK4G-90-US"
+    server: "169.197.140.247"
+    port: 19999
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#135-S-PREMIUM-SS-PK4G-90-DE"
+    server: "3.252.189.28"
+    port: 443
+    udp: true
+    type: "ss"
+    cipher: "2022-blake3-chacha20-poly1305"
+    password: "0F8GhH/jD27Oi+faV0xw4cNcv7VVSaXr5ZWdUxEePhE="
+  - name: "🏆-#136-S-PREMIUM-VMESS-H2-PK4G-89-US"
+    server: "107.172.18.132"
+    port: 52080
+    udp: true
+    type: "vmess"
+    uuid: "2ceddc69-0f1a-44b2-b7b3-fd6674c3fc59"
+    cipher: "auto"
+    alterId: 0
+    network: "h2"
+    h2-opts:
+      path: "/3x"
+  - name: "🏆-#137-S-PREMIUM-SS-PK4G-89-US"
+    server: "137.184.89.151"
+    port: 19999
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#138-S-PREMIUM-SS-PK4G-89-US"
+    server: "107.151.182.197"
+    port: 8080
+    udp: true
+    type: "ss"
+    cipher: "rc4-md5"
+    password: "14fFPrbezE3HDZzsMOr6"
+  - name: "🏆-#139-S-PREMIUM-SS-PK4G-89-US"
+    server: "107.151.182.253"
+    port: 8080
+    udp: true
+    type: "ss"
+    cipher: "rc4-md5"
+    password: "14fFPrbezE3HDZzsMOr6"
+  - name: "🏆-#140-S-PREMIUM-HYSTERIA2-PK4G-89-GB"
+    server: "51.89.194.151"
+    port: 8446
+    udp: true
+    type: "hysteria2"
+    password: "capadm402393c2:nAtbMaTZhREvAsAS1afUty5W"
     obfs: "salamander"
-    obfs-password: "HVD1C0uyo38mMz8B"
+    obfs-password: "rmPifBmgj3g17UcS"
     tls: true
     servername: "vpn.local"
     sni: "vpn.local"
     skip-cert-verify: true
-  - name: "🏆-#163-S-PREMIUM-HYSTERIA2-PK4G-88-NL"
-    server: "91.211.27.231"
-    port: 42848
+    alpn:
+      - "h3"
+  - name: "🏆-#141-S-PREMIUM-HYSTERIA2-PK4G-89-GB"
+    server: "128.254.186.82"
+    port: 13337
     udp: true
     type: "hysteria2"
-    password: "04920673-035c-410d-94e4-5b1469d3fb6f"
+    password: "900c8c92-1979-4c7c-8f2f-63e87d53d8fe"
     tls: true
-    servername: "91.211.27.231"
-    sni: "91.211.27.231"
-    skip-cert-verify: false
-  - name: "🏆-#164-S-PREMIUM-SS-PK4G-88-HR"
-    server: "82.47.142.9"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#165-S-PREMIUM-VMESS-PK4G-88-JP"
-    server: "168.138.43.75"
-    port: 80
-    udp: true
-    type: "vmess"
-    uuid: "11c3627f-31e8-4695-dfbd-34076e2f1f5d"
-    cipher: "auto"
-    alterId: 0
-    network: "ws"
-    ws-opts:
-      path: "/cctv13.m3u8"
-      headers:
-        Host: "jp01.a0a.xyz"
-  - name: "🏆-#166-S-PREMIUM-HYSTERIA2-PK4G-88-DE"
+    servername: "off"
+    sni: "off"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#142-S-PREMIUM-HYSTERIA2-PK4G-89-DE"
     server: "89.163.239.238"
     port: 8445
     udp: true
@@ -1373,36 +1218,91 @@ proxies:
     servername: "vpn.local"
     sni: "vpn.local"
     skip-cert-verify: true
-  - name: "🏆-#167-S-PREMIUM-HYSTERIA2-PK4G-88-DE"
-    server: "89.163.239.238"
-    port: 8444
-    udp: true
-    type: "hysteria2"
-    password: "capadm541bb988:9jJe6TXbuhsCIr5HoIRDrqK0"
-    obfs: "salamander"
-    obfs-password: "lBMApke34h6s7Lsb"
-    tls: true
-    servername: "vpn.local"
-    sni: "vpn.local"
-    skip-cert-verify: true
-  - name: "🏆-#168-S-PREMIUM-HYSTERIA2-PK4G-88-KR"
-    server: "152.70.237.123"
-    port: 2053
-    udp: true
-    type: "hysteria2"
-    password: "maintell"
-    tls: true
-    servername: "152.70.237.123"
-    sni: "152.70.237.123"
-    skip-cert-verify: true
-  - name: "🏆-#169-S-PREMIUM-SS-PK4G-88-SE"
-    server: "45.159.13.9"
+    alpn:
+      - "h3"
+  - name: "🏆-#143-S-PREMIUM-SS-PK4G-89-US"
+    server: "169.197.142.68"
     port: 19999
     udp: true
     type: "ss"
     cipher: "aes-256-gcm"
     password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#170-S-PREMIUM-HYSTERIA2-PK4G-88-GB"
+  - name: "🏆-#144-S-PREMIUM-SS-PK4G-89-NL"
+    server: "151.241.19.36"
+    port: 19999
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#145-S-PREMIUM-SS-PK4G-89-US"
+    server: "107.155.57.51"
+    port: 8080
+    udp: true
+    type: "ss"
+    cipher: "rc4-md5"
+    password: "14fFPrbezE3HDZzsMOr6"
+  - name: "🏆-#146-S-PREMIUM-SS-PK4G-89-NL"
+    server: "82.38.31.220"
+    port: 8080
+    udp: true
+    type: "ss"
+    cipher: "chacha20-ietf-poly1305"
+    password: "k1dBOmOB4oqi7Ump37a1bQ"
+  - name: "🏆-#147-S-PREMIUM-HYSTERIA2-PK4G-89-ES"
+    server: "212.227.235.66"
+    port: 8445
+    udp: true
+    type: "hysteria2"
+    password: "capadm912be8e6:IltQihbQs5HQrO3J4vklsQs9"
+    obfs: "salamander"
+    obfs-password: "BRSoROSPGCIHlaUB"
+    tls: true
+    servername: "vpn.local"
+    sni: "vpn.local"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#148-S-PREMIUM-HYSTERIA2-PK4G-89-CH"
+    server: "152.67.75.161"
+    port: 443
+    udp: true
+    type: "hysteria2"
+    password: "3a702d4d1de4949005d8431220e040fb"
+    obfs: "salamander"
+    obfs-password: "c13f29db6a638ad2b211b9ce2669ef27"
+    tls: true
+    servername: "www.bing.com"
+    sni: "www.bing.com"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#149-S-PREMIUM-HYSTERIA2-PK4G-89-NL"
+    server: "91.211.27.231"
+    port: 42848
+    udp: true
+    type: "hysteria2"
+    password: "04920673-035c-410d-94e4-5b1469d3fb6f"
+    tls: true
+    servername: "91.211.27.231"
+    sni: "91.211.27.231"
+    skip-cert-verify: false
+    alpn:
+      - "h3"
+  - name: "🏆-#150-S-PREMIUM-HYSTERIA2-PK4G-89-GB"
+    server: "51.89.194.151"
+    port: 8445
+    udp: true
+    type: "hysteria2"
+    password: "capadm402393c2:nAtbMaTZhREvAsAS1afUty5W"
+    obfs: "salamander"
+    obfs-password: "rmPifBmgj3g17UcS"
+    tls: true
+    servername: "vpn.local"
+    sni: "vpn.local"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#151-S-PREMIUM-HYSTERIA2-PK4G-89-GB"
     server: "51.89.194.151"
     port: 8447
     udp: true
@@ -1414,27 +1314,305 @@ proxies:
     servername: "vpn.local"
     sni: "vpn.local"
     skip-cert-verify: true
-  - name: "🏆-#171-S-PREMIUM-HYSTERIA2-PK4G-88-TW"
+    alpn:
+      - "h3"
+  - name: "🏆-#152-S-PREMIUM-SS-PK4G-89-US"
+    server: "23.251.121.242"
+    port: 8080
+    udp: true
+    type: "ss"
+    cipher: "rc4-md5"
+    password: "14fFPrbezE3HDZzsMOr6"
+  - name: "🏆-#153-S-PREMIUM-HYSTERIA2-PK4G-89-GB"
+    server: "128.254.186.146"
+    port: 13337
+    udp: true
+    type: "hysteria2"
+    password: "900c8c92-1979-4c7c-8f2f-63e87d53d8fe"
+    tls: true
+    servername: "mother-earth.fyi"
+    sni: "mother-earth.fyi"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#154-S-PREMIUM-HYSTERIA2-PK4G-89-FR"
+    server: "13.36.234.11"
+    port: 443
+    udp: true
+    type: "hysteria2"
+    password: "H7mP2xY9kJ4nQ8wR5tF6vB3z"
+    tls: true
+    servername: "vpn-fr-001.fastervpn.world"
+    sni: "vpn-fr-001.fastervpn.world"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#155-S-PREMIUM-HYSTERIA2-PK4G-89-GB"
+    server: "128.254.186.82"
+    port: 13337
+    udp: true
+    type: "hysteria2"
+    password: "900c8c92-1979-4c7c-8f2f-63e87d53d8fe"
+    tls: true
+    servername: "uk-tube-01.stre4m.net"
+    sni: "uk-tube-01.stre4m.net"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#156-S-PREMIUM-HYSTERIA2-PK4G-89-TW"
+    server: "vpn-tw-002.fastervpn.world"
+    port: 443
+    udp: true
+    type: "hysteria2"
+    password: "H7mP2xY9kJ4nQ8wR5tF6vB3z"
+    tls: true
+    servername: "127.0.0.1"
+    sni: "127.0.0.1"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#157-S-PREMIUM-HYSTERIA2-PK4G-89-TW"
+    server: "103.115.109.49"
+    port: 443
+    udp: true
+    type: "hysteria2"
+    password: "H7mP2xY9kJ4nQ8wR5tF6vB3z"
+    tls: true
+    servername: "103.115.109.49"
+    sni: "103.115.109.49"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#158-S-PREMIUM-SS-PK4G-89-US"
+    server: "107.155.57.11"
+    port: 8080
+    udp: true
+    type: "ss"
+    cipher: "rc4-md5"
+    password: "14fFPrbezE3HDZzsMOr6"
+  - name: "🏆-#159-S-PREMIUM-HYSTERIA2-PK4G-89-TW"
+    server: "103.115.109.49"
+    port: 443
+    udp: true
+    type: "hysteria2"
+    password: "H7mP2xY9kJ4nQ8wR5tF6vB3z"
+    tls: true
+    servername: "https://t.me/oneclickvpnkeys"
+    sni: "https://t.me/oneclickvpnkeys"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#160-S-PREMIUM-HYSTERIA2-PK4G-89-HK"
+    server: "202.146.222.29"
+    port: 443
+    udp: true
+    type: "hysteria2"
+    password: "H7mP2xY9kJ4nQ8wR5tF6vB3z"
+    tls: true
+    servername: "202.146.222.29"
+    sni: "202.146.222.29"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#161-S-PREMIUM-HYSTERIA2-PK4G-89-HK"
+    server: "vpn-hk-004.fastervpn.world"
+    port: 443
+    udp: true
+    type: "hysteria2"
+    password: "H7mP2xY9kJ4nQ8wR5tF6vB3z"
+    tls: true
+    servername: "vpn-hk-004.fastervpn.world"
+    sni: "vpn-hk-004.fastervpn.world"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#162-S-PREMIUM-SS-PK4G-88-US"
+    server: "45.86.51.18"
+    port: 19999
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#163-S-PREMIUM-SS-PK4G-88-GB"
+    server: "198.244.202.215"
+    port: 19999
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#164-S-PREMIUM-SS-PK4G-88-US"
+    server: "79.110.54.250"
+    port: 8080
+    udp: true
+    type: "ss"
+    cipher: "rc4-md5"
+    password: "14fFPrbezE3HDZzsMOr6"
+  - name: "🏆-#165-S-PREMIUM-HYSTERIA2-PK4G-88-HK"
+    server: "202.146.222.174"
+    port: 443
+    udp: true
+    type: "hysteria2"
+    password: "H7mP2xY9kJ4nQ8wR5tF6vB3z"
+    tls: true
+    servername: "202.146.222.174"
+    sni: "202.146.222.174"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#166-S-PREMIUM-HYSTERIA2-PK4G-88-TW"
     server: "160.187.100.109"
     port: 443
     udp: true
     type: "hysteria2"
     password: "H7mP2xY9kJ4nQ8wR5tF6vB3z"
     tls: true
-    servername: "vpn-tw-002.fastervpn.world"
-    sni: "vpn-tw-002.fastervpn.world"
+    servername: "160.187.100.109"
+    sni: "160.187.100.109"
     skip-cert-verify: true
-  - name: "🏆-#172-S-PREMIUM-HYSTERIA2-PK4G-88-SG"
-    server: "66.90.116.144"
+    alpn:
+      - "h3"
+  - name: "🏆-#167-S-PREMIUM-HYSTERIA2-PK4G-88-FR"
+    server: "62.210.7.139"
+    port: 60111
+    udp: true
+    type: "hysteria2"
+    password: "github.com/Alvin9999-newpac/fanqiang"
+    tls: true
+    servername: "…"
+    sni: "…"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#168-S-PREMIUM-HYSTERIA2-PK4G-88-ES"
+    server: "212.227.235.66"
+    port: 8444
+    udp: true
+    type: "hysteria2"
+    password: "capadm912be8e6:IltQihbQs5HQrO3J4vklsQs9"
+    obfs: "salamander"
+    obfs-password: "BRSoROSPGCIHlaUB"
+    tls: true
+    servername: "vpn.local"
+    sni: "vpn.local"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#169-S-PREMIUM-HYSTERIA2-PK4G-88-IT"
+    server: "57.131.38.163"
+    port: 8444
+    udp: true
+    type: "hysteria2"
+    password: "capadm7792ee98:bcyrI3aUI0DywVcBD169DxfA"
+    obfs: "salamander"
+    obfs-password: "gRYeRyVrYOvGGOxi"
+    tls: true
+    servername: "vpn.local"
+    sni: "vpn.local"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#170-S-PREMIUM-SS-PK4G-88-US"
+    server: "79.110.53.169"
+    port: 8080
+    udp: true
+    type: "ss"
+    cipher: "rc4-md5"
+    password: "14fFPrbezE3HDZzsMOr6"
+  - name: "🏆-#171-S-PREMIUM-HYSTERIA2-PK4G-88-CH"
+    server: "140.238.213.114"
+    port: 50160
+    udp: true
+    type: "hysteria2"
+    password: "84a506ca5aca505696a454d828420b3f"
+    tls: true
+    servername: "140.238.213.114"
+    sni: "140.238.213.114"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#172-S-PREMIUM-VLESS-WS-PK4G-88-JP"
+    server: "172.105.197.24"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "81f4e114-5a60-41b5-9038-8d742380c84f"
+    tls: true
+    servername: "itunes.apple.com"
+    sni: "itunes.apple.com"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/ws"
+      headers:
+        Host: "itunes.apple.com"
+  - name: "🏆-#173-S-PREMIUM-VLESS-WS-PK4G-88-JP"
+    server: "139.162.91.137"
+    port: 443
+    udp: true
+    type: "vless"
+    uuid: "5e6575a1-459c-4077-ac3d-92dea966ad7c"
+    tls: true
+    servername: "itunes.apple.com"
+    sni: "itunes.apple.com"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/ws"
+      headers:
+        Host: "itunes.apple.com"
+  - name: "🏆-#174-S-PREMIUM-HYSTERIA2-PK4G-88-FR"
+    server: "13.36.234.11"
     port: 443
     udp: true
     type: "hysteria2"
-    password: "ff7af332-575f-4078-b4cc-0c6945a90fa6"
+    password: "H7mP2xY9kJ4nQ8wR5tF6vB3z"
     tls: true
-    servername: "app.streamru30.net"
-    sni: "app.streamru30.net"
-    skip-cert-verify: false
-  - name: "🏆-#173-S-PREMIUM-VMESS-PK4G-88-JP"
+    servername: "off"
+    sni: "off"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#175-S-PREMIUM-HYSTERIA2-PK4G-88-CH"
+    server: "152.67.75.161"
+    port: 443
+    udp: true
+    type: "hysteria2"
+    password: "3a702d4d1de4949005d8431220e040fb"
+    obfs: "salamander"
+    obfs-password: "c13f29db6a638ad2b211b9ce2669ef27"
+    tls: true
+    servername: "152.67.75.161"
+    sni: "152.67.75.161"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#176-S-PREMIUM-HYSTERIA2-PK4G-87-CA"
+    server: "66.70.179.198"
+    port: 8446
+    udp: true
+    type: "hysteria2"
+    password: "capadm0121188a:mF0JwWCUwwH2iVUJLhUfDL20"
+    obfs: "salamander"
+    obfs-password: "B50trH7TnbvvBsqf"
+    tls: true
+    servername: "vpn.local"
+    sni: "vpn.local"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#177-S-PREMIUM-HYSTERIA2-PK4G-87-US"
+    server: "3.16.50.88"
+    port: 443
+    udp: true
+    type: "hysteria2"
+    password: "H7mP2xY9kJ4nQ8wR5tF6vB3z"
+    tls: true
+    servername: "3.16.50.88"
+    sni: "3.16.50.88"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#178-S-PREMIUM-VMESS-WS-PK4G-87-JP"
     server: "161.33.20.255"
     port: 8880
     udp: true
@@ -1447,7 +1625,49 @@ proxies:
       path: "/e0856508-d693-450a-a099-455091dc4f25-vm"
       headers:
         Host: "161.33.20.255"
-  - name: "🏆-#174-S-PREMIUM-HYSTERIA2-PK4G-88-HK"
+  - name: "🏆-#179-S-PREMIUM-SS-PK4G-87-SG"
+    server: "128.1.186.132"
+    port: 8080
+    udp: true
+    type: "ss"
+    cipher: "rc4-md5"
+    password: "14fFPrbezE3HDZzsMOr6"
+  - name: "🏆-#180-S-PREMIUM-SS-PK4G-87-SG"
+    server: "68.183.227.45"
+    port: 8080
+    udp: true
+    type: "ss"
+    cipher: "rc4-md5"
+    password: "14fFPrbezE3HDZzsMOr6"
+  - name: "🏆-#181-S-PREMIUM-SS-PK4G-87-BG"
+    server: "213.183.63.60"
+    port: 9054
+    udp: true
+    type: "ss"
+    cipher: "aes-256-cfb"
+    password: "VcFuyXvND2yQWSFY"
+  - name: "🏆-#182-S-PREMIUM-SS-PK4G-87-JP"
+    server: "8.209.197.190"
+    port: 5555
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "123456"
+  - name: "🏆-#183-S-PREMIUM-HYSTERIA2-PK4G-87-KR"
+    server: "193.122.106.29"
+    port: 20000
+    udp: true
+    type: "hysteria2"
+    password: "C0DD7bgChaltqnh/T2az6ijM"
+    obfs: "salamander"
+    obfs-password: "C0DD7bgChaltqnh/T2az6ijM"
+    tls: true
+    servername: "hy2-kr.whuiy.xyz"
+    sni: "hy2-kr.whuiy.xyz"
+    skip-cert-verify: false
+    alpn:
+      - "h3"
+  - name: "🏆-#184-S-PREMIUM-HYSTERIA2-PK4G-87-HK"
     server: "202.146.222.54"
     port: 443
     udp: true
@@ -1457,50 +1677,9 @@ proxies:
     servername: "vpn-hk-004.fastervpn.world"
     sni: "vpn-hk-004.fastervpn.world"
     skip-cert-verify: true
-  - name: "🏆-#175-S-PREMIUM-HYSTERIA2-PK4G-88-US"
-    server: "38.75.194.235"
-    port: 34433
-    udp: true
-    type: "hysteria2"
-    password: "ZdckBHkteo9SFxcbcz7dVPw1"
-    tls: true
-    servername: "sync.lvregina.top"
-    sni: "sync.lvregina.top"
-    skip-cert-verify: false
-  - name: "🏆-#176-S-PREMIUM-VMESS-PK4G-88-US"
-    server: "129.146.77.248"
-    port: 39495
-    udp: true
-    type: "vmess"
-    uuid: "f836c736-87fc-4fde-aabc-00857ecdff3e"
-    cipher: "auto"
-    alterId: 0
-    network: "ws"
-    ws-opts:
-      path: "/cctv13.m3u8"
-      headers:
-        Host: "none"
-  - name: "🏆-#177-S-PREMIUM-HYSTERIA2-PK4G-88-GB"
-    server: "128.254.186.38"
-    port: 13337
-    udp: true
-    type: "hysteria2"
-    password: "900c8c92-1979-4c7c-8f2f-63e87d53d8fe"
-    tls: true
-    servername: "128.254.186.38"
-    sni: "128.254.186.38"
-    skip-cert-verify: true
-  - name: "🏆-#178-S-PREMIUM-HYSTERIA2-PK4G-87-US"
-    server: "3.16.50.88"
-    port: 443
-    udp: true
-    type: "hysteria2"
-    password: "H7mP2xY9kJ4nQ8wR5tF6vB3z"
-    tls: true
-    servername: "off"
-    sni: "off"
-    skip-cert-verify: true
-  - name: "🏆-#179-S-PREMIUM-HYSTERIA2-PK4G-87-HK"
+    alpn:
+      - "h3"
+  - name: "🏆-#185-S-PREMIUM-HYSTERIA2-PK4G-87-HK"
     server: "24.233.8.109"
     port: 443
     udp: true
@@ -1512,252 +1691,16 @@ proxies:
     servername: "www.bing.com"
     sni: "www.bing.com"
     skip-cert-verify: true
-  - name: "🏆-#180-S-PREMIUM-HYSTERIA2-PK4G-87-US"
-    server: "3.16.50.88"
-    port: 443
-    udp: true
-    type: "hysteria2"
-    password: "H7mP2xY9kJ4nQ8wR5tF6vB3z"
-    tls: true
-    servername: "3.16.50.88"
-    sni: "3.16.50.88"
-    skip-cert-verify: true
-  - name: "🏆-#181-A-SS-PK4G-87-NL"
-    server: "82.38.31.178"
+    alpn:
+      - "h3"
+  - name: "🏆-#186-S-PREMIUM-SS-PK4G-87-SG"
+    server: "128.199.172.224"
     port: 8080
     udp: true
     type: "ss"
-    cipher: "chacha20-ietf-poly1305"
-    password: "k1dBOmOB4oqi7Ump37a1bQ"
-  - name: "🏆-#182-S-PREMIUM-SS-PK4G-87-JP"
-    server: "8.209.236.164"
-    port: 5555
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "123456"
-  - name: "🏆-#183-S-PREMIUM-HYSTERIA2-PK4G-87-US"
-    server: "sync.lvregina.top"
-    port: 34433
-    udp: true
-    type: "hysteria2"
-    password: "ZdckBHkteo9SFxcbcz7dVPw1"
-    tls: true
-    servername: "sync.lvregina.top"
-    sni: "sync.lvregina.top"
-    skip-cert-verify: true
-  - name: "🏆-#184-A-VMESS-PK4G-87-US"
-    server: "129.146.77.248"
-    port: 39495
-    udp: true
-    type: "vmess"
-    uuid: "f836c736-87fc-4fde-aabc-00857ecdff3e"
-    cipher: "auto"
-    alterId: 0
-    network: "ws"
-    ws-opts:
-      path: "/cctv13.m3u8"
-      headers:
-        Host: "129.146.77.248"
-  - name: "🏆-#185-S-PREMIUM-SS-PK4G-87-UA"
-    server: "178.94.237.9"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#186-S-PREMIUM-HYSTERIA2-PK4G-87-ES"
-    server: "212.227.235.66"
-    port: 8445
-    udp: true
-    type: "hysteria2"
-    password: "capadm912be8e6:IltQihbQs5HQrO3J4vklsQs9"
-    obfs: "salamander"
-    obfs-password: "BRSoROSPGCIHlaUB"
-    tls: true
-    servername: "vpn.local"
-    sni: "vpn.local"
-    skip-cert-verify: true
-  - name: "🏆-#187-S-PREMIUM-TROJAN-PK4G-87-DE"
-    server: "188.114.96.9"
-    port: 443
-    udp: true
-    type: "trojan"
-    password: "TsX0XJKMa2h$CbKr0k"
-    tls: true
-    servername: "IdB8ONMVbntuYT5t7t6cEJfw8vLrb.paGEs.DeV"
-    sni: "IdB8ONMVbntuYT5t7t6cEJfw8vLrb.paGEs.DeV"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/tr/SW8uIUDDGS2sKyM3X5qAV"
-      headers:
-        Host: "idb8onmvbntuyt5t7t6cejfw8vlrb.pages.dev"
-  - name: "🏆-#188-S-PREMIUM-SS-PK4G-87-JP"
-    server: "8.209.222.150"
-    port: 5555
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "123456"
-  - name: "🏆-#189-S-PREMIUM-HYSTERIA2-PK4G-87-GB"
-    server: "128.254.186.146"
-    port: 13337
-    udp: true
-    type: "hysteria2"
-    password: "900c8c92-1979-4c7c-8f2f-63e87d53d8fe"
-    tls: true
-    servername: "127.0.0.1"
-    sni: "127.0.0.1"
-    skip-cert-verify: true
-  - name: "🏆-#190-S-PREMIUM-HYSTERIA2-PK4G-87-TW"
-    server: "103.115.109.49"
-    port: 443
-    udp: true
-    type: "hysteria2"
-    password: "H7mP2xY9kJ4nQ8wR5tF6vB3z"
-    tls: true
-    servername: "https"
-    sni: "https"
-    skip-cert-verify: true
-  - name: "🏆-#191-S-PREMIUM-HYSTERIA2-PK4G-87-FR"
-    server: "62.210.7.139"
-    port: 60111
-    udp: true
-    type: "hysteria2"
-    password: "github.com/Alvin9999-newpac/fanqiang"
-    tls: true
-    servername: "bing.com"
-    sni: "bing.com"
-    skip-cert-verify: true
-  - name: "🏆-#192-S-PREMIUM-HYSTERIA2-PK4G-87-CA"
-    server: "66.70.179.198"
-    port: 8446
-    udp: true
-    type: "hysteria2"
-    password: "capadm0121188a:mF0JwWCUwwH2iVUJLhUfDL20"
-    obfs: "salamander"
-    obfs-password: "B50trH7TnbvvBsqf"
-    tls: true
-    servername: "vpn.local"
-    sni: "vpn.local"
-    skip-cert-verify: true
-  - name: "🏆-#193-S-PREMIUM-HYSTERIA2-PK4G-86-GB"
-    server: "uk-tube-01.stre4m.net"
-    port: 13337
-    udp: true
-    type: "hysteria2"
-    password: "900c8c92-1979-4c7c-8f2f-63e87d53d8fe"
-    tls: true
-    servername: "uk-tube-01.stre4m.net"
-    sni: "uk-tube-01.stre4m.net"
-    skip-cert-verify: true
-  - name: "🏆-#194-S-PREMIUM-HYSTERIA2-PK4G-86-RO"
-    server: "185.156.44.99"
-    port: 443
-    udp: true
-    type: "hysteria2"
-    password: "gf1:gfhysteria2024"
-    tls: true
-    servername: "185.156.44.99"
-    sni: "185.156.44.99"
-    skip-cert-verify: true
-  - name: "🏆-#195-S-PREMIUM-SS-PK4G-86-NL"
-    server: "216.172.144.199"
-    port: 40643
-    udp: true
-    type: "ss"
-    cipher: "chacha20-ietf-poly1305"
-    password: "Xd4G9xn7AgT88msCYC9MZfavMUqd3dWFNAvswi6KfaD9YcexptMbPn4cSECEMzDgvAMomAWJHyweqJer99ssMVYGH6TK8k4c"
-  - name: "🏆-#196-S-PREMIUM-SS-PK4G-86-BD"
-    server: "158.173.247.66"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#197-S-PREMIUM-HYSTERIA2-PK4G-86-AU"
-    server: "159.13.55.48"
-    port: 20000
-    udp: true
-    type: "hysteria2"
-    password: "b42d90fa667942aebc734d60"
-    obfs: "salamander"
-    obfs-password: "b42d90fa667942aebc734d60"
-    tls: true
-    servername: "hy2-au2.whuiy.xyz"
-    sni: "hy2-au2.whuiy.xyz"
-    skip-cert-verify: false
-  - name: "🏆-#198-S-PREMIUM-HYSTERIA2-PK4G-86-IT"
-    server: "57.131.38.163"
-    port: 8444
-    udp: true
-    type: "hysteria2"
-    password: "capadm7792ee98:bcyrI3aUI0DywVcBD169DxfA"
-    obfs: "salamander"
-    obfs-password: "gRYeRyVrYOvGGOxi"
-    tls: true
-    servername: "vpn.local"
-    sni: "vpn.local"
-    skip-cert-verify: true
-  - name: "🏆-#199-S-PREMIUM-SS-PK4G-86-TH"
-    server: "158.173.247.130"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#200-S-PREMIUM-HYSTERIA2-PK4G-86-JP"
-    server: "129.225.181.46"
-    port: 8443
-    udp: true
-    type: "hysteria2"
-    password: "oracle_hy2_pass_2026"
-    tls: true
-    servername: "bing.com"
-    sni: "bing.com"
-    skip-cert-verify: true
-  - name: "🏆-#201-S-PREMIUM-SS-PK4G-86-US"
-    server: "185.116.172.18"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#202-S-PREMIUM-HYSTERIA2-PK4G-86-ES"
-    server: "212.227.235.66"
-    port: 8444
-    udp: true
-    type: "hysteria2"
-    password: "capadm912be8e6:IltQihbQs5HQrO3J4vklsQs9"
-    obfs: "salamander"
-    obfs-password: "BRSoROSPGCIHlaUB"
-    tls: true
-    servername: "vpn.local"
-    sni: "vpn.local"
-    skip-cert-verify: true
-  - name: "🏆-#203-S-PREMIUM-HYSTERIA2-PK4G-86-FR"
-    server: "13.36.234.11"
-    port: 443
-    udp: true
-    type: "hysteria2"
-    password: "H7mP2xY9kJ4nQ8wR5tF6vB3z"
-    tls: true
-    servername: "off"
-    sni: "off"
-    skip-cert-verify: true
-  - name: "🏆-#204-S-PREMIUM-VMESS-PK4G-86-JP"
-    server: "168.110.63.247"
-    port: 8081
-    udp: true
-    type: "vmess"
-    uuid: "c3bde296-8e44-4b8c-a325-577d5b3cc7c8"
-    cipher: "auto"
-    alterId: 0
-    network: "ws"
-    ws-opts:
-      path: "/vless"
-  - name: "🏆-#205-S-PREMIUM-HYSTERIA2-PK4G-86-FI"
+    cipher: "rc4-md5"
+    password: "14fFPrbezE3HDZzsMOr6"
+  - name: "🏆-#187-S-PREMIUM-HYSTERIA2-PK4G-87-FI"
     server: "95.216.27.15"
     port: 8444
     udp: true
@@ -1769,90 +1712,68 @@ proxies:
     servername: "vpn.local"
     sni: "vpn.local"
     skip-cert-verify: true
-  - name: "🏆-#206-S-PREMIUM-HYSTERIA2-PK4G-86-HK"
-    server: "202.146.222.89"
-    port: 443
-    udp: true
-    type: "hysteria2"
-    password: "H7mP2xY9kJ4nQ8wR5tF6vB3z"
-    tls: true
-    servername: "t.me"
-    sni: "t.me"
-    skip-cert-verify: true
-  - name: "🏆-#207-S-PREMIUM-SS-PK4G-86-JP"
-    server: "8.209.249.190"
+    alpn:
+      - "h3"
+  - name: "🏆-#188-S-PREMIUM-SS-PK4G-87-JP"
+    server: "8.209.253.213"
     port: 5555
     udp: true
     type: "ss"
     cipher: "aes-256-gcm"
     password: "123456"
-  - name: "🏆-#208-S-PREMIUM-HYSTERIA2-PK4G-86-US"
-    server: "198.247.124.187"
-    port: 23456
-    udp: true
-    type: "hysteria2"
-    password: "dongtaiwang.com"
-    tls: true
-    servername: "www.bing.com"
-    sni: "www.bing.com"
-    skip-cert-verify: true
-  - name: "🏆-#209-S-PREMIUM-SS-PK4G-86-MY"
-    server: "152.233.3.33"
-    port: 19999
+  - name: "🏆-#189-S-PREMIUM-SS-PK4G-87-SG"
+    server: "128.1.186.73"
+    port: 8080
     udp: true
     type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#210-S-PREMIUM-HYSTERIA2-PK4G-86-HK"
-    server: "202.146.222.174"
+    cipher: "rc4-md5"
+    password: "14fFPrbezE3HDZzsMOr6"
+  - name: "🏆-#190-S-PREMIUM-HYSTERIA2-PK4G-86-HK"
+    server: "202.146.222.29"
     port: 443
     udp: true
     type: "hysteria2"
     password: "H7mP2xY9kJ4nQ8wR5tF6vB3z"
     tls: true
-    servername: "t.me"
-    sni: "t.me"
+    servername: "https://t.me/wangcai2ôøωôøωôøωôøω"
+    sni: "https://t.me/wangcai2ôøωôøωôøωôøω"
     skip-cert-verify: true
-  - name: "🏆-#211-S-PREMIUM-HYSTERIA2-PK4G-86-CA"
-    server: "66.70.179.198"
+    alpn:
+      - "h3"
+  - name: "🏆-#191-S-PREMIUM-SS-PK4G-86-SG"
+    server: "68.183.227.236"
+    port: 8080
+    udp: true
+    type: "ss"
+    cipher: "rc4-md5"
+    password: "14fFPrbezE3HDZzsMOr6"
+  - name: "🏆-#192-S-PREMIUM-HYSTERIA2-PK4G-86-FR"
+    server: "51.77.217.70"
     port: 8444
     udp: true
     type: "hysteria2"
-    password: "capadm0121188a:mF0JwWCUwwH2iVUJLhUfDL20"
+    password: "capadma26f24cf:FJh3guz0LQX3EXu2KugIilZh"
     obfs: "salamander"
-    obfs-password: "B50trH7TnbvvBsqf"
+    obfs-password: "4ZK10qYjPHLxpNwQ"
     tls: true
     servername: "vpn.local"
     sni: "vpn.local"
     skip-cert-verify: true
-  - name: "🏆-#212-S-PREMIUM-HYSTERIA2-PK4G-85-TW"
-    server: "103.115.109.49"
-    port: 443
+    alpn:
+      - "h3"
+  - name: "🏆-#193-S-PREMIUM-HYSTERIA2-PK4G-86-CH"
+    server: "140.238.213.114"
+    port: 50160
     udp: true
     type: "hysteria2"
-    password: "H7mP2xY9kJ4nQ8wR5tF6vB3z"
+    password: "84a506ca5aca505696a454d828420b3f"
     tls: true
-    servername: "https%3a"
-    sni: "https%3a"
+    servername: "www.bing.com"
+    sni: "www.bing.com"
     skip-cert-verify: true
-  - name: "🏆-#213-S-PREMIUM-HYSTERIA2-PK4G-85-HK"
-    server: "202.146.222.89"
-    port: 443
-    udp: true
-    type: "hysteria2"
-    password: "H7mP2xY9kJ4nQ8wR5tF6vB3z"
-    tls: true
-    servername: "https://t.me/clashv8🇨🇳"
-    sni: "https://t.me/clashv8🇨🇳"
-    skip-cert-verify: true
-  - name: "🏆-#214-S-PREMIUM-SS-PK4G-85-US"
-    server: "188.208.51.18"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#215-S-PREMIUM-HYSTERIA2-PK4G-85-FI"
+    alpn:
+      - "h3"
+  - name: "🏆-#194-S-PREMIUM-HYSTERIA2-PK4G-86-FI"
     server: "95.216.27.15"
     port: 8447
     udp: true
@@ -1864,216 +1785,9 @@ proxies:
     servername: "vpn.local"
     sni: "vpn.local"
     skip-cert-verify: true
-  - name: "🏆-#216-S-PREMIUM-HYSTERIA2-PK4G-85-HK"
-    server: "202.146.222.29"
-    port: 443
-    udp: true
-    type: "hysteria2"
-    password: "H7mP2xY9kJ4nQ8wR5tF6vB3z"
-    tls: true
-    servername: "httpst.mewangcai2"
-    sni: "httpst.mewangcai2"
-    skip-cert-verify: true
-  - name: "🏆-#217-S-PREMIUM-HYSTERIA2-PK4G-85-IN"
-    server: "194.61.31.126"
-    port: 8446
-    udp: true
-    type: "hysteria2"
-    password: "capadmf1d2526a:IsKN4g2zs8HJo5yTpNcg3YZ1"
-    obfs: "salamander"
-    obfs-password: "NJGeudnh1XyVY5AB"
-    tls: true
-    servername: "vpn.local"
-    sni: "vpn.local"
-    skip-cert-verify: true
-  - name: "🏆-#218-S-PREMIUM-HYSTERIA2-PK4G-85-HK"
-    server: "152.32.254.68"
-    port: 5010
-    udp: true
-    type: "hysteria2"
-    password: "eBTe6Ax2pUts8oMEWoYVDfnSlHfkLffQ"
-    obfs: "salamander"
-    obfs-password: "7M4RXPFcQyQEGbkxBPfXo4bilMhCW2U9"
-    tls: true
-    servername: "127.0.0.1"
-    sni: "127.0.0.1"
-    skip-cert-verify: true
-  - name: "🏆-#219-S-PREMIUM-HYSTERIA2-PK4G-85-HK"
-    server: "152.32.254.68"
-    port: 5010
-    udp: true
-    type: "hysteria2"
-    password: "eBTe6Ax2pUts8oMEWoYVDfnSlHfkLffQ"
-    obfs: "salamander"
-    obfs-password: "7M4RXPFcQyQEGbkxBPfXo4bilMhCW2U9"
-    tls: true
-    servername: "152.32.254.68"
-    sni: "152.32.254.68"
-    skip-cert-verify: true
-  - name: "🏆-#220-S-PREMIUM-HYSTERIA2-PK4G-85-HK"
-    server: "202.146.222.174"
-    port: 443
-    udp: true
-    type: "hysteria2"
-    password: "H7mP2xY9kJ4nQ8wR5tF6vB3z"
-    tls: true
-    servername: "https%3a%2f%2ft.me%2foneclickvpnkeys"
-    sni: "https%3a%2f%2ft.me%2foneclickvpnkeys"
-    skip-cert-verify: true
-  - name: "🏆-#221-S-PREMIUM-HYSTERIA2-PK4G-85-KR"
-    server: "152.70.237.123"
-    port: 2053
-    udp: true
-    type: "hysteria2"
-    password: "maintell"
-    tls: true
-    servername: "off"
-    sni: "off"
-    skip-cert-verify: true
-  - name: "🏆-#222-A-SS-PK4G-84-GB"
-    server: "141.98.101.181"
-    port: 443
-    udp: true
-    type: "ss"
-    cipher: "aes-128-gcm"
-    password: "shadowsocks"
-  - name: "🏆-#223-S-PREMIUM-TROJAN-PK4G-84-CA"
-    server: "172.66.0.118"
-    port: 443
-    udp: true
-    type: "trojan"
-    password: "zhs000666"
-    tls: true
-    servername: "666-4sd.pages.dev"
-    sni: "666-4sd.pages.dev"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/?proxyip=ts.hpc.tw"
-      headers:
-        Host: "666-4sd.pages.dev"
-  - name: "🏆-#224-S-PREMIUM-HYSTERIA2-PK4G-84-RO"
-    server: "185.156.44.99"
-    port: 443
-    udp: true
-    type: "hysteria2"
-    password: "gf1:gfhysteria2024"
-    tls: true
-    servername: "css.rbxcdn.com"
-    sni: "css.rbxcdn.com"
-    skip-cert-verify: true
-  - name: "🏆-#225-S-PREMIUM-HYSTERIA2-PK4G-84-SG"
-    server: "66.42.62.253"
-    port: 443
-    udp: true
-    type: "hysteria2"
-    password: "lcukeQcjj91y5esgo4RzHjczY4Dv4UJy"
-    obfs: "salamander"
-    obfs-password: "DjFbPdJgVUbY3WtH3TgAn6T5Mkxqw6OY"
-    tls: true
-    servername: "www.cloudflare.com"
-    sni: "www.cloudflare.com"
-    skip-cert-verify: true
-  - name: "🏆-#226-S-PREMIUM-HYSTERIA2-PK4G-84-HK"
-    server: "202.146.222.29"
-    port: 443
-    udp: true
-    type: "hysteria2"
-    password: "H7mP2xY9kJ4nQ8wR5tF6vB3z"
-    tls: true
-    servername: "https://t.me/wangcai2ⁿß«ⁿß"
-    sni: "https://t.me/wangcai2ⁿß«ⁿß"
-    skip-cert-verify: true
-  - name: "🏆-#227-S-PREMIUM-HYSTERIA2-PK4G-84-HK"
-    server: "202.146.222.29"
-    port: 443
-    udp: true
-    type: "hysteria2"
-    password: "H7mP2xY9kJ4nQ8wR5tF6vB3z"
-    tls: true
-    servername: "vk.com"
-    sni: "vk.com"
-    skip-cert-verify: true
-  - name: "🏆-#228-S-PREMIUM-SS-PK4G-84-HK"
-    server: "151.247.44.9"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#229-S-PREMIUM-HYSTERIA2-PK4G-84-SE"
-    server: "48.102.166.185"
-    port: 443
-    udp: true
-    type: "hysteria2"
-    password: "aa1277571258a76e3274aa6bb30e38aa"
-    obfs: "salamander"
-    obfs-password: "da46afcd70aee39439c6bfdafa387235"
-    tls: true
-    servername: "48.102.166.185"
-    sni: "48.102.166.185"
-    skip-cert-verify: false
-  - name: "🏆-#230-S-PREMIUM-HYSTERIA2-PK4G-84-KR"
-    server: "152.67.200.82"
-    port: 50160
-    udp: true
-    type: "hysteria2"
-    password: "3d7634af8cb2c6cb4bac1c0efad8b43d"
-    tls: true
-    servername: "whatsapp.com"
-    sni: "whatsapp.com"
-    skip-cert-verify: true
-  - name: "🏆-#231-S-PREMIUM-HYSTERIA2-PK4G-84-US"
-    server: "129.153.202.120"
-    port: 443
-    udp: true
-    type: "hysteria2"
-    password: "7afc60e328294e377a62701d4678e4d0"
-    tls: true
-    servername: "www.bing.com"
-    sni: "www.bing.com"
-    skip-cert-verify: true
-  - name: "🏆-#232-S-PREMIUM-HYSTERIA2-PK4G-83-KR"
-    server: "132.226.226.189"
-    port: 50160
-    udp: true
-    type: "hysteria2"
-    password: "1671a252e2a97dc2bda4e515475931da"
-    tls: true
-    servername: "www.bing.com,kr"
-    sni: "www.bing.com,kr"
-    skip-cert-verify: true
-  - name: "🏆-#233-S-PREMIUM-HYSTERIA2-PK4G-83-RO"
-    server: "185.156.44.99"
-    port: 443
-    udp: true
-    type: "hysteria2"
-    password: "gf1:gfhysteria2024"
-    tls: true
-    servername: "www.amazon.com"
-    sni: "www.amazon.com"
-    skip-cert-verify: true
-  - name: "🏆-#234-S-PREMIUM-HYSTERIA2-PK4G-83-JP"
-    server: "129.225.181.46"
-    port: 8443
-    udp: true
-    type: "hysteria2"
-    password: "oracle_hy2_pass_2026"
-    tls: true
-    servername: "bing.com%25252cjp"
-    sni: "bing.com%25252cjp"
-    skip-cert-verify: true
-  - name: "🏆-#235-S-PREMIUM-HYSTERIA2-PK4G-83-KR"
-    server: "152.70.237.123"
-    port: 2053
-    udp: true
-    type: "hysteria2"
-    password: "maintell"
-    tls: true
-    servername: "bing.comsocks5%3a%2f%2f152.70.237.238%3a3128"
-    sni: "bing.comsocks5%3a%2f%2f152.70.237.238%3a3128"
-    skip-cert-verify: true
-  - name: "🏆-#236-S-PREMIUM-VMESS-PK4G-82-JP"
+    alpn:
+      - "h3"
+  - name: "🏆-#195-S-PREMIUM-VMESS-WS-PK4G-86-JP"
     server: "161.33.20.255"
     port: 8880
     udp: true
@@ -2084,268 +1798,261 @@ proxies:
     network: "ws"
     ws-opts:
       path: "e0856508-d693-450a-a099-455091dc4f25-vm"
-      headers:
-        Host: "161.33.20.255"
-  - name: "🏆-#237-S-PREMIUM-SS-PK4G-82-AU"
-    server: "158.173.18.209"
-    port: 19999
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#238-S-PREMIUM-HYSTERIA2-PK4G-82-JP"
-    server: "129.225.181.46"
-    port: 8443
-    udp: true
-    type: "hysteria2"
-    password: "oracle_hy2_pass_2026"
-    tls: true
-    servername: "bing.com,jp,JP"
-    sni: "bing.com,jp,JP"
-    skip-cert-verify: true
-  - name: "🏆-#239-S-PREMIUM-HYSTERIA2-PK4G-82-AU"
-    server: "46.250.240.80"
-    port: 8445
-    udp: true
-    type: "hysteria2"
-    password: "capadm107b6b31:x9lCXcevA4axCKSgEcx3iJIR"
-    obfs: "salamander"
-    obfs-password: "dAvsa04Tjjfej8zK"
-    tls: true
-    servername: "vpn.local"
-    sni: "vpn.local"
-    skip-cert-verify: true
-  - name: "🏆-#240-S-PREMIUM-HYSTERIA2-PK4G-81-AU"
-    server: "46.250.240.80"
-    port: 8446
-    udp: true
-    type: "hysteria2"
-    password: "capadm107b6b31:x9lCXcevA4axCKSgEcx3iJIR"
-    obfs: "salamander"
-    obfs-password: "dAvsa04Tjjfej8zK"
-    tls: true
-    servername: "vpn.local"
-    sni: "vpn.local"
-    skip-cert-verify: true
-  - name: "🏆-#241-S-PREMIUM-SS-PK4G-81-JP"
-    server: "8.211.131.30"
-    port: 5555
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "123456"
-  - name: "🏆-#242-S-PREMIUM-SS-PK4G-81-JP"
-    server: "47.74.40.77"
-    port: 5555
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "123456"
-  - name: "🏆-#243-S-PREMIUM-SS-PK4G-81-JP"
-    server: "8.216.18.189"
-    port: 5555
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "123456"
-  - name: "🏆-#244-S-PREMIUM-SS-PK4G-81-JP"
-    server: "8.216.8.176"
-    port: 5555
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "123456"
-  - name: "🏆-#245-S-PREMIUM-SS-PK4G-81-JP"
-    server: "47.74.27.11"
-    port: 5555
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "123456"
-  - name: "🏆-#246-S-PREMIUM-SS-PK4G-81-JP"
-    server: "47.91.18.202"
-    port: 5555
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "123456"
-  - name: "🏆-#247-S-PREMIUM-SS-PK4G-81-JP"
-    server: "8.216.17.52"
-    port: 5555
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "123456"
-  - name: "🏆-#248-S-PREMIUM-SS-PK4G-81-JP"
-    server: "47.74.49.154"
-    port: 5555
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "123456"
-  - name: "🏆-#249-S-PREMIUM-SS-PK4G-81-JP"
-    server: "47.91.29.60"
-    port: 5555
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "123456"
-  - name: "🏆-#250-S-PREMIUM-SS-PK4G-81-JP"
-    server: "8.216.4.158"
-    port: 5555
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "123456"
-  - name: "🏆-#251-S-PREMIUM-SS-PK4G-81-JP"
-    server: "47.91.15.175"
-    port: 5555
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "123456"
-  - name: "🏆-#252-S-PREMIUM-SS-PK4G-81-JP"
-    server: "8.216.4.146"
-    port: 5555
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "123456"
-  - name: "🏆-#253-S-PREMIUM-SS-PK4G-81-JP"
-    server: "47.245.32.129"
-    port: 5555
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "123456"
-  - name: "🏆-#254-S-PREMIUM-SS-PK4G-81-JP"
-    server: "47.74.40.243"
-    port: 5555
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "123456"
-  - name: "🏆-#255-A-SS-PK4G-80-SG"
-    server: "68.183.235.240"
-    port: 8080
-    udp: true
-    type: "ss"
-    cipher: "rc4-md5"
-    password: "14fFPrbezE3HDZzsMOr6"
-  - name: "🏆-#256-A-SS-PK4G-80-SG"
-    server: "68.183.227.236"
-    port: 8080
-    udp: true
-    type: "ss"
-    cipher: "rc4-md5"
-    password: "14fFPrbezE3HDZzsMOr6"
-  - name: "🏆-#257-A-SS-PK4G-80-SG"
-    server: "128.1.186.73"
-    port: 8080
-    udp: true
-    type: "ss"
-    cipher: "rc4-md5"
-    password: "14fFPrbezE3HDZzsMOr6"
-  - name: "🏆-#258-A-SS-PK4G-80-JP"
-    server: "8.209.221.90"
-    port: 5555
-    udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "123456"
-  - name: "🏆-#259-A-SS-PK4G-80-AL"
-    server: "130.49.189.158"
-    port: 43558
-    udp: true
-    type: "ss"
-    cipher: "chacha20-ietf-poly1305"
-    password: "yZiPrr484OdSYcivDUv+UIygwvyW+HQYytKsIgTw9tU="
-  - name: "🏆-#260-A-VMESS-PK4G-80-JP"
-    server: "168.138.43.75"
-    port: 80
-    udp: true
-    type: "vmess"
-    uuid: "11c3627f-31e8-4695-dfbd-34076e2f1f5d"
-    cipher: "auto"
-    alterId: 0
-    network: "ws"
-    ws-opts:
-      path: "/cctv13.m3u8"
-      headers:
-        Host: "None"
-  - name: "🏆-#261-A-HYSTERIA2-PK4G-80-HK"
-    server: "202.146.222.174"
-    port: 443
-    udp: true
-    type: "hysteria2"
-    password: "H7mP2xY9kJ4nQ8wR5tF6vB3z"
-    tls: true
-    servername: "https://t.me/wangcai2🇨🇳"
-    sni: "https://t.me/wangcai2🇨🇳"
-    skip-cert-verify: true
-  - name: "🏆-#262-A-SS-PK4G-79-AL"
-    server: "130.49.189.158"
-    port: 43558
-    udp: true
-    type: "ss"
-    cipher: "chacha20-ietf-poly1305"
-    password: "LNc9h/4NA9Q6ZHNeYHoT5X/fR9aoE9KQR1SWhVDHBog="
-  - name: "🏆-#263-A-VLESS-PK4G-79-KR"
-    server: "152.69.226.63"
-    port: 25555
-    udp: true
-    type: "vless"
-    uuid: "27c5483f-17f4-48ae-9a04-def53d88440d"
-    network: "ws"
-    ws-opts:
-      path: "/"
-  - name: "🏆-#264-A-SS-PK4G-79-NL"
-    server: "82.38.31.207"
-    port: 8080
-    udp: true
-    type: "ss"
-    cipher: "chacha20-ietf-poly1305"
-    password: "k1dBOmOB4oqi7Ump37a1bQ"
-  - name: "🏆-#265-A-VLESS-PK4G-79-AE"
-    server: "95.174.68.188"
-    port: 14430
-    udp: true
-    type: "vless"
-    uuid: "965ffbbe-c6b6-4d5f-8dea-6d8abc55d9c0"
-    network: "ws"
-    ws-opts:
-      path: "/vless"
-      headers:
-        Host: "95.174.68.188"
-  - name: "🏆-#266-A-HYSTERIA2-PK4G-79-HK"
-    server: "192.253.229.199"
-    port: 443
-    udp: true
-    type: "hysteria2"
-    password: "H7mP2xY9kJ4nQ8wR5tF6vB3z"
-    tls: true
-    servername: "vpn-hk-004.fastervpn.world"
-    sni: "vpn-hk-004.fastervpn.world"
-    skip-cert-verify: true
-  - name: "🏆-#267-A-SS-PK4G-78-ZA"
+  - name: "🏆-#196-S-PREMIUM-SS-PK4G-86-ZA"
     server: "102.37.156.224"
     port: 443
     udp: true
     type: "ss"
     cipher: "chacha20-ietf-poly1305"
     password: "aduB9HGxQHjA2SBMRjkHX6"
-  - name: "🏆-#268-A-VLESS-PK4G-78-IN"
-    server: "13.140.56.100"
-    port: 14430
+  - name: "🏆-#197-S-PREMIUM-SS-PK4G-86-BG"
+    server: "213.183.63.60"
+    port: 9085
+    udp: true
+    type: "ss"
+    cipher: "aes-256-cfb"
+    password: "9ej82EKe2gq7gLAM"
+  - name: "🏆-#198-S-PREMIUM-HYSTERIA2-PK4G-86-US"
+    server: "198.247.124.187"
+    port: 23456
+    udp: true
+    type: "hysteria2"
+    password: "dongtaiwang.com"
+    tls: true
+    servername: "www.bing.com"
+    sni: "www.bing.com"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#199-S-PREMIUM-HYSTERIA2-PK4G-86-KR"
+    server: "152.70.237.123"
+    port: 2053
+    udp: true
+    type: "hysteria2"
+    password: "maintell"
+    tls: true
+    servername: "bing.com"
+    sni: "bing.com"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#200-S-PREMIUM-HYSTERIA2-PK4G-86-KR"
+    server: "152.69.231.175"
+    port: 50160
+    udp: true
+    type: "hysteria2"
+    password: "1beb216e3f60aea9555dae60d219a5ca"
+    tls: true
+    servername: "152.69.231.175"
+    sni: "152.69.231.175"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#201-S-PREMIUM-HYSTERIA2-PK4G-86-US"
+    server: "198.247.124.187"
+    port: 23456
+    udp: true
+    type: "hysteria2"
+    password: "dongtaiwang.com"
+    tls: true
+    servername: "198.247.124.187"
+    sni: "198.247.124.187"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#202-S-PREMIUM-HYSTERIA2-PK4G-86-AU"
+    server: "159.13.55.48"
+    port: 20000
+    udp: true
+    type: "hysteria2"
+    password: "b42d90fa667942aebc734d60"
+    obfs: "salamander"
+    obfs-password: "b42d90fa667942aebc734d60"
+    tls: true
+    servername: "hy2-au2.whuiy.xyz"
+    sni: "hy2-au2.whuiy.xyz"
+    skip-cert-verify: false
+    alpn:
+      - "h3"
+  - name: "🏆-#203-S-PREMIUM-HYSTERIA2-PK4G-86-HK"
+    server: "202.146.222.89"
+    port: 443
+    udp: true
+    type: "hysteria2"
+    password: "H7mP2xY9kJ4nQ8wR5tF6vB3z"
+    tls: true
+    servername: "t.me"
+    sni: "t.me"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#204-S-PREMIUM-HYSTERIA2-PK4G-85-CA"
+    server: "66.70.179.198"
+    port: 8444
+    udp: true
+    type: "hysteria2"
+    password: "capadm0121188a:mF0JwWCUwwH2iVUJLhUfDL20"
+    obfs: "salamander"
+    obfs-password: "B50trH7TnbvvBsqf"
+    tls: true
+    servername: "vpn.local"
+    sni: "vpn.local"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#205-A-SS-PK4G-85-GB"
+    server: "141.98.101.181"
+    port: 443
+    udp: true
+    type: "ss"
+    cipher: "aes-128-gcm"
+    password: "shadowsocks"
+  - name: "🏆-#206-S-PREMIUM-VLESS-WS-PK4G-85-US"
+    server: "172.235.51.71"
+    port: 443
     udp: true
     type: "vless"
-    uuid: "68512eac-cd53-4de3-8d1e-08f6e04af1a9"
+    uuid: "3c17ead6-201a-4fba-8246-6327b911a1be"
+    tls: true
+    servername: "itunes.apple.com"
+    sni: "itunes.apple.com"
+    skip-cert-verify: false
     network: "ws"
     ws-opts:
-      path: "/vless"
-      headers:
-        Host: "13.140.56.100"
-  - name: "🏆-#269-A-HYSTERIA2-PK4G-76-AU"
+      path: "/ws"
+  - name: "🏆-#207-S-PREMIUM-HYSTERIA2-PK4G-85-HK"
+    server: "202.146.222.89"
+    port: 443
+    udp: true
+    type: "hysteria2"
+    password: "H7mP2xY9kJ4nQ8wR5tF6vB3z"
+    tls: true
+    servername: "vk.com"
+    sni: "vk.com"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#208-S-PREMIUM-HYSTERIA2-PK4G-85-HK"
+    server: "202.146.222.174"
+    port: 443
+    udp: true
+    type: "hysteria2"
+    password: "H7mP2xY9kJ4nQ8wR5tF6vB3z"
+    tls: true
+    servername: "https://t.me/WangCai2🇨🇳"
+    sni: "https://t.me/WangCai2🇨🇳"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#209-A-SS-PK4G-85-GB"
+    server: "141.98.101.178"
+    port: 443
+    udp: true
+    type: "ss"
+    cipher: "aes-128-gcm"
+    password: "shadowsocks"
+  - name: "🏆-#210-A-SS-PK4G-85-GB"
+    server: "141.98.101.179"
+    port: 443
+    udp: true
+    type: "ss"
+    cipher: "aes-128-gcm"
+    password: "shadowsocks"
+  - name: "🏆-#211-S-PREMIUM-HYSTERIA2-PK4G-85-HK"
+    server: "202.146.222.174"
+    port: 443
+    udp: true
+    type: "hysteria2"
+    password: "H7mP2xY9kJ4nQ8wR5tF6vB3z"
+    tls: true
+    servername: "https://t.me/oneclickvpnkeys"
+    sni: "https://t.me/oneclickvpnkeys"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#212-S-PREMIUM-SS-PK4G-85-IT"
+    server: "91.201.65.122"
+    port: 9050
+    udp: true
+    type: "ss"
+    cipher: "aes-256-cfb"
+    password: "FG5ddLsMPbV5CutE"
+  - name: "🏆-#213-S-PREMIUM-HYSTERIA2-PK4G-84-HK"
+    server: "202.146.222.89"
+    port: 443
+    udp: true
+    type: "hysteria2"
+    password: "H7mP2xY9kJ4nQ8wR5tF6vB3z"
+    tls: true
+    servername: "https%253a%252f%252ft.me%252fclashv8%25f0%259f%2587%25a8%25f0%259f%2587%25b3"
+    sni: "https%253a%252f%252ft.me%252fclashv8%25f0%259f%2587%25a8%25f0%259f%2587%25b3"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#214-S-PREMIUM-HYSTERIA2-PK4G-84-KR"
+    server: "132.226.226.189"
+    port: 50160
+    udp: true
+    type: "hysteria2"
+    password: "1671a252e2a97dc2bda4e515475931da"
+    tls: true
+    servername: "132.226.226.189"
+    sni: "132.226.226.189"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#215-S-PREMIUM-HYSTERIA2-PK4G-84-DE"
+    server: "89.163.239.238"
+    port: 8444
+    udp: true
+    type: "hysteria2"
+    password: "capadm541bb988:9jJe6TXbuhsCIr5HoIRDrqK0"
+    obfs: "salamander"
+    obfs-password: "lBMApke34h6s7Lsb"
+    tls: true
+    servername: "vpn.local"
+    sni: "vpn.local"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#216-S-PREMIUM-HYSTERIA2-PK4G-84-NL"
+    server: "5.129.235.85"
+    port: 443
+    udp: true
+    type: "hysteria2"
+    password: "gf1:gfhysteria2024"
+    tls: true
+    servername: "speedtest.tinkoff.ru"
+    sni: "speedtest.tinkoff.ru"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#217-S-PREMIUM-HYSTERIA2-PK4G-84-NL"
+    server: "5.129.235.85"
+    port: 443
+    udp: true
+    type: "hysteria2"
+    password: "gf1:gfhysteria2024"
+    tls: true
+    servername: "google.com"
+    sni: "google.com"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#218-S-PREMIUM-VMESS-H2-PK4G-84-US"
+    server: "107.150.19.24"
+    port: 54321
+    udp: true
+    type: "vmess"
+    uuid: "2659ef8a-3456-48f8-95fe-08b82d3f4984"
+    cipher: "auto"
+    alterId: 0
+    network: "h2"
+    h2-opts:
+      path: "/x"
+      host:
+        - "down-cdn.dingtalk.com"
+  - name: "🏆-#219-S-PREMIUM-HYSTERIA2-PK4G-84-AU"
     server: "152.67.115.203"
     port: 443
     udp: true
@@ -2357,155 +2064,380 @@ proxies:
     servername: "www.bing.com"
     sni: "www.bing.com"
     skip-cert-verify: true
-  - name: "🏆-#270-A-SS-PK4G-76-ES"
-    server: "108.181.121.170"
-    port: 443
+    alpn:
+      - "h3"
+  - name: "🏆-#220-S-PREMIUM-HYSTERIA2-PK4G-83-JP"
+    server: "129.225.181.46"
+    port: 8443
     udp: true
-    type: "ss"
-    cipher: "chacha20-ietf-poly1305"
-    password: "qItG8SueYQcP"
-  - name: "🏆-#271-A-SS-PK4G-76-UA"
-    server: "194.38.23.137"
-    port: 51348
-    udp: true
-    type: "ss"
-    cipher: "chacha20-ietf-poly1305"
-    password: "QYJcu51mjvGy20DYyGj9RPWcXKw0FNYTDWNU3e"
-  - name: "🏆-#272-A-SS-PK4G-75-JP"
-    server: "8.209.253.213"
-    port: 5555
+    type: "hysteria2"
+    password: "oracle_hy2_pass_2026"
+    tls: true
+    servername: "129.225.181.46,jp"
+    sni: "129.225.181.46,jp"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#221-A-SS-PK4G-83-FR"
+    server: "38.109.228.110"
+    port: 19999
     udp: true
     type: "ss"
     cipher: "aes-256-gcm"
-    password: "123456"
-  - name: "🏆-#273-A-SS-PK4G-75-ZA"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🏆-#222-S-PREMIUM-SS-PK4G-83-ZA"
     server: "102.133.165.160"
     port: 16233
     udp: true
     type: "ss"
     cipher: "chacha20-ietf-poly1305"
     password: "Xsy8Ox4yOV3xLlpxtjzs3X"
-  - name: "🏆-#274-A-SS-PK4G-74-GB"
-    server: "141.98.101.179"
-    port: 443
-    udp: true
-    type: "ss"
-    cipher: "aes-128-gcm"
-    password: "shadowsocks"
-  - name: "🏆-#275-A-SS-PK4G-74-SG"
-    server: "128.1.186.132"
-    port: 8080
-    udp: true
-    type: "ss"
-    cipher: "rc4-md5"
-    password: "14fFPrbezE3HDZzsMOr6"
-  - name: "🏆-#276-A-HYSTERIA2-PK4G-74-US"
-    server: "47.89.232.46"
+  - name: "🏆-#223-S-PREMIUM-HYSTERIA2-PK4G-82-JP"
+    server: "129.225.181.46"
     port: 8443
     udp: true
     type: "hysteria2"
-    password: "4afd4e1b1b0edd429b10d800a1cf64a7"
+    password: "oracle_hy2_pass_2026"
     tls: true
-    servername: "47.89.232.46%25252cus"
-    sni: "47.89.232.46%25252cus"
+    servername: "off%25252cjp"
+    sni: "off%25252cjp"
     skip-cert-verify: true
-  - name: "🏆-#277-A-HYSTERIA2-PK4G-74-SG"
-    server: "138.2.73.238"
-    port: 50160
+    alpn:
+      - "h3"
+  - name: "🏆-#224-S-PREMIUM-HYSTERIA2-PK4G-82-NL"
+    server: "51.15.16.68"
+    port: 8447
     udp: true
     type: "hysteria2"
-    password: "f87376e17da040ed04c9665ce8972930"
+    password: "capadmae6e0190:moJK4Js1rEdUv1eWIqyjX1QB"
+    obfs: "salamander"
+    obfs-password: "HVD1C0uyo38mMz8B"
     tls: true
-    servername: "www.bing.com,SG"
-    sni: "www.bing.com,SG"
+    servername: "vpn.local"
+    sni: "vpn.local"
     skip-cert-verify: true
-  - name: "🏆-#278-A-SS-PK4G-72-JP"
-    server: "47.245.42.226"
+    alpn:
+      - "h3"
+  - name: "🏆-#225-S-PREMIUM-HYSTERIA2-PK4G-81-NL"
+    server: "5.129.235.85"
+    port: 443
+    udp: true
+    type: "hysteria2"
+    password: "gf1:gfhysteria2024"
+    tls: true
+    servername: "t.me"
+    sni: "t.me"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#226-S-PREMIUM-HYSTERIA2-PK4G-81-HK"
+    server: "192.253.229.199"
+    port: 443
+    udp: true
+    type: "hysteria2"
+    password: "H7mP2xY9kJ4nQ8wR5tF6vB3z"
+    tls: true
+    servername: "vpn-hk-004.fastervpn.world"
+    sni: "vpn-hk-004.fastervpn.world"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#227-A-VLESS-WS-PK4G-81-US"
+    server: "104.16.252.55"
+    port: 2053
+    udp: true
+    type: "vless"
+    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
+    tls: true
+    servername: "vp11.1145678.xyz"
+    sni: "vp11.1145678.xyz"
+    skip-cert-verify: false
+    network: "ws"
+    ws-opts:
+      path: "/videos/forum"
+      headers:
+        Host: "vp11.1145678.xyz"
+  - name: "🏆-#228-S-PREMIUM-SS-PK4G-81-JP"
+    server: "8.216.8.0"
     port: 5555
     udp: true
     type: "ss"
     cipher: "aes-256-gcm"
     password: "123456"
-  - name: "🏆-#279-A-HYSTERIA2-PK4G-72-IL"
-    server: "129.159.156.109"
-    port: 50160
-    udp: true
-    type: "hysteria2"
-    password: "f25f19f29ce3fb53a35bf1b35b452a43"
-    tls: true
-    servername: "www.bing.com"
-    sni: "www.bing.com"
-    skip-cert-verify: true
-  - name: "🏆-#280-A-SS-PK4G-72-AR"
-    server: "149.22.83.129"
-    port: 19999
+  - name: "🏆-#229-S-PREMIUM-SS-PK4G-81-JP"
+    server: "47.74.49.154"
+    port: 5555
     udp: true
     type: "ss"
     cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#281-A-VMESS-PK4G-71-US"
-    server: "188.114.99.137"
+    password: "123456"
+  - name: "🏆-#230-S-PREMIUM-SS-PK4G-81-JP"
+    server: "8.216.15.55"
+    port: 5555
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "123456"
+  - name: "🏆-#231-S-PREMIUM-HYSTERIA2-PK4G-81-IN"
+    server: "194.61.31.126"
+    port: 8446
+    udp: true
+    type: "hysteria2"
+    password: "capadmf1d2526a:IsKN4g2zs8HJo5yTpNcg3YZ1"
+    obfs: "salamander"
+    obfs-password: "NJGeudnh1XyVY5AB"
+    tls: true
+    servername: "vpn.local"
+    sni: "vpn.local"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#232-S-PREMIUM-SS-PK4G-81-JP"
+    server: "8.216.5.230"
+    port: 5555
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "123456"
+  - name: "🏆-#233-A-HYSTERIA2-PK4G-80-JP"
+    server: "129.225.181.46"
     port: 8443
     udp: true
-    type: "vmess"
-    uuid: "60441548-b68e-43b2-8191-e3b884be4b3c"
-    cipher: "auto"
-    alterId: 0
+    type: "hysteria2"
+    password: "oracle_hy2_pass_2026"
     tls: true
-    servername: "v2ray1.dozapp.xyz"
-    sni: "v2ray1.dozapp.xyz"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/lMnsZUN4/"
-      headers:
-        Host: "v2ray1.dozapp.xyz"
-  - name: "🏆-#282-A-VMESS-PK4G-71-US"
-    server: "172.67.167.78"
-    port: 8443
+    servername: "bing.com"
+    sni: "bing.com"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#234-S-PREMIUM-HYSTERIA2-PK4G-80-DE"
+    server: "hhhhh.apruxdomain.lol"
+    port: 443
     udp: true
-    type: "vmess"
-    uuid: "60441548-b68e-43b2-8191-e3b884be4b3c"
-    cipher: "auto"
-    alterId: 0
+    type: "hysteria2"
+    password: "t2lvBYjIC4MotWkAiOwURbQKd25rtE3O"
+    obfs: "salamander"
+    obfs-password: "qtcRpbf5MPDoZwa2cjpDv5c3"
     tls: true
-    servername: "v2ray1.dozapp.xyz"
-    sni: "v2ray1.dozapp.xyz"
+    servername: "hhhhh.apruxdomain.lol"
+    sni: "hhhhh.apruxdomain.lol"
     skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/lMnsZUN4/"
-      headers:
-        Host: "v2ray1.dozapp.xyz"
-  - name: "🏆-#283-A-SS-PK4G-70-NL"
-    server: "193.29.139.132"
+    alpn:
+      - "h3"
+  - name: "🏆-#235-A-HYSTERIA2-PK4G-80-SE"
+    server: "48.102.166.185"
+    port: 443
+    udp: true
+    type: "hysteria2"
+    password: "aa1277571258a76e3274aa6bb30e38aa"
+    obfs: "salamander"
+    obfs-password: "da46afcd70aee39439c6bfdafa387235"
+    tls: true
+    servername: "48.102.166.185"
+    sni: "48.102.166.185"
+    skip-cert-verify: false
+    alpn:
+      - "h3"
+  - name: "🏆-#236-A-SS-PK4G-79-US"
+    server: "198.98.53.130"
+    port: 443
+    udp: true
+    type: "ss"
+    cipher: "chacha20-ietf-poly1305"
+    password: "eDfN7SODQceIOmIAbtJJtK"
+  - name: "🏆-#237-A-SS-PK4G-79-NL"
+    server: "82.38.31.179"
     port: 8080
     udp: true
     type: "ss"
     cipher: "chacha20-ietf-poly1305"
     password: "k1dBOmOB4oqi7Ump37a1bQ"
-  - name: "🏆-#284-A-SS-PK4G-70-VN"
-    server: "123.31.38.177"
-    port: 19999
+  - name: "🏆-#238-S-PREMIUM-HYSTERIA2-PK4G-78-AU"
+    server: "46.250.240.80"
+    port: 8445
     udp: true
-    type: "ss"
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-  - name: "🏆-#285-A-SS-PK4G-70-MY"
-    server: "47.81.145.184"
+    type: "hysteria2"
+    password: "capadm107b6b31:x9lCXcevA4axCKSgEcx3iJIR"
+    obfs: "salamander"
+    obfs-password: "dAvsa04Tjjfej8zK"
+    tls: true
+    servername: "vpn.local"
+    sni: "vpn.local"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#239-A-VLESS-WS-PK4G-78-LK"
+    server: "support.zoom.us"
+    port: 8080
+    udp: true
+    type: "vless"
+    uuid: "990bf436-f1b9-4e7f-857d-14378acc4ae5"
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "free.nadun.store"
+  - name: "🏆-#240-A-VLESS-WS-PK4G-78-IN"
+    server: "13.140.56.100"
+    port: 14430
+    udp: true
+    type: "vless"
+    uuid: "68512eac-cd53-4de3-8d1e-08f6e04af1a9"
+    network: "ws"
+    ws-opts:
+      path: "/vless"
+      headers:
+        Host: "13.140.56.100"
+  - name: "🏆-#241-S-PREMIUM-HYSTERIA2-PK4G-76-KR"
+    server: "151.245.106.49"
+    port: 8444
+    udp: true
+    type: "hysteria2"
+    password: "capadm82c81367:gmjO3BFlQnteYcBo0zyvX4Vv"
+    obfs: "salamander"
+    obfs-password: "fk3DSQNLbIL0LtFl"
+    tls: true
+    servername: "vpn.local"
+    sni: "vpn.local"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#242-A-VLESS-WS-PK4G-76-KR"
+    server: "152.69.226.63"
+    port: 25555
+    udp: true
+    type: "vless"
+    uuid: "27c5483f-17f4-48ae-9a04-def53d88440d"
+    network: "ws"
+    ws-opts:
+      path: "/"
+  - name: "🏆-#243-A-SS-PK4G-75-JP"
+    server: "84.247.155.196"
     port: 443
     udp: true
     type: "ss"
-    cipher: "aes-256-cfb"
-    password: "amazonskr05"
-  - name: "🏆-#286-A-SS-PK4G-70-JP"
-    server: "8.216.9.42"
+    cipher: "aes-256-gcm"
+    password: "3eOFeNssde7PYYMv"
+  - name: "🏆-#244-A-SS-PK4G-74-NL"
+    server: "82.38.31.180"
+    port: 8080
+    udp: true
+    type: "ss"
+    cipher: "chacha20-ietf-poly1305"
+    password: "k1dBOmOB4oqi7Ump37a1bQ"
+  - name: "🏆-#245-A-SS-PK4G-73-US"
+    server: "news.bushyjenz.cyou"
+    port: 42878
+    udp: true
+    type: "ss"
+    cipher: "chacha20-ietf-poly1305"
+    password: "ijoUwfdnkz7mX4pWdkSpmEixTZCt2TRm1JDr4BSaBAWkLxYGoXBHXadFKY5D5ZfoVTwqsx46jCmEUDnQUizJDYrM7B5anhnu"
+  - name: "🏆-#246-A-SS-PK4G-73-JP"
+    server: "8.216.9.190"
     port: 5555
     udp: true
     type: "ss"
     cipher: "aes-256-gcm"
     password: "123456"
-  - name: "🏆-#287-A-HYSTERIA2-PK4G-67-HK"
+  - name: "🏆-#247-A-HYSTERIA2-PK4G-73-RO"
+    server: "185.156.44.99"
+    port: 443
+    udp: true
+    type: "hysteria2"
+    password: "gf1:gfhysteria2024"
+    tls: true
+    servername: "css.rbxcdn.com"
+    sni: "css.rbxcdn.com"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#248-A-HYSTERIA2-PK4G-72-AU"
+    server: "46.250.240.80"
+    port: 8444
+    udp: true
+    type: "hysteria2"
+    password: "capadm107b6b31:x9lCXcevA4axCKSgEcx3iJIR"
+    obfs: "salamander"
+    obfs-password: "dAvsa04Tjjfej8zK"
+    tls: true
+    servername: "vpn.local"
+    sni: "vpn.local"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#249-A-HYSTERIA2-PK4G-71-RO"
+    server: "185.156.44.99"
+    port: 443
+    udp: true
+    type: "hysteria2"
+    password: "gf1:gfhysteria2024"
+    tls: true
+    servername: "185.156.44.99"
+    sni: "185.156.44.99"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#250-A-SS-PK4G-71-ES"
+    server: "5.188.181.201"
+    port: 9001
+    udp: true
+    type: "ss"
+    cipher: "aes-256-cfb"
+    password: "UkXRsXvR6buDMG2Y"
+  - name: "🏆-#251-A-HYSTERIA2-PK4G-71-AU"
+    server: "46.250.240.80"
+    port: 8446
+    udp: true
+    type: "hysteria2"
+    password: "capadm107b6b31:x9lCXcevA4axCKSgEcx3iJIR"
+    obfs: "salamander"
+    obfs-password: "dAvsa04Tjjfej8zK"
+    tls: true
+    servername: "vpn.local"
+    sni: "vpn.local"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#252-A-VMESS-WS-PK4G-71-JP"
+    server: "168.110.63.247"
+    port: 8081
+    udp: true
+    type: "vmess"
+    uuid: "c3bde296-8e44-4b8c-a325-577d5b3cc7c8"
+    cipher: "auto"
+    alterId: 0
+    network: "ws"
+    ws-opts:
+      path: "/vless"
+      headers:
+        Host: "168.110.63.247"
+  - name: "🏆-#253-A-SS-PK4G-70-NL"
+    server: "82.38.31.218"
+    port: 8080
+    udp: true
+    type: "ss"
+    cipher: "chacha20-ietf-poly1305"
+    password: "k1dBOmOB4oqi7Ump37a1bQ"
+  - name: "🏆-#254-A-VLESS-WS-PK4G-70-AE"
+    server: "95.174.68.188"
+    port: 14430
+    udp: true
+    type: "vless"
+    uuid: "965ffbbe-c6b6-4d5f-8dea-6d8abc55d9c0"
+    network: "ws"
+    ws-opts:
+      path: "/vless"
+      headers:
+        Host: "95.174.68.188"
+  - name: "🏆-#255-A-SS-PK4G-69-KR"
+    server: "49.254.204.134"
+    port: 1774
+    udp: true
+    type: "ss"
+    cipher: "aes-256-cfb"
+    password: "1234!@#$"
+  - name: "🏆-#256-A-HYSTERIA2-PK4G-67-HK"
     server: "31.57.248.176"
     port: 50160
     udp: true
@@ -2515,59 +2447,115 @@ proxies:
     servername: "www.bing.com%23%e9%a6%83%e5%9a%9f%e9%a6%83%e5%9a%a2%7chk%7c%40wxgqlfx%7c147"
     sni: "www.bing.com%23%e9%a6%83%e5%9a%9f%e9%a6%83%e5%9a%a2%7chk%7c%40wxgqlfx%7c147"
     skip-cert-verify: true
-  - name: "🏆-#288-A-SS-PK4G-67-US"
-    server: "107.155.57.51"
-    port: 8080
+    alpn:
+      - "h3"
+  - name: "🏆-#257-A-VMESS-WS-PK4G-66-JP"
+    server: "168.138.43.75"
+    port: 80
     udp: true
-    type: "ss"
-    cipher: "rc4-md5"
-    password: "14fFPrbezE3HDZzsMOr6"
-  - name: "🏆-#289-A-SS-PK4G-66-JP"
-    server: "8.216.11.25"
-    port: 5555
+    type: "vmess"
+    uuid: "11c3627f-31e8-4695-dfbd-34076e2f1f5d"
+    cipher: "auto"
+    alterId: 0
+    network: "ws"
+    ws-opts:
+      path: "/cctv13.m3u8"
+  - name: "🏆-#258-A-HYSTERIA2-PK4G-64-JP"
+    server: "8.211.175.236"
+    port: 8443
+    udp: true
+    type: "hysteria2"
+    password: "u63SxILNwtrQZ7Y1ZrFaZfsA"
+    tls: true
+    servername: "bing.com"
+    sni: "bing.com"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#259-A-SS-PK4G-62-FI"
+    server: "213.176.92.148"
+    port: 40647
     udp: true
     type: "ss"
     cipher: "aes-256-gcm"
-    password: "123456"
-  - name: "🏆-#290-A-VMESS-PK4G-65-KR"
-    server: "161.118.136.62"
-    port: 23620
+    password: "DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY="
+  - name: "🏆-#260-A-SS-PK4G-62-CA"
+    server: "51.222.200.165"
+    port: 5000
+    udp: true
+    type: "ss"
+    cipher: "aes-256-gcm"
+    password: "Y6R9pAtvxxzmGC"
+  - name: "🏆-#261-A-VMESS-H2-PK4G-60-FI"
+    server: "185.212.149.7"
+    port: 2053
     udp: true
     type: "vmess"
-    uuid: "6843fee4-fb63-4e90-bda9-039e68aa0c43"
+    uuid: "aeb3c019-ae83-4677-af97-846baa787ad5"
     cipher: "auto"
     alterId: 0
-    network: "ws"
-    ws-opts:
-      path: "/"
-  - name: "🏆-#291-A-HYSTERIA2-PK4G-65-HK"
-    server: "31.57.248.176"
+    network: "h2"
+    h2-opts:
+      path: "/3x"
+      host:
+        - "down-cdn.dingtalk.com"
+  - name: "🏆-#262-A-VMESS-H2-PK4G-59-FI"
+    server: "185.212.149.7"
+    port: 52080
+    udp: true
+    type: "vmess"
+    uuid: "ec3c8b97-f308-4fee-aa16-95e2c7595acd"
+    cipher: "auto"
+    alterId: 0
+    network: "h2"
+    h2-opts:
+      path: "/3x"
+      host:
+        - "down-cdn.dingtalk.com"
+  - name: "🏆-#263-A-HYSTERIA2-PK4G-56-IL"
+    server: "129.159.156.109"
     port: 50160
     udp: true
     type: "hysteria2"
-    password: "b0917015b656b3dd2286b5633af0c5c1"
+    password: "f25f19f29ce3fb53a35bf1b35b452a43"
     tls: true
-    servername: "31.57.248.176"
-    sni: "31.57.248.176"
+    servername: "www.bing.com"
+    sni: "www.bing.com"
     skip-cert-verify: true
-  - name: "🏆-#292-A-VMESS-PK4G-65-US"
-    server: "104.17.0.1"
-    port: 8443
+    alpn:
+      - "h3"
+  - name: "🏆-#264-A-VLESS-WS-PK4G-56-JP"
+    server: "104.24.0.1"
+    port: 443
     udp: true
-    type: "vmess"
-    uuid: "60441548-b68e-43b2-8191-e3b884be4b3c"
-    cipher: "auto"
-    alterId: 0
+    type: "vless"
+    uuid: "4e4f1f70-5e56-4a76-bb9d-db087f4690c4"
     tls: true
-    servername: "v2ray1.dozapp.xyz"
-    sni: "v2ray1.dozapp.xyz"
+    servername: "jp3.yohototo.top"
+    sni: "jp3.yohototo.top"
     skip-cert-verify: false
+    alpn:
+      - "http/1.1"
     network: "ws"
     ws-opts:
-      path: "/lMnsZUN4/"
+      path: "/tyxyws"
       headers:
-        Host: "v2ray1.dozapp.xyz"
-  - name: "🏆-#293-A-VMESS-PK4G-65-US"
+        Host: "jp3.yohototo.top"
+  - name: "🏆-#265-A-HYSTERIA2-PK4G-55-NL"
+    server: "hysteria.udpgw.com"
+    port: 8443
+    udp: true
+    type: "hysteria2"
+    password: "HowdyHysteria2023w0W"
+    obfs: "salamander"
+    obfs-password: "HysteriaHowdy"
+    tls: true
+    servername: "sni-here.com"
+    sni: "sni-here.com"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
+  - name: "🏆-#266-A-VMESS-WS-PK4G-55-US"
     server: "188.114.96.3"
     port: 8443
     udp: true
@@ -2584,543 +2572,305 @@ proxies:
       path: "/lMnsZUN4/"
       headers:
         Host: "v2ray1.dozapp.xyz"
-  - name: "🏆-#294-A-HYSTERIA2-PK4G-63-HK"
-    server: "31.57.248.176"
-    port: 50160
-    udp: true
-    type: "hysteria2"
-    password: "b0917015b656b3dd2286b5633af0c5c1"
-    tls: true
-    servername: "www.bing.com#馃嚟馃嚢|hk|@wxgqlfx|147"
-    sni: "www.bing.com#馃嚟馃嚢|hk|@wxgqlfx|147"
-    skip-cert-verify: true
-  - name: "🏆-#295-A-VMESS-PK4G-61-GB"
-    server: "57.129.132.223"
-    port: 80
-    udp: true
-    type: "vmess"
-    uuid: "a25cbf11-2908-4a1b-a3a8-9a571777dca3"
-    cipher: "auto"
-    alterId: 0
-    network: "ws"
-    ws-opts:
-      path: "/vmess/"
-      headers:
-        Host: "google.com"
-  - name: "🏆-#296-A-VMESS-PK4G-60-US"
-    server: "104.18.0.1"
-    port: 8443
-    udp: true
-    type: "vmess"
-    uuid: "60441548-b68e-43b2-8191-e3b884be4b3c"
-    cipher: "auto"
-    alterId: 0
-    tls: true
-    servername: "v2ray1.dozapp.xyz"
-    sni: "v2ray1.dozapp.xyz"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/lMnsZUN4/"
-      headers:
-        Host: "v2ray1.dozapp.xyz"
-  - name: "🏆-#297-A-VMESS-PK4G-60-US"
-    server: "104.17.77.77"
-    port: 8443
-    udp: true
-    type: "vmess"
-    uuid: "60441548-b68e-43b2-8191-e3b884be4b3c"
-    cipher: "none"
-    alterId: 0
-    tls: true
-    servername: "v2ray1.dozapp.xyz"
-    sni: "v2ray1.dozapp.xyz"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/lMnsZUN4/"
-      headers:
-        Host: "v2ray1.dozapp.xyz"
-  - name: "🏆-#298-A-VMESS-PK4G-59-US"
-    server: "162.159.140.245"
-    port: 8443
-    udp: true
-    type: "vmess"
-    uuid: "60441548-b68e-43b2-8191-e3b884be4b3c"
-    cipher: "auto"
-    alterId: 0
-    tls: true
-    servername: "v2ray1.dozapp.xyz"
-    sni: "v2ray1.dozapp.xyz"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/lMnsZUN4/"
-      headers:
-        Host: "v2ray1.dozapp.xyz"
-  - name: "🏆-#299-A-VMESS-PK4G-57-US"
-    server: "chatgpt.com"
-    port: 8443
-    udp: true
-    type: "vmess"
-    uuid: "60441548-b68e-43b2-8191-e3b884be4b3c"
-    cipher: "auto"
-    alterId: 0
-    tls: true
-    servername: "v2ray1.dozapp.xyz"
-    sni: "v2ray1.dozapp.xyz"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/lMnsZUN4/"
-      headers:
-        Host: "v2ray1.dozapp.xyz"
-  - name: "🏆-#300-A-VMESS-PK4G-56-US"
-    server: "172.67.161.144"
-    port: 8443
-    udp: true
-    type: "vmess"
-    uuid: "60441548-b68e-43b2-8191-e3b884be4b3c"
-    cipher: "auto"
-    alterId: 0
-    tls: true
-    servername: "v2ray1.dozapp.xyz"
-    sni: "v2ray1.dozapp.xyz"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/lMnsZUN4/"
-      headers:
-        Host: "v2ray1.dozapp.xyz"
-  - name: "🏆-#301-A-VMESS-PK4G-56-US"
-    server: "104.21.0.1"
-    port: 8443
-    udp: true
-    type: "vmess"
-    uuid: "60441548-b68e-43b2-8191-e3b884be4b3c"
-    cipher: "auto"
-    alterId: 0
-    tls: true
-    servername: "v2ray1.dozapp.xyz"
-    sni: "v2ray1.dozapp.xyz"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/lMnsZUN4/"
-      headers:
-        Host: "v2ray1.dozapp.xyz"
-  - name: "🏆-#302-A-SS-PK4G-55-NL"
-    server: "82.38.31.179"
-    port: 8080
-    udp: true
-    type: "ss"
-    cipher: "chacha20-ietf-poly1305"
-    password: "k1dBOmOB4oqi7Ump37a1bQ"
-  - name: "🏆-#303-A-VMESS-PK4G-55-US"
-    server: "172.66.0.1"
-    port: 8443
-    udp: true
-    type: "vmess"
-    uuid: "60441548-b68e-43b2-8191-e3b884be4b3c"
-    cipher: "auto"
-    alterId: 0
-    tls: true
-    servername: "v2ray1.dozapp.xyz"
-    sni: "v2ray1.dozapp.xyz"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/lMnsZUN4/"
-      headers:
-        Host: "v2ray1.dozapp.xyz"
-  - name: "🏆-#304-A-VMESS-PK4G-54-US"
-    server: "104.18.0.181"
-    port: 8443
-    udp: true
-    type: "vmess"
-    uuid: "60441548-b68e-43b2-8191-e3b884be4b3c"
-    cipher: "auto"
-    alterId: 0
-    tls: true
-    servername: "v2ray1.dozapp.xyz"
-    sni: "v2ray1.dozapp.xyz"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/lMnsZUN4/"
-      headers:
-        Host: "v2ray1.dozapp.xyz"
-  - name: "🏆-#305-A-VMESS-PK4G-54-US"
-    server: "104.26.0.1"
-    port: 8443
-    udp: true
-    type: "vmess"
-    uuid: "60441548-b68e-43b2-8191-e3b884be4b3c"
-    cipher: "auto"
-    alterId: 0
-    tls: true
-    servername: "v2ray1.dozapp.xyz"
-    sni: "v2ray1.dozapp.xyz"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/lMnsZUN4/"
-      headers:
-        Host: "v2ray1.dozapp.xyz"
-  - name: "🏆-#306-A-VLESS-PK4G-54-DE"
-    server: "172.64.150.43"
-    port: 2052
+  - name: "🏆-#267-A-VLESS-HTTPUPGRADE-PK4G-53-US"
+    server: "104.16.252.55"
+    port: 443
     udp: true
     type: "vless"
-    uuid: "5744e593-1cc8-48fa-b8ca-57cd494fe35b"
-    network: "ws"
-    ws-opts:
-      path: "/rain1226"
-      headers:
-        Host: "eu02.123450908.xyz"
-  - name: "🏆-#307-A-VMESS-PK4G-53-US"
-    server: "172.67.156.116"
-    port: 443
-    udp: true
-    type: "vmess"
-    uuid: "0cf6d970-3f1d-4aae-a989-92a8f76ae3db"
-    cipher: "auto"
-    alterId: 0
+    uuid: "e7a235f3-0255-4b62-9155-53d1fcb79e2e"
     tls: true
-    servername: "vmess.lbw666.dpdns.org"
-    sni: "vmess.lbw666.dpdns.org"
+    servername: "t6.205550555.xyz"
+    sni: "t6.205550555.xyz"
     skip-cert-verify: false
     network: "ws"
     ws-opts:
-      path: "/ws"
+      path: "/f9NuQ2cBp9yJekL"
       headers:
-        Host: "vmess.lbw666.dpdns.org"
-  - name: "🏆-#308-A-VMESS-PK4G-53-US"
-    server: "172.64.229.21"
-    port: 443
+        Host: "t6.205550555.xyz"
+      v2ray-http-upgrade: true
+  - name: "🏆-#268-A-HYSTERIA2-PK4G-53-NL"
+    server: "hysteria.udpgw.com"
+    port: 8443
     udp: true
-    type: "vmess"
-    uuid: "0cf6d970-3f1d-4aae-a989-92a8f76ae3db"
-    cipher: "auto"
-    alterId: 0
+    type: "hysteria2"
+    password: "HowdyHysteria2023w0W"
+    obfs: "salamander"
+    obfs-password: "HysteriaHowdy"
     tls: true
-    servername: "vmess.lbw666.dpdns.org"
-    sni: "vmess.lbw666.dpdns.org"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/ws"
-      headers:
-        Host: "vmess.lbw666.dpdns.org"
+    servername: "hysteria.udpgw.com"
+    sni: "hysteria.udpgw.com"
+    skip-cert-verify: true
+    alpn:
+      - "h3"
 proxy-groups:
   - name: "🏆 PREMIUM"
     type: "select"
     proxies:
-      - "🏆-#1-S-PREMIUM-VLESS-PK4G-95-SG"
-      - "🏆-#2-S-PREMIUM-SS-PK4G-94-NL"
-      - "🏆-#3-S-PREMIUM-SS-PK4G-94-NL"
-      - "🏆-#4-S-PREMIUM-SS-PK4G-94-NL"
-      - "🏆-#5-S-PREMIUM-SS-PK4G-94-FR"
-      - "🏆-#6-S-PREMIUM-SS-PK4G-94-NL"
-      - "🏆-#7-S-PREMIUM-VLESS-PK4G-93-DE"
-      - "🏆-#8-S-PREMIUM-SS-PK4G-93-FR"
-      - "🏆-#9-S-PREMIUM-SS-PK4G-93-NL"
-      - "🏆-#10-S-PREMIUM-VLESS-PK4G-93-DE"
-      - "🏆-#11-S-PREMIUM-SS-PK4G-93-NL"
-      - "🏆-#12-S-PREMIUM-SS-PK4G-93-NL"
-      - "🏆-#13-S-PREMIUM-SS-PK4G-93-ES"
-      - "🏆-#14-S-PREMIUM-SS-PK4G-93-FR"
-      - "🏆-#15-S-PREMIUM-SS-PK4G-93-NL"
-      - "🏆-#16-S-PREMIUM-SS-PK4G-93-NL"
-      - "🏆-#17-S-PREMIUM-SS-PK4G-93-NL"
-      - "🏆-#18-S-PREMIUM-SS-PK4G-93-DE"
-      - "🏆-#19-S-PREMIUM-SS-PK4G-93-NL"
-      - "🏆-#20-S-PREMIUM-SS-PK4G-93-NL"
-      - "🏆-#21-S-PREMIUM-VLESS-PK4G-93-SG"
-      - "🏆-#22-S-PREMIUM-SS-PK4G-93-NL"
-      - "🏆-#23-S-PREMIUM-SS-PK4G-93-NL"
-      - "🏆-#24-S-PREMIUM-SS-PK4G-93-NL"
-      - "🏆-#25-S-PREMIUM-SS-PK4G-93-NL"
-      - "🏆-#26-S-PREMIUM-SS-PK4G-93-NL"
-      - "🏆-#27-S-PREMIUM-SS-PK4G-93-NL"
-      - "🏆-#28-S-PREMIUM-SS-PK4G-93-NL"
-      - "🏆-#29-S-PREMIUM-SS-PK4G-93-NL"
-      - "🏆-#30-S-PREMIUM-SS-PK4G-93-NL"
-      - "🏆-#31-S-PREMIUM-SS-PK4G-93-CH"
-      - "🏆-#32-S-PREMIUM-SS-PK4G-93-NL"
-      - "🏆-#33-S-PREMIUM-SS-PK4G-93-NL"
-      - "🏆-#34-S-PREMIUM-SS-PK4G-93-FR"
-      - "🏆-#35-S-PREMIUM-SS-PK4G-93-PL"
-      - "🏆-#36-S-PREMIUM-SS-PK4G-93-PL"
-      - "🏆-#37-S-PREMIUM-SS-PK4G-93-ES"
-      - "🏆-#38-S-PREMIUM-SS-PK4G-93-NL"
-      - "🏆-#39-S-PREMIUM-SS-PK4G-93-IT"
-      - "🏆-#40-S-PREMIUM-SS-PK4G-93-IT"
-      - "🏆-#41-S-PREMIUM-SS-PK4G-92-GB"
-      - "🏆-#42-S-PREMIUM-SS-PK4G-92-PL"
-      - "🏆-#43-S-PREMIUM-SS-PK4G-92-IT"
-      - "🏆-#44-S-PREMIUM-HYSTERIA2-PK4G-92-NL"
-      - "🏆-#45-S-PREMIUM-SS-PK4G-92-NL"
-      - "🏆-#46-S-PREMIUM-SS-PK4G-92-IT"
-      - "🏆-#47-S-PREMIUM-SS-PK4G-92-IT"
-      - "🏆-#48-S-PREMIUM-VLESS-PK4G-92-US"
-      - "🏆-#49-S-PREMIUM-SS-PK4G-92-CH"
-      - "🏆-#50-S-PREMIUM-SS-PK4G-92-IT"
-      - "🏆-#51-S-PREMIUM-SS-PK4G-92-AT"
-      - "🏆-#52-S-PREMIUM-SS-PK4G-92-CH"
-      - "🏆-#53-S-PREMIUM-SS-PK4G-92-US"
-      - "🏆-#54-S-PREMIUM-SS-PK4G-92-ES"
-      - "🏆-#55-S-PREMIUM-SS-PK4G-92-IT"
-      - "🏆-#56-S-PREMIUM-SS-PK4G-92-NL"
-      - "🏆-#57-S-PREMIUM-SS-PK4G-92-DE"
-      - "🏆-#58-S-PREMIUM-VLESS-PK4G-92-US"
-      - "🏆-#59-S-PREMIUM-VLESS-PK4G-92-US"
-      - "🏆-#60-S-PREMIUM-HYSTERIA2-PK4G-92-NL"
-      - "🏆-#61-S-PREMIUM-SS-PK4G-92-US"
-      - "🏆-#62-S-PREMIUM-VLESS-PK4G-92-US"
+      - "🏆-#1-S-PREMIUM-SS-PK4G-96-NL"
+      - "🏆-#2-S-PREMIUM-SS-PK4G-96-NL"
+      - "🏆-#3-S-PREMIUM-SS-PK4G-96-NL"
+      - "🏆-#4-S-PREMIUM-VLESS-WS-PK4G-96-US"
+      - "🏆-#5-S-PREMIUM-SS-PK4G-96-NL"
+      - "🏆-#6-S-PREMIUM-HYSTERIA2-PK4G-95-NL"
+      - "🏆-#7-S-PREMIUM-VLESS-WS-PK4G-95-US"
+      - "🏆-#8-S-PREMIUM-SS-PK4G-95-FR"
+      - "🏆-#9-S-PREMIUM-SS-PK4G-95-FR"
+      - "🏆-#10-S-PREMIUM-SS-PK4G-95-GB"
+      - "🏆-#11-S-PREMIUM-SS-PK4G-95-DE"
+      - "🏆-#12-S-PREMIUM-SS-PK4G-95-FR"
+      - "🏆-#13-S-PREMIUM-VLESS-WS-PK4G-95-US"
+      - "🏆-#14-S-PREMIUM-SS-PK4G-95-FR"
+      - "🏆-#15-S-PREMIUM-SS-PK4G-94-NL"
+      - "🏆-#16-S-PREMIUM-VMESS-HTTPUPGRADE-PK4G-94-DE"
+      - "🏆-#17-S-PREMIUM-SS-PK4G-94-NL"
+      - "🏆-#18-S-PREMIUM-SS-PK4G-94-NL"
+      - "🏆-#19-S-PREMIUM-SS-PK4G-94-NL"
+      - "🏆-#20-S-PREMIUM-SS-PK4G-94-NL"
+      - "🏆-#21-S-PREMIUM-SS-PK4G-94-NL"
+      - "🏆-#22-S-PREMIUM-SS-PK4G-94-NL"
+      - "🏆-#23-S-PREMIUM-SS-PK4G-94-NL"
+      - "🏆-#24-S-PREMIUM-SS-PK4G-94-NL"
+      - "🏆-#25-S-PREMIUM-SS-PK4G-94-CH"
+      - "🏆-#26-S-PREMIUM-SS-PK4G-94-FR"
+      - "🏆-#27-S-PREMIUM-SS-PK4G-94-NL"
+      - "🏆-#28-S-PREMIUM-SS-PK4G-94-NL"
+      - "🏆-#29-S-PREMIUM-SS-PK4G-94-NL"
+      - "🏆-#30-S-PREMIUM-SS-PK4G-94-DE"
+      - "🏆-#31-S-PREMIUM-SS-PK4G-94-IT"
+      - "🏆-#32-S-PREMIUM-SS-PK4G-94-IT"
+      - "🏆-#33-S-PREMIUM-SS-PK4G-94-CH"
+      - "🏆-#34-S-PREMIUM-SS-PK4G-94-NL"
+      - "🏆-#35-S-PREMIUM-SS-PK4G-94-IT"
+      - "🏆-#36-S-PREMIUM-SS-PK4G-94-AT"
+      - "🏆-#37-S-PREMIUM-SS-PK4G-94-DE"
+      - "🏆-#38-S-PREMIUM-SS-PK4G-94-IT"
+      - "🏆-#39-S-PREMIUM-SS-PK4G-94-IT"
+      - "🏆-#40-S-PREMIUM-SS-PK4G-94-IT"
+      - "🏆-#41-S-PREMIUM-SS-PK4G-94-IT"
+      - "🏆-#42-S-PREMIUM-SS-PK4G-94-IT"
+      - "🏆-#43-S-PREMIUM-SS-PK4G-94-IT"
+      - "🏆-#44-S-PREMIUM-SS-PK4G-94-IT"
+      - "🏆-#45-S-PREMIUM-SS-PK4G-94-PL"
+      - "🏆-#46-S-PREMIUM-VLESS-WS-PK4G-94-US"
+      - "🏆-#47-S-PREMIUM-SS-PK4G-94-NL"
+      - "🏆-#48-S-PREMIUM-SS-PK4G-94-PL"
+      - "🏆-#49-S-PREMIUM-SS-PK4G-94-GB"
+      - "🏆-#50-S-PREMIUM-SS-PK4G-93-PL"
+      - "🏆-#51-S-PREMIUM-TROJAN-WS-PK4G-93-DE"
+      - "🏆-#52-S-PREMIUM-SS-PK4G-93-GB"
+      - "🏆-#53-S-PREMIUM-SS-PK4G-93-NL"
+      - "🏆-#54-S-PREMIUM-HYSTERIA2-PK4G-93-FR"
+      - "🏆-#55-S-PREMIUM-SS-PK4G-93-GB"
+      - "🏆-#56-S-PREMIUM-SS-PK4G-93-CH"
+      - "🏆-#57-S-PREMIUM-SS-PK4G-93-NL"
+      - "🏆-#58-S-PREMIUM-HYSTERIA2-PK4G-93-NL"
+      - "🏆-#59-S-PREMIUM-SS-PK4G-93-US"
+      - "🏆-#60-S-PREMIUM-SS-PK4G-93-US"
+      - "🏆-#61-S-PREMIUM-SS-PK4G-93-NL"
+      - "🏆-#62-S-PREMIUM-SS-PK4G-92-US"
       - "🏆-#63-S-PREMIUM-SS-PK4G-92-NL"
-      - "🏆-#64-S-PREMIUM-SS-PK4G-92-CA"
-      - "🏆-#65-S-PREMIUM-SS-PK4G-92-NL"
+      - "🏆-#64-S-PREMIUM-SS-PK4G-92-SE"
+      - "🏆-#65-S-PREMIUM-SS-PK4G-92-GB"
       - "🏆-#66-S-PREMIUM-SS-PK4G-92-US"
-      - "🏆-#67-S-PREMIUM-SS-PK4G-92-AT"
-      - "🏆-#68-S-PREMIUM-SS-PK4G-92-US"
-      - "🏆-#69-S-PREMIUM-SS-PK4G-91-SE"
-      - "🏆-#70-S-PREMIUM-SS-PK4G-91-LT"
-      - "🏆-#71-S-PREMIUM-SS-PK4G-91-GB"
-      - "🏆-#72-S-PREMIUM-TROJAN-PK4G-91-NL"
-      - "🏆-#73-S-PREMIUM-SS-PK4G-91-BG"
-      - "🏆-#74-S-PREMIUM-SS-PK4G-91-FI"
-      - "🏆-#75-S-PREMIUM-SS-PK4G-91-LT"
-      - "🏆-#76-S-PREMIUM-SS-PK4G-91-US"
-      - "🏆-#77-S-PREMIUM-SS-PK4G-91-CA"
-      - "🏆-#78-S-PREMIUM-SS-PK4G-91-LV"
-      - "🏆-#79-S-PREMIUM-SS-PK4G-91-US"
-      - "🏆-#80-S-PREMIUM-SS-PK4G-91-DE"
-      - "🏆-#81-S-PREMIUM-SS-PK4G-91-US"
-      - "🏆-#82-S-PREMIUM-VLESS-PK4G-91-US"
-      - "🏆-#83-S-PREMIUM-SS-PK4G-91-DE"
-      - "🏆-#84-S-PREMIUM-SS-PK4G-91-NL"
-      - "🏆-#85-S-PREMIUM-SS-PK4G-91-NL"
-      - "🏆-#86-S-PREMIUM-HYSTERIA2-PK4G-91-NL"
-      - "🏆-#87-S-PREMIUM-SS-PK4G-91-SG"
-      - "🏆-#88-S-PREMIUM-SS-PK4G-91-US"
-      - "🏆-#89-S-PREMIUM-VMESS-PK4G-91-US"
-      - "🏆-#90-S-PREMIUM-SS-PK4G-91-NL"
-      - "🏆-#91-S-PREMIUM-SS-PK4G-91-LV"
-      - "🏆-#92-S-PREMIUM-SS-PK4G-91-US"
-      - "🏆-#93-S-PREMIUM-SS-PK4G-91-NL"
-      - "🏆-#94-S-PREMIUM-SS-PK4G-91-DE"
-      - "🏆-#95-S-PREMIUM-HYSTERIA2-PK4G-91-NL"
-      - "🏆-#96-S-PREMIUM-SS-PK4G-91-US"
-      - "🏆-#97-S-PREMIUM-SS-PK4G-91-NL"
-      - "🏆-#98-S-PREMIUM-SS-PK4G-91-LT"
-      - "🏆-#99-S-PREMIUM-SS-PK4G-91-GB"
-      - "🏆-#100-S-PREMIUM-VLESS-PK4G-91-US"
-      - "🏆-#101-S-PREMIUM-SS-PK4G-91-DE"
-      - "🏆-#102-S-PREMIUM-SS-PK4G-91-CH"
-      - "🏆-#103-S-PREMIUM-SS-PK4G-91-DE"
-      - "🏆-#104-S-PREMIUM-SS-PK4G-91-SG"
-      - "🏆-#105-S-PREMIUM-VLESS-PK4G-90-US"
-      - "🏆-#106-S-PREMIUM-TROJAN-PK4G-90-US"
-      - "🏆-#107-S-PREMIUM-SS-PK4G-90-DE"
-      - "🏆-#108-S-PREMIUM-SS-PK4G-90-BG"
-      - "🏆-#109-S-PREMIUM-SS-PK4G-90-BG"
-      - "🏆-#110-S-PREMIUM-SS-PK4G-90-CH"
-      - "🏆-#111-S-PREMIUM-SS-PK4G-90-SG"
-      - "🏆-#112-S-PREMIUM-SS-PK4G-90-US"
-      - "🏆-#113-S-PREMIUM-TROJAN-PK4G-90-CA"
-      - "🏆-#114-S-PREMIUM-SS-PK4G-90-NL"
-      - "🏆-#115-S-PREMIUM-SS-PK4G-90-DE"
-      - "🏆-#116-S-PREMIUM-SS-PK4G-90-NL"
-      - "🏆-#117-S-PREMIUM-HYSTERIA2-PK4G-90-FR"
-      - "🏆-#118-S-PREMIUM-SS-PK4G-90-LV"
+      - "🏆-#67-S-PREMIUM-SS-PK4G-92-US"
+      - "🏆-#68-S-PREMIUM-VMESS-WS-PK4G-92-US"
+      - "🏆-#69-S-PREMIUM-SS-PK4G-92-NL"
+      - "🏆-#70-S-PREMIUM-SS-PK4G-92-LV"
+      - "🏆-#71-S-PREMIUM-HYSTERIA2-PK4G-92-FR"
+      - "🏆-#72-S-PREMIUM-SS-PK4G-92-LV"
+      - "🏆-#73-S-PREMIUM-SS-PK4G-92-LV"
+      - "🏆-#74-S-PREMIUM-SS-PK4G-92-IT"
+      - "🏆-#75-S-PREMIUM-SS-PK4G-92-US"
+      - "🏆-#76-S-PREMIUM-SS-PK4G-92-BG"
+      - "🏆-#77-S-PREMIUM-VLESS-WS-PK4G-92-DE"
+      - "🏆-#78-S-PREMIUM-SS-PK4G-92-US"
+      - "🏆-#79-S-PREMIUM-SS-PK4G-92-US"
+      - "🏆-#80-S-PREMIUM-SS-PK4G-92-ES"
+      - "🏆-#81-S-PREMIUM-SS-PK4G-92-AT"
+      - "🏆-#82-S-PREMIUM-SS-PK4G-92-LT"
+      - "🏆-#83-S-PREMIUM-SS-PK4G-92-US"
+      - "🏆-#84-S-PREMIUM-SS-PK4G-92-US"
+      - "🏆-#85-S-PREMIUM-SS-PK4G-92-CA"
+      - "🏆-#86-S-PREMIUM-SS-PK4G-92-US"
+      - "🏆-#87-S-PREMIUM-VLESS-WS-PK4G-92-US"
+      - "🏆-#88-S-PREMIUM-VLESS-GRPC-PK4G-92-SE"
+      - "🏆-#89-S-PREMIUM-SS-PK4G-92-US"
+      - "🏆-#90-S-PREMIUM-HYSTERIA2-PK4G-92-GB"
+      - "🏆-#91-S-PREMIUM-SS-PK4G-91-ES"
+      - "🏆-#92-S-PREMIUM-SS-PK4G-91-FR"
+      - "🏆-#93-S-PREMIUM-VLESS-WS-PK4G-91-US"
+      - "🏆-#94-S-PREMIUM-VLESS-WS-PK4G-91-US"
+      - "🏆-#95-S-PREMIUM-VLESS-WS-PK4G-91-DE"
+      - "🏆-#96-S-PREMIUM-VLESS-WS-PK4G-91-DE"
+      - "🏆-#97-S-PREMIUM-SS-PK4G-91-US"
+      - "🏆-#98-S-PREMIUM-SS-PK4G-91-US"
+      - "🏆-#99-S-PREMIUM-SS-PK4G-91-US"
+      - "🏆-#100-S-PREMIUM-SS-PK4G-91-US"
+      - "🏆-#101-S-PREMIUM-SS-PK4G-91-IT"
+      - "🏆-#102-S-PREMIUM-SS-PK4G-91-US"
+      - "🏆-#103-S-PREMIUM-SS-PK4G-91-US"
+      - "🏆-#104-S-PREMIUM-SS-PK4G-91-NL"
+      - "🏆-#105-S-PREMIUM-HYSTERIA2-PK4G-91-DE"
+      - "🏆-#106-S-PREMIUM-SS-PK4G-91-ES"
+      - "🏆-#107-S-PREMIUM-VLESS-WS-PK4G-91-US"
+      - "🏆-#108-S-PREMIUM-SS-PK4G-91-US"
+      - "🏆-#109-S-PREMIUM-HYSTERIA2-PK4G-91-GB"
+      - "🏆-#110-S-PREMIUM-SS-PK4G-91-US"
+      - "🏆-#111-S-PREMIUM-SS-PK4G-91-US"
+      - "🏆-#112-S-PREMIUM-SS-PK4G-91-US"
+      - "🏆-#113-S-PREMIUM-SS-PK4G-91-LT"
+      - "🏆-#114-S-PREMIUM-SS-PK4G-91-US"
+      - "🏆-#115-S-PREMIUM-SS-PK4G-91-CA"
+      - "🏆-#116-S-PREMIUM-VLESS-WS-PK4G-91-US"
+      - "🏆-#117-S-PREMIUM-VLESS-WS-PK4G-91-US"
+      - "🏆-#118-S-PREMIUM-VLESS-WS-PK4G-91-US"
       - "🏆-#119-S-PREMIUM-SS-PK4G-90-US"
-      - "🏆-#120-S-PREMIUM-SS-PK4G-90-US"
-      - "🏆-#121-S-PREMIUM-SS-PK4G-90-DE"
-      - "🏆-#122-S-PREMIUM-SS-PK4G-90-CA"
-      - "🏆-#123-S-PREMIUM-HYSTERIA2-PK4G-90-US"
-      - "🏆-#124-S-PREMIUM-VLESS-PK4G-90-US"
-      - "🏆-#125-S-PREMIUM-SS-PK4G-90-US"
-      - "🏆-#126-S-PREMIUM-HYSTERIA2-PK4G-90-NL"
-      - "🏆-#127-S-PREMIUM-SS-PK4G-90-CA"
-      - "🏆-#128-S-PREMIUM-VLESS-PK4G-90-US"
-      - "🏆-#129-S-PREMIUM-VMESS-PK4G-90-DE"
-      - "🏆-#130-S-PREMIUM-HYSTERIA2-PK4G-90-LV"
+      - "🏆-#120-S-PREMIUM-HYSTERIA2-PK4G-90-LV"
+      - "🏆-#121-S-PREMIUM-SS-PK4G-90-CA"
+      - "🏆-#122-S-PREMIUM-SS-PK4G-90-US"
+      - "🏆-#123-S-PREMIUM-SS-PK4G-90-SG"
+      - "🏆-#124-S-PREMIUM-SS-PK4G-90-CA"
+      - "🏆-#125-S-PREMIUM-SS-PK4G-90-SG"
+      - "🏆-#126-S-PREMIUM-SS-PK4G-90-SG"
+      - "🏆-#127-S-PREMIUM-VLESS-WS-PK4G-90-US"
+      - "🏆-#128-S-PREMIUM-SS-PK4G-90-US"
+      - "🏆-#129-S-PREMIUM-HYSTERIA2-PK4G-90-FR"
+      - "🏆-#130-S-PREMIUM-SS-PK4G-90-SG"
       - "🏆-#131-S-PREMIUM-SS-PK4G-90-US"
-      - "🏆-#132-S-PREMIUM-SS-PK4G-90-ES"
-      - "🏆-#133-S-PREMIUM-SS-PK4G-90-US"
+      - "🏆-#132-S-PREMIUM-SS-PK4G-90-US"
+      - "🏆-#133-S-PREMIUM-VLESS-WS-PK4G-90-US"
       - "🏆-#134-S-PREMIUM-SS-PK4G-90-US"
-      - "🏆-#135-S-PREMIUM-SS-PK4G-90-US"
-      - "🏆-#136-S-PREMIUM-SS-PK4G-89-US"
+      - "🏆-#135-S-PREMIUM-SS-PK4G-90-DE"
+      - "🏆-#136-S-PREMIUM-VMESS-H2-PK4G-89-US"
       - "🏆-#137-S-PREMIUM-SS-PK4G-89-US"
-      - "🏆-#138-S-PREMIUM-SS-PK4G-89-NL"
-      - "🏆-#139-S-PREMIUM-HYSTERIA2-PK4G-89-NL"
-      - "🏆-#140-S-PREMIUM-SS-PK4G-89-NL"
-      - "🏆-#141-S-PREMIUM-SS-PK4G-89-DE"
-      - "🏆-#142-A-SS-PK4G-89-GB"
-      - "🏆-#143-S-PREMIUM-HYSTERIA2-PK4G-89-GB"
-      - "🏆-#144-S-PREMIUM-HYSTERIA2-PK4G-89-TW"
-      - "🏆-#145-S-PREMIUM-HYSTERIA2-PK4G-89-GB"
-      - "🏆-#146-S-PREMIUM-HYSTERIA2-PK4G-89-TW"
-      - "🏆-#147-S-PREMIUM-HYSTERIA2-PK4G-89-HK"
-      - "🏆-#148-S-PREMIUM-SS-PK4G-89-DE"
+      - "🏆-#138-S-PREMIUM-SS-PK4G-89-US"
+      - "🏆-#139-S-PREMIUM-SS-PK4G-89-US"
+      - "🏆-#140-S-PREMIUM-HYSTERIA2-PK4G-89-GB"
+      - "🏆-#141-S-PREMIUM-HYSTERIA2-PK4G-89-GB"
+      - "🏆-#142-S-PREMIUM-HYSTERIA2-PK4G-89-DE"
+      - "🏆-#143-S-PREMIUM-SS-PK4G-89-US"
+      - "🏆-#144-S-PREMIUM-SS-PK4G-89-NL"
+      - "🏆-#145-S-PREMIUM-SS-PK4G-89-US"
+      - "🏆-#146-S-PREMIUM-SS-PK4G-89-NL"
+      - "🏆-#147-S-PREMIUM-HYSTERIA2-PK4G-89-ES"
+      - "🏆-#148-S-PREMIUM-HYSTERIA2-PK4G-89-CH"
       - "🏆-#149-S-PREMIUM-HYSTERIA2-PK4G-89-NL"
-      - "🏆-#150-S-PREMIUM-SS-PK4G-89-DE"
-      - "🏆-#151-S-PREMIUM-SS-PK4G-89-DE"
-      - "🏆-#152-S-PREMIUM-SS-PK4G-89-DE"
-      - "🏆-#153-S-PREMIUM-VMESS-PK4G-89-JP"
-      - "🏆-#154-S-PREMIUM-SS-PK4G-89-US"
-      - "🏆-#155-S-PREMIUM-SS-PK4G-89-DE"
-      - "🏆-#156-S-PREMIUM-SS-PK4G-89-CH"
-      - "🏆-#157-S-PREMIUM-SS-PK4G-89-US"
-      - "🏆-#158-S-PREMIUM-HYSTERIA2-PK4G-89-HK"
-      - "🏆-#159-S-PREMIUM-SS-PK4G-88-DE"
-      - "🏆-#160-S-PREMIUM-HYSTERIA2-PK4G-88-CH"
-      - "🏆-#161-S-PREMIUM-SS-PK4G-88-CZ"
-      - "🏆-#162-S-PREMIUM-HYSTERIA2-PK4G-88-NL"
-      - "🏆-#163-S-PREMIUM-HYSTERIA2-PK4G-88-NL"
-      - "🏆-#164-S-PREMIUM-SS-PK4G-88-HR"
-      - "🏆-#165-S-PREMIUM-VMESS-PK4G-88-JP"
-      - "🏆-#166-S-PREMIUM-HYSTERIA2-PK4G-88-DE"
-      - "🏆-#167-S-PREMIUM-HYSTERIA2-PK4G-88-DE"
-      - "🏆-#168-S-PREMIUM-HYSTERIA2-PK4G-88-KR"
-      - "🏆-#169-S-PREMIUM-SS-PK4G-88-SE"
-      - "🏆-#170-S-PREMIUM-HYSTERIA2-PK4G-88-GB"
-      - "🏆-#171-S-PREMIUM-HYSTERIA2-PK4G-88-TW"
-      - "🏆-#172-S-PREMIUM-HYSTERIA2-PK4G-88-SG"
-      - "🏆-#173-S-PREMIUM-VMESS-PK4G-88-JP"
-      - "🏆-#174-S-PREMIUM-HYSTERIA2-PK4G-88-HK"
-      - "🏆-#175-S-PREMIUM-HYSTERIA2-PK4G-88-US"
-      - "🏆-#176-S-PREMIUM-VMESS-PK4G-88-US"
-      - "🏆-#177-S-PREMIUM-HYSTERIA2-PK4G-88-GB"
-      - "🏆-#178-S-PREMIUM-HYSTERIA2-PK4G-87-US"
-      - "🏆-#179-S-PREMIUM-HYSTERIA2-PK4G-87-HK"
-      - "🏆-#180-S-PREMIUM-HYSTERIA2-PK4G-87-US"
-      - "🏆-#181-A-SS-PK4G-87-NL"
+      - "🏆-#150-S-PREMIUM-HYSTERIA2-PK4G-89-GB"
+      - "🏆-#151-S-PREMIUM-HYSTERIA2-PK4G-89-GB"
+      - "🏆-#152-S-PREMIUM-SS-PK4G-89-US"
+      - "🏆-#153-S-PREMIUM-HYSTERIA2-PK4G-89-GB"
+      - "🏆-#154-S-PREMIUM-HYSTERIA2-PK4G-89-FR"
+      - "🏆-#155-S-PREMIUM-HYSTERIA2-PK4G-89-GB"
+      - "🏆-#156-S-PREMIUM-HYSTERIA2-PK4G-89-TW"
+      - "🏆-#157-S-PREMIUM-HYSTERIA2-PK4G-89-TW"
+      - "🏆-#158-S-PREMIUM-SS-PK4G-89-US"
+      - "🏆-#159-S-PREMIUM-HYSTERIA2-PK4G-89-TW"
+      - "🏆-#160-S-PREMIUM-HYSTERIA2-PK4G-89-HK"
+      - "🏆-#161-S-PREMIUM-HYSTERIA2-PK4G-89-HK"
+      - "🏆-#162-S-PREMIUM-SS-PK4G-88-US"
+      - "🏆-#163-S-PREMIUM-SS-PK4G-88-GB"
+      - "🏆-#164-S-PREMIUM-SS-PK4G-88-US"
+      - "🏆-#165-S-PREMIUM-HYSTERIA2-PK4G-88-HK"
+      - "🏆-#166-S-PREMIUM-HYSTERIA2-PK4G-88-TW"
+      - "🏆-#167-S-PREMIUM-HYSTERIA2-PK4G-88-FR"
+      - "🏆-#168-S-PREMIUM-HYSTERIA2-PK4G-88-ES"
+      - "🏆-#169-S-PREMIUM-HYSTERIA2-PK4G-88-IT"
+      - "🏆-#170-S-PREMIUM-SS-PK4G-88-US"
+      - "🏆-#171-S-PREMIUM-HYSTERIA2-PK4G-88-CH"
+      - "🏆-#172-S-PREMIUM-VLESS-WS-PK4G-88-JP"
+      - "🏆-#173-S-PREMIUM-VLESS-WS-PK4G-88-JP"
+      - "🏆-#174-S-PREMIUM-HYSTERIA2-PK4G-88-FR"
+      - "🏆-#175-S-PREMIUM-HYSTERIA2-PK4G-88-CH"
+      - "🏆-#176-S-PREMIUM-HYSTERIA2-PK4G-87-CA"
+      - "🏆-#177-S-PREMIUM-HYSTERIA2-PK4G-87-US"
+      - "🏆-#178-S-PREMIUM-VMESS-WS-PK4G-87-JP"
+      - "🏆-#179-S-PREMIUM-SS-PK4G-87-SG"
+      - "🏆-#180-S-PREMIUM-SS-PK4G-87-SG"
+      - "🏆-#181-S-PREMIUM-SS-PK4G-87-BG"
       - "🏆-#182-S-PREMIUM-SS-PK4G-87-JP"
-      - "🏆-#183-S-PREMIUM-HYSTERIA2-PK4G-87-US"
-      - "🏆-#184-A-VMESS-PK4G-87-US"
-      - "🏆-#185-S-PREMIUM-SS-PK4G-87-UA"
-      - "🏆-#186-S-PREMIUM-HYSTERIA2-PK4G-87-ES"
-      - "🏆-#187-S-PREMIUM-TROJAN-PK4G-87-DE"
+      - "🏆-#183-S-PREMIUM-HYSTERIA2-PK4G-87-KR"
+      - "🏆-#184-S-PREMIUM-HYSTERIA2-PK4G-87-HK"
+      - "🏆-#185-S-PREMIUM-HYSTERIA2-PK4G-87-HK"
+      - "🏆-#186-S-PREMIUM-SS-PK4G-87-SG"
+      - "🏆-#187-S-PREMIUM-HYSTERIA2-PK4G-87-FI"
       - "🏆-#188-S-PREMIUM-SS-PK4G-87-JP"
-      - "🏆-#189-S-PREMIUM-HYSTERIA2-PK4G-87-GB"
-      - "🏆-#190-S-PREMIUM-HYSTERIA2-PK4G-87-TW"
-      - "🏆-#191-S-PREMIUM-HYSTERIA2-PK4G-87-FR"
-      - "🏆-#192-S-PREMIUM-HYSTERIA2-PK4G-87-CA"
-      - "🏆-#193-S-PREMIUM-HYSTERIA2-PK4G-86-GB"
-      - "🏆-#194-S-PREMIUM-HYSTERIA2-PK4G-86-RO"
-      - "🏆-#195-S-PREMIUM-SS-PK4G-86-NL"
-      - "🏆-#196-S-PREMIUM-SS-PK4G-86-BD"
-      - "🏆-#197-S-PREMIUM-HYSTERIA2-PK4G-86-AU"
-      - "🏆-#198-S-PREMIUM-HYSTERIA2-PK4G-86-IT"
-      - "🏆-#199-S-PREMIUM-SS-PK4G-86-TH"
-      - "🏆-#200-S-PREMIUM-HYSTERIA2-PK4G-86-JP"
-      - "🏆-#201-S-PREMIUM-SS-PK4G-86-US"
-      - "🏆-#202-S-PREMIUM-HYSTERIA2-PK4G-86-ES"
-      - "🏆-#203-S-PREMIUM-HYSTERIA2-PK4G-86-FR"
-      - "🏆-#204-S-PREMIUM-VMESS-PK4G-86-JP"
-      - "🏆-#205-S-PREMIUM-HYSTERIA2-PK4G-86-FI"
-      - "🏆-#206-S-PREMIUM-HYSTERIA2-PK4G-86-HK"
-      - "🏆-#207-S-PREMIUM-SS-PK4G-86-JP"
-      - "🏆-#208-S-PREMIUM-HYSTERIA2-PK4G-86-US"
-      - "🏆-#209-S-PREMIUM-SS-PK4G-86-MY"
-      - "🏆-#210-S-PREMIUM-HYSTERIA2-PK4G-86-HK"
-      - "🏆-#211-S-PREMIUM-HYSTERIA2-PK4G-86-CA"
-      - "🏆-#212-S-PREMIUM-HYSTERIA2-PK4G-85-TW"
-      - "🏆-#213-S-PREMIUM-HYSTERIA2-PK4G-85-HK"
-      - "🏆-#214-S-PREMIUM-SS-PK4G-85-US"
-      - "🏆-#215-S-PREMIUM-HYSTERIA2-PK4G-85-FI"
-      - "🏆-#216-S-PREMIUM-HYSTERIA2-PK4G-85-HK"
-      - "🏆-#217-S-PREMIUM-HYSTERIA2-PK4G-85-IN"
-      - "🏆-#218-S-PREMIUM-HYSTERIA2-PK4G-85-HK"
-      - "🏆-#219-S-PREMIUM-HYSTERIA2-PK4G-85-HK"
-      - "🏆-#220-S-PREMIUM-HYSTERIA2-PK4G-85-HK"
-      - "🏆-#221-S-PREMIUM-HYSTERIA2-PK4G-85-KR"
-      - "🏆-#222-A-SS-PK4G-84-GB"
-      - "🏆-#223-S-PREMIUM-TROJAN-PK4G-84-CA"
-      - "🏆-#224-S-PREMIUM-HYSTERIA2-PK4G-84-RO"
-      - "🏆-#225-S-PREMIUM-HYSTERIA2-PK4G-84-SG"
-      - "🏆-#226-S-PREMIUM-HYSTERIA2-PK4G-84-HK"
-      - "🏆-#227-S-PREMIUM-HYSTERIA2-PK4G-84-HK"
-      - "🏆-#228-S-PREMIUM-SS-PK4G-84-HK"
-      - "🏆-#229-S-PREMIUM-HYSTERIA2-PK4G-84-SE"
-      - "🏆-#230-S-PREMIUM-HYSTERIA2-PK4G-84-KR"
-      - "🏆-#231-S-PREMIUM-HYSTERIA2-PK4G-84-US"
-      - "🏆-#232-S-PREMIUM-HYSTERIA2-PK4G-83-KR"
-      - "🏆-#233-S-PREMIUM-HYSTERIA2-PK4G-83-RO"
-      - "🏆-#234-S-PREMIUM-HYSTERIA2-PK4G-83-JP"
-      - "🏆-#235-S-PREMIUM-HYSTERIA2-PK4G-83-KR"
-      - "🏆-#236-S-PREMIUM-VMESS-PK4G-82-JP"
-      - "🏆-#237-S-PREMIUM-SS-PK4G-82-AU"
-      - "🏆-#238-S-PREMIUM-HYSTERIA2-PK4G-82-JP"
-      - "🏆-#239-S-PREMIUM-HYSTERIA2-PK4G-82-AU"
-      - "🏆-#240-S-PREMIUM-HYSTERIA2-PK4G-81-AU"
-      - "🏆-#241-S-PREMIUM-SS-PK4G-81-JP"
-      - "🏆-#242-S-PREMIUM-SS-PK4G-81-JP"
-      - "🏆-#243-S-PREMIUM-SS-PK4G-81-JP"
-      - "🏆-#244-S-PREMIUM-SS-PK4G-81-JP"
-      - "🏆-#245-S-PREMIUM-SS-PK4G-81-JP"
-      - "🏆-#246-S-PREMIUM-SS-PK4G-81-JP"
-      - "🏆-#247-S-PREMIUM-SS-PK4G-81-JP"
-      - "🏆-#248-S-PREMIUM-SS-PK4G-81-JP"
-      - "🏆-#249-S-PREMIUM-SS-PK4G-81-JP"
-      - "🏆-#250-S-PREMIUM-SS-PK4G-81-JP"
-      - "🏆-#251-S-PREMIUM-SS-PK4G-81-JP"
-      - "🏆-#252-S-PREMIUM-SS-PK4G-81-JP"
-      - "🏆-#253-S-PREMIUM-SS-PK4G-81-JP"
-      - "🏆-#254-S-PREMIUM-SS-PK4G-81-JP"
-      - "🏆-#255-A-SS-PK4G-80-SG"
-      - "🏆-#256-A-SS-PK4G-80-SG"
-      - "🏆-#257-A-SS-PK4G-80-SG"
-      - "🏆-#258-A-SS-PK4G-80-JP"
-      - "🏆-#259-A-SS-PK4G-80-AL"
-      - "🏆-#260-A-VMESS-PK4G-80-JP"
-      - "🏆-#261-A-HYSTERIA2-PK4G-80-HK"
-      - "🏆-#262-A-SS-PK4G-79-AL"
-      - "🏆-#263-A-VLESS-PK4G-79-KR"
-      - "🏆-#264-A-SS-PK4G-79-NL"
-      - "🏆-#265-A-VLESS-PK4G-79-AE"
-      - "🏆-#266-A-HYSTERIA2-PK4G-79-HK"
-      - "🏆-#267-A-SS-PK4G-78-ZA"
-      - "🏆-#268-A-VLESS-PK4G-78-IN"
-      - "🏆-#269-A-HYSTERIA2-PK4G-76-AU"
-      - "🏆-#270-A-SS-PK4G-76-ES"
-      - "🏆-#271-A-SS-PK4G-76-UA"
-      - "🏆-#272-A-SS-PK4G-75-JP"
-      - "🏆-#273-A-SS-PK4G-75-ZA"
-      - "🏆-#274-A-SS-PK4G-74-GB"
-      - "🏆-#275-A-SS-PK4G-74-SG"
-      - "🏆-#276-A-HYSTERIA2-PK4G-74-US"
-      - "🏆-#277-A-HYSTERIA2-PK4G-74-SG"
-      - "🏆-#278-A-SS-PK4G-72-JP"
-      - "🏆-#279-A-HYSTERIA2-PK4G-72-IL"
-      - "🏆-#280-A-SS-PK4G-72-AR"
-      - "🏆-#281-A-VMESS-PK4G-71-US"
-      - "🏆-#282-A-VMESS-PK4G-71-US"
-      - "🏆-#283-A-SS-PK4G-70-NL"
-      - "🏆-#284-A-SS-PK4G-70-VN"
-      - "🏆-#285-A-SS-PK4G-70-MY"
-      - "🏆-#286-A-SS-PK4G-70-JP"
-      - "🏆-#287-A-HYSTERIA2-PK4G-67-HK"
-      - "🏆-#288-A-SS-PK4G-67-US"
-      - "🏆-#289-A-SS-PK4G-66-JP"
-      - "🏆-#290-A-VMESS-PK4G-65-KR"
-      - "🏆-#291-A-HYSTERIA2-PK4G-65-HK"
-      - "🏆-#292-A-VMESS-PK4G-65-US"
-      - "🏆-#293-A-VMESS-PK4G-65-US"
-      - "🏆-#294-A-HYSTERIA2-PK4G-63-HK"
-      - "🏆-#295-A-VMESS-PK4G-61-GB"
-      - "🏆-#296-A-VMESS-PK4G-60-US"
-      - "🏆-#297-A-VMESS-PK4G-60-US"
-      - "🏆-#298-A-VMESS-PK4G-59-US"
-      - "🏆-#299-A-VMESS-PK4G-57-US"
-      - "🏆-#300-A-VMESS-PK4G-56-US"
-      - "🏆-#301-A-VMESS-PK4G-56-US"
-      - "🏆-#302-A-SS-PK4G-55-NL"
-      - "🏆-#303-A-VMESS-PK4G-55-US"
-      - "🏆-#304-A-VMESS-PK4G-54-US"
-      - "🏆-#305-A-VMESS-PK4G-54-US"
-      - "🏆-#306-A-VLESS-PK4G-54-DE"
-      - "🏆-#307-A-VMESS-PK4G-53-US"
-      - "🏆-#308-A-VMESS-PK4G-53-US"
+      - "🏆-#189-S-PREMIUM-SS-PK4G-87-SG"
+      - "🏆-#190-S-PREMIUM-HYSTERIA2-PK4G-86-HK"
+      - "🏆-#191-S-PREMIUM-SS-PK4G-86-SG"
+      - "🏆-#192-S-PREMIUM-HYSTERIA2-PK4G-86-FR"
+      - "🏆-#193-S-PREMIUM-HYSTERIA2-PK4G-86-CH"
+      - "🏆-#194-S-PREMIUM-HYSTERIA2-PK4G-86-FI"
+      - "🏆-#195-S-PREMIUM-VMESS-WS-PK4G-86-JP"
+      - "🏆-#196-S-PREMIUM-SS-PK4G-86-ZA"
+      - "🏆-#197-S-PREMIUM-SS-PK4G-86-BG"
+      - "🏆-#198-S-PREMIUM-HYSTERIA2-PK4G-86-US"
+      - "🏆-#199-S-PREMIUM-HYSTERIA2-PK4G-86-KR"
+      - "🏆-#200-S-PREMIUM-HYSTERIA2-PK4G-86-KR"
+      - "🏆-#201-S-PREMIUM-HYSTERIA2-PK4G-86-US"
+      - "🏆-#202-S-PREMIUM-HYSTERIA2-PK4G-86-AU"
+      - "🏆-#203-S-PREMIUM-HYSTERIA2-PK4G-86-HK"
+      - "🏆-#204-S-PREMIUM-HYSTERIA2-PK4G-85-CA"
+      - "🏆-#205-A-SS-PK4G-85-GB"
+      - "🏆-#206-S-PREMIUM-VLESS-WS-PK4G-85-US"
+      - "🏆-#207-S-PREMIUM-HYSTERIA2-PK4G-85-HK"
+      - "🏆-#208-S-PREMIUM-HYSTERIA2-PK4G-85-HK"
+      - "🏆-#209-A-SS-PK4G-85-GB"
+      - "🏆-#210-A-SS-PK4G-85-GB"
+      - "🏆-#211-S-PREMIUM-HYSTERIA2-PK4G-85-HK"
+      - "🏆-#212-S-PREMIUM-SS-PK4G-85-IT"
+      - "🏆-#213-S-PREMIUM-HYSTERIA2-PK4G-84-HK"
+      - "🏆-#214-S-PREMIUM-HYSTERIA2-PK4G-84-KR"
+      - "🏆-#215-S-PREMIUM-HYSTERIA2-PK4G-84-DE"
+      - "🏆-#216-S-PREMIUM-HYSTERIA2-PK4G-84-NL"
+      - "🏆-#217-S-PREMIUM-HYSTERIA2-PK4G-84-NL"
+      - "🏆-#218-S-PREMIUM-VMESS-H2-PK4G-84-US"
+      - "🏆-#219-S-PREMIUM-HYSTERIA2-PK4G-84-AU"
+      - "🏆-#220-S-PREMIUM-HYSTERIA2-PK4G-83-JP"
+      - "🏆-#221-A-SS-PK4G-83-FR"
+      - "🏆-#222-S-PREMIUM-SS-PK4G-83-ZA"
+      - "🏆-#223-S-PREMIUM-HYSTERIA2-PK4G-82-JP"
+      - "🏆-#224-S-PREMIUM-HYSTERIA2-PK4G-82-NL"
+      - "🏆-#225-S-PREMIUM-HYSTERIA2-PK4G-81-NL"
+      - "🏆-#226-S-PREMIUM-HYSTERIA2-PK4G-81-HK"
+      - "🏆-#227-A-VLESS-WS-PK4G-81-US"
+      - "🏆-#228-S-PREMIUM-SS-PK4G-81-JP"
+      - "🏆-#229-S-PREMIUM-SS-PK4G-81-JP"
+      - "🏆-#230-S-PREMIUM-SS-PK4G-81-JP"
+      - "🏆-#231-S-PREMIUM-HYSTERIA2-PK4G-81-IN"
+      - "🏆-#232-S-PREMIUM-SS-PK4G-81-JP"
+      - "🏆-#233-A-HYSTERIA2-PK4G-80-JP"
+      - "🏆-#234-S-PREMIUM-HYSTERIA2-PK4G-80-DE"
+      - "🏆-#235-A-HYSTERIA2-PK4G-80-SE"
+      - "🏆-#236-A-SS-PK4G-79-US"
+      - "🏆-#237-A-SS-PK4G-79-NL"
+      - "🏆-#238-S-PREMIUM-HYSTERIA2-PK4G-78-AU"
+      - "🏆-#239-A-VLESS-WS-PK4G-78-LK"
+      - "🏆-#240-A-VLESS-WS-PK4G-78-IN"
+      - "🏆-#241-S-PREMIUM-HYSTERIA2-PK4G-76-KR"
+      - "🏆-#242-A-VLESS-WS-PK4G-76-KR"
+      - "🏆-#243-A-SS-PK4G-75-JP"
+      - "🏆-#244-A-SS-PK4G-74-NL"
+      - "🏆-#245-A-SS-PK4G-73-US"
+      - "🏆-#246-A-SS-PK4G-73-JP"
+      - "🏆-#247-A-HYSTERIA2-PK4G-73-RO"
+      - "🏆-#248-A-HYSTERIA2-PK4G-72-AU"
+      - "🏆-#249-A-HYSTERIA2-PK4G-71-RO"
+      - "🏆-#250-A-SS-PK4G-71-ES"
+      - "🏆-#251-A-HYSTERIA2-PK4G-71-AU"
+      - "🏆-#252-A-VMESS-WS-PK4G-71-JP"
+      - "🏆-#253-A-SS-PK4G-70-NL"
+      - "🏆-#254-A-VLESS-WS-PK4G-70-AE"
+      - "🏆-#255-A-SS-PK4G-69-KR"
+      - "🏆-#256-A-HYSTERIA2-PK4G-67-HK"
+      - "🏆-#257-A-VMESS-WS-PK4G-66-JP"
+      - "🏆-#258-A-HYSTERIA2-PK4G-64-JP"
+      - "🏆-#259-A-SS-PK4G-62-FI"
+      - "🏆-#260-A-SS-PK4G-62-CA"
+      - "🏆-#261-A-VMESS-H2-PK4G-60-FI"
+      - "🏆-#262-A-VMESS-H2-PK4G-59-FI"
+      - "🏆-#263-A-HYSTERIA2-PK4G-56-IL"
+      - "🏆-#264-A-VLESS-WS-PK4G-56-JP"
+      - "🏆-#265-A-HYSTERIA2-PK4G-55-NL"
+      - "🏆-#266-A-VMESS-WS-PK4G-55-US"
+      - "🏆-#267-A-VLESS-HTTPUPGRADE-PK4G-53-US"
+      - "🏆-#268-A-HYSTERIA2-PK4G-53-NL"
