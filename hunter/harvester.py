@@ -1,17 +1,23 @@
 #!/usr/bin/env python3
 """
-Premium Config Hunter v2.7 (custom address CDN fingerprint + mismatch rescue)
+Premium Config Hunter v2.8 (native transport leap)
 =================================================
 Deep-harvests public VLESS / VMess / Trojan / Shadowsocks / Hysteria2 configs
 from GitHub, then proves which ones are actually fast by sending real traffic
 through every candidate with sing-box.
 
 Rules baked in:
-  * VLESS / VMess / Trojan  -> WebSocket transport ONLY.
+  * VLESS / VMess / Trojan  -> native WebSocket, HTTPUpgrade, gRPC and
+                               HTTP/H2. A transport is never assumed to work
+                               just because the client was changed: the server
+                               must support it, and real traffic must prove it.
+                               XHTTP/SplitHTTP is counted and deferred because
+                               official sing-box cannot test it.
   * Shadowsocks / Hysteria2 -> no transport restriction, strictest quality bar.
-  * Custom address IP       -> only applied to the WS trio; the original
-                               SNI / Host header is kept, and a config is only
-                               kept if it really works through that address.
+  * Custom address IP       -> only the VLESS/VMess/Trojan CDN transports;
+                               SNI / Host / path / gRPC service name are kept,
+                               CDN and port rules are transport-specific, and a
+                               config is kept only if real traffic proves it.
   * Longevity               -> git-history archaeology (was this exact config
                                already published 30 days ago and still works?)
                                + a ledger file that remembers every run.
@@ -29,12 +35,17 @@ try:
 except Exception:
     yaml = None
 
-UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) PremiumConfigHunter/2.7"}
+UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) PremiumConfigHunter/2.8"}
 SOURCE_STATS = {}  # url -> dict(fetched,failed,extracted,unique_new,dropped_non_ws,tested,premium)
 URI_RE = re.compile(r"(?:vless|vmess|trojan|ss|hysteria2|hy2)://[^\s\"'<>`\\]+", re.I)
 URL_RE = re.compile(r"https?://[^\s\"'<>`\\]+")
 B64_RE = re.compile(r"^[A-Za-z0-9+/=_-]{80,}$")
-WS_PROTOS = {"vless", "vmess", "trojan"}
+WS_PROTOS = {"vless", "vmess", "trojan"}  # old name kept for compatibility
+CDN_PROTOS = WS_PROTOS
+SUPPORTED_CDN_TRANSPORTS = {"ws", "httpupgrade", "grpc", "http"}
+TRANSPORT_LABELS = {"ws": "WS", "httpupgrade": "HTTPUPGRADE",
+                    "grpc": "GRPC", "http": "H2", "xhttp": "XHTTP"}
+_TRANSPORT_SEEN = set()
 ALL_PROTOS = ["vless", "vmess", "trojan", "ss", "hysteria2"]
 START = time.time()
 
@@ -75,12 +86,22 @@ def sha(s, n=16):
 # outbound template (no tag yet), `uri` is the share link we output.
 # --------------------------------------------------------------------------
 def make_cfg(proto, uri, host, port, outbound, transport="", tls=False,
-             sni="", host_header="", path="", cred="", name=""):
+             sni="", host_header="", path="", cred="", name="",
+             service_name="", native_early_data=0):
     fp_src = "|".join([proto, host.lower(), str(port), cred, path, sni.lower()])
+    if proto in CDN_PROTOS and transport != "ws":
+        # Ledger compatibility: WebSocket fingerprints are byte-for-byte the
+        # old ones. Only newly admitted transports get a discriminator, so
+        # a gRPC service can never collide with a WS path in the ledger.
+        fp_src += "|" + str(transport) + "|" + str(service_name or "")
     ep_src = "|".join([proto, host.lower(), str(port)])
     return dict(proto=proto, uri=uri, host=host, port=int(port), outbound=outbound,
                 transport=transport, tls=tls, sni=sni, host_header=host_header,
-                path=path, cred=cred, name=name, sources=set(), source_count=0,
+                path=path, cred=cred, name=name, service_name=service_name or "",
+                native_early_data=int(native_early_data or 0),
+                transport_variant="", variant_proven=False,
+                variant_base_fingerprint="",
+                sources=set(), source_count=0,
                 fingerprint=sha(fp_src), endpoint=sha(ep_src),
                 tcp_ms=None, lat=None, jitter=None, ok_rounds=0, rounds=0,
                 speed_mbps=None, upload_mbps=None, loaded_lat_ms=None,
@@ -124,6 +145,57 @@ def ws_transport(path, host_header):
         tr["headers"] = {"Host": host_header}
     return tr
 
+def normalize_transport(value):
+    t = str(value or "tcp").strip().lower().replace("_", "").replace("-", "")
+    return {"websocket": "ws", "ws": "ws", "httpupgrade": "httpupgrade",
+            "grpc": "grpc", "h2": "http", "http": "http",
+            "xhttp": "xhttp", "splithttp": "xhttp", "raw": "tcp",
+            "none": "tcp", "tcp": "tcp"}.get(t, t)
+
+def _early_data_value(path):
+    m = re.search(r"[?&]ed=(\d+)", str(path or ""))
+    return min(8192, int(m.group(1))) if m else 0
+
+def _clean_upgrade_path(path):
+    path = path or "/"
+    if "?" in path:
+        p, q = path.split("?", 1)
+        keep = [kv for kv in q.split("&") if not kv.startswith(("ed=", "eh="))]
+        return p + (("?" + "&".join(keep)) if keep else "")
+    return path
+
+def _set_transport_alpn(tls, transport):
+    """Upgrade transports are HTTP/1.1; gRPC and H2 need h2. Never copy a
+    WebSocket ALPN rule onto gRPC (that was a v2.7 custom-variant bug)."""
+    if not tls:
+        return tls
+    if transport in ("ws", "httpupgrade") and tls.get("alpn"):
+        tls["alpn"] = ["http/1.1"]
+    elif transport in ("grpc", "http"):
+        tls["alpn"] = ["h2"]
+    return tls
+
+def _transport_alpn(transport):
+    return "h2" if transport in ("grpc", "http") else "http/1.1"
+
+def build_transport(transport, path, host_header, service_name=""):
+    if transport == "ws":
+        return ws_transport(path, host_header)
+    if transport == "httpupgrade":
+        tr = {"type": "httpupgrade", "path": _clean_upgrade_path(path)}
+        if host_header:
+            tr["host"] = host_header
+        return tr
+    if transport == "grpc":
+        return {"type": "grpc", "service_name": service_name or ""}
+    if transport == "http":
+        tr = {"type": "http", "path": path or "/"}
+        hosts = [x.strip() for x in str(host_header or "").split(",") if x.strip()]
+        if hosts:
+            tr["host"] = hosts
+        return tr
+    return None
+
 def parse_generic(proto, uri):
     """vless:// / trojan:// / vmess:// (URL style)"""
     u = urllib.parse.urlparse(uri)
@@ -134,7 +206,7 @@ def parse_generic(proto, uri):
     cred = urllib.parse.unquote(u.username or "")
     if u.password:
         cred = cred + ":" + urllib.parse.unquote(u.password)
-    transport = (q.get("type") or q.get("network") or "tcp").lower()
+    transport = normalize_transport(q.get("type") or q.get("network") or "tcp")
     security = (q.get("security") or ("tls" if proto == "trojan" else "none")).lower()
     sni = q.get("sni") or q.get("peer") or q.get("host") or host
     host_header = q.get("host") or ""
@@ -152,25 +224,22 @@ def parse_generic(proto, uri):
     if proto == "vless" and q.get("flow") and transport == "tcp":
         ob["flow"] = q["flow"]
     t = tls_block(security, sni, insecure, q.get("fp", ""), q.get("alpn", ""))
-    if transport == "ws" and t and t.get("alpn"):
-        t["alpn"] = ["http/1.1"]   # WebSocket upgrade is HTTP/1.1, never h2
+    _set_transport_alpn(t, transport)
+    service_name = (q.get("serviceName") or q.get("service_name")
+                    or q.get("servicename") or "")
+    if transport == "grpc" and not service_name and path not in ("", "/"):
+        service_name = path.strip("/")
     if security == "reality" and t is not None:
         t["reality"] = {"enabled": True, "public_key": q.get("pbk", ""),
                         "short_id": q.get("sid", "")}
     if t:
         ob["tls"] = t
-    if transport == "ws":
-        ob["transport"] = ws_transport(path, host_header)
-    elif transport in ("grpc",):
-        ob["transport"] = {"type": "grpc", "service_name": q.get("serviceName", "")}
-    elif transport in ("httpupgrade",):
-        ob["transport"] = {"type": "httpupgrade", "path": path,
-                           **({"host": host_header} if host_header else {})}
-    elif transport in ("h2", "http"):
-        ob["transport"] = {"type": "http", "path": path,
-                           **({"host": [host_header]} if host_header else {})}
+    tr = build_transport(transport, path, host_header, service_name)
+    if tr:
+        ob["transport"] = tr
     return make_cfg(proto, uri, host, port, ob, transport, bool(t), sni,
-                    host_header, path, cred, name)
+                    host_header, path, cred, name, service_name=service_name,
+                    native_early_data=_early_data_value(path))
 
 def parse_vmess(uri):
     body = uri[8:].split("#")[0].strip()
@@ -183,7 +252,7 @@ def parse_vmess(uri):
     host, port = j.get("add"), int(j.get("port") or 443)
     if not host:
         return None
-    transport = (j.get("net") or "tcp").lower()
+    transport = normalize_transport(j.get("net") or "tcp")
     tls_on = (j.get("tls") or "").lower() == "tls"
     sni = j.get("sni") or j.get("host") or host
     host_header = j.get("host") or ""
@@ -191,18 +260,21 @@ def parse_vmess(uri):
     ob = {"type": "vmess", "server": host, "server_port": port,
           "uuid": j.get("id", ""), "security": j.get("scy") or "auto",
           "alter_id": int(j.get("aid") or 0)}
+    service_name = (j.get("serviceName") or j.get("service_name")
+                    or (path if transport == "grpc" else ""))
     if tls_on:
         ob["tls"] = {"enabled": True, "server_name": sni, "insecure": False,
                      "utls": {"enabled": True, "fingerprint": j.get("fp") or "chrome"}}
-    if transport == "ws":
-        ob["transport"] = ws_transport(path, host_header)
-    elif transport == "grpc":
-        ob["transport"] = {"type": "grpc", "service_name": path}
-    elif transport in ("h2", "http"):
-        ob["transport"] = {"type": "http", "path": path,
-                           **({"host": [host_header]} if host_header else {})}
+        if j.get("alpn"):
+            ob["tls"]["alpn"] = [a for a in str(j["alpn"]).split(",") if a]
+        _set_transport_alpn(ob["tls"], transport)
+    tr = build_transport(transport, path, host_header, service_name)
+    if tr:
+        ob["transport"] = tr
     return make_cfg("vmess", uri, host, port, ob, transport, tls_on, sni,
-                    host_header, path, j.get("id", ""), j.get("ps", ""))
+                    host_header, path, j.get("id", ""), j.get("ps", ""),
+                    service_name=service_name,
+                    native_early_data=_early_data_value(path))
 
 def parse_ss(uri):
     rest = uri[5:]
@@ -315,11 +387,28 @@ def clash_to_cfg(p):
     if not host or not port:
         return None
     name = p.get("name", "")
-    network = (p.get("network") or "tcp").lower()
+    network = normalize_transport(p.get("network") or "tcp")
     ws_opts = p.get("ws-opts") or {}
-    path = ws_opts.get("path") or "/"
-    headers = ws_opts.get("headers") or {}
-    host_header = headers.get("Host") or headers.get("host") or ""
+    grpc_opts = p.get("grpc-opts") or {}
+    h2_opts = p.get("h2-opts") or p.get("http-opts") or {}
+    if ws_opts.get("v2ray-http-upgrade"):
+        network = "httpupgrade"
+    service_name = (grpc_opts.get("grpc-service-name")
+                    or grpc_opts.get("service-name") or "")
+    if network in ("ws", "httpupgrade"):
+        path = ws_opts.get("path") or "/"
+        headers = ws_opts.get("headers") or {}
+        host_header = headers.get("Host") or headers.get("host") or ""
+    elif network == "http":
+        path = h2_opts.get("path") or "/"
+        _hosts = h2_opts.get("host") or []
+        host_header = ",".join(_hosts) if isinstance(_hosts, list) else str(_hosts)
+    elif network == "grpc":
+        path = "/"
+        host_header = ""
+    else:
+        path = ws_opts.get("path") or h2_opts.get("path") or "/"
+        host_header = ""
     sni = p.get("servername") or p.get("sni") or host_header or host
     tls_on = bool(p.get("tls"))
     insecure = bool(p.get("skip-cert-verify"))
@@ -338,12 +427,21 @@ def clash_to_cfg(p):
             ob["tls"] = {"enabled": True, "server_name": sni, "insecure": insecure,
                          "utls": {"enabled": True,
                                   "fingerprint": p.get("client-fingerprint") or "chrome"}}
-        if network == "ws":
-            ob["transport"] = ws_transport(path, host_header)
-        q = {"type": network, "security": "tls" if tls_on else "none",
-             "sni": sni, "host": host_header, "path": path,
+        if tls_on:
+            if p.get("alpn"):
+                ob["tls"]["alpn"] = list(p["alpn"])
+            _set_transport_alpn(ob["tls"], network)
+        tr = build_transport(network, path, host_header, service_name)
+        if tr:
+            ob["transport"] = tr
+        q = {"type": "h2" if network == "http" else network,
+             "security": "tls" if tls_on else "none",
+             "sni": sni, "host": host_header,
+             "path": "" if network == "grpc" else path,
+             "serviceName": service_name if network == "grpc" else "",
              "fp": p.get("client-fingerprint") or "",
-             "alpn": "http/1.1" if network == "ws" and tls_on else
+             "alpn": _transport_alpn(network) if tls_on and
+                     network in SUPPORTED_CDN_TRANSPORTS else
                      ",".join(p.get("alpn") or [])}
         if t == "vmess":      # v2.3 dropped these from the exported link
             q.update(aid=str(ob.get("alter_id", 0)), scy=ob.get("security", "auto"))
@@ -353,7 +451,9 @@ def clash_to_cfg(p):
                + urllib.parse.urlencode({k: v for k, v in q.items() if v})
                + "#" + urllib.parse.quote(str(name)))
         return make_cfg(t, uri, host, port, ob, network, tls_on, sni,
-                        host_header, path, str(cred), str(name))
+                        host_header, path, str(cred), str(name),
+                        service_name=service_name,
+                        native_early_data=_early_data_value(path))
     if t in ("ss", "shadowsocks"):
         method, password = p.get("cipher", ""), p.get("password", "")
         ob = {"type": "shadowsocks", "server": host, "server_port": int(port),
@@ -1405,7 +1505,7 @@ def tcp_prefilter(cfgs, deadline, stats=None, probe=None):
     return alive
 
 # --------------------------------------------------------------------------
-# Custom address IP (WS trio only), scoring, renaming, outputs
+# Custom address IP (CDN transports), scoring, renaming, outputs
 # --------------------------------------------------------------------------
 CF_HTTPS_PORTS = {443, 2053, 2083, 2087, 2096, 8443}
 CF_HTTP_PORTS = {80, 8080, 8880, 2052, 2082, 2086, 2095}
@@ -1578,14 +1678,58 @@ def classify_cdn(c, resolver=None, header_fetcher=None, network=True,
         c["cdn_evidence"] = ""
     return c["cdn_class"]
 
+def _is_reality(c):
+    return bool(((c.get("outbound") or {}).get("tls") or {}).get("reality"))
+
+def transport_cdn_allows(c, effective="auto"):
+    """Transport-specific CDN rules (v2.8).
+
+    CloudFront: WebSocket is HTTP/1.1 on viewer ports 80/443; gRPC is
+    secure HTTP/2 on 443 and only when the distribution enables it, so a
+    native gRPC config is tried and must prove itself. HTTPUpgrade/H2 are
+    not invented for CloudFront. Cloudflare: WS/HTTPUpgrade may use its
+    HTTP/HTTPS ports (a non-CDN native port is moved to 443/80 when the
+    custom variant is made); gRPC/H2 need TLS and are put on 443. REALITY
+    is bound to the origin and never goes through a swapped CDN address.
+    """
+    if (c.get("proto") not in CDN_PROTOS
+            or c.get("transport") not in SUPPORTED_CDN_TRANSPORTS
+            or _is_reality(c)):
+        return False
+    cls, tr = c.get("cdn_class") or "unknown", c.get("transport")
+    port = int(c.get("port") or 0)
+    def front():
+        return ((tr == "ws" and port in CLOUDFRONT_PORTS)
+                or (tr == "grpc" and c.get("tls") and port == 443))
+    def flare():
+        return tr in ("ws", "httpupgrade") or bool(c.get("tls"))
+    if effective == "cloudfront":
+        return cls == "cloudfront" and front()
+    if effective == "cloudflare":
+        return cls != "cloudfront" and flare()
+    if cls == "cloudfront":
+        return front()
+    return flare()
+
 def cdn_mode_allows(c, mode):
-    if mode == "cloudfront":
-        return (c.get("cdn_class") == "cloudfront"
-                and int(c.get("port") or 0) in CLOUDFRONT_PORTS)
-    if mode == "cloudflare":
-        return c.get("cdn_class") != "cloudfront"
-    return not (c.get("cdn_class") == "cloudfront"
-                and int(c.get("port") or 0) not in CLOUDFRONT_PORTS)
+    return transport_cdn_allows(c, mode or "auto")
+
+def custom_port_for(c, effective="auto"):
+    """Port the swapped-address variant should actually use."""
+    port, tr = int(c.get("port") or 443), c.get("transport")
+    cls = c.get("cdn_class") or "unknown"
+    if effective == "cloudfront" or cls == "cloudfront":
+        return 443 if tr == "grpc" else port
+    if effective == "cloudflare" or cls == "cloudflare":
+        if tr in ("grpc", "http"):
+            return 443
+        if port not in CF_HTTPS_PORTS | CF_HTTP_PORTS:
+            return 443 if c.get("tls") else 80
+        if c.get("tls") and port in CF_HTTP_PORTS:
+            return 443
+        if not c.get("tls") and port in CF_HTTPS_PORTS:
+            return 80
+    return port
 
 # ---- v2.7 fingerprint the custom address itself ----
 # v2.6 classified origins but never the address they were swapped onto,
@@ -1747,7 +1891,7 @@ def origin_allowed_for_address(c, info):
 
 
 def cdn_likelihood(c):
-    """How likely is this WS config to work through a swapped CDN address?
+    """How likely is this CDN-transport config to work through a swapped address?
     CDN routing needs TLS (or a CF HTTP port) + a real SNI/Host domain."""
     score = 0
     ob = c.get("outbound") or {}
@@ -1779,7 +1923,7 @@ def cdn_likelihood(c):
         score += 20
     else:
         score -= 10
-    if c.get("path") not in ("", "/"):
+    if c.get("path") not in ("", "/") or c.get("service_name"):
         score += 10
     score += min(15, c.get("source_count", 0) * 3)
     score += min(15, c.get("age_days", 0) / 2)
@@ -1791,17 +1935,20 @@ def cdn_likelihood(c):
     return c["cdn_score"]
 
 def custom_variant_identity(c, custom):
-    return (c["proto"], c.get("cred", ""), (c.get("sni") or "").lower(),
+    return (c["proto"], c.get("transport", ""), c.get("cred", ""),
+            (c.get("sni") or "").lower(),
             (c.get("host_header") or "").lower(), c.get("path", ""),
-            int(c["port"]), str(custom).lower())
+            c.get("service_name", ""), int(c["port"]), str(custom).lower())
 
 def custom_ip_variant(cfg, custom, sni_override=None, host_override=None,
                       port_override=None, kind="base"):
     """Same config, address replaced by the user's custom IP/domain.
-    SNI and WS Host header stay original -- that is what lets a CDN
-    (e.g. Cloudflare) route it to the right origin. Fallback kinds may
+    SNI, Host/authority, path and gRPC service name stay original -- that
+    is what lets a CDN route it to the right origin. Fallback kinds may
     swap which name is used as SNI vs Host, or move to port 443."""
-    if cfg["proto"] not in WS_PROTOS:
+    if (cfg["proto"] not in CDN_PROTOS
+            or cfg.get("transport") not in SUPPORTED_CDN_TRANSPORTS
+            or _is_reality(cfg)):
         return None
     origin_host = cfg.get("origin_host") or cfg["host"]
     eff_sni = sni_override or cfg.get("sni") or origin_host
@@ -1818,9 +1965,15 @@ def custom_ip_variant(cfg, custom, sni_override=None, host_override=None,
     if tr.get("type") == "ws":
         tr.setdefault("headers", {})
         tr["headers"]["Host"] = eff_host
-        if (v["outbound"].get("tls") or {}).get("alpn"):
-            v["outbound"]["tls"]["alpn"] = ["http/1.1"]
-    tested_path = tr.get("path") if tr.get("type") == "ws" else None
+    elif tr.get("type") == "httpupgrade":
+        tr["host"] = eff_host
+    elif tr.get("type") == "http":
+        tr["host"] = [eff_host]
+    elif tr.get("type") == "grpc":
+        tr["service_name"] = cfg.get("service_name", "")
+    _set_transport_alpn(v["outbound"].get("tls"), cfg.get("transport"))
+    tested_path = (tr.get("path") if tr.get("type") in
+                   ("ws", "httpupgrade", "http") else None)
     v["host"] = custom
     v["port"] = port
     v["sni"] = eff_sni
@@ -1856,8 +2009,10 @@ def custom_ip_variant(cfg, custom, sni_override=None, host_override=None,
             j["sni"] = eff_sni
             if tested_path:
                 j["path"] = tested_path  # link = what was tested (no ?ed=)
+            if cfg.get("transport") == "grpc":
+                j["path"] = cfg.get("service_name", "")
             if j.get("alpn"):
-                j["alpn"] = "http/1.1"
+                j["alpn"] = _transport_alpn(cfg.get("transport"))
             v["uri"] = "vmess://" + base64.b64encode(json.dumps(j).encode()).decode()
         except Exception:
             v["uri"] = cfg["uri"]
@@ -1870,17 +2025,32 @@ def custom_ip_variant(cfg, custom, sni_override=None, host_override=None,
         q["host"] = eff_host
         if tested_path:
             q["path"] = tested_path      # link = what was tested (no ?ed=)
+        if cfg.get("transport") == "grpc" and cfg.get("service_name"):
+            q["serviceName"] = cfg["service_name"]
         if q.get("alpn"):
-            q["alpn"] = "http/1.1"
+            q["alpn"] = _transport_alpn(cfg.get("transport"))
         if cfg.get("tls"):
             q["sni"] = eff_sni
         v["uri"] = head + "?" + urllib.parse.urlencode(q) + (("#" + frag) if frag else "")
     return v
 
+def _interleave_transports(ranked):
+    """Native non-WS configs are rarer; do not let thousands of WS clones
+    starve them, but do not assume they are better either. Measured real
+    delay decides the final order."""
+    buckets = {k: [c for c in ranked if c.get("transport") == k]
+               for k in ("ws", "httpupgrade", "grpc", "http")}
+    rest = [c for c in ranked if c.get("transport") not in buckets]
+    out = []
+    while any(buckets.values()):
+        for k, n in (("ws", 20), ("httpupgrade", 5), ("grpc", 5), ("http", 3)):
+            out.extend(buckets[k][:n]); buckets[k] = buckets[k][n:]
+    return out + rest
+
 def prepare_custom_origins(origins, custom_cdn="auto", meta=None,
                            classifier=None, deadline=None,
                            address_plan=None):
-    """Rank WS origins, drop identity clones, classify the CDN by real
+    """Rank CDN-transport origins, drop identity clones, classify the CDN by real
     evidence, then filter/order for the chosen mode. CloudFront mode
     tries ONLY evidence-backed CloudFront origins on viewer ports
     80/443; Cloudflare mode never wastes waves on CloudFront-only
@@ -1893,9 +2063,11 @@ def prepare_custom_origins(origins, custom_cdn="auto", meta=None,
             continue
         cdn_likelihood(c)
         classify_cdn(c, network=False)
-        key = (c["proto"], c.get("cred", ""), (c.get("sni") or "").lower(),
+        key = (c["proto"], c.get("transport", ""), c.get("cred", ""),
+               (c.get("sni") or "").lower(),
                (c.get("host_header") or "").lower(), c.get("path", ""),
-               int(c["port"]), (c.get("origin_host") or c["host"]).lower())
+               c.get("service_name", ""), int(c["port"]),
+               (c.get("origin_host") or c["host"]).lower())
         old = best.get(key)
         if old is None or (c["cdn_score"], c.get("source_count", 0)) > \
                 (old["cdn_score"], old.get("source_count", 0)):
@@ -1953,7 +2125,7 @@ def prepare_custom_origins(origins, custom_cdn="auto", meta=None,
         decorated.append((occ[okey] // 3, -c["cdn_score"], c))
         occ[okey] += 1
     decorated.sort(key=lambda x: (x[0], x[1]))
-    ranked = [c for _, _, c in decorated]
+    ranked = _interleave_transports([c for _, _, c in decorated])
     if custom_cdn == "auto" or (address_plan and len(
             {i.get("effective") for i in address_plan.values()}) > 1):
         buckets = {k: [c for c in ranked if c.get("cdn_class") == k]
@@ -2013,6 +2185,8 @@ def _fallback_variants(origins, ips, seen_identities, limit_origins=None,
         if custom_cdn == "cloudfront" or c.get("cdn_class") == "cloudfront":
             continue  # correct distribution SNI/Host, viewer ports only:
                       # no SNI swaps, no Cloudflare port games
+        if c.get("transport") not in ("ws", "httpupgrade"):
+            continue  # gRPC authority / H2 host are not WS headers to swap
         sni, host = c.get("sni") or "", c.get("host_header") or ""
         origin = c.get("origin_host") or c["host"]
         tries = []
@@ -2079,7 +2253,7 @@ def hunt_custom_ip(origins, ips, target, deadline, tester=None,
     meta["origins_considered"] = len(ordered)
     meta["cdn_likely_origins"] = sum(1 for c in ordered if c["cdn_score"] >= 60)
     log(f"Custom-IP hunt: target {target} proven-working via {ips}; "
-        f"{len(ordered)} unique WS origins ranked by CDN-likelihood "
+        f"{len(ordered)} unique CDN-transport origins ranked by CDN-likelihood "
         f"({meta['cdn_likely_origins']} strongly CDN-likely)")
     working, working_ids = [], set()
     seen_identities, failed_origins = set(), []
@@ -2114,7 +2288,10 @@ def hunt_custom_ip(origins, ips, target, deadline, tester=None,
                 for ip in ips:
                     if not origin_allowed_for_address(c, address_plan.get(ip)):
                         continue
-                    v = custom_ip_variant(c, ip)
+                    _eff = (address_plan.get(ip) or {}).get("effective") or "auto"
+                    _port = custom_port_for(c, _eff)
+                    v = custom_ip_variant(
+                        c, ip, port_override=_port if _port != c["port"] else None)
                     if not v:
                         continue
                     ident = custom_variant_identity(v, ip)
@@ -2163,12 +2340,14 @@ def hunt_custom_ip(origins, ips, target, deadline, tester=None,
                 working.append(c)
         # remember failed origins for fallback waves (match by identity)
         if batch_origins:
-            alive_keys = {(c["proto"], c.get("cred", ""),
-                           (c.get("origin_host") or "").lower())
+            alive_keys = {(c["proto"], c.get("transport", ""), c.get("cred", ""),
+                           (c.get("origin_host") or "").lower(),
+                           c.get("path", ""), c.get("service_name", ""))
                           for c in survivors}
             for c in batch_origins:
-                key = (c["proto"], c.get("cred", ""),
-                       (c.get("origin_host") or c["host"]).lower())
+                key = (c["proto"], c.get("transport", ""), c.get("cred", ""),
+                       (c.get("origin_host") or c["host"]).lower(),
+                       c.get("path", ""), c.get("service_name", ""))
                 if key not in alive_keys and c["cdn_score"] >= 45:
                     failed_origins.append(c)
         log(f"custom-IP wave {wave}: {len(working)}/{target} working "
@@ -2189,6 +2368,195 @@ def hunt_custom_ip(origins, ips, target, deadline, tester=None,
         + (" [pool exhausted]" if meta["pool_exhausted"] else "")
         + (" [time budget reached]" if meta["time_exhausted"] else ""))
     return working, funnel, meta
+
+
+# ---- v2.8 bounded, proven-only transport A/B variants ----
+# Research verdict: changing a WebSocket client to HTTPUpgrade does NOT
+# generally work, because a WebSocket server expects RFC 6455 framing and
+# HTTPUpgrade carries raw bytes after the upgrade. Native transports are
+# the leap. The only experiments here are tiny, on already-working custom
+# backends, re-measured against a fresh base control, and exported only
+# when real traffic proves a clear win. No mux is invented: Xray Mux.Cool
+# and sing-box multiplex are incompatible protocols.
+def _clone_cfg(c):
+    v = dict(c)
+    v["sources"] = set(c.get("sources") or set())
+    v["outbound"] = json.loads(json.dumps(c.get("outbound") or {}))
+    v["site_results"] = dict(c.get("site_results") or {})
+    v["quality_samples"] = list(c.get("quality_samples") or [])
+    v["lat_samples"] = list(c.get("lat_samples") or [])
+    return v
+
+def _rewrite_variant_uri(v, transport=None, early_data=0):
+    uri = v["uri"]
+    if v["proto"] == "vmess" and "@" not in uri[8:].split("#")[0]:
+        j = json.loads(b64decode_loose(uri[8:].split("#")[0]))
+        if transport:
+            j["net"] = "h2" if transport == "http" else transport
+        if early_data:
+            j["path"] = _clean_upgrade_path(j.get("path") or "/") + f"?ed={early_data}"
+        v["uri"] = "vmess://" + base64.b64encode(json.dumps(j).encode()).decode()
+        return v
+    base, _, frag = uri.partition("#")
+    head, _, query = base.partition("?")
+    q = {k: vals[0] for k, vals in urllib.parse.parse_qs(query).items()}
+    if transport:
+        q["type"] = "h2" if transport == "http" else transport
+    if early_data:
+        q["path"] = _clean_upgrade_path(q.get("path") or v.get("path") or "/") \
+            + f"?ed={early_data}"
+    v["uri"] = head + "?" + urllib.parse.urlencode(q) + (("#" + frag) if frag else "")
+    return v
+
+def make_transport_variant(base, kind):
+    if not base.get("custom_ip") or is_cloudfront_custom(base):
+        return None
+    if kind == "alt-port":
+        if base.get("transport") not in ("ws", "httpupgrade") or not base.get("tls"):
+            return None
+        port = 8443 if int(base["port"]) == 443 else 443
+        v = custom_ip_variant(base, base["custom_ip"], port_override=port,
+                              kind=kind)
+    elif kind in ("early-data", "httpupgrade-exp"):
+        if base.get("transport") != "ws" or not base.get("tls"):
+            return None
+        v = custom_ip_variant(base, base["custom_ip"], kind=kind)
+        if not v:
+            return None
+        if kind == "early-data":
+            tr = v["outbound"].setdefault("transport", {"type": "ws", "path": "/"})
+            tr["max_early_data"] = 2560
+            tr["early_data_header_name"] = "Sec-WebSocket-Protocol"
+            _rewrite_variant_uri(v, early_data=2560)
+        else:
+            v["transport"] = "httpupgrade"
+            v["outbound"]["transport"] = build_transport(
+                "httpupgrade", base.get("path") or "/", v.get("host_header"))
+            _rewrite_variant_uri(v, transport="httpupgrade")
+    else:
+        return None
+    if not v:
+        return None
+    v["transport_variant"] = kind
+    v["variant_proven"] = False
+    v["variant_base_fingerprint"] = base["fingerprint"]
+    v["custom_cdn_detected"] = base.get("custom_cdn_detected", "")
+    v["custom_cdn_effective"] = base.get("custom_cdn_effective", "")
+    v["cdn_class"] = base.get("cdn_class", "unknown")
+    v["cdn_evidence"] = base.get("cdn_evidence", "")
+    return v
+
+def choose_variant_winner(control, variants):
+    """A variant must really work and clearly beat a fresh base control.
+    A tie keeps the base: no novelty bonus, no unproven export."""
+    base_ms = control.get("quality_median_ms")
+    if not base_ms or control.get("quality_ok", 0) < 3:
+        return None
+    proven = []
+    for v in variants:
+        tested, ok = v.get("quality_tested", 0), v.get("quality_ok", 0)
+        ms = v.get("quality_median_ms")
+        if tested < 4 or ok < tested - 1 or not ms:
+            continue
+        if ms > base_ms - max(40, base_ms * 0.12):
+            continue
+        if (control.get("quality_p95_ms") and v.get("quality_p95_ms")
+                and v["quality_p95_ms"] > control["quality_p95_ms"] * 1.25 + 100):
+            continue
+        proven.append(v)
+    return min(proven, key=lambda v: v["quality_median_ms"]) if proven else None
+
+def apply_transport_variants(finalists, alive, deadline, delay_tester=None,
+                             sustained_tester=None, stats=None, limit=12):
+    """Tiny A/B test on the best already-working custom backends.
+
+    At most `limit` bases; early-data and one alternate Cloudflare HTTPS
+    port where legal, plus an HTTPUpgrade experiment on at most 6 WS
+    backends (expected to fail unless that server really supports both).
+    Winners must also carry the bounded download if the base did. Lists
+    are updated in place so the later stability test re-proves winners.
+    """
+    meta = {"bases": 0, "tried": {}, "proven": {}, "wins": {}}
+    bases = [c for c in sorted(finalists, key=custom_rank_key)
+             if c.get("custom_ip") and proven_working(c)
+             and site_status(c) in ("good", "weak")
+             and c.get("quality_median_ms") and not is_cloudfront_custom(c)][:limit]
+    if not bases or time.time() >= deadline:
+        return meta
+    meta["bases"] = len(bases)
+    controls, by_base = [], {}
+    for i, base in enumerate(bases):
+        control = _clone_cfg(base)
+        control.update(quality_tested=0, quality_ok=0, quality_samples=[],
+                       quality_median_ms=None, quality_p95_ms=None,
+                       quality_jitter_ms=None)
+        controls.append(control)
+        kinds = []
+        if base.get("transport") == "ws" and base.get("tls"):
+            kinds.append("early-data")
+            if i < 6:
+                kinds.append("httpupgrade-exp")
+        if ((base.get("custom_cdn_effective") == "cloudflare"
+             or base.get("cdn_class") == "cloudflare")
+                and base.get("transport") in ("ws", "httpupgrade")):
+            kinds.append("alt-port")
+        vs = [v for v in (make_transport_variant(base, k) for k in kinds) if v]
+        by_base[base["fingerprint"]] = (base, control, vs)
+        for v in vs:
+            k = v["transport_variant"]
+            meta["tried"][k] = meta["tried"].get(k, 0) + 1
+    jobs = controls + [v for _, _, vs in by_base.values() for v in vs]
+    (delay_tester or test_real_delay)(jobs, deadline)
+    provisional = []
+    for base, control, vs in by_base.values():
+        for v in vs:
+            if v.get("quality_tested", 0) >= 4 and \
+                    v.get("quality_ok", 0) >= v["quality_tested"] - 1:
+                k = v["transport_variant"]
+                meta["proven"][k] = meta["proven"].get(k, 0) + 1
+        winner = choose_variant_winner(control, vs)
+        if winner:
+            provisional.append((base, winner))
+    if provisional and time.time() < deadline:
+        (sustained_tester or test_sustained)(
+            [v for _, v in provisional], deadline)
+    replacements = {}
+    for base, v in provisional:
+        if (base.get("sustained_bytes", 0) >= 1_500_000
+                and v.get("sustained_bytes", 0) < 1_500_000):
+            continue      # fast handshake, failed carry: base stays
+        for field in ("site_tested", "site_ok", "site_blocked", "site_failed",
+                      "site_results", "browsing_ms", "browsing_total_ms",
+                      "concurrent_tested", "concurrent_ok", "concurrent_ms",
+                      "exit_ip", "exit_loc", "exit_country", "exit_asn",
+                      "exit_org", "age_days", "server_age_days", "source_count",
+                      "prior_times_seen", "prior_best_lat", "dead_count",
+                      "custom_safety_net"):
+            v[field] = base.get(field)
+        v["lat"] = v.get("quality_median_ms")
+        v["jitter"] = v.get("quality_jitter_ms") or 0
+        v["probes"] = v.get("quality_tested", 0)
+        v["probe_ok"] = v.get("quality_ok", 0)
+        v["ok_rounds"] = v.get("quality_ok", 0)
+        v["rounds"] = v.get("quality_tested", 0)
+        v["loss_rate"] = 1 - v["probe_ok"] / max(1, v["probes"])
+        v["variant_proven"] = True
+        replacements[base["fingerprint"]] = v
+        k = v["transport_variant"]
+        meta["wins"][k] = meta["wins"].get(k, 0) + 1
+    for lst in (finalists, alive):
+        for i, c in enumerate(lst):
+            if c["fingerprint"] in replacements:
+                lst[i] = replacements[c["fingerprint"]]
+    if stats is not None:
+        stats["transport_variant_bases"] = meta["bases"]
+        for group in ("tried", "proven", "wins"):
+            for k, n in meta[group].items():
+                stats[f"transport_variant_{group}_{k.replace('-', '_')}"] = n
+    log(f"Transport A/B: {meta['bases']} bases, tried {meta['tried']}, "
+        f"proven {meta['proven']}, clear wins {meta['wins']} "
+        f"(unproven variants are never exported)")
+    return meta
 
 def write_import_exports(outdir, cfgs, singbox_name, clash_names,
                          group_name="🏆 PREMIUM"):
@@ -2264,17 +2632,16 @@ def carrier_transport_score(c):
     """How friendly the transport/port is likely to be on mobile data /5.
 
     No claim is made that Telenor or Ufone blocks a particular protocol.
-    TLS WebSocket on 443 looks most like ordinary HTTPS; Shadowsocks has low
-    overhead; Hysteria2 is excellent on a lossy line when UDP is left alone,
-    but mobile networks are the place UDP is most often shaped, so it is kept
-    in the mix without being assumed to win.
+    v2.8 deliberately gives no transport a speed bonus: WS, HTTPUpgrade,
+    gRPC and H2 are ranked by measured real delay, sites and carry. Only
+    the small carrier-friendliness of TLS/443 remains here.
     """
     port = int(c.get("port") or 0)
     if c["proto"] == "hysteria2":
         score = 3.5 if port == 443 else 3.0
-    elif c.get("transport") == "ws" and c.get("tls"):
-        score = 5.0 if port == 443 else 4.5 if port in CF_HTTPS_PORTS else 3.5
-    elif c.get("transport") == "ws":
+    elif c["proto"] in CDN_PROTOS and c.get("tls"):
+        score = 4.5 if port == 443 else 4.0 if port in CF_HTTPS_PORTS else 3.5
+    elif c["proto"] in CDN_PROTOS:
         score = 3.5 if port == 80 else 3.0
     elif c["proto"] == "ss":
         score = 4.5 if port == 443 else 3.5 if port in (80, 8443) else 2.5
@@ -2330,6 +2697,9 @@ def select_pakistan_finalists(alive, wanted, custom_finalists):
     ordered = sorted([c for c in alive if not c.get("custom_ip")],
                      key=pakistan_prelim_key)
     for proto in wanted:
+        for tr in ("ws", "httpupgrade", "grpc", "http"):
+            add([c for c in ordered if c["proto"] == proto
+                 and c.get("transport") == tr], limit=15)
         add([c for c in ordered if c["proto"] == proto], limit=50)
     by_country = collections.defaultdict(list)
     for c in ordered:
@@ -2507,6 +2877,10 @@ def score_cfg(c, max_lat, min_speed, profile=STANDARD_PROFILE):
 
 def display_name(c, rank):
     bits = [f"#{rank}", c["tier"] or "OK", c["proto"].upper()]
+    if c.get("transport") in TRANSPORT_LABELS and c["proto"] in CDN_PROTOS:
+        bits.append(TRANSPORT_LABELS[c["transport"]])
+    if c.get("variant_proven") and c.get("transport_variant"):
+        bits.append("AB-" + c["transport_variant"].upper())
     if c.get("score_profile") == PAKISTAN_4G_PROFILE:
         # No runner ms/Mbps in the name: "936ms" for Singapore was the
         # distance to GitHub, and would only mislead on the phone.
@@ -2552,12 +2926,29 @@ def clash_proxy(c, rank):
             p["servername"] = tls["server_name"]
             p["sni"] = tls["server_name"]
         p["skip-cert-verify"] = bool(tls.get("insecure"))
+    if tls.get("alpn"):
+        p["alpn"] = list(tls["alpn"])
     tr = ob.get("transport") or {}
-    if tr.get("type") == "ws":
+    if tr.get("type") in ("ws", "httpupgrade"):
         p["network"] = "ws"
-        headers = tr.get("headers") or {}
+        headers = dict(tr.get("headers") or {})
+        if tr.get("type") == "httpupgrade" and tr.get("host"):
+            headers["Host"] = tr["host"]
         p["ws-opts"] = {"path": tr.get("path", "/"),
                         **({"headers": headers} if headers else {})}
+        if tr.get("type") == "httpupgrade":
+            p["ws-opts"]["v2ray-http-upgrade"] = True
+        if tr.get("max_early_data"):
+            p["ws-opts"]["max-early-data"] = tr["max_early_data"]
+            p["ws-opts"]["early-data-header-name"] = \
+                tr.get("early_data_header_name", "Sec-WebSocket-Protocol")
+    elif tr.get("type") == "grpc":
+        p["network"] = "grpc"
+        p["grpc-opts"] = {"grpc-service-name": tr.get("service_name", "")}
+    elif tr.get("type") == "http":
+        p["network"] = "h2"
+        p["h2-opts"] = {"path": tr.get("path", "/"),
+                        **({"host": list(tr["host"])} if tr.get("host") else {})}
     return p
 
 def dump_yaml(obj, indent=0):
@@ -2625,8 +3016,10 @@ def enrich_exit_info(cfgs, deadline, limit=200):
 
 def renamed_uri(c, rank):
     bits = [f"#{rank}", c["tier"] or "OK", c["proto"].upper()]
-    if c["transport"] == "ws":
-        bits.append("WS")
+    if c.get("transport") in TRANSPORT_LABELS and c["proto"] in CDN_PROTOS:
+        bits.append(TRANSPORT_LABELS[c["transport"]])
+    if c.get("variant_proven") and c.get("transport_variant"):
+        bits.append("AB-" + c["transport_variant"].upper())
     if c.get("score_profile") == PAKISTAN_4G_PROFILE:
         bits.append(f"PK4G-{round(c['score'])}")
     else:
@@ -2657,6 +3050,22 @@ def renamed_uri(c, rank):
             return uri
     return uri.split("#")[0] + "#" + urllib.parse.quote(label)
 
+def export_reparses(c):
+    """The exported link must come back as the same protocol, transport,
+    address, port and gRPC service -- not merely parse as something."""
+    back = parse_uri(renamed_uri(c, 1))
+    if not back or back["proto"] != c["proto"]:
+        return False
+    if c["proto"] in CDN_PROTOS:
+        if back.get("transport") != c.get("transport"):
+            return False
+        if c.get("transport") == "grpc" and \
+                back.get("service_name", "") != c.get("service_name", ""):
+            return False
+        if int(back["port"]) != int(c["port"]):
+            return False
+    return True
+
 def write_outputs(outdir, ranked, args, stats, source_yield):
     os.makedirs(outdir, exist_ok=True)
     profile = getattr(args, "internet_profile", STANDARD_PROFILE)
@@ -2665,7 +3074,7 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
     def dump(name, cfgs):
         # Client compatibility sanity: never export a link our own parser
         # cannot read back.
-        cfgs = [c for c in cfgs if parse_uri(renamed_uri(c, 1))]
+        cfgs = [c for c in cfgs if export_reparses(c)]
         lines = [renamed_uri(c, i + 1) for i, c in enumerate(cfgs)]
         with open(os.path.join(outdir, name), "w") as f:
             f.write("\n".join(lines) + ("\n" if lines else ""))
@@ -2872,7 +3281,7 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
                         cloudfront_tier(c) if is_cloudfront_custom(c) else "",
                         renamed_uri(c, i + 1)])
     elapsed_min = round((time.time() - START) / 60, 1)
-    lines = ["# 🏆 Premium Config Hunter v2.6 — report", "",
+    lines = ["# 🏆 Premium Config Hunter v2.8 — report", "",
              f"**Internet profile: {profile}**", "",
              f"Run finished {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')} "
              f"in {elapsed_min} minutes (you chose {args.duration_minutes} minutes; "
@@ -2888,10 +3297,30 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
              else SCORE_FORMULA, ""]
     for k, v in stats.items():
         lines.append(f"- **{k}:** {v}")
+    lines += ["", "## Transports (v2.8, measured not assumed)", "",
+              "| Transport | Found unique | Working | Best real-delay median |",
+              "|---|---:|---:|---:|"]
+    for tr in ("ws", "httpupgrade", "grpc", "http", "xhttp"):
+        working = [c for c in ranked if c.get("transport") == tr
+                   and c["proto"] in CDN_PROTOS]
+        medians = [c["quality_median_ms"] for c in working
+                   if c.get("quality_median_ms")]
+        lines.append(
+            f"| {TRANSPORT_LABELS[tr]} | {stats.get(f'transport_found_{tr}', 0)} "
+            f"| {len(working)} | {str(min(medians)) + ' ms' if medians else '-'} |")
+    lines += ["",
+              "XHTTP/SplitHTTP is counted but not exported: official sing-box "
+              "cannot really test it, and an untested config is never called "
+              "working. Transport A/B variants (early data, one alternate "
+              "Cloudflare port, a tiny HTTPUpgrade experiment) appear only "
+              "with an AB- label after beating a fresh base control in real "
+              "traffic; the stats above show tried/proven/wins. A WebSocket "
+              "server does not generally become HTTPUpgrade by changing the "
+              "client -- the server must support it."]
     measured = [c for c in ranked if c.get("site_tested", 0) >= 4]
     if measured:
         counts = collections.Counter(site_status(c) for c in measured)
-        lines += ["", "## Real-site + quality test (v2.6)", "",
+        lines += ["", "## Real-site + quality test (v2.8)", "",
                   f"{len(measured)} finalists were asked to open "
                   f"{len(REAL_SITES)} small real pages on different "
                   f"companies/networks (no Google, no Cloudflare): "
@@ -3130,10 +3559,19 @@ def harvest(urls, pool, stats, label):
         st["fetched"] += 1
         for c in extract_configs(text, url):
             st["extracted"] += 1
-            if c["proto"] in WS_PROTOS and c["transport"] != "ws":
-                stats["dropped_non_ws"] += 1
-                st["dropped_non_ws"] += 1
-                continue
+            if c["proto"] in CDN_PROTOS:
+                if c["fingerprint"] not in _TRANSPORT_SEEN:
+                    _TRANSPORT_SEEN.add(c["fingerprint"])
+                    stats[f"transport_found_{c['transport']}"] += 1
+                if c["transport"] == "xhttp":
+                    stats["xhttp_found_deferred"] = stats.get(
+                        "transport_found_xhttp", 0)
+                    continue  # official sing-box cannot prove XHTTP
+                if c["transport"] not in SUPPORTED_CDN_TRANSPORTS:
+                    stats["dropped_unsupported_transport"] += 1
+                    stats["dropped_non_ws"] += 1  # legacy stat name
+                    st["dropped_non_ws"] += 1
+                    continue
             old = pool.get(c["fingerprint"])
             if old:
                 old["sources"] |= c["sources"]
@@ -3145,11 +3583,12 @@ def harvest(urls, pool, stats, label):
     return results
 
 def select_candidates(pool, cap, per_host_cap=25):
-    """Round-robin by protocol, fastest TCP first, diversity-capped per host,
-    so one giant provider can't crowd out hysteria2/shadowsocks."""
+    """Round-robin by protocol AND transport, diversity-capped per host,
+    so thousands of WS configs cannot crowd out native HTTPUpgrade/gRPC/H2
+    (or hysteria2/shadowsocks)."""
     by_proto = collections.defaultdict(list)
     for c in pool:
-        by_proto[c["proto"]].append(c)
+        by_proto[(c["proto"], c.get("transport", ""))].append(c)
     for proto in by_proto:
         # v2: previously-good / long-lived / new configs first, repeatedly
         # dead endpoints last, then fastest TCP. See priority in main().
@@ -3160,7 +3599,11 @@ def select_candidates(pool, cap, per_host_cap=25):
     idx = collections.Counter()
     while len(chosen) < cap:
         progressed = False
-        for proto in ALL_PROTOS:
+        keys = [(p, t) for p in ALL_PROTOS
+                for t in ("ws", "httpupgrade", "grpc", "http", "tcp", "quic")
+                if (p, t) in by_proto]
+        keys += [k for k in by_proto if k not in keys]
+        for proto in keys:
             lst = by_proto.get(proto, [])
             while idx[proto] < len(lst):
                 c = lst[idx[proto]]; idx[proto] += 1
@@ -3337,7 +3780,7 @@ def main():
     #      variants are NOT thrown into the general queue to starve. ----
     custom_alive = []
     if args.custom_ips:
-        ws_origins = [c for c in cfgs if c["proto"] in WS_PROTOS]
+        ws_origins = [c for c in cfgs if c["proto"] in CDN_PROTOS]  # all native CDN transports
         common_ports = [p for p, _ in collections.Counter(
             c["port"] for c in ws_origins).most_common(8)]
         preflight = preflight_custom_ips(args.custom_ips, common_ports)
@@ -3500,6 +3943,12 @@ def main():
         finalists += spare
         stats["spare_time_speed_measured"] = sum(
             1 for c in spare if c.get("sustained_tested"))
+    # v2.8 tiny proven-only transport A/B on best working custom backends.
+    # Before stability, so any winner is re-proved near the end of the run.
+    if args.custom_ips and time.time() < deadline_all - 720:
+        run_phase("transport_variants", lambda: apply_transport_variants(
+            finalists, alive,
+            min(deadline_all - 600, time.time() + 360), stats=stats), stats)
     # Country/ASN before scoring, not after: the Pakistan route score and
     # phone-list diversity should use the best information available.
     run_phase("enrich", lambda: enrich_exit_info(
