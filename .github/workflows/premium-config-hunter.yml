@@ -1,4 +1,4 @@
-name: 🏆 Premium Config Hunter v2.6 🇵🇰
+name: 🏆 Premium Config Hunter v2.7 🇵🇰
 
 # Deep-harvests public VLESS/VMess/Trojan (WebSocket only), Shadowsocks and
 # Hysteria2 configs from all over GitHub, then proves the fastest ones with
@@ -39,7 +39,7 @@ on:
         default: "50"
         options: ["20", "50", "100", "200"]
       custom_cdn:
-        description: "Custom IP is which CDN? cloudfront = only CloudFront servers, cloudflare = skip CloudFront, auto = not sure"
+        description: "Custom IP CDN? auto detects each address and a strong mismatch is corrected; cloudfront/cloudflare if you are sure"
         type: choice
         default: auto
         options: [auto, cloudfront, cloudflare]
@@ -172,6 +172,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "Nothing new to commit."
           else
-            git commit -m "🏆 Premium configs v2.6 $(date -u +%F)"
+            git commit -m "🏆 Premium configs v2.7 $(date -u +%F)"
             git push
           fi
