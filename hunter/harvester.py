@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Premium Config Hunter v2.6 (easy CloudFront tiers, never-empty if working)
+Premium Config Hunter v2.7 (custom address CDN fingerprint + mismatch rescue)
 =================================================
 Deep-harvests public VLESS / VMess / Trojan / Shadowsocks / Hysteria2 configs
 from GitHub, then proves which ones are actually fast by sending real traffic
@@ -29,7 +29,7 @@ try:
 except Exception:
     yaml = None
 
-UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) PremiumConfigHunter/2.5"}
+UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) PremiumConfigHunter/2.7"}
 SOURCE_STATS = {}  # url -> dict(fetched,failed,extracted,unique_new,dropped_non_ws,tested,premium)
 URI_RE = re.compile(r"(?:vless|vmess|trojan|ss|hysteria2|hy2)://[^\s\"'<>`\\]+", re.I)
 URL_RE = re.compile(r"https?://[^\s\"'<>`\\]+")
@@ -99,6 +99,8 @@ def make_cfg(proto, uri, host, port, outbound, transport="", tls=False,
                 quality_jitter_ms=None, sustained_tested=0,
                 sustained_bytes=0, sustained_mbps=None, quality_score=0,
                 cdn_class="unknown", cdn_evidence="",
+                custom_cdn_detected="", custom_cdn_effective="",
+                custom_safety_net=False,
                 origin_asn="", origin_org="")
 
 def tls_block(security, sni, insecure, fp="", alpn=""):
@@ -1198,21 +1200,70 @@ def cloudfront_counts(cfgs, found=None):
     counts["weak_total"] = counts["weak"] + counts["unmeasured"]
     return counts
 
-def select_custom_top(custom, target, mode="auto", suspect=False):
-    """Main custom list. CloudFront: tiers in order, never empty while a
-    proven-working CloudFront config exists. Non-CloudFront: v2.5 strict
-    gate unchanged. Auto: strict gated first, then CloudFront tiers."""
-    cf = cloudfront_working(custom)
-    if mode == "cloudfront":
+def _cfg_effective_cdn(c, address_plan=None):
+    if c.get("custom_cdn_effective"):
+        return c["custom_cdn_effective"]
+    info = (address_plan or {}).get(c.get("custom_ip")) or {}
+    return info.get("effective") or ""
+
+def _cfg_detected_cdn(c, address_plan=None):
+    if c.get("custom_cdn_detected"):
+        return c["custom_cdn_detected"]
+    info = (address_plan or {}).get(c.get("custom_ip")) or {}
+    return info.get("detected") or ""
+
+def select_custom_top(custom, target, mode="auto", suspect=False,
+                      address_plan=None):
+    """Main custom list, per-address aware (v2.7).
+
+    CloudFront: easy tiers, never empty while proven working.
+    Non-CloudFront: v2.5 strict gate. Safety net: if that gate would
+    leave a DETECTED-Cloudflare address with nothing while proven-
+    working configs exist for it, its best working configs are included
+    after the gated ones, labelled WEAK -- delivery over an empty file,
+    without lowering any general list. A mismatch-corrected address
+    (effective CDN on its configs) is honoured even when the dropdown
+    said the other CDN; without address evidence, v2.6 mode rules stay.
+    """
+    def allowed(c):
+        if _cfg_effective_cdn(c, address_plan):
+            return True      # already paired to its own address in the hunt
+        if mode == "cloudfront":
+            return is_cloudfront_custom(c)
+        return True
+    pool = [c for c in custom if allowed(c)]
+    cf = cloudfront_working(pool)
+    if mode == "cloudfront" and not any(
+            _cfg_effective_cdn(c, address_plan) == "cloudflare" for c in pool):
         return cf[:target]
-    gated = sorted([c for c in custom
+    gated = sorted([c for c in pool
                     if quality_gate(c, require_sustained=not suspect)],
                    key=custom_rank_key)
     out = gated[:target]
-    if mode != "cloudflare" and len(out) < target:
-        seen = {c["fingerprint"] for c in out}
+    seen = {c["fingerprint"] for c in out}
+    if len(out) < target:
         out += [c for c in cf if c["fingerprint"] not in seen][:target - len(out)]
-    return out
+        seen = {c["fingerprint"] for c in out}
+    # Safety net, per detected-Cloudflare address left with nothing.
+    by_addr = collections.defaultdict(list)
+    for c in pool:
+        if (c.get("custom_ip") and proven_working(c)
+                and not is_cloudfront_custom(c)
+                and _cfg_detected_cdn(c, address_plan) == "cloudflare"):
+            by_addr[c["custom_ip"]].append(c)
+    for addr, cfgs in by_addr.items():
+        if len(out) >= target:
+            break
+        if any(c.get("custom_ip") == addr for c in out):
+            continue
+        for c in sorted(cfgs, key=custom_rank_key):
+            if len(out) >= target:
+                break
+            if c["fingerprint"] in seen:
+                continue
+            c["custom_safety_net"] = True
+            out.append(c); seen.add(c["fingerprint"])
+    return out[:target]
 
 def custom_cdn_mode(args):
     return (getattr(args, "custom_cdn", None)
@@ -1438,7 +1489,7 @@ def sanitize_filename(value):
 # whole hunt. Evidence, strongest first: distribution/zone suffix in
 # host/SNI/Host, DNS canonical name (CNAME target), response headers
 # (x-amz-cf-* vs cf-ray), then a reliably-known Amazon/Cloudflare ASN.
-# The user's own address is NEVER classified or guessed from.
+# The user's own address is fingerprinted separately in v2.7, below.
 CLOUDFRONT_SUFFIXES = (".cloudfront.net",)
 CLOUDFLARE_SUFFIXES = (".workers.dev", ".pages.dev", ".trycloudflare.com",
                        ".cfargotunnel.com")
@@ -1535,6 +1586,164 @@ def cdn_mode_allows(c, mode):
         return c.get("cdn_class") != "cloudfront"
     return not (c.get("cdn_class") == "cloudfront"
                 and int(c.get("port") or 0) not in CLOUDFRONT_PORTS)
+
+# ---- v2.7 fingerprint the custom address itself ----
+# v2.6 classified origins but never the address they were swapped onto,
+# so cloudfront mode with a Cloudflare address (or mixed addresses from
+# different CDNs) could waste a whole run and deliver nothing. The
+# address is matched LOCALLY against the official Cloudflare IP ranges
+# and AWS ip-ranges.json (CLOUDFRONT service) -- it is not sent to any
+# lookup service. Direct response headers are the fallback. Downloads
+# are time-bounded and cached per run; failure means unknown, never a
+# guess. A strong mismatch is auto-corrected per address, loudly.
+CLOUDFLARE_RANGE_URLS = ("https://www.cloudflare.com/ips-v4",
+                         "https://www.cloudflare.com/ips-v6")
+AWS_RANGES_URL = "https://ip-ranges.amazonaws.com/ip-ranges.json"
+_CDN_RANGES_CACHE = None
+
+def _parse_networks(text):
+    nets = []
+    for line in str(text or "").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            nets.append(ipaddress.ip_network(line, strict=False))
+        except Exception:
+            pass
+    return nets
+
+def load_cdn_ranges(fetcher=None, timeout=8):
+    """Official ranges, cached per run. Graceful: a failed download
+    leaves that side empty (unknown), it never crashes the run."""
+    global _CDN_RANGES_CACHE
+    if fetcher is None and _CDN_RANGES_CACHE is not None:
+        return _CDN_RANGES_CACHE
+    def get(url):
+        try:
+            return fetcher(url) if fetcher else fetch(url, timeout=timeout)
+        except Exception:
+            return None
+    ranges = {"cloudflare": [], "cloudfront": [], "errors": []}
+    for url in CLOUDFLARE_RANGE_URLS:
+        nets = _parse_networks(get(url))
+        if nets:
+            ranges["cloudflare"] += nets
+        else:
+            ranges["errors"].append("cloudflare ranges unavailable")
+    raw = get(AWS_RANGES_URL)
+    try:
+        doc = json.loads(raw) if isinstance(raw, str) else (raw or {})
+        for pre in doc.get("prefixes") or []:
+            if pre.get("service") == "CLOUDFRONT" and pre.get("ip_prefix"):
+                ranges["cloudfront"] += _parse_networks(pre["ip_prefix"])
+        for pre in doc.get("ipv6_prefixes") or []:
+            if pre.get("service") == "CLOUDFRONT" and pre.get("ipv6_prefix"):
+                ranges["cloudfront"] += _parse_networks(pre["ipv6_prefix"])
+    except Exception:
+        pass
+    if not ranges["cloudfront"]:
+        ranges["errors"].append("aws cloudfront ranges unavailable")
+    if fetcher is None:
+        _CDN_RANGES_CACHE = ranges
+    return ranges
+
+def _range_class(ip_text, ranges):
+    try:
+        ip = ipaddress.ip_address(str(ip_text).strip("[]"))
+    except Exception:
+        return None
+    hits = [cls for cls in ("cloudfront", "cloudflare")
+            if any(ip.version == n.version and ip in n
+                   for n in (ranges or {}).get(cls) or [])]
+    return hits[0] if len(hits) == 1 else None   # overlap: do not guess
+
+def _address_headers(address, timeout=4):
+    """Direct HEAD to the address itself (no lookup service). CDN edges
+    usually answer even an unknown Host with their own headers."""
+    host = f"[{address}]" if ":" in str(address) and not str(address).startswith("[") else str(address)
+    for scheme in ("http", "https"):
+        try:
+            req = urllib.request.Request(f"{scheme}://{host}/", method="HEAD",
+                                         headers=UA)
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return {k.lower(): v for k, v in r.headers.items()}
+        except urllib.error.HTTPError as e:
+            return {k.lower(): v for k, v in (e.headers or {}).items()}
+        except Exception:
+            continue
+    return {}
+
+def fingerprint_custom_address(address, ranges=None, header_fetcher=None,
+                               resolver=None):
+    """Strong evidence only: domain suffix, official ranges matched
+    locally, or direct response headers. Otherwise unknown."""
+    addr = str(address or "").strip().lower().rstrip(".")
+    ranges = ranges if ranges is not None else load_cdn_ranges()
+    cls = _suffix_class(addr)
+    if cls:
+        return {"detected": cls, "evidence": "domain suffix"}
+    ips = []
+    try:
+        ips = [str(ipaddress.ip_address(addr.strip("[]")))]
+    except Exception:
+        if resolver is not None:
+            ips = list(resolver(addr) or [])
+        else:
+            try:
+                ips = sorted({x[4][0] for x in socket.getaddrinfo(
+                    addr, 443, proto=socket.IPPROTO_TCP)})
+            except Exception:
+                ips = []
+    classes = {c for c in (_range_class(ip, ranges) for ip in ips) if c}
+    if len(classes) == 1:
+        return {"detected": classes.pop(), "evidence": "official ranges"}
+    headers = (header_fetcher(addr) if header_fetcher
+               else _address_headers(addr))
+    cls = _header_class(headers)
+    if cls:
+        return {"detected": cls, "evidence": "response headers"}
+    return {"detected": "unknown", "evidence": ""}
+
+def plan_custom_addresses(ips, selected="auto", ranges=None,
+                          header_fetcher=None, resolver=None,
+                          fingerprint=None):
+    """Per-address plan. Detected CDN wins over the dropdown (mismatch
+    rescue); unknown respects the selection exactly as v2.6."""
+    selected = selected or "auto"
+    plan = {}
+    for addr in ips or []:
+        info = (fingerprint(addr) if fingerprint else
+                fingerprint_custom_address(addr, ranges=ranges,
+                                           header_fetcher=header_fetcher,
+                                           resolver=resolver))
+        detected = info.get("detected") or "unknown"
+        corrected = (detected in ("cloudfront", "cloudflare")
+                     and selected not in ("auto", detected))
+        effective = detected if detected in ("cloudfront", "cloudflare") else selected
+        plan[addr] = {"selected": selected, "detected": detected,
+                      "evidence": info.get("evidence") or "",
+                      "effective": effective, "corrected": bool(corrected)}
+        if corrected:
+            log(f"⚠️⚠️ CDN MISMATCH CORRECTED: you selected {selected}, "
+                f"but one custom address is {detected} "
+                f"({info.get('evidence') or 'strong evidence'}). "
+                f"That address will hunt {detected} servers instead, "
+                f"so the run is not wasted.")
+        elif detected != "unknown":
+            log(f"Custom address detected as {detected} "
+                f"({info.get('evidence')}); pairing it with {effective} servers.")
+        else:
+            log(f"Custom address CDN unknown; keeping your selection "
+                f"({selected}) for it.")
+    return plan
+
+def origin_allowed_for_address(c, info):
+    """CloudFront address: evidence-backed CloudFront origins on viewer
+    ports only. Cloudflare address: Cloudflare-class plus unknown custom
+    domains (many real Cloudflare zones have no suffix), never
+    CloudFront. Auto/unknown: v2.6 auto behaviour."""
+    return cdn_mode_allows(c, (info or {}).get("effective") or "auto")
 
 
 def cdn_likelihood(c):
@@ -1669,7 +1878,8 @@ def custom_ip_variant(cfg, custom, sni_override=None, host_override=None,
     return v
 
 def prepare_custom_origins(origins, custom_cdn="auto", meta=None,
-                           classifier=None, deadline=None):
+                           classifier=None, deadline=None,
+                           address_plan=None):
     """Rank WS origins, drop identity clones, classify the CDN by real
     evidence, then filter/order for the chosen mode. CloudFront mode
     tries ONLY evidence-backed CloudFront origins on viewer ports
@@ -1699,11 +1909,14 @@ def prepare_custom_origins(origins, custom_cdn="auto", meta=None,
             if c.get("cdn_class") == "unknown":
                 classifier(c)
     else:
-        cap = 2500 if custom_cdn == "cloudfront" else 1200
+        modes = ({i.get("effective") for i in address_plan.values()}
+                 if address_plan else {custom_cdn})
+        only_front = modes == {"cloudfront"}
+        cap = 2500 if "cloudfront" in modes else 1200
         todo = [c for c in ranked if c.get("cdn_class") == "unknown"
                 and _cdn_names(c)
                 and (int(c["port"]) in CLOUDFRONT_PORTS
-                     if custom_cdn == "cloudfront"
+                     if only_front
                      else int(c["port"]) in CF_HTTPS_PORTS | CF_HTTP_PORTS)][:cap]
         def probe(c):
             if deadline and time.time() > deadline:
@@ -1727,7 +1940,11 @@ def prepare_custom_origins(origins, custom_cdn="auto", meta=None,
             f"{c.get('cdn_class')}:{c.get('cdn_evidence') or 'none'}"
             for c in ranked if c.get("cdn_class") != "unknown"))
         meta["custom_cdn"] = custom_cdn
-    ranked = [c for c in ranked if cdn_mode_allows(c, custom_cdn)]
+    if address_plan:
+        ranked = [c for c in ranked if any(
+            origin_allowed_for_address(c, i) for i in address_plan.values())]
+    else:
+        ranked = [c for c in ranked if cdn_mode_allows(c, custom_cdn)]
     occ = collections.Counter()
     decorated = []
     for c in ranked:
@@ -1737,7 +1954,8 @@ def prepare_custom_origins(origins, custom_cdn="auto", meta=None,
         occ[okey] += 1
     decorated.sort(key=lambda x: (x[0], x[1]))
     ranked = [c for _, _, c in decorated]
-    if custom_cdn == "auto":
+    if custom_cdn == "auto" or (address_plan and len(
+            {i.get("effective") for i in address_plan.values()}) > 1):
         buckets = {k: [c for c in ranked if c.get("cdn_class") == k]
                    for k in ("cloudfront", "cloudflare", "unknown")}
         ranked = []
@@ -1784,7 +2002,7 @@ def preflight_custom_ips(ips, candidate_ports=None, timeout=2.5):
     return result
 
 def _fallback_variants(origins, ips, seen_identities, limit_origins=None,
-                       custom_cdn="auto"):
+                       custom_cdn="auto", address_plan=None):
     """SNI/Host-swap and port-443 variants for promising origins whose
     base variant failed. Identity-deduped against everything tested."""
     out = []
@@ -1807,6 +2025,9 @@ def _fallback_variants(origins, ips, seen_identities, limit_origins=None,
         if c["port"] not in CF_HTTPS_PORTS | CF_HTTP_PORTS and c.get("tls"):
             tries.append(dict(port_override=443, kind="port-443"))
         for ip in ips:
+            if address_plan and not origin_allowed_for_address(
+                    c, address_plan.get(ip)):
+                continue
             for kw in tries:
                 v = custom_ip_variant(c, ip, **kw)
                 if not v:
@@ -1819,7 +2040,8 @@ def _fallback_variants(origins, ips, seen_identities, limit_origins=None,
     return out
 
 def hunt_custom_ip(origins, ips, target, deadline, tester=None,
-                   preflight=None, custom_cdn="auto", classifier=None):
+                   preflight=None, custom_cdn="auto", classifier=None,
+                   address_plan=None):
     """Dedicated custom-IP pipeline (v2.1): waves of CDN-likely variants
     across ALL supplied IPs from the start, fast 1-round probe then full
     confirm rounds for survivors, expanding deeper (and into SNI/Host
@@ -1835,9 +2057,25 @@ def hunt_custom_ip(origins, ips, target, deadline, tester=None,
             "origins_considered": 0, "cdn_likely_origins": 0}
     if not ips or target <= 0:
         return [], funnel, meta
+    if address_plan is None:
+        address_plan = plan_custom_addresses(ips, custom_cdn)
+    meta["custom_address_plan"] = address_plan
+    meta["cdn_mismatch_corrections"] = [
+        {"selected": i["selected"], "detected": i["detected"],
+         "evidence": i["evidence"], "effective": i["effective"]}
+        for i in address_plan.values() if i.get("corrected")]
+    meta["origins_tried_by_cdn"] = {}
+    meta["working_by_cdn"] = {}
+    for ip, info in address_plan.items():
+        if ip in funnel:
+            funnel[ip].update(detected_cdn=info.get("detected"),
+                              cdn_evidence=info.get("evidence"),
+                              effective_cdn=info.get("effective"),
+                              mismatch_corrected=bool(info.get("corrected")))
     ordered = prepare_custom_origins(
         origins, custom_cdn=custom_cdn, meta=meta, classifier=classifier,
-        deadline=min(deadline, time.time() + 300))
+        deadline=min(deadline, time.time() + 300),
+        address_plan=address_plan)
     meta["origins_considered"] = len(ordered)
     meta["cdn_likely_origins"] = sum(1 for c in ordered if c["cdn_score"] >= 60)
     log(f"Custom-IP hunt: target {target} proven-working via {ips}; "
@@ -1860,7 +2098,8 @@ def hunt_custom_ip(origins, ips, target, deadline, tester=None,
         if want_fallback and not fallback_queue:
             fallback_queue = _fallback_variants(
                 sorted(failed_origins, key=lambda c: -c["cdn_score"]),
-                ips, seen_identities, custom_cdn=custom_cdn)
+                ips, seen_identities, custom_cdn=custom_cdn,
+                address_plan=address_plan)
             if fallback_queue:
                 meta["fallback_used"] = True
                 log(f"Custom-IP fallbacks prepared: {len(fallback_queue)} "
@@ -1871,8 +2110,10 @@ def hunt_custom_ip(origins, ips, target, deadline, tester=None,
         elif idx < len(ordered):
             batch_origins = ordered[idx:idx + chunk]
             idx += len(batch_origins)
-            for c in batch_origins:          # interleave IPs equally
+            for c in batch_origins:          # each address, its own CDN only
                 for ip in ips:
+                    if not origin_allowed_for_address(c, address_plan.get(ip)):
+                        continue
                     v = custom_ip_variant(c, ip)
                     if not v:
                         continue
@@ -1892,6 +2133,12 @@ def hunt_custom_ip(origins, ips, target, deadline, tester=None,
         wave += 1
         meta["waves"] = wave
         for v in variants:
+            _info = address_plan.get(v["custom_ip"]) or {}
+            v["custom_cdn_detected"] = _info.get("detected") or ""
+            v["custom_cdn_effective"] = _info.get("effective") or ""
+            _cls = v.get("cdn_class") or "unknown"
+            meta["origins_tried_by_cdn"][_cls] = \
+                meta["origins_tried_by_cdn"].get(_cls, 0) + 1
             funnel[v["custom_ip"]]["created"] += 1
             funnel[v["custom_ip"]]["tested"] += 1
             for src in v["sources"]:
@@ -1930,8 +2177,13 @@ def hunt_custom_ip(origins, ips, target, deadline, tester=None,
         yield_rate = len(survivors) / max(1, len(variants))
         if yield_rate < 0.02 and chunk < 2400:
             chunk = min(2400, int(chunk * 1.8) + 1)   # dig deeper, faster
+    meta["working_by_cdn"] = dict(collections.Counter(
+        c.get("cdn_class") or "unknown" for c in working))
     for ip in ips:
         funnel[ip]["alive"] = sum(1 for c in working if c["custom_ip"] == ip)
+        funnel[ip]["working_by_cdn"] = dict(collections.Counter(
+            c.get("cdn_class") or "unknown" for c in working
+            if c["custom_ip"] == ip))
     log(f"Custom-IP hunt finished: {len(working)}/{target} proven-working "
         f"in {wave} wave(s)"
         + (" [pool exhausted]" if meta["pool_exhausted"] else "")
@@ -2269,6 +2521,8 @@ def display_name(c, rank):
         bits.append(loc)
     if is_cloudfront_custom(c):
         bits.append("CLOUDFRONT-" + cloudfront_tier(c).upper())
+    elif c.get("custom_safety_net"):
+        bits.append("CLOUDFLARE-WEAK")
     return "🏆-" + "-".join(bits)
 
 def clash_proxy(c, rank):
@@ -2386,6 +2640,8 @@ def renamed_uri(c, rank):
         bits.append(c["exit_loc"].replace("/", "-"))
     if is_cloudfront_custom(c):
         bits.append("CLOUDFRONT-" + cloudfront_tier(c).upper())
+    elif c.get("custom_safety_net"):
+        bits.append("CLOUDFLARE-WEAK")
     if site_status(c) == "restricted":
         bits.append("RESTRICTED")
     if c["custom_ip"]:
@@ -2436,7 +2692,9 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
         # v2.6: non-CloudFront stays hard-gated; CloudFront tiers fill in
         # order (good, ok, weak, unmeasured), so a proven-working
         # CloudFront config can never be gated into an empty main list.
-        custom_top = select_custom_top(custom_ranked, target, mode, suspect)
+        _plan = (getattr(args, "custom_meta", None) or {}).get("custom_address_plan")
+        custom_top = select_custom_top(custom_ranked, target, mode, suspect,
+                                       address_plan=_plan)
         dump("custom_ip_top.txt", custom_top)
         dump("custom_ip_premium.txt",
              [c for c in gated if c["tier"] in ("S-PREMIUM", "A")])
@@ -2445,8 +2703,9 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
             dump(f"custom_ip_{sanitize_filename(ip)}.txt",
                  select_custom_top([c for c in custom_ranked
                                     if c["custom_ip"] == ip],
-                                   target, mode, suspect))
-        if mode != "cloudflare":
+                                   target, mode, suspect,
+                                   address_plan=_plan))
+        if mode != "cloudflare" or cloudfront_working(custom_ranked):
             front = cloudfront_working(custom_ranked)
             dump("cloudfront_configs.txt", front[:target])
             dump("cloudfront_all_working.txt", front)
@@ -2536,7 +2795,14 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
             f.write(clash_text)
     with open(os.path.join(outdir, "START_HERE.txt"), "w") as f:
         _mode = custom_cdn_mode(args)
-        if (args.custom_ips or custom_ranked) and _mode != "cloudflare":
+        for _fix in ((getattr(args, "custom_meta", None) or {})
+                     .get("cdn_mismatch_corrections") or []):
+            f.write(f"CDN MISMATCH CORRECTED: you selected "
+                    f"{_fix.get('selected')}, but one custom address is "
+                    f"{_fix.get('detected')} ({_fix.get('evidence')}). "
+                    f"That address hunted {_fix.get('effective')} servers "
+                    f"instead, so the run was not wasted.\n\n")
+        if (args.custom_ips or custom_ranked) and (_mode != "cloudflare" or cloudfront_working(custom_ranked)):
             _meta = getattr(args, "custom_meta", None) or {}
             _found = (_meta.get("cdn_classes") or {}).get("cloudfront")
             _cf = cloudfront_counts(custom_ranked, found=_found)
@@ -2695,7 +2961,10 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
         mode = custom_cdn_mode(args)
         gated = [c for c in custom_ranked
                  if quality_gate(c, require_sustained=not suspect)]
-        chosen = select_custom_top(custom_ranked, target, mode, suspect)
+        chosen = select_custom_top(
+            custom_ranked, target, mode, suspect,
+            address_plan=(getattr(args, "custom_meta", None) or {})
+            .get("custom_address_plan"))
         met = len(chosen) >= target
         lines += ["", "## Custom IP target", "",
                   f"**Target: {target} custom-IP configs. "
@@ -2705,11 +2974,12 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
                   f"custom_ip_all_working.txt) — target met: "
                   f"{'YES ✅' if met else 'NO ❌'}** "
                   f"({len(custom_premium)} of them are S-PREMIUM/A premium. "
-                  f"Non-CloudFront is never padded past the strict gate; "
+                  f"Non-CloudFront stays strict, except a detected-"
+                  f"Cloudflare safety net labelled CLOUDFLARE-WEAK; "
                   f"CloudFront tiers below fill in order, labelled, and "
                   f"nothing untested or original-address is ever used.)",
                   ""]
-        if mode != "cloudflare":
+        if mode != "cloudflare" or cloudfront_working(custom_ranked):
             _meta = getattr(args, "custom_meta", None) or {}
             _found = (_meta.get("cdn_classes") or {}).get("cloudfront")
             _cf = cloudfront_counts(custom_ranked, found=_found)
@@ -2730,6 +3000,27 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
                           f"none that were found worked through the custom "
                           f"address this run.", ""]
         meta0 = getattr(args, "custom_meta", None) or {}
+        for _fix in meta0.get("cdn_mismatch_corrections") or []:
+            lines += [f"## ⚠️ CDN mismatch corrected", "",
+                      f"**You selected {_fix.get('selected')}, but one "
+                      f"custom address is {_fix.get('detected')} "
+                      f"({_fix.get('evidence')}). That address hunted "
+                      f"{_fix.get('effective')} servers instead, so the "
+                      f"run was not wasted and its list is not empty "
+                      f"just because of the dropdown.** A Cloudflare "
+                      f"address only routes Cloudflare servers (including "
+                      f"Workers/Pages) and a CloudFront address only "
+                      f"CloudFront distributions.", ""]
+        if meta0.get("origins_tried_by_cdn") is not None and meta0.get("custom_address_plan"):
+            lines += [f"Custom variants tried by origin CDN: "
+                      f"{meta0.get('origins_tried_by_cdn')}. Proven "
+                      f"working by origin CDN: {meta0.get('working_by_cdn')}. "
+                      f"Each address only tried servers matching its "
+                      f"detected CDN; unknown addresses kept your "
+                      f"selection. Detected-Cloudflare lists that the "
+                      f"strict gate would have emptied include their best "
+                      f"proven-working configs after the gated ones, "
+                      f"labelled CLOUDFLARE-WEAK.", ""]
         if meta0.get("cdn_classes"):
             lines += [f"CDN option: **{meta0.get('custom_cdn','auto')}**. "
                       f"Origins by evidence: {meta0['cdn_classes']} "
@@ -2746,13 +3037,18 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
             lines += [f"- `{e['entry']}` — {e['reason']}" for e in invalid_ips]
             lines.append("")
         if funnel:
-            lines += ["| Custom IP | Reachable? | Variants tested | Working | Premium |",
-                      "|---|---|---|---|---|"]
+            lines += ["| Custom IP | Detected CDN (evidence) | Hunted | Reachable? | Variants tested | Working | Premium |",
+                      "|---|---|---|---|---|---|---|"]
             for ip, fn in funnel.items():
                 prem = sum(1 for c in custom_premium if c["custom_ip"] == ip)
                 reach = ("yes" if fn.get("reachable") else
                          "NO ⚠️" if fn.get("reachable") is False else "?")
-                lines.append(f"| {ip} | {reach} | {fn.get('tested', 0)} | "
+                _det = fn.get("detected_cdn") or "unknown"
+                _ev = fn.get("cdn_evidence") or ""
+                lines.append(f"| {ip} | {_det}" + (f" ({_ev})" if _ev else "")
+                             + f" | {fn.get('effective_cdn') or mode}"
+                             + (" ⚠️ corrected" if fn.get("mismatch_corrected") else "")
+                             + f" | {reach} | {fn.get('tested', 0)} | "
                              f"{sum(1 for c in custom_ranked if c['custom_ip'] == ip)} "
                              f"| {prem} |")
             lines.append("")
@@ -2893,7 +3189,8 @@ def main():
                     help="proven-working custom-IP configs to hunt for")
     ap.add_argument("--custom-cdn", default="auto",
                     choices=["auto", "cloudfront", "cloudflare"],
-                    help="which CDN the custom address is (default auto; "
+                    help="which CDN the custom address is (auto detects it and a "
+                         "strong mismatch is corrected; default auto; "
                          "old workflows without this flag still work)")
     ap.add_argument("--protocols", default="all")
     ap.add_argument("--top-per-protocol", type=int, default=50)
@@ -3065,10 +3362,13 @@ def main():
             # the first merely-valid ones and stopping.
             hunt_target = args.custom_ip_target + min(
                 50, max(10, args.custom_ip_target // 2))
+            address_plan = plan_custom_addresses(
+                reachable_ips, getattr(args, 'custom_cdn', 'auto'))
             custom_alive, funnel, meta = hunt_custom_ip(
                 ws_origins, reachable_ips, hunt_target,
                 t_custom, preflight=preflight,
-                custom_cdn=getattr(args, 'custom_cdn', 'auto'))
+                custom_cdn=getattr(args, 'custom_cdn', 'auto'),
+                address_plan=address_plan)
             for ip in args.custom_ips:      # keep unreachable IPs in funnel
                 funnel.setdefault(ip, {"created": 0, "tested": 0, "alive": 0,
                                        "premium": 0, "waves": 0,
@@ -3284,8 +3584,14 @@ def main():
         stats["cloudfront_ok"] = _cf["ok"]
         stats["cloudfront_weak"] = _cf["weak"]
         stats["cloudfront_unmeasured"] = _cf["unmeasured"]
+        stats["cdn_mismatch_corrections"] = len(
+            _meta.get("cdn_mismatch_corrections") or [])
+        stats["custom_addresses_detected"] = str(collections.Counter(
+            i.get("detected") for i in
+            (_meta.get("custom_address_plan") or {}).values()))
         stats["custom_ip_in_main_list"] = len(select_custom_top(
-            _custom, args.custom_ip_target, stats["custom_cdn"], _suspect))
+            _custom, args.custom_ip_target, stats["custom_cdn"], _suspect,
+            address_plan=_meta.get("custom_address_plan")))
         stats["custom_ip_target_met"] = (
             "YES" if stats["custom_ip_in_main_list"] >= args.custom_ip_target
             else "NO")
