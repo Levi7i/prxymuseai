@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Premium Config Hunter v2.4 (real sites + browsing feel, not Cloudflare speed)
+Premium Config Hunter v2.5 (proven real-delay + carry test, CloudFront option)
 =================================================
 Deep-harvests public VLESS / VMess / Trojan / Shadowsocks / Hysteria2 configs
 from GitHub, then proves which ones are actually fast by sending real traffic
@@ -29,7 +29,7 @@ try:
 except Exception:
     yaml = None
 
-UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) PremiumConfigHunter/2.4"}
+UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) PremiumConfigHunter/2.5"}
 SOURCE_STATS = {}  # url -> dict(fetched,failed,extracted,unique_new,dropped_non_ws,tested,premium)
 URI_RE = re.compile(r"(?:vless|vmess|trojan|ss|hysteria2|hy2)://[^\s\"'<>`\\]+", re.I)
 URL_RE = re.compile(r"https?://[^\s\"'<>`\\]+")
@@ -93,7 +93,13 @@ def make_cfg(proto, uri, host, port, outbound, transport="", tls=False,
                 transport_score=None, score_profile="",
                 site_tested=0, site_ok=0, site_blocked=0, site_failed=0,
                 site_results={}, browsing_ms=None, browsing_total_ms=None,
-                concurrent_tested=0, concurrent_ok=0, concurrent_ms=None)
+                concurrent_tested=0, concurrent_ok=0, concurrent_ms=None,
+                quality_tested=0, quality_ok=0, quality_samples=[],
+                quality_median_ms=None, quality_p95_ms=None,
+                quality_jitter_ms=None, sustained_tested=0,
+                sustained_bytes=0, sustained_mbps=None, quality_score=0,
+                cdn_class="unknown", cdn_evidence="",
+                origin_asn="", origin_org="")
 
 def tls_block(security, sni, insecure, fp="", alpn=""):
     if security not in ("tls", "reality"):
@@ -660,8 +666,19 @@ def ledger_age_days(entry):
 SINGBOX = os.environ.get("SINGBOX_BIN", "sing-box")
 TEST_URL = "https://www.gstatic.com/generate_204"
 TRACE_URL = "https://www.cloudflare.com/cdn-cgi/trace"
-SPEED_URL = "https://speed.cloudflare.com/__down?bytes=10000000"
-UPLOAD_URL = "https://speed.cloudflare.com/__up"
+# v2.5: Cloudflare is used ONLY for the exit-IP trace above. Quality is
+# measured the proven way (sing-box urltest / xray-knife practice): real
+# HTTP requests THROUGH the proxy, repeated, plus a bounded "carry"
+# download. TCP connect time is a dead-endpoint prefilter, never a score.
+# Hetzner publishes this file for speed tests; we Range-request 2 MB of
+# it, once per shortlisted config, low parallelism, hard timeout.
+SUSTAINED_URL = "https://fsn1-speed.hetzner.com/100MB.bin"
+SUSTAINED_BYTES = 2_000_000
+REAL_DELAY_URLS = [
+    TEST_URL,
+    "https://en.wikipedia.org/static/favicon/wikipedia.ico",
+    "https://www.mozilla.org/favicon.ico",
+]
 
 def singbox_config(cfgs, base_port=21000):
     inbounds, outbounds, rules = [], [], []
@@ -819,62 +836,6 @@ def test_latency(cfgs, deadline, rounds=3, batch_size=80, label="latency", timeo
                           if c["probes"] else None)
     return [c for c in alive if c["lat"]]
 
-def curl_upload_through(port, timeout=20):
-    """Upload speed via Cloudflare __up (2 MB POST). None if it refuses."""
-    cmd = ["curl", "-s", "--socks5-hostname", f"127.0.0.1:{port}",
-           "--max-time", str(timeout), "-o", "/dev/null",
-           "-w", "%{speed_upload} %{http_code}",
-           "--data-binary", "@-", UPLOAD_URL]
-    try:
-        r = subprocess.run(cmd, input=b"x" * 2_000_000,
-                           capture_output=True, timeout=timeout + 5)
-        parts = r.stdout.decode("utf-8", "ignore").strip().split()
-        if len(parts) == 2 and parts[1].startswith(("2", "3")):
-            mbps = float(parts[0]) * 8 / 1e6
-            return round(mbps, 1) if mbps else None
-    except Exception:
-        pass
-    return None
-
-def test_speed(cfgs, deadline, batch_size=40, workers=8):
-    """Download speed through each finalist. Low parallelism on purpose so
-    configs don't steal bandwidth from each other."""
-    for i in range(0, len(cfgs), batch_size):
-        if time.time() > deadline:
-            break
-        chunk = cfgs[i:i + batch_size]
-        with SingBoxBatch(chunk, base_port=22000) as batch:
-            valid_ids = {id(c) for c in batch.cfgs}
-            chunk = [c for c in chunk if id(c) in valid_ids]
-            ports = {id(c): batch.base_port + i for i, c in enumerate(batch.cfgs)}
-            def one(c):
-                port = ports[id(c)]
-                result = {}
-                def download():
-                    _, mbps, _ = curl_through(port, SPEED_URL, timeout=25)
-                    result["mbps"] = mbps
-                th = threading.Thread(target=download, daemon=True)
-                th.start()
-                # loaded latency: probe while the download is still running.
-                # If the download already finished, leave it unmeasured
-                # (None) rather than faking a loaded figure.
-                time.sleep(0.8)
-                if th.is_alive():
-                    ms, _, _ = curl_through(port, TEST_URL, timeout=6)
-                    if ms:
-                        c["loaded_lat_ms"] = round(ms)
-                th.join(timeout=30)
-                mbps = result.get("mbps")
-                c["speed_mbps"] = round(mbps, 1) if mbps else None
-                if mbps and time.time() < deadline - 20:
-                    c["upload_mbps"] = curl_upload_through(port)
-            with ThreadPoolExecutor(max_workers=workers) as ex:
-                list(ex.map(one, chunk))
-        done = [c for c in chunk if c["speed_mbps"]]
-        log(f"speed: {len(done)}/{len(chunk)} measured"
-            + (f", best {max(c['speed_mbps'] for c in done)} Mbps" if done else ""))
-    return cfgs
-
 # v2.4 real-site test. Until now every measurement was Google
 # (gstatic generate_204) or Cloudflare (trace + speed), so a config that
 # only really reaches Google/Cloudflare -- a restricted/whitelisted
@@ -994,16 +955,216 @@ def test_real_sites(cfgs, deadline, batch_size=40, workers=16, fetcher=None,
             site_status(c) for c in chunk))) + f" (batch {i//batch_size+1})")
     return cfgs
 
-def browsing_score(c, points=15):
+# ---- v2.5 proven quality test: repeated real delay + carry download ----
+# sing-box urltest and xray-knife both judge a proxy by real HTTP through
+# it, not by TCP ping to its front door; xray-knife added a "carry" check
+# because some exits answer tiny requests then stall on real payloads.
+# We adopt that with the sing-box already installed: 6 fresh requests
+# (generate_204 + two independent sites, twice each), success rate,
+# median, p95 and jitter, then a 2 MB Range download from Hetzner's
+# published speed-test file through the backend.
+def _percentile(samples, q=0.95):
+    xs = sorted(samples)
+    if not xs:
+        return None
+    return xs[min(len(xs) - 1, max(0, int(q * len(xs) + 0.999) - 1))]
+
+def apply_quality_results(c, samples):
+    """samples: one entry per attempt, ms or None for a failure."""
+    c["quality_tested"] = len(samples)
+    ok = [float(x) for x in samples if x]
+    c["quality_ok"] = len(ok)
+    c["quality_samples"] = ok
+    c["quality_median_ms"] = round(statistics.median(ok)) if ok else None
+    c["quality_p95_ms"] = round(_percentile(ok)) if ok else None
+    c["quality_jitter_ms"] = (round(statistics.pstdev(ok))
+                              if len(ok) > 1 else 0 if ok else None)
+    return c
+
+def test_real_delay(cfgs, deadline, repeats=6, batch_size=40, workers=16,
+                    fetcher=None):
+    """Repeated fresh real requests through each proxy, sequential per
+    config (fresh handshake each time, like a phone opening pages).
+    `fetcher(cfg, i, url)` -> ms/None is injectable for synthetic tests."""
+    def run_one(c, fetch):
+        samples = []
+        for i in range(repeats):
+            if time.time() >= deadline - 1:
+                break
+            samples.append(fetch(c, i, REAL_DELAY_URLS[i % len(REAL_DELAY_URLS)]))
+        if samples:
+            apply_quality_results(c, samples)
+        return c
+    if fetcher is not None:
+        todo = [c for c in cfgs if time.time() < deadline]
+        with ThreadPoolExecutor(max_workers=max(1, workers)) as ex:
+            list(ex.map(lambda c: run_one(c, fetcher), todo))
+        return cfgs
+    for i in range(0, len(cfgs), batch_size):
+        if time.time() >= deadline:
+            break
+        chunk = cfgs[i:i + batch_size]
+        with SingBoxBatch(chunk, base_port=24000) as batch:
+            valid = {id(c) for c in batch.cfgs}
+            chunk = [c for c in chunk if id(c) in valid]
+            ports = {id(c): batch.base_port + j for j, c in enumerate(batch.cfgs)}
+            def fetch(c, _i, url):
+                timeout = max(1.5, min(7, deadline - time.time()))
+                r = curl_site_through(ports[id(c)], url, timeout=timeout)
+                return (r.get("total_ms")
+                        if classify_site_status(r.get("code")) == "ok" else None)
+            with ThreadPoolExecutor(max_workers=workers) as ex:
+                list(ex.map(lambda c: run_one(c, fetch), chunk))
+        log(f"real delay: {sum(1 for c in chunk if c.get('quality_tested'))}"
+            f"/{len(chunk)} measured (batch {i//batch_size+1})")
+    return cfgs
+
+def curl_sustained_through(port, timeout=14):
+    cmd = ["curl", "-s", "--socks5-hostname", f"127.0.0.1:{port}",
+           "--max-time", str(timeout), "--connect-timeout", "5",
+           "-r", f"0-{SUSTAINED_BYTES - 1}", "--max-filesize", "3000000",
+           "-o", "/dev/null", "-A", UA["User-Agent"],
+           "-w", "%{http_code} %{size_download} %{speed_download}",
+           SUSTAINED_URL]
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True,
+                           timeout=timeout + 5)
+        code, size, speed = r.stdout.strip().split()[-3:]
+        if int(code) in (200, 206):
+            return {"bytes": int(float(size)),
+                    "mbps": round(float(speed) * 8 / 1e6, 2) or None}
+    except Exception:
+        pass
+    return {"bytes": 0, "mbps": None}
+
+def apply_sustained_result(c, r):
+    c["sustained_tested"] = 1
+    c["sustained_bytes"] = int((r or {}).get("bytes") or 0)
+    c["sustained_mbps"] = (r or {}).get("mbps")
+    c["speed_mbps"] = c["sustained_mbps"]  # report/standard profile
+    return c
+
+def test_sustained(cfgs, deadline, batch_size=40, workers=6, fetcher=None):
+    """One bounded 2 MB carry download per shortlisted config, low
+    parallelism so configs do not steal the runner's bandwidth."""
+    if fetcher is not None:
+        todo = [c for c in cfgs if time.time() < deadline]
+        with ThreadPoolExecutor(max_workers=max(1, workers)) as ex:
+            list(ex.map(lambda c: apply_sustained_result(c, fetcher(c)), todo))
+        return cfgs
+    for i in range(0, len(cfgs), batch_size):
+        if time.time() >= deadline:
+            break
+        chunk = cfgs[i:i + batch_size]
+        with SingBoxBatch(chunk, base_port=22000) as batch:
+            valid = {id(c) for c in batch.cfgs}
+            chunk = [c for c in chunk if id(c) in valid]
+            ports = {id(c): batch.base_port + j for j, c in enumerate(batch.cfgs)}
+            def one(c):
+                timeout = max(3, min(14, deadline - time.time()))
+                result = {}
+                th = threading.Thread(
+                    target=lambda: result.update(
+                        curl_sustained_through(ports[id(c)], timeout=timeout)),
+                    daemon=True)
+                th.start(); time.sleep(0.6)
+                if th.is_alive():  # loaded latency, only if still carrying
+                    ms, _, _ = curl_through(ports[id(c)], TEST_URL, timeout=6)
+                    if ms:
+                        c["loaded_lat_ms"] = round(ms)
+                th.join(timeout=timeout + 8)
+                apply_sustained_result(c, result)
+            with ThreadPoolExecutor(max_workers=workers) as ex:
+                list(ex.map(one, chunk))
+        log(f"carry test: {sum(1 for c in chunk if c.get('sustained_bytes',0) >= 1500000)}"
+            f"/{len(chunk)} carried 1.5MB+ (batch {i//batch_size+1})")
+    return cfgs
+
+def _delay_points(ms, full, zero, points):
+    if not ms:
+        return 0.0
+    return points if ms <= full else points * max(0.0, 1 - (ms - full) / (zero - full))
+
+def real_delay_score(c, points=27):
+    """Success first, then median, then p95 -- the worst moments are what
+    a phone user actually feels. Unmeasured gets a low neutral value."""
+    tested = c.get("quality_tested", 0) or 0
+    if not tested:
+        return points * 0.22
+    success = (c.get("quality_ok", 0) or 0) / tested
+    return (12 * success ** 2
+            + _delay_points(c.get("quality_median_ms"), 500, 3000, 8)
+            + _delay_points(c.get("quality_p95_ms"), 900, 4500, 7)) * points / 27
+
+def sustained_score(c, points=13):
+    if not c.get("sustained_tested"):
+        return points * 0.15
+    carried = min(1.0, (c.get("sustained_bytes") or 0) / SUSTAINED_BYTES)
+    mbps = c.get("sustained_mbps") or 0
+    return points * (0.35 * carried + 0.65 * min(mbps, 20) / 20 * carried)
+
+def sustained_endpoint_suspect(cfgs):
+    """If almost nobody could carry anything, the test file/runner path is
+    more likely broken than every backend; do not empty the list for it."""
+    tested = [c for c in cfgs if c.get("sustained_tested")]
+    ok = sum(1 for c in tested if (c.get("sustained_bytes") or 0) >= 1_500_000)
+    return len(tested) >= 20 and ok <= 2
+
+def quality_gate(c, require_sustained=True):
+    """Hard gate for the main custom-IP list: fewer good configs beats
+    padding to a target with backends that merely connect."""
+    if site_status(c) != "good" or c.get("stability_ok") is False:
+        return False
+    if (c.get("quality_tested", 0) or 0) < 6:
+        return False
+    if (c.get("quality_ok", 0) or 0) < 5:
+        return False
+    if (c.get("quality_median_ms") or 99999) > 1800:
+        return False
+    if (c.get("quality_p95_ms") or 99999) > 3000:
+        return False
+    if c.get("concurrent_tested") and (c.get("concurrent_ok", 0) or 0) < 4:
+        return False
+    if _reliability(c) < 0.7:
+        return False
+    if require_sustained:
+        if not c.get("sustained_tested"):
+            return False
+        if (c.get("sustained_bytes") or 0) < 1_500_000:
+            return False
+        if (c.get("sustained_mbps") or 0) < 2:
+            return False
+    return True
+
+def quality_prelim_key(c):
+    order = {"good": 0, "weak": 1, "unmeasured": 2, "restricted": 3}
+    return (order[site_status(c)], -real_delay_score(c),
+            -browsing_score(c), c.get("quality_p95_ms") or 99999)
+
+def select_sustained_candidates(cfgs, cap=260):
+    """Best measured backends get the carry test; custom and general
+    interleave so neither list starves the other."""
+    pool = [c for c in cfgs if site_status(c) in ("good", "weak")]
+    custom = sorted([c for c in pool if c.get("custom_ip")], key=quality_prelim_key)
+    general = sorted([c for c in pool if not c.get("custom_ip")],
+                     key=quality_prelim_key)
+    out = []
+    while (custom or general) and len(out) < cap:
+        if custom: out.append(custom.pop(0))
+        if general and len(out) < cap: out.append(general.pop(0))
+    return out
+
+
+def browsing_score(c, points=10):
     """Median time-to-first-byte across the real sites that opened.
-    Deliberately generous (full marks up to 700 ms, zero at 3.5 s): the
+    Deliberately generous (full marks up to 500 ms, zero at 3 s): the
     runner is far from Singapore/Gulf servers, so this must catch a
     crawling backend, not punish a server for being far from GitHub.
     A parallel-connection burst, when measured, is part of the marks."""
     ms = c.get("browsing_ms")
     if not ms:
         return points * 0.33 if site_status(c) == "unmeasured" else 0.0
-    seq = 1.0 if ms <= 700 else max(0.0, 1 - (ms - 700) / 2800)
+    seq = 1.0 if ms <= 500 else max(0.0, 1 - (ms - 500) / 2500)
     if c.get("site_tested"):   # fast on the only 2 sites it opens is not fast
         seq *= c["site_ok"] / c["site_tested"]
     if c.get("concurrent_tested"):
@@ -1026,8 +1187,12 @@ def usable_pool(ranked, minimum=5):
     return preferred + [c for c in ranked if site_status(c) == "restricted"]
 
 def custom_rank_key(c):
+    """Measured backend quality ONLY. No country-route prior, no custom
+    floor, no TCP ping: a bad backend cannot ride its country into the top."""
     order = {"good": 0, "weak": 1, "unmeasured": 2, "restricted": 3}
-    return (order[site_status(c)], -c.get("score", 0),
+    return (0 if quality_gate(c) else 1, order[site_status(c)],
+            -(c.get("quality_score") or 0),
+            c.get("quality_p95_ms") or 99999,
             c.get("browsing_ms") or 99999)
 
 def run_phase(name, fn, stats=None):
@@ -1178,6 +1343,111 @@ def normalize_custom_ips(raw):
 def sanitize_filename(value):
     return re.sub(r"[^A-Za-z0-9._-]+", "_", str(value)).strip("._") or "ip"
 
+# ---- v2.5 CDN classification (evidence, not port guessing) ----
+# A CloudFront address only routes CloudFront distributions and a
+# Cloudflare address only Cloudflare zones, so mixing them wastes the
+# whole hunt. Evidence, strongest first: distribution/zone suffix in
+# host/SNI/Host, DNS canonical name (CNAME target), response headers
+# (x-amz-cf-* vs cf-ray), then a reliably-known Amazon/Cloudflare ASN.
+# The user's own address is NEVER classified or guessed from.
+CLOUDFRONT_SUFFIXES = (".cloudfront.net",)
+CLOUDFLARE_SUFFIXES = (".workers.dev", ".pages.dev", ".trycloudflare.com",
+                       ".cfargotunnel.com")
+CLOUDFRONT_PORTS = {80, 443}   # viewer ports; no 8443/2053/... here
+
+def _cdn_names(c):
+    out = []
+    for n in (c.get("origin_host"), c.get("host"), c.get("sni"),
+              c.get("host_header")):
+        n = str(n or "").strip().lower().rstrip(".")
+        if n and is_domain_like(n) and n not in out:
+            out.append(n)
+    return out
+
+def _suffix_class(name):
+    name = str(name or "").lower().rstrip(".")
+    if name.endswith(CLOUDFRONT_SUFFIXES):
+        return "cloudfront"
+    if name.endswith(CLOUDFLARE_SUFFIXES):
+        return "cloudflare"
+    return None
+
+def _default_resolver(name):
+    try:
+        canonical, aliases, _ips = socket.gethostbyname_ex(name)
+        return [canonical] + list(aliases or [])
+    except Exception:
+        return []
+
+def _default_headers(name, timeout=4):
+    for scheme in ("https", "http"):
+        try:
+            req = urllib.request.Request(f"{scheme}://{name}/", method="HEAD",
+                                         headers=UA)
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return {k.lower(): v for k, v in r.headers.items()}
+        except urllib.error.HTTPError as e:
+            return {k.lower(): v for k, v in (e.headers or {}).items()}
+        except Exception:
+            continue
+    return {}
+
+def _header_class(headers):
+    h = {str(k).lower(): str(v).lower() for k, v in (headers or {}).items()}
+    if ("x-amz-cf-id" in h or "x-amz-cf-pop" in h
+            or "cloudfront" in h.get("via", "")
+            or "cloudfront" in h.get("x-cache", "")):
+        return "cloudfront"
+    if "cf-ray" in h or h.get("server") == "cloudflare":
+        return "cloudflare"
+    return None
+
+def classify_cdn(c, resolver=None, header_fetcher=None, network=True,
+                 headers=True):
+    names = _cdn_names(c)
+    for n in names:
+        cls = _suffix_class(n)
+        if cls:
+            c["cdn_class"], c["cdn_evidence"] = cls, "suffix"
+            return cls
+    asn = str(c.get("origin_asn") or "").upper()
+    org = str(c.get("origin_org") or "").lower()
+    if asn in ("AS16509", "AS14618") and ("amazon" in org or "cloudfront" in org):
+        c["cdn_class"], c["cdn_evidence"] = "cloudfront", "asn"
+        return "cloudfront"
+    if asn == "AS13335" and "cloudflare" in org:
+        c["cdn_class"], c["cdn_evidence"] = "cloudflare", "asn"
+        return "cloudflare"
+    if network:
+        resolve = resolver or _default_resolver
+        for n in names:
+            for target in (resolve(n) or []):
+                cls = _suffix_class(target)
+                if cls:
+                    c["cdn_class"], c["cdn_evidence"] = cls, "dns"
+                    return cls
+        if headers:
+            get_h = header_fetcher or _default_headers
+            for n in names[:2]:
+                cls = _header_class(get_h(n))
+                if cls:
+                    c["cdn_class"], c["cdn_evidence"] = cls, "headers"
+                    return cls
+    c["cdn_class"] = c.get("cdn_class") or "unknown"
+    if c["cdn_class"] == "unknown":
+        c["cdn_evidence"] = ""
+    return c["cdn_class"]
+
+def cdn_mode_allows(c, mode):
+    if mode == "cloudfront":
+        return (c.get("cdn_class") == "cloudfront"
+                and int(c.get("port") or 0) in CLOUDFRONT_PORTS)
+    if mode == "cloudflare":
+        return c.get("cdn_class") != "cloudfront"
+    return not (c.get("cdn_class") == "cloudfront"
+                and int(c.get("port") or 0) not in CLOUDFRONT_PORTS)
+
+
 def cdn_likelihood(c):
     """How likely is this WS config to work through a swapped CDN address?
     CDN routing needs TLS (or a CF HTTP port) + a real SNI/Host domain."""
@@ -1270,7 +1540,11 @@ def custom_ip_variant(cfg, custom, sni_override=None, host_override=None,
     v["exit_asn"] = v["exit_org"] = ""
     v.update(site_tested=0, site_ok=0, site_blocked=0, site_failed=0,
              site_results={}, browsing_ms=None, browsing_total_ms=None,
-             concurrent_tested=0, concurrent_ok=0, concurrent_ms=None)
+             concurrent_tested=0, concurrent_ok=0, concurrent_ms=None,
+             quality_tested=0, quality_ok=0, quality_samples=[],
+             quality_median_ms=None, quality_p95_ms=None,
+             quality_jitter_ms=None, sustained_tested=0,
+             sustained_bytes=0, sustained_mbps=None, quality_score=0)
     v["fingerprint"] = sha(cfg["fingerprint"] + "@" + str(custom) + "|" + kind
                            + "|" + eff_sni.lower() + "|" + eff_host.lower()
                            + "|" + str(port))
@@ -1305,15 +1579,21 @@ def custom_ip_variant(cfg, custom, sni_override=None, host_override=None,
         v["uri"] = head + "?" + urllib.parse.urlencode(q) + (("#" + frag) if frag else "")
     return v
 
-def prepare_custom_origins(origins):
-    """Rank WS origins by CDN-likelihood, drop identity clones, then order
-    for diversity: first few per origin SNI/Host first, clones later, so
-    one server's 500 copies cannot fill the target."""
+def prepare_custom_origins(origins, custom_cdn="auto", meta=None,
+                           classifier=None, deadline=None):
+    """Rank WS origins, drop identity clones, classify the CDN by real
+    evidence, then filter/order for the chosen mode. CloudFront mode
+    tries ONLY evidence-backed CloudFront origins on viewer ports
+    80/443; Cloudflare mode never wastes waves on CloudFront-only
+    origins; auto interleaves the classes so neither starves, without
+    guessing what the user's address is. DNS/header checks are capped
+    and deadline-bounded (cheap suffix evidence is free for all)."""
     best = {}
     for c in origins:
         if c["proto"] not in WS_PROTOS:
             continue
         cdn_likelihood(c)
+        classify_cdn(c, network=False)
         key = (c["proto"], c.get("cred", ""), (c.get("sni") or "").lower(),
                (c.get("host_header") or "").lower(), c.get("path", ""),
                int(c["port"]), (c.get("origin_host") or c["host"]).lower())
@@ -1324,6 +1604,41 @@ def prepare_custom_origins(origins):
     ranked = sorted(best.values(),
                     key=lambda c: (-c["cdn_score"], -c.get("source_count", 0),
                                    -c.get("age_days", 0)))
+    # Network evidence for plausible unknowns only, best first.
+    if classifier is not None:
+        for c in ranked:
+            if c.get("cdn_class") == "unknown":
+                classifier(c)
+    else:
+        cap = 2500 if custom_cdn == "cloudfront" else 1200
+        todo = [c for c in ranked if c.get("cdn_class") == "unknown"
+                and _cdn_names(c)
+                and (int(c["port"]) in CLOUDFRONT_PORTS
+                     if custom_cdn == "cloudfront"
+                     else int(c["port"]) in CF_HTTPS_PORTS | CF_HTTP_PORTS)][:cap]
+        def probe(c):
+            if deadline and time.time() > deadline:
+                return
+            classify_cdn(c, headers=False)          # DNS first, cheap
+        if todo:
+            with ThreadPoolExecutor(max_workers=32) as ex:
+                list(ex.map(probe, todo))
+        still = [c for c in todo if c.get("cdn_class") == "unknown"][:400]
+        def probe_h(c):
+            if deadline and time.time() > deadline:
+                return
+            classify_cdn(c)
+        if still:
+            with ThreadPoolExecutor(max_workers=24) as ex:
+                list(ex.map(probe_h, still))
+    if meta is not None:
+        meta["cdn_classes"] = dict(collections.Counter(
+            c.get("cdn_class", "unknown") for c in ranked))
+        meta["cdn_evidence"] = dict(collections.Counter(
+            f"{c.get('cdn_class')}:{c.get('cdn_evidence') or 'none'}"
+            for c in ranked if c.get("cdn_class") != "unknown"))
+        meta["custom_cdn"] = custom_cdn
+    ranked = [c for c in ranked if cdn_mode_allows(c, custom_cdn)]
     occ = collections.Counter()
     decorated = []
     for c in ranked:
@@ -1332,7 +1647,15 @@ def prepare_custom_origins(origins):
         decorated.append((occ[okey] // 3, -c["cdn_score"], c))
         occ[okey] += 1
     decorated.sort(key=lambda x: (x[0], x[1]))
-    return [c for _, _, c in decorated]
+    ranked = [c for _, _, c in decorated]
+    if custom_cdn == "auto":
+        buckets = {k: [c for c in ranked if c.get("cdn_class") == k]
+                   for k in ("cloudfront", "cloudflare", "unknown")}
+        ranked = []
+        while any(buckets.values()):
+            for k in ("cloudfront", "cloudflare", "unknown"):
+                ranked.extend(buckets[k][:10]); buckets[k] = buckets[k][10:]
+    return ranked
 
 def preflight_custom_ips(ips, candidate_ports=None, timeout=2.5):
     """TCP-reachability check per custom IP, reported early and clearly.
@@ -1371,7 +1694,8 @@ def preflight_custom_ips(ips, candidate_ports=None, timeout=2.5):
                 f"No configs can work through an unreachable IP.")
     return result
 
-def _fallback_variants(origins, ips, seen_identities, limit_origins=None):
+def _fallback_variants(origins, ips, seen_identities, limit_origins=None,
+                       custom_cdn="auto"):
     """SNI/Host-swap and port-443 variants for promising origins whose
     base variant failed. Identity-deduped against everything tested."""
     out = []
@@ -1379,6 +1703,9 @@ def _fallback_variants(origins, ips, seen_identities, limit_origins=None):
     # including fallbacks, ran out" while fallbacks only ever looked at
     # the first 400 failed origins.
     for c in (origins if limit_origins is None else origins[:limit_origins]):
+        if custom_cdn == "cloudfront" or c.get("cdn_class") == "cloudfront":
+            continue  # correct distribution SNI/Host, viewer ports only:
+                      # no SNI swaps, no Cloudflare port games
         sni, host = c.get("sni") or "", c.get("host_header") or ""
         origin = c.get("origin_host") or c["host"]
         tries = []
@@ -1403,7 +1730,7 @@ def _fallback_variants(origins, ips, seen_identities, limit_origins=None):
     return out
 
 def hunt_custom_ip(origins, ips, target, deadline, tester=None,
-                   preflight=None):
+                   preflight=None, custom_cdn="auto", classifier=None):
     """Dedicated custom-IP pipeline (v2.1): waves of CDN-likely variants
     across ALL supplied IPs from the start, fast 1-round probe then full
     confirm rounds for survivors, expanding deeper (and into SNI/Host
@@ -1419,7 +1746,9 @@ def hunt_custom_ip(origins, ips, target, deadline, tester=None,
             "origins_considered": 0, "cdn_likely_origins": 0}
     if not ips or target <= 0:
         return [], funnel, meta
-    ordered = prepare_custom_origins(origins)
+    ordered = prepare_custom_origins(
+        origins, custom_cdn=custom_cdn, meta=meta, classifier=classifier,
+        deadline=min(deadline, time.time() + 300))
     meta["origins_considered"] = len(ordered)
     meta["cdn_likely_origins"] = sum(1 for c in ordered if c["cdn_score"] >= 60)
     log(f"Custom-IP hunt: target {target} proven-working via {ips}; "
@@ -1442,7 +1771,7 @@ def hunt_custom_ip(origins, ips, target, deadline, tester=None,
         if want_fallback and not fallback_queue:
             fallback_queue = _fallback_variants(
                 sorted(failed_origins, key=lambda c: -c["cdn_score"]),
-                ips, seen_identities)
+                ips, seen_identities, custom_cdn=custom_cdn)
             if fallback_queue:
                 meta["fallback_used"] = True
                 log(f"Custom-IP fallbacks prepared: {len(fallback_queue)} "
@@ -1584,11 +1913,9 @@ def pakistan_route_score(c):
     # Unknown country gets a neutral score: it is neither rewarded as
     # nearby nor thrown away, because the trace lookup can simply fail.
     score = PAKISTAN_ROUTE_SCORE.get(cc, 12 if not cc else 10)
-    if c.get("custom_ip"):
-        # The first hop is the supplied (usually anycast/CDN) address, which
-        # from Pakistan normally lands on a nearby edge -- but the origin
-        # behind it can still be far away, so this is a floor, not full marks.
-        score = max(score, 19)
+    # v2.5: NO custom floor. v2.4 gave every custom-IP config at least
+    # 19/30 route points, so a crawling backend could ride its front door
+    # into the list. Custom ranking does not use this score at all.
     c["route_score"] = score
     return score
 
@@ -1629,9 +1956,9 @@ def pakistan_prelim_key(c):
     """Order before speed testing. Runner latency is only the last
     tie-breaker, so it compares similar routes with each other instead of
     letting a US server knock every Singapore server out of the final."""
-    return (-pakistan_route_score(c), -_reliability(c),
+    return (-_reliability(c),
             c["jitter"] if c.get("jitter") is not None else 999,
-            c.get("lat") or 99999)
+            -pakistan_route_score(c), c.get("lat") or 99999)
 
 def select_pakistan_finalists(alive, wanted, custom_finalists):
     """Speed-test finalists for Pakistan, not for the GitHub runner.
@@ -1721,19 +2048,21 @@ def pakistan_4g_shortlist(ranked, limit=20):
     return chosen
 
 PAKISTAN_SCORE_FORMULA = (
-    "Pakistan 4G score /100 = real sites opened 18 (8 small pages on "
-    "different companies/networks, no Google, no Cloudflare; failures "
-    "punished squared) + browsing feel 15 (median time-to-first-byte "
-    "across those sites plus a parallel-connection burst; full marks up "
-    "to 700 ms so a server is not punished for being far from GitHub) + "
-    "route from Pakistan 22 + reliability 15 + jitter 6 + Cloudflare "
-    "download only 7 (full at 25 Mbps) + upload 2 + loaded latency 3 + "
-    "mobile-friendly transport/port 5 + proven age 4 + trust 2 + "
-    "not-extremely-slow-to-answer 1. A config that opens under half the "
-    "real sites is RESTRICTED: it cannot be premium and is kept out of "
-    "the phone top 20 while real alternatives exist. The runner is not "
-    "in Pakistan, so site results can differ on Telenor/Ufone and no "
-    "Pakistan ping is invented; unmeasured scores a low neutral value.")
+    "Score /100 = measured backend quality first: real sites opened 18 "
+    "(8 small pages, no Google/Cloudflare, failures squared) + repeated "
+    "real delay 27 (6 fresh requests THROUGH the proxy: success rate, "
+    "median and p95 -- the sing-box urltest / xray-knife way, never TCP "
+    "ping) + browsing feel 10 + 2 MB carry download 13 (Hetzner speed "
+    "file through the backend, not Cloudflare talking to itself) + "
+    "reliability 10 + jitter 3 + loaded latency 4 + transport 4 + age 4 "
+    "+ trust 2, and only then route-from-Pakistan 5 for general configs. "
+    "Custom-IP configs get NO route points and no floor: they are ranked "
+    "by measured quality alone, and the main custom list is hard-gated "
+    "(real sites good, 5/6 real requests, sane median/p95, parallel "
+    "connections, 1.5MB+ carried at 2 Mbps+) -- fewer good configs beats "
+    "padding to a target. TCP connect is only a dead-endpoint prefilter "
+    "and is not in the score. The runner is not in Pakistan or on "
+    "Telenor/Ufone, so no SIM ping is invented; unmeasured scores low.")
 
 SCORE_FORMULA = (
     "Score /100 = latency 30 + download speed 25 + upload 5 + jitter 8 + "
@@ -1745,45 +2074,36 @@ SCORE_FORMULA = (
 
 def score_cfg_pakistan_4g(c):
     c["score_profile"] = PAKISTAN_4G_PROFILE
-    route = pakistan_route_score(c) * 22 / 30
     reliability = _reliability(c)
-    jitter_score = max(0, 6 * (1 - (c.get("jitter") or 0) / 120))
-    spd = c.get("speed_mbps") or 0
-    # Full marks at 25 Mbps down / 8 Mbps up. Above that the 4G line, not
-    # the server, is the bottleneck -- and the runner-to-server path also
-    # flatters servers that merely sit near GitHub.
-    # v2.4: Cloudflare speed is a minor signal now (7/100, was 15). For a
-    # Cloudflare-fronted custom-IP config it is close to measuring
-    # Cloudflare talking to itself, while the backend behind the CDN is
-    # what makes browsing crawl -- the real-site tests measure that.
-    spd_score = 7 * min(spd, 25) / 25 if spd else 1.5
-    up = c.get("upload_mbps") or 0
-    up_score = 2 * min(up, 8) / 8 if up else 0.7
+    jit = c.get("quality_jitter_ms")
+    if jit is None:
+        jit = c.get("jitter") or 0
+    jitter_score = max(0, 3 * (1 - jit / 600))
     loaded = c.get("loaded_lat_ms")
-    if loaded and c.get("lat"):
-        ratio = loaded / max(c["lat"], 1)
-        loaded_score = max(0, 3 * (1 - (ratio - 1) / 4))
+    base = c.get("quality_median_ms") or c.get("lat")
+    if loaded and base:
+        ratio = loaded / max(base, 1)
+        loaded_score = max(0, 4 * (1 - (ratio - 1) / 4))
     else:
-        loaded_score = 1.5                      # neutral: not measured
-    lat = c.get("lat") or 99999
-    # Only an extreme answer time loses anything. A Singapore server taking
-    # ~900 ms for a full HTTPS request FROM A US RUNNER is not a slow server.
-    responsive = 1.0 if lat <= 1500 else 0.5 if lat <= 3000 else 0.0
-    # Failures are punished extra (reliability ** 1.5): on unstable 4G a
-    # server that already drops probes on a fast wired runner will feel
-    # much worse on the phone, so it must not ride its country into the top.
-    c["score"] = round(site_score(c) + browsing_score(c) + route
-                       + 15 * reliability ** 1.5 + jitter_score + spd_score
-                       + up_score + loaded_score + carrier_transport_score(c)
-                       + 4 * min(c["age_days"], 30) / 30
-                       + min(2, c.get("source_count", 0) / 30)
-                       + responsive, 1)
+        loaded_score = 1.0                      # low neutral: not measured
+    # 95 points of measured quality; TCP ping (tcp_ms) is deliberately
+    # nowhere in here.
+    quality = (site_score(c) + real_delay_score(c) + browsing_score(c)
+               + sustained_score(c) + 10 * reliability ** 1.5 + jitter_score
+               + loaded_score + carrier_transport_score(c) * 4 / 5
+               + 4 * min(c["age_days"], 30) / 30
+               + min(2, c.get("source_count", 0) / 30))
+    c["quality_score"] = round(quality, 1)
+    if c.get("custom_ip"):
+        pakistan_route_score(c)  # recorded for the CSV, never scored
+        c["score"] = round(quality * 100 / 95, 1)
+    else:
+        c["score"] = round(quality + pakistan_route_score(c) * 5 / 30, 1)
     loss = c.get("loss_rate")
-    if (site_status(c) == "good" and c["score"] >= 72 and c["ok_rounds"] >= 3
-            and (loss is None or loss <= 0.2)
-            and c.get("stability_ok") is not False):
+    if (quality_gate(c) and c["score"] >= 68
+            and (loss is None or loss <= 0.2)):
         c["tier"] = "S-PREMIUM"
-    elif (site_status(c) != "restricted" and c["score"] >= 58
+    elif (site_status(c) != "restricted" and c["score"] >= 52
             and c["ok_rounds"] >= 2
             and (loss is None or loss <= 0.34)
             and c.get("stability_ok") is not False):
@@ -2010,14 +2330,19 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
                            key=custom_rank_key)
     if args.custom_ips or custom_ranked:
         target = getattr(args, "custom_ip_target", 50)
-        custom_top = custom_ranked[:target]
+        suspect = sustained_endpoint_suspect(ranked)
+        gated = [c for c in custom_ranked
+                 if quality_gate(c, require_sustained=not suspect)]
+        # Main list is hard-gated: fewer good configs beats padding to
+        # the target. Everything merely working stays in all_working.
+        custom_top = gated[:target]
         dump("custom_ip_top.txt", custom_top)
         dump("custom_ip_premium.txt",
-             [c for c in custom_ranked if c["tier"] in ("S-PREMIUM", "A")])
+             [c for c in gated if c["tier"] in ("S-PREMIUM", "A")])
         dump("custom_ip_all_working.txt", custom_ranked)
         for ip in args.custom_ips:
             dump(f"custom_ip_{sanitize_filename(ip)}.txt",
-                 [c for c in custom_ranked if c["custom_ip"] == ip][:target])
+                 [c for c in gated if c["custom_ip"] == ip][:target])
         # ready-to-import custom-IP subscription + sing-box / Clash exports
         text = "\n".join(renamed_uri(c, i + 1) for i, c in enumerate(custom_top))
         with open(os.path.join(outdir, "subscription_custom_ip.txt"), "w") as f:
@@ -2117,7 +2442,11 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
                     "exit_org", "exit_loc", "custom_ip",
                     "sources_seen", "score", "internet_profile",
                     "pakistan_route_score", "transport_score", "sites_ok", "sites_tested",
-                    "site_status", "browsing_ms", "concurrent_ok", "uri"])
+                    "site_status", "browsing_ms", "concurrent_ok",
+                    "quality_ok", "quality_tested", "quality_median_ms",
+                    "quality_p95_ms", "quality_jitter_ms", "sustained_bytes",
+                    "sustained_mbps", "quality_score", "quality_gate",
+                    "cdn_class", "cdn_evidence", "uri"])
         for i, c in enumerate(ranked):
             w.writerow([i + 1, c["tier"], c["proto"], c["transport"], c["host"],
                         c["port"], round(c["lat"]) if c["lat"] else "",
@@ -2135,9 +2464,18 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
                         c.get("transport_score") if c.get("transport_score") is not None else "",
                         c.get("site_ok", 0), c.get("site_tested", 0),
                         site_status(c), c.get("browsing_ms") or "",
-                        c.get("concurrent_ok", 0), renamed_uri(c, i + 1)])
+                        c.get("concurrent_ok", 0), c.get("quality_ok", 0),
+                        c.get("quality_tested", 0),
+                        c.get("quality_median_ms") or "",
+                        c.get("quality_p95_ms") or "",
+                        c.get("quality_jitter_ms") if c.get("quality_jitter_ms") is not None else "",
+                        c.get("sustained_bytes", 0),
+                        c.get("sustained_mbps") or "",
+                        c.get("quality_score", 0), quality_gate(c),
+                        c.get("cdn_class", ""), c.get("cdn_evidence", ""),
+                        renamed_uri(c, i + 1)])
     elapsed_min = round((time.time() - START) / 60, 1)
-    lines = ["# 🏆 Premium Config Hunter v2.4 — report", "",
+    lines = ["# 🏆 Premium Config Hunter v2.5 — report", "",
              f"**Internet profile: {profile}**", "",
              f"Run finished {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')} "
              f"in {elapsed_min} minutes (you chose {args.duration_minutes} minutes; "
@@ -2156,7 +2494,7 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
     measured = [c for c in ranked if c.get("site_tested", 0) >= 4]
     if measured:
         counts = collections.Counter(site_status(c) for c in measured)
-        lines += ["", "## Real-site test (v2.4)", "",
+        lines += ["", "## Real-site + quality test (v2.5)", "",
                   f"{len(measured)} finalists were asked to open "
                   f"{len(REAL_SITES)} small real pages on different "
                   f"companies/networks (no Google, no Cloudflare): "
@@ -2222,16 +2560,32 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
                            key=custom_rank_key)
         custom_premium = [c for c in custom_ranked
                           if c["tier"] in ("S-PREMIUM", "A")]
-        met = len(custom_ranked) >= target
+        suspect = sustained_endpoint_suspect(ranked)
+        gated = [c for c in custom_ranked
+                 if quality_gate(c, require_sustained=not suspect)]
+        met = len(gated) >= target
         lines += ["", "## Custom IP target", "",
-                  f"**Target: {target} proven-working custom-IP configs. "
-                  f"Got: {len(custom_ranked)} — target met: "
+                  f"**Target: {target} quality-gated custom-IP configs. "
+                  f"Got: {len(gated)} good ({len(custom_ranked)} merely "
+                  f"working, in custom_ip_all_working.txt) — target met: "
                   f"{'YES ✅' if met else 'NO ❌'}** "
                   f"({len(custom_premium)} of them are S-PREMIUM/A premium; "
                   f"the premium subset can be smaller than the target — "
-                  f"working-but-slower configs still count toward the "
-                  f"target, and the list is never padded with untested or "
-                  f"original-address configs.)", ""]
+                  f"the main list is never padded with weak, untested or "
+                  f"original-address configs. Fewer good beats more junk.)",
+                  ""]
+        meta0 = getattr(args, "custom_meta", None) or {}
+        if meta0.get("cdn_classes"):
+            lines += [f"CDN option: **{meta0.get('custom_cdn','auto')}**. "
+                      f"Origins by evidence: {meta0['cdn_classes']} "
+                      f"({meta0.get('cdn_evidence', {})}). CloudFront mode "
+                      f"tries only evidence-backed CloudFront origins on "
+                      f"ports 80/443.", ""]
+        if suspect:
+            lines += ["The carry-test file looked broken from this runner "
+                      "(almost nobody could download it), so that one "
+                      "gate was waived this run; every other gate stayed.",
+                      ""]
         if invalid_ips:
             lines.append("**Ignored custom-IP entries (fix these and re-run):**")
             lines += [f"- `{e['entry']}` — {e['reason']}" for e in invalid_ips]
@@ -2382,6 +2736,10 @@ def main():
     ap.add_argument("--custom-ips", default="")
     ap.add_argument("--custom-ip-target", type=int, default=50,
                     help="proven-working custom-IP configs to hunt for")
+    ap.add_argument("--custom-cdn", default="auto",
+                    choices=["auto", "cloudfront", "cloudflare"],
+                    help="which CDN the custom address is (default auto; "
+                         "old workflows without this flag still work)")
     ap.add_argument("--protocols", default="all")
     ap.add_argument("--top-per-protocol", type=int, default=50)
     ap.add_argument("--max-latency-ms", type=int, default=400)
@@ -2554,7 +2912,8 @@ def main():
                 50, max(10, args.custom_ip_target // 2))
             custom_alive, funnel, meta = hunt_custom_ip(
                 ws_origins, reachable_ips, hunt_target,
-                t_custom, preflight=preflight)
+                t_custom, preflight=preflight,
+                custom_cdn=getattr(args, 'custom_cdn', 'auto'))
             for ip in args.custom_ips:      # keep unreachable IPs in funnel
                 funnel.setdefault(ip, {"created": 0, "tested": 0, "alive": 0,
                                        "premium": 0, "waves": 0,
@@ -2642,7 +3001,7 @@ def main():
             finalists += [c for c in alive if c["proto"] == proto][:70]
         finalists += [c for c in alive if c["age_days"] >= 30][:50]
         finalists = list({c["fingerprint"]: c for c in finalists}.values())
-    # ---- v2.4 real sites + browsing feel, BEFORE Cloudflare speed ----
+    # ---- real sites first, then proven quality tests ----
     site_budget = max(180, min(900, total * 0.09))
     t_sites = min(deadline_all - 300, time.time() + site_budget)
     if finalists and time.time() < t_sites:
@@ -2650,27 +3009,37 @@ def main():
             f"({len(REAL_SITES)} sites + parallel burst)")
         run_phase("real_sites", lambda: test_real_sites(finalists, t_sites),
                   stats)
-    t_speed = ensure_window(t_speed, 240, deadline_all - 180)
+    t_speed = ensure_window(t_speed, 480, deadline_all - 180)
     eligible = [c for c in finalists if site_status(c) != "restricted"] \
         or finalists
-    log(f"Speed-testing {len(eligible)} finalists "
+    # ---- v2.5 repeated real delay, then the carry download ----
+    quality_budget = max(240, min(900, total * 0.10))
+    t_quality = max(time.time() + 120,
+                    min(t_speed - 240, time.time() + quality_budget))
+    log(f"Real-delay test of {len(eligible)} finalists x6 fresh requests "
         f"({len(finalists) - len(eligible)} restricted skipped)")
-    run_phase("speed", lambda: test_speed(eligible, t_speed), stats)
+    run_phase("real_delay", lambda: test_real_delay(eligible, t_quality),
+              stats)
+    carry = select_sustained_candidates(eligible)
+    log(f"Carry test (2 MB Hetzner through the backend) of {len(carry)}")
+    run_phase("sustained", lambda: test_sustained(carry, t_speed), stats)
     finalist_fps = {c["fingerprint"] for c in finalists}
     spare = [c for c in alive if c["fingerprint"] not in finalist_fps]
-    if spare and time.time() < t_speed - 120:
+    if spare and time.time() < t_speed - 180:
         spare = sorted(spare, key=pakistan_prelim_key
                        if args.internet_profile == PAKISTAN_4G_PROFILE
-                       else lambda c: c.get("lat") or 99999)[:200]
-        log(f"Spare time: real-site + speed testing {len(spare)} more")
+                       else lambda c: c.get("lat") or 99999)[:150]
+        log(f"Spare time: quality testing {len(spare)} more")
         run_phase("real_sites_spare", lambda: test_real_sites(
-            spare, min(t_speed - 60, time.time() + 300)), stats)
-        run_phase("speed_spare", lambda: test_speed(
-            [c for c in spare if site_status(c) != "restricted"] or spare,
-            t_speed), stats)
+            spare, min(t_speed - 120, time.time() + 240)), stats)
+        ok_spare = [c for c in spare if site_status(c) != "restricted"]
+        run_phase("real_delay_spare", lambda: test_real_delay(
+            ok_spare, min(t_speed - 60, time.time() + 240)), stats)
+        run_phase("sustained_spare", lambda: test_sustained(
+            select_sustained_candidates(ok_spare, cap=80), t_speed), stats)
         finalists += spare
         stats["spare_time_speed_measured"] = sum(
-            1 for c in spare if c.get("speed_mbps"))
+            1 for c in spare if c.get("sustained_tested"))
     # Country/ASN before scoring, not after: the Pakistan route score and
     # phone-list diversity should use the best information available.
     run_phase("enrich", lambda: enrich_exit_info(
@@ -2740,8 +3109,13 @@ def main():
         stats["custom_ip_premium"] = sum(
             1 for c in ranked
             if c["custom_ip"] and c["tier"] in ("S-PREMIUM", "A"))
+        _suspect = sustained_endpoint_suspect(ranked)
+        stats["custom_ip_quality_gated"] = sum(
+            1 for c in ranked if c["custom_ip"]
+            and quality_gate(c, require_sustained=not _suspect))
+        stats["custom_cdn"] = getattr(args, "custom_cdn", "auto")
         stats["custom_ip_target_met"] = (
-            "YES" if stats["custom_ip_working"] >= args.custom_ip_target
+            "YES" if stats["custom_ip_quality_gated"] >= args.custom_ip_target
             else "NO")
     report = write_outputs(args.outdir, ranked, args, dict(stats), source_yield)
     update_ledger(args.ledger, ledger, ranked)
