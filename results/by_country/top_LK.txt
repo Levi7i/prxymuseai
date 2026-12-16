@@ -1,1 +1,1 @@
-vless://990bf436-f1b9-4e7f-857d-14378acc4ae5@support.zoom.us:8080?fp=chrome&host=free.nadun.store&path=%2F&security=none&type=ws#%F0%9F%8F%86%231-A-VLESS-WS-PK4G-78-45d-old-SG
+vless://990bf436-f1b9-4e7f-857d-14378acc4ae5@support.zoom.us:8080?fp=chrome&host=free.nadun.store&path=%2F&security=none&type=ws#%F0%9F%8F%86%231-B-VLESS-WS-1354ms-5Mbps-45d-old-SG

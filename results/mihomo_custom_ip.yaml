@@ -1,251 +1,41 @@
 proxies:
-  - name: "🏆-#1-S-PREMIUM-VLESS-WS-PK4G-96-US"
-    server: "104.16.252.55"
-    port: 2087
-    udp: true
-    type: "vless"
-    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
-    tls: true
-    servername: "vp2.1145678.xyz"
-    sni: "vp2.1145678.xyz"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/out"
-      headers:
-        Host: "vp2.1145678.xyz"
-  - name: "🏆-#2-S-PREMIUM-VLESS-WS-PK4G-95-US"
+  - name: "🏆-#1-B-VLESS-WS-169ms-9Mbps-US"
     server: "104.16.252.55"
     port: 443
     udp: true
     type: "vless"
-    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
+    uuid: "57715fc4-f787-4e90-9eb2-53fa515fbf37"
     tls: true
-    servername: "v2n6.11676767.xyz"
-    sni: "v2n6.11676767.xyz"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/ranking/htm"
-      headers:
-        Host: "v2n6.11676767.xyz"
-  - name: "🏆-#3-S-PREMIUM-VLESS-WS-PK4G-95-US"
-    server: "104.16.252.55"
-    port: 443
-    udp: true
-    type: "vless"
-    uuid: "50414e45-4c5f-5a45-5553-862713b87b3c"
-    tls: true
-    servername: "zgz1ane6uczs.r1mitd56-jin0bu.workers.dev"
-    sni: "zgz1ane6uczs.r1mitd56-jin0bu.workers.dev"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/stream/PANEL_ZEUS/862713b87b3c"
-      headers:
-        Host: "zgz1ane6uczs.r1mitd56-jin0bu.workers.dev"
-  - name: "🏆-#4-S-PREMIUM-VLESS-WS-PK4G-94-US"
-    server: "104.16.252.55"
-    port: 2083
-    udp: true
-    type: "vless"
-    uuid: "bf14dc50-e9f2-49fd-8642-620446edeafb"
-    tls: true
-    servername: "v2-eh2.pages.dev"
-    sni: "v2-eh2.pages.dev"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/fp=chrome"
-      headers:
-        Host: "v2-eh2.pages.dev"
-  - name: "🏆-#5-S-PREMIUM-TROJAN-WS-PK4G-93-DE"
-    server: "104.16.252.55"
-    port: 443
-    udp: true
-    type: "trojan"
-    password: "bpb-trojan"
-    tls: true
-    servername: "kargar001.pages.dev"
-    sni: "kargar001.pages.dev"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/tr"
-      headers:
-        Host: "kargar001.pages.dev"
-  - name: "🏆-#6-S-PREMIUM-VLESS-WS-PK4G-92-DE"
-    server: "104.16.252.55"
-    port: 443
-    udp: true
-    type: "vless"
-    uuid: "ac532d5e-2b9c-45a2-85df-37b3b74cffde"
-    tls: true
-    servername: "fast-route-4aa49d-gw.staging-api-05a87c.workers.dev"
-    sni: "fast-route-4aa49d-gw.staging-api-05a87c.workers.dev"
+    servername: "spsudu.pages.dev"
+    sni: "spsudu.pages.dev"
     skip-cert-verify: false
     alpn:
       - "http/1.1"
     network: "ws"
     ws-opts:
-      path: "/9dffa10cc2d3b317"
-      headers:
-        Host: "fast-route-4aa49d-gw.staging-api-05a87c.workers.dev"
-  - name: "🏆-#7-S-PREMIUM-VLESS-WS-PK4G-92-US"
-    server: "104.16.252.55"
-    port: 443
-    udp: true
-    type: "vless"
-    uuid: "bf14dc50-e9f2-49fd-8642-620446edeafb"
-    tls: true
-    servername: "v1-24z.pages.dev"
-    sni: "v1-24z.pages.dev"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/fp=chrome"
-      headers:
-        Host: "v1-24z.pages.dev"
-  - name: "🏆-#8-S-PREMIUM-VLESS-WS-PK4G-91-US"
-    server: "104.16.252.55"
-    port: 2083
-    udp: true
-    type: "vless"
-    uuid: "bf14dc50-e9f2-49fd-8642-620446edeafb"
-    tls: true
-    servername: "v2-eh2.pages.dev"
-    sni: "v2-eh2.pages.dev"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
       path: "/"
       headers:
-        Host: "v2-eh2.pages.dev"
-  - name: "🏆-#9-S-PREMIUM-VLESS-WS-PK4G-91-DE"
+        Host: "spsudu.pages.dev"
+  - name: "🏆-#2-B-VLESS-WS-1237ms-7Mbps-DE"
     server: "104.16.252.55"
     port: 443
     udp: true
     type: "vless"
-    uuid: "51c5a070-39ff-43fd-ac53-597bb7e7ff3d"
+    uuid: "a049f3d8-e46c-48ce-9dfc-f90aeb2b60a0"
     tls: true
-    servername: "fast-route-4aa49d-gw.staging-api-05a87c.workers.dev"
-    sni: "fast-route-4aa49d-gw.staging-api-05a87c.workers.dev"
+    servername: "passgerdir02.passershopir9803.top"
+    sni: "passgerdir02.passershopir9803.top"
     skip-cert-verify: false
     alpn:
       - "http/1.1"
     network: "ws"
     ws-opts:
-      path: "/9dffa10cc2d3b317"
+      path: "/vr1027"
       headers:
-        Host: "fast-route-4aa49d-gw.staging-api-05a87c.workers.dev"
-  - name: "🏆-#10-S-PREMIUM-VLESS-WS-PK4G-91-DE"
-    server: "104.16.252.55"
-    port: 443
-    udp: true
-    type: "vless"
-    uuid: "ac532d5e-2b9c-45a2-85df-37b3b74cffde"
-    tls: true
-    servername: "fast-route-4aa49d-gw.staging-api-05a87c.workers.dev"
-    sni: "fast-route-4aa49d-gw.staging-api-05a87c.workers.dev"
-    skip-cert-verify: false
-    alpn:
-      - "http/1.1"
-    network: "ws"
-    ws-opts:
-      path: "/9dffa10cc2d3b317"
-      headers:
-        Host: "fast-route-4aa49d-gw.staging-api-05a87c.workers.dev"
-  - name: "🏆-#11-S-PREMIUM-VLESS-WS-PK4G-91-US"
-    server: "104.16.252.55"
-    port: 443
-    udp: true
-    type: "vless"
-    uuid: "f0d6aa7c-0b34-4b68-9af8-1ea5e0b39bdc"
-    tls: true
-    servername: "ssj-wkg.pages.dev"
-    sni: "ssj-wkg.pages.dev"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/"
-      headers:
-        Host: "ssj-wkg.pages.dev"
-  - name: "🏆-#12-S-PREMIUM-VLESS-WS-PK4G-91-US"
-    server: "104.16.252.55"
-    port: 443
-    udp: true
-    type: "vless"
-    uuid: "f0d6aa7c-0b34-4b68-9af8-1ea5e0b39bdc"
-    tls: true
-    servername: "ssj-wkg.pages.dev"
-    sni: "ssj-wkg.pages.dev"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/fp=chrome"
-      headers:
-        Host: "ssj-wkg.pages.dev"
-  - name: "🏆-#13-S-PREMIUM-VLESS-WS-PK4G-91-US"
-    server: "104.16.252.55"
-    port: 2083
-    udp: true
-    type: "vless"
-    uuid: "bf14dc50-e9f2-49fd-8642-620446edeafb"
-    tls: true
-    servername: "v2-eh2.pages.dev"
-    sni: "v2-eh2.pages.dev"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/fp=chromefp=chrome"
-      headers:
-        Host: "v2-eh2.pages.dev"
-  - name: "🏆-#14-S-PREMIUM-VLESS-WS-PK4G-90-US"
-    server: "104.16.252.55"
-    port: 443
-    udp: true
-    type: "vless"
-    uuid: "0ddcd1d2-7443-48e1-8c45-b3f1b3e82fbe"
-    tls: true
-    servername: "wallweb3.pages.dev"
-    sni: "wallweb3.pages.dev"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/"
-      headers:
-        Host: "wallweb3.pages.dev"
-  - name: "🏆-#15-S-PREMIUM-VLESS-WS-PK4G-90-US"
-    server: "104.16.252.55"
-    port: 2083
-    udp: true
-    type: "vless"
-    uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
-    tls: true
-    servername: "vp14.1145678.xyz"
-    sni: "vp14.1145678.xyz"
-    skip-cert-verify: false
-    network: "ws"
-    ws-opts:
-      path: "/community/redirect.html"
-      headers:
-        Host: "vp14.1145678.xyz"
+        Host: "passgerdir02.passershopir9803.top"
 proxy-groups:
   - name: "🏆 CUSTOM IP"
     type: "select"
     proxies:
-      - "🏆-#1-S-PREMIUM-VLESS-WS-PK4G-96-US"
-      - "🏆-#2-S-PREMIUM-VLESS-WS-PK4G-95-US"
-      - "🏆-#3-S-PREMIUM-VLESS-WS-PK4G-95-US"
-      - "🏆-#4-S-PREMIUM-VLESS-WS-PK4G-94-US"
-      - "🏆-#5-S-PREMIUM-TROJAN-WS-PK4G-93-DE"
-      - "🏆-#6-S-PREMIUM-VLESS-WS-PK4G-92-DE"
-      - "🏆-#7-S-PREMIUM-VLESS-WS-PK4G-92-US"
-      - "🏆-#8-S-PREMIUM-VLESS-WS-PK4G-91-US"
-      - "🏆-#9-S-PREMIUM-VLESS-WS-PK4G-91-DE"
-      - "🏆-#10-S-PREMIUM-VLESS-WS-PK4G-91-DE"
-      - "🏆-#11-S-PREMIUM-VLESS-WS-PK4G-91-US"
-      - "🏆-#12-S-PREMIUM-VLESS-WS-PK4G-91-US"
-      - "🏆-#13-S-PREMIUM-VLESS-WS-PK4G-91-US"
-      - "🏆-#14-S-PREMIUM-VLESS-WS-PK4G-90-US"
-      - "🏆-#15-S-PREMIUM-VLESS-WS-PK4G-90-US"
+      - "🏆-#1-B-VLESS-WS-169ms-9Mbps-US"
+      - "🏆-#2-B-VLESS-WS-1237ms-7Mbps-DE"

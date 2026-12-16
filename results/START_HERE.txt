@@ -2,8 +2,4 @@ CLOUDFRONT: cloudfront_configs.txt is empty because zero CloudFront configs were
 
 START HERE
 
-1. Put pakistan_4g_top20.txt on your phone.
-2. Wi-Fi off. Test the list 2-3 times on Telenor, then 2-3 times on Ufone.
-3. Keep the ones that work every time, not the one lucky lowest ping.
-
-Everything else in this folder is optional extras and details. report.md explains the run.
+Try top20.txt first. report.md explains the run; everything else is optional extras.
