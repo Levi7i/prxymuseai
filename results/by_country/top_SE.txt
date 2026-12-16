@@ -1,5 +1,3 @@
-ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0=@138.199.55.243:19999#%F0%9F%8F%86%231-S-PREMIUM-SS-PK4G-86-30d-old-SE
-hysteria2://aa1277571258a76e3274aa6bb30e38aa@48.102.166.185:443?obfs=salamander&obfs-password=da46afcd70aee39439c6bfdafa387235#%F0%9F%8F%86%232-B-HYSTERIA2-PK4G-57-SE
-vless://d394eddd-cbc3-4576-8f75-b40bde92d08e@162.159.134.86:443?path=%2Fstream%2FDEVCOP%2Fb40bde92d08e%2Floc-0&security=tls&encryption=none&insecure=0&host=guduz-tmvr.fggf2026.workers.dev&fp=ios&type=ws&allowInsecure=0&sni=guduz-tmvr.fggf2026.workers.dev#%F0%9F%8F%86%233-B-VLESS-WS-PK4G-49-SE-via-162.159.134.86
-vless://d394eddd-cbc3-4576-8f75-b40bde92d08e@141.193.213.20:443?path=%2Fstream%2FDEVCOP%2Fb40bde92d08e%2Floc-0&security=tls&encryption=none&insecure=0&host=guduz-tmvr.fggf2026.workers.dev&fp=ios&type=ws&allowInsecure=0&sni=guduz-tmvr.fggf2026.workers.dev#%F0%9F%8F%86%234-B-VLESS-WS-PK4G-49-SE-via-141.193.213.20
-vless://d394eddd-cbc3-4576-8f75-b40bde92d08e@104.16.252.55:443?path=%2Fstream%2FDEVCOP%2Fb40bde92d08e%2Floc-0&security=tls&encryption=none&insecure=0&host=guduz-tmvr.fggf2026.workers.dev&fp=ios&type=ws&allowInsecure=0&sni=guduz-tmvr.fggf2026.workers.dev#%F0%9F%8F%86%235-B-VLESS-WS-PK4G-41-SE-via-104.16.252.55
+ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0=@138.199.55.243:19999#%F0%9F%8F%86%231-S-PREMIUM-SS-PK4G-91-30d-old-SE
+ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0=@45.159.13.9:19999#%F0%9F%8F%86%232-S-PREMIUM-SS-PK4G-88-SE
+hysteria2://aa1277571258a76e3274aa6bb30e38aa@48.102.166.185:443?obfs=salamander&obfs-password=da46afcd70aee39439c6bfdafa387235#%F0%9F%8F%86%233-S-PREMIUM-HYSTERIA2-PK4G-84-SE

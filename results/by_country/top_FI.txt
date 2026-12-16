@@ -1,10 +1,3 @@
-hy2://capadm258b1ab7%3AC4wYg47vEaPHbS7sk8CVhbXO@95.216.27.15:8447?sni=vpn.local&insecure=1&obfs=salamander&obfs-password=RdUhzis2KPCYxV3y#%F0%9F%8F%86%231-S-PREMIUM-HYSTERIA2-PK4G-80-FI
-ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpmbjRxbVNrU1VMNjR3QTI2eWVLUmFB@45.152.167.40:43#%F0%9F%8F%86%232-S-PREMIUM-SS-PK4G-75-FI
-vless://d2a90ced-5cca-485a-8d25-f3ae38049151@162.159.134.86:80?security=none&type=ws&path=%2FPRqCczzbfWhvkKK6&host=worker3.xoxid22463.workers.dev&packetEncoding=xudp#%F0%9F%8F%86%233-S-PREMIUM-VLESS-WS-PK4G-75-7d-old-DE-via-162.159.134.86
-vless://d2a90ced-5cca-485a-8d25-f3ae38049151@104.16.252.55:80?security=none&type=ws&path=%2FPRqCczzbfWhvkKK6&host=worker3.xoxid22463.workers.dev&packetEncoding=xudp#%F0%9F%8F%86%234-S-PREMIUM-VLESS-WS-PK4G-74-7d-old-DE-via-104.16.252.55
-vless://d2a90ced-5cca-485a-8d25-f3ae38049151@141.193.213.20:80?security=none&type=ws&path=%2FPRqCczzbfWhvkKK6&host=worker3.xoxid22463.workers.dev&packetEncoding=xudp#%F0%9F%8F%86%235-S-PREMIUM-VLESS-WS-PK4G-74-7d-old-DE-via-141.193.213.20
-vless://d2a90ced-5cca-485a-8d25-f3ae38049151@104.16.252.55:80?host=worker3.xoxid22463.workers.dev&security=none&sni=www.hcaptcha.com&type=ws&path=%2F#%F0%9F%8F%86%236-S-PREMIUM-VLESS-WS-PK4G-72-DE-via-104.16.252.55
-vless://d2a90ced-5cca-485a-8d25-f3ae38049151@141.193.213.20:80?host=worker3.xoxid22463.workers.dev&security=none&sni=www.hcaptcha.com&type=ws&path=%2F#%F0%9F%8F%86%237-S-PREMIUM-VLESS-WS-PK4G-72-DE-via-141.193.213.20
-vless://d2a90ced-5cca-485a-8d25-f3ae38049151@162.159.134.86:80?host=worker3.xoxid22463.workers.dev&security=none&sni=www.hcaptcha.com&type=ws&path=%2F#%F0%9F%8F%86%238-S-PREMIUM-VLESS-WS-PK4G-72-DE-via-162.159.134.86
-hy2://capadm258b1ab7%3AC4wYg47vEaPHbS7sk8CVhbXO@95.216.27.15:8444?insecure=1&obfs=salamander&obfs-password=RdUhzis2KPCYxV3y&sni=vpn.local#%F0%9F%8F%86%239-A-HYSTERIA2-PK4G-72-FI
-ss://YWVzLTI1Ni1nY206RGdNeXdYS3FvakhYZXVYWThoT0phWUdQRmNqd2VDSUplRDVjZGcvY1VVWT0=@213.176.92.148:40647#%F0%9F%8F%86%2310-B-SS-PK4G-39-30d-old-FI-RESTRICTED
+ss://YWVzLTI1Ni1nY206RGdNeXdYS3FvakhYZXVYWThoT0phWUdQRmNqd2VDSUplRDVjZGcvY1VVWT0=@213.176.92.148:40647#%F0%9F%8F%86%231-S-PREMIUM-SS-PK4G-91-30d-old-FI
+hysteria2://capadm258b1ab7%3AC4wYg47vEaPHbS7sk8CVhbXO@95.216.27.15:8444?sni=vpn.local&insecure=1&obfs=salamander&obfs-password=RdUhzis2KPCYxV3y#%F0%9F%8F%86%232-S-PREMIUM-HYSTERIA2-PK4G-86-7d-old-FI
+hy2://capadm258b1ab7%3AC4wYg47vEaPHbS7sk8CVhbXO@95.216.27.15:8447?sni=vpn.local&insecure=1&obfs=salamander&obfs-password=RdUhzis2KPCYxV3y#%F0%9F%8F%86%233-S-PREMIUM-HYSTERIA2-PK4G-85-FI

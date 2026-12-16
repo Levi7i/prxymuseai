@@ -1,3 +1,5 @@
+CLOUDFRONT: cloudfront_configs.txt is empty because zero CloudFront configs were proven working through your custom address this run. Nothing untested or non-CloudFront was put in to fake it. report.md shows how many CloudFront origins were found.
+
 START HERE
 
 1. Put pakistan_4g_top20.txt on your phone.
