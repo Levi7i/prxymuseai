@@ -1,6 +1,6 @@
-name: 🏆 Premium Config Hunter v2.7 🇵🇰
+name: 🏆 Premium Config Hunter v2.8 🇵🇰
 
-# Deep-harvests public VLESS/VMess/Trojan (WebSocket only), Shadowsocks and
+# Deep-harvests public VLESS/VMess/Trojan (native WS/HTTPUpgrade/gRPC/H2; XHTTP counted, not faked), Shadowsocks and
 # Hysteria2 configs from all over GitHub, then proves the fastest ones with
 # real traffic through sing-box. Results land in the run's Artifacts, and
 # (optionally) are committed to results/ in this repo.
@@ -16,7 +16,7 @@ on:
           - everything          # premium + long-lived + custom IP, all of it
           - premium-hunt        # lowest latency + highest speed first
           - long-lived-30d      # configs proven alive 30+ days first
-          - custom-ip-focus     # only WS configs that work via your custom IP
+          - custom-ip-focus     # only configs proven via your custom IP
       internet_profile:
         description: "Your internet (leave on Pakistan 4G: ranks for Telenor/Ufone routes and stability, not GitHub's ping)"
         type: choice
@@ -30,7 +30,7 @@ on:
         default: "180"
         options: ["30", "60", "120", "180", "300"]
       custom_address_ip:
-        description: "Custom address IP for VLESS+VMess+Trojan WS only — type JUST the IP, e.g. 104.16.1.1 (no https://, no port; comma-separate several; leave empty to skip)"
+        description: "Custom address IP for VLESS+VMess+Trojan (transports automatic) — type JUST the IP, e.g. 104.16.1.1 (no https://, no port; comma-separate several; leave empty to skip)"
         type: string
         default: ""
       custom_ip_target:
@@ -172,6 +172,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "Nothing new to commit."
           else
-            git commit -m "🏆 Premium configs v2.7 $(date -u +%F)"
+            git commit -m "🏆 Premium configs v2.8 $(date -u +%F)"
             git push
           fi
