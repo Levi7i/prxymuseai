@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Premium Config Hunter v2.5 (proven real-delay + carry test, CloudFront option)
+Premium Config Hunter v2.6 (easy CloudFront tiers, never-empty if working)
 =================================================
 Deep-harvests public VLESS / VMess / Trojan / Shadowsocks / Hysteria2 configs
 from GitHub, then proves which ones are actually fast by sending real traffic
@@ -1136,6 +1136,89 @@ def quality_gate(c, require_sustained=True):
             return False
     return True
 
+# ---- v2.6 easy CloudFront treatment ----
+# Public CloudFront WS origins are rare, so the v2.5 hard gate could empty
+# the output even when working CloudFront configs existed. For CloudFront
+# custom configs the delay/carry/burst tests only RANK and label; proven
+# real sing-box traffic is the minimum. Nothing is invented: untested,
+# original-address and (in cloudfront mode) non-CloudFront configs never
+# fill the list, and zero proven working stays honestly empty.
+def is_cloudfront_custom(c):
+    return bool(c.get("custom_ip")) and c.get("cdn_class") == "cloudfront"
+
+def proven_working(c):
+    """Real traffic through sing-box succeeded at least once."""
+    return bool((c.get("probe_ok", 0) or 0) > 0 or c.get("lat"))
+
+CLOUDFRONT_TIERS = ("good", "ok", "weak", "unmeasured")
+
+def cloudfront_tier(c):
+    measured = (c.get("site_tested", 0) or 0) >= 4 or (c.get("quality_tested", 0) or 0) > 0
+    if not measured:
+        return "unmeasured"
+    if c.get("stability_ok") is False:
+        return "weak"          # worked, then died during the run: labelled, kept
+    sites = site_status(c)
+    qok = c.get("quality_ok", 0) or 0
+    qtested = c.get("quality_tested", 0) or 0
+    median = c.get("quality_median_ms")
+    # Relaxed on purpose: no carry, no p95 and no burst requirement --
+    # a slow CDN backend on 4G is still useful, it just ranks lower.
+    if (sites == "good" and _reliability(c) >= 0.5
+            and (not qtested or (qok >= 4 and (median is None or median <= 2500)))):
+        return "good"
+    if (_reliability(c) >= 0.35 and sites in ("good", "weak")
+            and (not qtested or qok >= 2)
+            and (median is None or median <= 4500)):
+        return "ok"
+    if sites != "restricted" and qok >= 3 and (median is None or median <= 4500):
+        return "ok"
+    return "weak"              # restricted/terrible delay: demoted, not erased
+
+def cloudfront_rank_key(c):
+    order = {t: i for i, t in enumerate(CLOUDFRONT_TIERS)}
+    sites = {"good": 0, "weak": 1, "unmeasured": 2, "restricted": 3}
+    return (order[cloudfront_tier(c)], sites[site_status(c)],
+            -(c.get("quality_score") or 0),
+            c.get("quality_median_ms") or 99999,
+            c.get("quality_p95_ms") or 99999,
+            c.get("browsing_ms") or 99999, c.get("lat") or 99999)
+
+def cloudfront_working(cfgs):
+    return sorted([c for c in cfgs
+                   if is_cloudfront_custom(c) and proven_working(c)],
+                  key=cloudfront_rank_key)
+
+def cloudfront_counts(cfgs, found=None):
+    work = cloudfront_working(cfgs)
+    counts = {"found": found if found is not None else len(work),
+              "working": len(work)}
+    for t in CLOUDFRONT_TIERS:
+        counts[t] = sum(cloudfront_tier(c) == t for c in work)
+    counts["weak_total"] = counts["weak"] + counts["unmeasured"]
+    return counts
+
+def select_custom_top(custom, target, mode="auto", suspect=False):
+    """Main custom list. CloudFront: tiers in order, never empty while a
+    proven-working CloudFront config exists. Non-CloudFront: v2.5 strict
+    gate unchanged. Auto: strict gated first, then CloudFront tiers."""
+    cf = cloudfront_working(custom)
+    if mode == "cloudfront":
+        return cf[:target]
+    gated = sorted([c for c in custom
+                    if quality_gate(c, require_sustained=not suspect)],
+                   key=custom_rank_key)
+    out = gated[:target]
+    if mode != "cloudflare" and len(out) < target:
+        seen = {c["fingerprint"] for c in out}
+        out += [c for c in cf if c["fingerprint"] not in seen][:target - len(out)]
+    return out
+
+def custom_cdn_mode(args):
+    return (getattr(args, "custom_cdn", None)
+            or (getattr(args, "custom_meta", None) or {}).get("custom_cdn")
+            or "auto")
+
 def quality_prelim_key(c):
     order = {"good": 0, "weak": 1, "unmeasured": 2, "restricted": 3}
     return (order[site_status(c)], -real_delay_score(c),
@@ -1144,11 +1227,17 @@ def quality_prelim_key(c):
 def select_sustained_candidates(cfgs, cap=260):
     """Best measured backends get the carry test; custom and general
     interleave so neither list starves the other."""
-    pool = [c for c in cfgs if site_status(c) in ("good", "weak")]
+    # v2.6: working CloudFront custom configs are never skipped here for
+    # being restricted/unmeasured, and they go first so deadlines cannot
+    # starve them. The carry result only ranks them.
+    front = cloudfront_working(cfgs)
+    front_fps = {c["fingerprint"] for c in front}
+    pool = [c for c in cfgs if site_status(c) in ("good", "weak")
+            and c["fingerprint"] not in front_fps]
     custom = sorted([c for c in pool if c.get("custom_ip")], key=quality_prelim_key)
     general = sorted([c for c in pool if not c.get("custom_ip")],
                      key=quality_prelim_key)
-    out = []
+    out = front[:cap]
     while (custom or general) and len(out) < cap:
         if custom: out.append(custom.pop(0))
         if general and len(out) < cap: out.append(general.pop(0))
@@ -1997,13 +2086,17 @@ def select_pakistan_finalists(alive, wanted, custom_finalists):
                      key=lambda cc: -PAKISTAN_ROUTE_SCORE.get(cc, 12)):
         add(by_country[cc], limit=5)
     add([c for c in ordered if c["age_days"] >= 30], limit=50)
-    custom = [c for c in chosen if c.get("custom_ip")]
+    front = [c for c in chosen if is_cloudfront_custom(c)]
+    custom = [c for c in chosen if c.get("custom_ip")
+              and not is_cloudfront_custom(c)]
     general = sorted([c for c in chosen if not c.get("custom_ip")],
                      key=pakistan_prelim_key)
     # v2.3: interleave 2 general : 1 custom instead of speed-testing up to
     # 200 custom-IP configs first. If the clock runs short, both lists have
     # real speed data and the best Pakistan routes are not starved.
-    out = []
+    # v2.6: all working CloudFront custom configs are measured first;
+    # they are rare and a site/delay deadline must not starve them.
+    out = list(front)
     while general or custom:
         out.extend(general[:2]); general = general[2:]
         out.extend(custom[:1]); custom = custom[1:]
@@ -2059,8 +2152,10 @@ PAKISTAN_SCORE_FORMULA = (
     "Custom-IP configs get NO route points and no floor: they are ranked "
     "by measured quality alone, and the main custom list is hard-gated "
     "(real sites good, 5/6 real requests, sane median/p95, parallel "
-    "connections, 1.5MB+ carried at 2 Mbps+) -- fewer good configs beats "
-    "padding to a target. TCP connect is only a dead-endpoint prefilter "
+    "connections, 1.5MB+ carried at 2 Mbps+) -- except CloudFront custom "
+    "configs, where the tests only rank and label good/ok/weak/unmeasured "
+    "so a proven-working one is never gated into an empty file. TCP "
+    "connect is only a dead-endpoint prefilter "
     "and is not in the score. The runner is not in Pakistan or on "
     "Telenor/Ufone, so no SIM ping is invented; unmeasured scores low.")
 
@@ -2172,6 +2267,8 @@ def display_name(c, rank):
     loc = c.get("exit_country") or (c["exit_loc"].split("/")[0] if c["exit_loc"] else "")
     if loc:
         bits.append(loc)
+    if is_cloudfront_custom(c):
+        bits.append("CLOUDFRONT-" + cloudfront_tier(c).upper())
     return "🏆-" + "-".join(bits)
 
 def clash_proxy(c, rank):
@@ -2287,6 +2384,8 @@ def renamed_uri(c, rank):
         bits.append(f"{c['age_days']}d-old")
     if c["exit_loc"]:
         bits.append(c["exit_loc"].replace("/", "-"))
+    if is_cloudfront_custom(c):
+        bits.append("CLOUDFRONT-" + cloudfront_tier(c).upper())
     if site_status(c) == "restricted":
         bits.append("RESTRICTED")
     if c["custom_ip"]:
@@ -2331,18 +2430,32 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
     if args.custom_ips or custom_ranked:
         target = getattr(args, "custom_ip_target", 50)
         suspect = sustained_endpoint_suspect(ranked)
+        mode = custom_cdn_mode(args)
         gated = [c for c in custom_ranked
                  if quality_gate(c, require_sustained=not suspect)]
-        # Main list is hard-gated: fewer good configs beats padding to
-        # the target. Everything merely working stays in all_working.
-        custom_top = gated[:target]
+        # v2.6: non-CloudFront stays hard-gated; CloudFront tiers fill in
+        # order (good, ok, weak, unmeasured), so a proven-working
+        # CloudFront config can never be gated into an empty main list.
+        custom_top = select_custom_top(custom_ranked, target, mode, suspect)
         dump("custom_ip_top.txt", custom_top)
         dump("custom_ip_premium.txt",
              [c for c in gated if c["tier"] in ("S-PREMIUM", "A")])
         dump("custom_ip_all_working.txt", custom_ranked)
         for ip in args.custom_ips:
             dump(f"custom_ip_{sanitize_filename(ip)}.txt",
-                 [c for c in gated if c["custom_ip"] == ip][:target])
+                 select_custom_top([c for c in custom_ranked
+                                    if c["custom_ip"] == ip],
+                                   target, mode, suspect))
+        if mode != "cloudflare":
+            front = cloudfront_working(custom_ranked)
+            dump("cloudfront_configs.txt", front[:target])
+            dump("cloudfront_all_working.txt", front)
+            cf_text = "\n".join(renamed_uri(c, i + 1)
+                                for i, c in enumerate(front[:target]))
+            with open(os.path.join(outdir, "subscription_cloudfront.txt"), "w") as f:
+                f.write(cf_text + ("\n" if cf_text else ""))
+            with open(os.path.join(outdir, "subscription_cloudfront_base64.txt"), "w") as f:
+                f.write(base64.b64encode(cf_text.encode()).decode())
         # ready-to-import custom-IP subscription + sing-box / Clash exports
         text = "\n".join(renamed_uri(c, i + 1) for i, c in enumerate(custom_top))
         with open(os.path.join(outdir, "subscription_custom_ip.txt"), "w") as f:
@@ -2422,6 +2535,23 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
         with open(os.path.join(outdir, fname), "w") as f:
             f.write(clash_text)
     with open(os.path.join(outdir, "START_HERE.txt"), "w") as f:
+        _mode = custom_cdn_mode(args)
+        if (args.custom_ips or custom_ranked) and _mode != "cloudflare":
+            _meta = getattr(args, "custom_meta", None) or {}
+            _found = (_meta.get("cdn_classes") or {}).get("cloudfront")
+            _cf = cloudfront_counts(custom_ranked, found=_found)
+            if _cf["working"]:
+                f.write(f"CLOUDFRONT: use cloudfront_configs.txt first "
+                        f"({_cf['working']} proven working: {_cf['good']} good, "
+                        f"{_cf['ok']} ok, {_cf['weak']} weak, "
+                        f"{_cf['unmeasured']} unmeasured; best first, weak "
+                        f"ones are labelled CLOUDFRONT-WEAK in their names).\n\n")
+            else:
+                f.write("CLOUDFRONT: cloudfront_configs.txt is empty because "
+                        "zero CloudFront configs were proven working through "
+                        "your custom address this run. Nothing untested or "
+                        "non-CloudFront was put in to fake it. report.md "
+                        "shows how many CloudFront origins were found.\n\n")
         if profile == PAKISTAN_4G_PROFILE:
             f.write("START HERE\n\n1. Put pakistan_4g_top20.txt on your phone.\n"
                     "2. Wi-Fi off. Test the list 2-3 times on Telenor, then "
@@ -2446,7 +2576,7 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
                     "quality_ok", "quality_tested", "quality_median_ms",
                     "quality_p95_ms", "quality_jitter_ms", "sustained_bytes",
                     "sustained_mbps", "quality_score", "quality_gate",
-                    "cdn_class", "cdn_evidence", "uri"])
+                    "cdn_class", "cdn_evidence", "cloudfront_tier", "uri"])
         for i, c in enumerate(ranked):
             w.writerow([i + 1, c["tier"], c["proto"], c["transport"], c["host"],
                         c["port"], round(c["lat"]) if c["lat"] else "",
@@ -2473,9 +2603,10 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
                         c.get("sustained_mbps") or "",
                         c.get("quality_score", 0), quality_gate(c),
                         c.get("cdn_class", ""), c.get("cdn_evidence", ""),
+                        cloudfront_tier(c) if is_cloudfront_custom(c) else "",
                         renamed_uri(c, i + 1)])
     elapsed_min = round((time.time() - START) / 60, 1)
-    lines = ["# 🏆 Premium Config Hunter v2.5 — report", "",
+    lines = ["# 🏆 Premium Config Hunter v2.6 — report", "",
              f"**Internet profile: {profile}**", "",
              f"Run finished {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')} "
              f"in {elapsed_min} minutes (you chose {args.duration_minutes} minutes; "
@@ -2494,7 +2625,7 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
     measured = [c for c in ranked if c.get("site_tested", 0) >= 4]
     if measured:
         counts = collections.Counter(site_status(c) for c in measured)
-        lines += ["", "## Real-site + quality test (v2.5)", "",
+        lines += ["", "## Real-site + quality test (v2.6)", "",
                   f"{len(measured)} finalists were asked to open "
                   f"{len(REAL_SITES)} small real pages on different "
                   f"companies/networks (no Google, no Cloudflare): "
@@ -2561,19 +2692,43 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
         custom_premium = [c for c in custom_ranked
                           if c["tier"] in ("S-PREMIUM", "A")]
         suspect = sustained_endpoint_suspect(ranked)
+        mode = custom_cdn_mode(args)
         gated = [c for c in custom_ranked
                  if quality_gate(c, require_sustained=not suspect)]
-        met = len(gated) >= target
+        chosen = select_custom_top(custom_ranked, target, mode, suspect)
+        met = len(chosen) >= target
         lines += ["", "## Custom IP target", "",
-                  f"**Target: {target} quality-gated custom-IP configs. "
-                  f"Got: {len(gated)} good ({len(custom_ranked)} merely "
-                  f"working, in custom_ip_all_working.txt) — target met: "
+                  f"**Target: {target} custom-IP configs. "
+                  f"Got: {len(chosen)} in the main list "
+                  f"({len(gated)} passed the strict quality gate; "
+                  f"{len(custom_ranked)} proven working in total, in "
+                  f"custom_ip_all_working.txt) — target met: "
                   f"{'YES ✅' if met else 'NO ❌'}** "
-                  f"({len(custom_premium)} of them are S-PREMIUM/A premium; "
-                  f"the premium subset can be smaller than the target — "
-                  f"the main list is never padded with weak, untested or "
-                  f"original-address configs. Fewer good beats more junk.)",
+                  f"({len(custom_premium)} of them are S-PREMIUM/A premium. "
+                  f"Non-CloudFront is never padded past the strict gate; "
+                  f"CloudFront tiers below fill in order, labelled, and "
+                  f"nothing untested or original-address is ever used.)",
                   ""]
+        if mode != "cloudflare":
+            _meta = getattr(args, "custom_meta", None) or {}
+            _found = (_meta.get("cdn_classes") or {}).get("cloudfront")
+            _cf = cloudfront_counts(custom_ranked, found=_found)
+            if _cf["working"]:
+                lines += [f"**CloudFront: {_cf['found']} origins found, "
+                          f"{_cf['working']} proven working — {_cf['good']} good, "
+                          f"{_cf['ok']} ok, {_cf['weak']} weak, "
+                          f"{_cf['unmeasured']} unmeasured.** "
+                          f"`cloudfront_configs.txt` is best first; delay, "
+                          f"carry and burst only rank and label CloudFront "
+                          f"configs, they never empty the file.", ""]
+            else:
+                lines += [f"**CloudFront: {_cf['found']} origins found, 0 "
+                          f"proven working, so `cloudfront_configs.txt` is "
+                          f"honestly empty.** No untested, original-address "
+                          f"or non-CloudFront config was put in to fake it. "
+                          f"Public CloudFront WebSocket origins are rare, and "
+                          f"none that were found worked through the custom "
+                          f"address this run.", ""]
         meta0 = getattr(args, "custom_meta", None) or {}
         if meta0.get("cdn_classes"):
             lines += [f"CDN option: **{meta0.get('custom_cdn','auto')}**. "
@@ -2990,8 +3145,9 @@ def main():
     alive.sort(key=lambda c: c["lat"])
 
     # ---- Speed test the best of each protocol ----
-    custom_finalists = sorted([c for c in alive if c["custom_ip"]],
-                              key=lambda c: c["lat"] or 9999)
+    custom_finalists = sorted(
+        [c for c in alive if c["custom_ip"]],
+        key=lambda c: (0 if is_cloudfront_custom(c) else 1, c["lat"] or 9999))
     # all custom candidates (incl. overshoot) get the real-site test
     if args.internet_profile == PAKISTAN_4G_PROFILE:
         finalists = select_pakistan_finalists(alive, wanted, custom_finalists)
@@ -3010,8 +3166,11 @@ def main():
         run_phase("real_sites", lambda: test_real_sites(finalists, t_sites),
                   stats)
     t_speed = ensure_window(t_speed, 480, deadline_all - 180)
-    eligible = [c for c in finalists if site_status(c) != "restricted"] \
-        or finalists
+    # v2.6: restricted CloudFront custom configs still get the delay
+    # test (it ranks/labels them); restricted everything else is skipped.
+    eligible = [c for c in finalists if site_status(c) != "restricted"
+                or is_cloudfront_custom(c)] or finalists
+    eligible.sort(key=lambda c: 0 if is_cloudfront_custom(c) else 1)
     # ---- v2.5 repeated real delay, then the carry download ----
     quality_budget = max(240, min(900, total * 0.10))
     t_quality = max(time.time() + 120,
@@ -3032,7 +3191,8 @@ def main():
         log(f"Spare time: quality testing {len(spare)} more")
         run_phase("real_sites_spare", lambda: test_real_sites(
             spare, min(t_speed - 120, time.time() + 240)), stats)
-        ok_spare = [c for c in spare if site_status(c) != "restricted"]
+        ok_spare = [c for c in spare if site_status(c) != "restricted"
+                    or is_cloudfront_custom(c)]
         run_phase("real_delay_spare", lambda: test_real_delay(
             ok_spare, min(t_speed - 60, time.time() + 240)), stats)
         run_phase("sustained_spare", lambda: test_sustained(
@@ -3114,8 +3274,20 @@ def main():
             1 for c in ranked if c["custom_ip"]
             and quality_gate(c, require_sustained=not _suspect))
         stats["custom_cdn"] = getattr(args, "custom_cdn", "auto")
+        _custom = [c for c in ranked if c["custom_ip"]]
+        _meta = getattr(args, "custom_meta", None) or {}
+        _cf = cloudfront_counts(
+            _custom, found=(_meta.get("cdn_classes") or {}).get("cloudfront"))
+        stats["cloudfront_found"] = _cf["found"]
+        stats["cloudfront_working"] = _cf["working"]
+        stats["cloudfront_good"] = _cf["good"]
+        stats["cloudfront_ok"] = _cf["ok"]
+        stats["cloudfront_weak"] = _cf["weak"]
+        stats["cloudfront_unmeasured"] = _cf["unmeasured"]
+        stats["custom_ip_in_main_list"] = len(select_custom_top(
+            _custom, args.custom_ip_target, stats["custom_cdn"], _suspect))
         stats["custom_ip_target_met"] = (
-            "YES" if stats["custom_ip_quality_gated"] >= args.custom_ip_target
+            "YES" if stats["custom_ip_in_main_list"] >= args.custom_ip_target
             else "NO")
     report = write_outputs(args.outdir, ranked, args, dict(stats), source_yield)
     update_ledger(args.ledger, ledger, ranked)
