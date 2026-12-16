@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Premium Config Hunter v2.8 (native transport leap)
+Premium Config Hunter v2.9 (Shadowsocks, realistically)
 =================================================
 Deep-harvests public VLESS / VMess / Trojan / Shadowsocks / Hysteria2 configs
 from GitHub, then proves which ones are actually fast by sending real traffic
@@ -13,8 +13,15 @@ Rules baked in:
                                must support it, and real traffic must prove it.
                                XHTTP/SplitHTTP is counted and deferred because
                                official sing-box cannot test it.
-  * Shadowsocks / Hysteria2 -> no transport restriction, strictest quality bar.
-  * Custom address IP       -> only the VLESS/VMess/Trojan CDN transports;
+  * Shadowsocks             -> plain and simple-obfs are tested normally but
+                               NEVER swapped onto a CDN custom address (no real
+                               SNI/Host routing); SIP003 v2ray-plugin WebSocket
+                               is the one proven SS form that may be. Xray-native
+                               SS transports / xray-plugin are counted and
+                               deferred: sing-box cannot prove them. See PROOF.md.
+  * Hysteria2               -> strictest quality bar.
+  * Custom address IP       -> VLESS/VMess/Trojan CDN transports plus SS
+                               v2ray-plugin WebSocket;
                                SNI / Host / path / gRPC service name are kept,
                                CDN and port rules are transport-specific, and a
                                config is kept only if real traffic proves it.
@@ -35,7 +42,7 @@ try:
 except Exception:
     yaml = None
 
-UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) PremiumConfigHunter/2.8"}
+UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) PremiumConfigHunter/2.9"}
 SOURCE_STATS = {}  # url -> dict(fetched,failed,extracted,unique_new,dropped_non_ws,tested,premium)
 URI_RE = re.compile(r"(?:vless|vmess|trojan|ss|hysteria2|hy2)://[^\s\"'<>`\\]+", re.I)
 URL_RE = re.compile(r"https?://[^\s\"'<>`\\]+")
@@ -46,6 +53,7 @@ SUPPORTED_CDN_TRANSPORTS = {"ws", "httpupgrade", "grpc", "http"}
 TRANSPORT_LABELS = {"ws": "WS", "httpupgrade": "HTTPUPGRADE",
                     "grpc": "GRPC", "http": "H2", "xhttp": "XHTTP"}
 _TRANSPORT_SEEN = set()
+_SS_SEEN = set()
 ALL_PROTOS = ["vless", "vmess", "trojan", "ss", "hysteria2"]
 START = time.time()
 
@@ -87,18 +95,22 @@ def sha(s, n=16):
 # --------------------------------------------------------------------------
 def make_cfg(proto, uri, host, port, outbound, transport="", tls=False,
              sni="", host_header="", path="", cred="", name="",
-             service_name="", native_early_data=0):
+             service_name="", native_early_data=0, ss_form="", fp_extra=""):
     fp_src = "|".join([proto, host.lower(), str(port), cred, path, sni.lower()])
     if proto in CDN_PROTOS and transport != "ws":
         # Ledger compatibility: WebSocket fingerprints are byte-for-byte the
         # old ones. Only newly admitted transports get a discriminator, so
         # a gRPC service can never collide with a WS path in the ledger.
         fp_src += "|" + str(transport) + "|" + str(service_name or "")
+    if fp_extra:
+        # Only newly understood SS plugin/deferred forms. Plain SS keeps its
+        # exact old ledger fingerprint.
+        fp_src += "|" + fp_extra
     ep_src = "|".join([proto, host.lower(), str(port)])
     return dict(proto=proto, uri=uri, host=host, port=int(port), outbound=outbound,
                 transport=transport, tls=tls, sni=sni, host_header=host_header,
                 path=path, cred=cred, name=name, service_name=service_name or "",
-                native_early_data=int(native_early_data or 0),
+                native_early_data=int(native_early_data or 0), ss_form=ss_form,
                 transport_variant="", variant_proven=False,
                 variant_base_fingerprint="",
                 sources=set(), source_count=0,
@@ -276,6 +288,93 @@ def parse_vmess(uri):
                     service_name=service_name,
                     native_early_data=_early_data_value(path))
 
+# ---- v2.9 Shadowsocks SIP003 plugins (see PROOF.md) ----
+def _sip003_split(text, sep):
+    out, cur, i = [], "", 0
+    while i < len(text):
+        ch = text[i]
+        if ch == "\\" and i + 1 < len(text):
+            cur += text[i:i+2]; i += 2; continue
+        if ch == sep:
+            out.append(cur); cur = ""
+        else:
+            cur += ch
+        i += 1
+    out.append(cur)
+    return out
+
+def _sip003_unescape(text):
+    return re.sub(r"\\([\\;=])", r"\1", str(text))
+
+def _sip003_escape(text):
+    return str(text).replace("\\", "\\\\").replace(";", "\\;").replace("=", "\\=")
+
+def parse_plugin_opts(text):
+    """SIP003 options: semicolon separated key[=value], backslash escapes
+    semicolon/equals/backslash. Flags become True; first value wins."""
+    opts = {}
+    for part in _sip003_split(str(text or ""), ";"):
+        if not part:
+            continue
+        bits = _sip003_split(part, "=")
+        key = _sip003_unescape(bits[0]).strip()
+        if key and key not in opts:
+            opts[key] = _sip003_unescape("=".join(bits[1:])) if len(bits) > 1 else True
+    return opts
+
+def serialize_plugin_opts(opts):
+    return ";".join(_sip003_escape(k) if v is True else
+                    _sip003_escape(k) + "=" + _sip003_escape(v)
+                    for k, v in (opts or {}).items() if v is not False and v is not None)
+
+def _flag(opts, key):
+    v = (opts or {}).get(key)
+    return v is True or str(v).lower() in ("1", "true", "yes")
+
+def classify_ss(plugin, opts, query=None):
+    """Return (form, transport, tls, host, path, singbox_plugin, opts).
+    Only sing-box's internal obfs-local/v2ray-plugin are testable here."""
+    name = str(plugin or "").strip().lower()
+    opts = dict(opts or {})
+    q = query or {}
+    if not name:
+        native = str(q.get("type") or q.get("network") or "").lower()
+        if native not in ("", "tcp", "raw") or q.get("security") in ("tls", "reality") \
+                or q.get("streamSettings") or q.get("wsSettings"):
+            return ("xray-native-deferred", "xray-native", False, "", "", "", opts)
+        return ("plain", "tcp", False, "", "", "", opts)
+    if name in ("obfs-local", "simple-obfs", "obfs"):
+        return ("simple-obfs", "obfs", False, str(opts.get("obfs-host") or ""),
+                "", "obfs-local", opts)
+    if name == "xray-plugin":
+        return ("xray-plugin-deferred", "xray-plugin", False, "", "", "", opts)
+    if name != "v2ray-plugin":
+        return ("other-plugin-deferred", "other-plugin", False, "", "", "", opts)
+    mode = str(opts.get("mode") or "websocket").lower()
+    if mode != "websocket" or _flag(opts, "server") \
+            or _flag(opts, "v2ray-http-upgrade") or _flag(opts, "http-upgrade"):
+        return ("v2ray-other-deferred", "v2ray-other", False, "", "", "", opts)
+    opts["mode"] = "websocket"
+    tls = _flag(opts, "tls")
+    if tls: opts["tls"] = True
+    else: opts.pop("tls", None)
+    return ("v2ray-ws", "ws", tls, str(opts.get("host") or ""),
+            str(opts.get("path") or "/"), "v2ray-plugin", opts)
+
+def ss_uri(method, password, host, port, plugin="", opts=None, name=""):
+    userinfo = base64.urlsafe_b64encode(
+        f"{method}:{password}".encode()).decode().rstrip("=")
+    h = f"[{host}]" if ":" in str(host) and not str(host).startswith("[") else host
+    uri = f"ss://{userinfo}@{h}:{int(port)}"
+    if plugin:
+        value = plugin + ((";" + serialize_plugin_opts(opts)) if opts else "")
+        uri += "/?" + urllib.parse.urlencode({"plugin": value})
+    return uri + (("#" + urllib.parse.quote(str(name))) if name else "")
+
+def is_ss_v2ray_ws(c):
+    return c.get("proto") == "ss" and c.get("ss_form") == "v2ray-ws" \
+        and c.get("transport") == "ws"
+
 def parse_ss(uri):
     rest = uri[5:]
     name = ""
@@ -312,14 +411,21 @@ def parse_ss(uri):
         return None
     ob = {"type": "shadowsocks", "server": host, "server_port": port,
           "method": method.lower(), "password": password}
-    if q.get("plugin"):
-        plug = urllib.parse.unquote(q["plugin"])
-        pname, _, popts = plug.partition(";")
-        ob["plugin"] = pname
-        if popts:
-            ob["plugin_opts"] = popts
-    return make_cfg("ss", uri, host, port, ob, q.get("plugin", "tcp"), False,
-                    "", "", "", method + ":" + password, name)
+    pname, _, popts = str(q.get("plugin") or "").partition(";")
+    form, tr, tls, phost, path, sb_plugin, opts = classify_ss(
+        pname, parse_plugin_opts(popts), q)
+    if sb_plugin:
+        ob["plugin"] = sb_plugin
+        if opts: ob["plugin_opts"] = serialize_plugin_opts(opts)
+    # Plugin host is BOTH TLS SNI and WebSocket Host. Obfs cover host is
+    # deliberately not promoted to a routing name.
+    sni = phost if form == "v2ray-ws" else ""
+    return make_cfg("ss", uri, host, port, ob, tr, tls, sni, sni,
+                    path if form == "v2ray-ws" else "",
+                    method + ":" + password, name, ss_form=form,
+                    fp_extra="" if form == "plain" else
+                    form + "|" + serialize_plugin_opts(opts) + "|" +
+                    str(q.get("type") or q.get("network") or ""))
 
 def parse_hy2(uri):
     u = urllib.parse.urlparse(uri)
@@ -457,16 +563,48 @@ def clash_to_cfg(p):
     if t in ("ss", "shadowsocks"):
         method, password = p.get("cipher", ""), p.get("password", "")
         ob = {"type": "shadowsocks", "server": host, "server_port": int(port),
-              "method": method, "password": password}
-        if p.get("plugin"):
-            ob["plugin"] = p["plugin"]
-            po = p.get("plugin-opts") or {}
-            if po:
-                ob["plugin_opts"] = ";".join(f"{k}={v}" for k, v in po.items())
-        userinfo = base64.urlsafe_b64encode(f"{method}:{password}".encode()).decode().rstrip("=")
-        uri = f"ss://{userinfo}@{host}:{port}#{urllib.parse.quote(str(name))}"
-        return make_cfg("ss", uri, host, port, ob, p.get("plugin", "tcp"), False,
-                        "", "", "", f"{method}:{password}", str(name))
+              "method": str(method).lower(), "password": password}
+        pname = str(p.get("plugin") or "")
+        po = p.get("plugin-opts") or {}
+        opts, deferred_extra = {}, ""
+        if pname == "v2ray-plugin" and isinstance(po, dict):
+            if po.get("v2ray-http-upgrade") or po.get("skip-cert-verify") \
+                    or po.get("fingerprint") or po.get("name-cert-verify") \
+                    or (po.get("headers") and set(po["headers"]) - {"Host", "host"}):
+                deferred_extra = "unsupported-mihomo-v2ray-options"
+            opts["mode"] = str(po.get("mode") or "websocket")
+            if po.get("tls"): opts["tls"] = True
+            _h = po.get("host") or (po.get("headers") or {}).get("Host") or ""
+            if _h: opts["host"] = str(_h)
+            if po.get("path"): opts["path"] = str(po["path"])
+            if "mux" in po:
+                opts["mux"] = "1" if po["mux"] is True else "0" if po["mux"] is False else str(po["mux"])
+        elif pname in ("obfs", "obfs-local", "simple-obfs") and isinstance(po, dict):
+            opts = {"obfs": str(po.get("mode") or po.get("obfs") or "tls")}
+            if po.get("host") or po.get("obfs-host"):
+                opts["obfs-host"] = str(po.get("host") or po.get("obfs-host"))
+        elif isinstance(po, dict):
+            opts = {str(k): (True if v is True else str(v)) for k, v in po.items()
+                    if not isinstance(v, (dict, list))}
+        query = {}
+        if not pname and network not in ("tcp", ""):
+            query["type"] = network
+        form, tr, tls, phost, path, sb_plugin, opts = classify_ss(pname, opts, query)
+        if deferred_extra:
+            form, tr, sb_plugin = "v2ray-other-deferred", "v2ray-other", ""
+        if sb_plugin:
+            ob["plugin"] = sb_plugin
+            if opts: ob["plugin_opts"] = serialize_plugin_opts(opts)
+        uri = ss_uri(method, password, host, port, sb_plugin or pname,
+                     opts if (sb_plugin or pname) else None, name)
+        if form == "xray-native-deferred":
+            uri = uri.split("#")[0] + "?type=" + urllib.parse.quote(network) + "#" + urllib.parse.quote(str(name))
+        sni = phost if form == "v2ray-ws" else ""
+        return make_cfg("ss", uri, host, port, ob, tr, tls, sni, sni,
+                        path if form == "v2ray-ws" else "",
+                        f"{method}:{password}", str(name), ss_form=form,
+                        fp_extra="" if form == "plain" else
+                        form + "|" + serialize_plugin_opts(opts) + deferred_extra)
     if t in ("hysteria2", "hy2"):
         password = p.get("password", "")
         ob = {"type": "hysteria2", "server": host, "server_port": int(port),
@@ -1692,12 +1830,23 @@ def transport_cdn_allows(c, effective="auto"):
     custom variant is made); gRPC/H2 need TLS and are put on 443. REALITY
     is bound to the origin and never goes through a swapped CDN address.
     """
-    if (c.get("proto") not in CDN_PROTOS
-            or c.get("transport") not in SUPPORTED_CDN_TRANSPORTS
-            or _is_reality(c)):
+    if _is_reality(c) or not (
+            (c.get("proto") in CDN_PROTOS
+             and c.get("transport") in SUPPORTED_CDN_TRANSPORTS)
+            or is_ss_v2ray_ws(c)):
         return False
     cls, tr = c.get("cdn_class") or "unknown", c.get("transport")
     port = int(c.get("port") or 0)
+    if is_ss_v2ray_ws(c):
+        # Explicit plugin host required: it is the SNI + WS Host the CDN
+        # routes on. No port invention for SS.
+        if not is_domain_like(c.get("host_header")):
+            return False
+        def front_ss(): return port == (443 if c.get("tls") else 80)
+        def flare_ss(): return port in (CF_HTTPS_PORTS if c.get("tls") else CF_HTTP_PORTS)
+        if effective == "cloudfront": return cls == "cloudfront" and front_ss()
+        if effective == "cloudflare": return cls != "cloudfront" and flare_ss()
+        return front_ss() if cls == "cloudfront" else flare_ss()
     def front():
         return ((tr == "ws" and port in CLOUDFRONT_PORTS)
                 or (tr == "grpc" and c.get("tls") and port == 443))
@@ -1946,9 +2095,10 @@ def custom_ip_variant(cfg, custom, sni_override=None, host_override=None,
     SNI, Host/authority, path and gRPC service name stay original -- that
     is what lets a CDN route it to the right origin. Fallback kinds may
     swap which name is used as SNI vs Host, or move to port 443."""
-    if (cfg["proto"] not in CDN_PROTOS
-            or cfg.get("transport") not in SUPPORTED_CDN_TRANSPORTS
-            or _is_reality(cfg)):
+    if _is_reality(cfg) or not (
+            (cfg["proto"] in CDN_PROTOS
+             and cfg.get("transport") in SUPPORTED_CDN_TRANSPORTS)
+            or is_ss_v2ray_ws(cfg)):
         return None
     origin_host = cfg.get("origin_host") or cfg["host"]
     eff_sni = sni_override or cfg.get("sni") or origin_host
@@ -2000,6 +2150,14 @@ def custom_ip_variant(cfg, custom, sni_override=None, host_override=None,
                            + "|" + eff_sni.lower() + "|" + eff_host.lower()
                            + "|" + str(port))
     uri_host = f"[{custom}]" if ":" in str(custom) and not str(custom).startswith("[") else str(custom)
+    if is_ss_v2ray_ws(cfg):
+        # Address only changes. Tested plugin_opts (host=SNI+WS Host, path,
+        # tls, mux) are exported byte-for-byte in meaning.
+        v["uri"] = ss_uri(v["outbound"]["method"], v["outbound"]["password"],
+                          custom, port, "v2ray-plugin",
+                          parse_plugin_opts(v["outbound"].get("plugin_opts")),
+                          cfg.get("name") or "x")
+        return v
     if cfg["proto"] == "vmess" and "@" not in cfg["uri"][8:].split("#")[0]:
         try:
             j = json.loads(b64decode_loose(cfg["uri"][8:].split("#")[0]))
@@ -2059,7 +2217,7 @@ def prepare_custom_origins(origins, custom_cdn="auto", meta=None,
     and deadline-bounded (cheap suffix evidence is free for all)."""
     best = {}
     for c in origins:
-        if c["proto"] not in WS_PROTOS:
+        if c["proto"] not in WS_PROTOS and not is_ss_v2ray_ws(c):
             continue
         cdn_likelihood(c)
         classify_cdn(c, network=False)
@@ -2185,8 +2343,8 @@ def _fallback_variants(origins, ips, seen_identities, limit_origins=None,
         if custom_cdn == "cloudfront" or c.get("cdn_class") == "cloudfront":
             continue  # correct distribution SNI/Host, viewer ports only:
                       # no SNI swaps, no Cloudflare port games
-        if c.get("transport") not in ("ws", "httpupgrade"):
-            continue  # gRPC authority / H2 host are not WS headers to swap
+        if c.get("proto") == "ss" or c.get("transport") not in ("ws", "httpupgrade"):
+            continue  # SS plugin host is SNI and Host together; no swaps
         sni, host = c.get("sni") or "", c.get("host_header") or ""
         origin = c.get("origin_host") or c["host"]
         tries = []
@@ -2409,8 +2567,8 @@ def _rewrite_variant_uri(v, transport=None, early_data=0):
     return v
 
 def make_transport_variant(base, kind):
-    if not base.get("custom_ip") or is_cloudfront_custom(base):
-        return None
+    if base.get("proto") == "ss" or not base.get("custom_ip") or is_cloudfront_custom(base):
+        return None  # no early-data/HTTPUpgrade invention for SIP003 SS
     if kind == "alt-port":
         if base.get("transport") not in ("ws", "httpupgrade") or not base.get("tls"):
             return None
@@ -2877,7 +3035,7 @@ def score_cfg(c, max_lat, min_speed, profile=STANDARD_PROFILE):
 
 def display_name(c, rank):
     bits = [f"#{rank}", c["tier"] or "OK", c["proto"].upper()]
-    if c.get("transport") in TRANSPORT_LABELS and c["proto"] in CDN_PROTOS:
+    if c.get("transport") in TRANSPORT_LABELS and (c["proto"] in CDN_PROTOS or is_ss_v2ray_ws(c)):
         bits.append(TRANSPORT_LABELS[c["transport"]])
     if c.get("variant_proven") and c.get("transport_variant"):
         bits.append("AB-" + c["transport_variant"].upper())
@@ -2914,7 +3072,19 @@ def clash_proxy(c, rank):
     elif proto == "ss":
         p.update(type="ss", cipher=ob.get("method", ""), password=ob.get("password", ""))
         if ob.get("plugin"):
-            p["plugin"] = ob["plugin"]
+            p["udp"] = False  # SIP003 forwards TCP only
+            opts = parse_plugin_opts(ob.get("plugin_opts"))
+            if ob["plugin"] == "v2ray-plugin":
+                p["plugin"] = "v2ray-plugin"
+                p["plugin-opts"] = {"mode": "websocket",
+                                    "tls": _flag(opts, "tls"),
+                                    "host": str(opts.get("host") or ""),
+                                    "path": str(opts.get("path") or "/"),
+                                    "mux": str(opts.get("mux", "1")) != "0"}
+            else:
+                p["plugin"] = "obfs"
+                p["plugin-opts"] = {"mode": str(opts.get("obfs") or "tls"),
+                                    "host": str(opts.get("obfs-host") or "")}
     elif proto == "hysteria2":
         p.update(type="hysteria2", password=ob.get("password", ""))
         if ob.get("obfs"):
@@ -3016,7 +3186,7 @@ def enrich_exit_info(cfgs, deadline, limit=200):
 
 def renamed_uri(c, rank):
     bits = [f"#{rank}", c["tier"] or "OK", c["proto"].upper()]
-    if c.get("transport") in TRANSPORT_LABELS and c["proto"] in CDN_PROTOS:
+    if c.get("transport") in TRANSPORT_LABELS and (c["proto"] in CDN_PROTOS or is_ss_v2ray_ws(c)):
         bits.append(TRANSPORT_LABELS[c["transport"]])
     if c.get("variant_proven") and c.get("transport_variant"):
         bits.append("AB-" + c["transport_variant"].upper())
@@ -3064,6 +3234,15 @@ def export_reparses(c):
             return False
         if int(back["port"]) != int(c["port"]):
             return False
+    if c["proto"] == "ss":
+        if back.get("ss_form") != (c.get("ss_form") or "plain") or int(back["port"]) != int(c["port"]) \
+                or back["host"] != c["host"]:
+            return False
+        if c.get("ss_form") in ("v2ray-ws", "simple-obfs"):
+            if back["outbound"].get("plugin") != c["outbound"].get("plugin") \
+                    or parse_plugin_opts(back["outbound"].get("plugin_opts")) != \
+                    parse_plugin_opts(c["outbound"].get("plugin_opts")):
+                return False
     return True
 
 def write_outputs(outdir, ranked, args, stats, source_yield):
@@ -3281,7 +3460,7 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
                         cloudfront_tier(c) if is_cloudfront_custom(c) else "",
                         renamed_uri(c, i + 1)])
     elapsed_min = round((time.time() - START) / 60, 1)
-    lines = ["# 🏆 Premium Config Hunter v2.8 — report", "",
+    lines = ["# 🏆 Premium Config Hunter v2.9 — report", "",
              f"**Internet profile: {profile}**", "",
              f"Run finished {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')} "
              f"in {elapsed_min} minutes (you chose {args.duration_minutes} minutes; "
@@ -3297,7 +3476,7 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
              else SCORE_FORMULA, ""]
     for k, v in stats.items():
         lines.append(f"- **{k}:** {v}")
-    lines += ["", "## Transports (v2.8, measured not assumed)", "",
+    lines += ["", "## Transports (v2.9, measured not assumed)", "",
               "| Transport | Found unique | Working | Best real-delay median |",
               "|---|---:|---:|---:|"]
     for tr in ("ws", "httpupgrade", "grpc", "http", "xhttp"):
@@ -3316,11 +3495,24 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
               "with an AB- label after beating a fresh base control in real "
               "traffic; the stats above show tried/proven/wins. A WebSocket "
               "server does not generally become HTTPUpgrade by changing the "
-              "client -- the server must support it."]
+              "client -- the server must support it.",
+              "", "## Shadowsocks (v2.9, realistic)",
+              "",
+              f"Plain SS found and excluded from custom address: {stats.get('ss_plain_found_excluded_custom', 0)}; "
+              f"simple-obfs excluded: {stats.get('ss_simple_obfs_found_excluded_custom', 0)}; "
+              f"v2ray-plugin WebSocket found: {stats.get('ss_v2ray_ws_found', 0)}, "
+              f"working: {sum(1 for c in ranked if is_ss_v2ray_ws(c))}, "
+              f"proven via custom address: {sum(1 for c in ranked if is_ss_v2ray_ws(c) and c.get('custom_ip'))}; "
+              f"Xray-native deferred: {stats.get('ss_xray_native_deferred', 0)}; "
+              f"xray-plugin deferred: {stats.get('ss_xray_plugin_deferred', 0)}; "
+              f"other SS plugin forms deferred: {stats.get('ss_other_deferred', 0)}. "
+              "Plain SS has no SNI/Host for a shared CDN to route on. Only "
+              "v2ray-plugin WebSocket can be swapped, and only after real "
+              "traffic proves it. SIP003 is TCP-only, so SS plugin UDP is not promised."]
     measured = [c for c in ranked if c.get("site_tested", 0) >= 4]
     if measured:
         counts = collections.Counter(site_status(c) for c in measured)
-        lines += ["", "## Real-site + quality test (v2.8)", "",
+        lines += ["", "## Real-site + quality test (v2.9)", "",
                   f"{len(measured)} finalists were asked to open "
                   f"{len(REAL_SITES)} small real pages on different "
                   f"companies/networks (no Google, no Cloudflare): "
@@ -3572,6 +3764,19 @@ def harvest(urls, pool, stats, label):
                     stats["dropped_non_ws"] += 1  # legacy stat name
                     st["dropped_non_ws"] += 1
                     continue
+            if c["proto"] == "ss":
+                if c["fingerprint"] not in _SS_SEEN:
+                    _SS_SEEN.add(c["fingerprint"])
+                    _form = c.get("ss_form") or "plain"
+                    _key = {"plain": "ss_plain_found_excluded_custom",
+                            "simple-obfs": "ss_simple_obfs_found_excluded_custom",
+                            "v2ray-ws": "ss_v2ray_ws_found",
+                            "xray-native-deferred": "ss_xray_native_deferred",
+                            "xray-plugin-deferred": "ss_xray_plugin_deferred"}.get(
+                                _form, "ss_other_deferred")
+                    stats[_key] += 1
+                if str(c.get("ss_form") or "").endswith("-deferred"):
+                    continue  # sing-box cannot prove it; never export unproven
             old = pool.get(c["fingerprint"])
             if old:
                 old["sources"] |= c["sources"]
@@ -3657,7 +3862,7 @@ def main():
     wanted = {"all": ALL_PROTOS, "ws-trio": ["vless", "vmess", "trojan"],
               "hy2-ss": ["hysteria2", "ss"]}.get(args.protocols, ALL_PROTOS)
     if args.custom_ips and args.mode == "custom-ip-focus":
-        wanted = [p for p in wanted if p in WS_PROTOS] or ["vless", "vmess", "trojan"]
+        wanted = [p for p in wanted if p in WS_PROTOS or p == "ss"] or ["vless", "vmess", "trojan"]
 
     total = args.duration_minutes * 60
     reserve = max(180, min(600, int(total * 0.04)))  # always leave output time
@@ -3780,7 +3985,7 @@ def main():
     #      variants are NOT thrown into the general queue to starve. ----
     custom_alive = []
     if args.custom_ips:
-        ws_origins = [c for c in cfgs if c["proto"] in CDN_PROTOS]  # all native CDN transports
+        ws_origins = [c for c in cfgs if c["proto"] in CDN_PROTOS or is_ss_v2ray_ws(c)]
         common_ports = [p for p, _ in collections.Counter(
             c["port"] for c in ws_origins).most_common(8)]
         preflight = preflight_custom_ips(args.custom_ips, common_ports)
