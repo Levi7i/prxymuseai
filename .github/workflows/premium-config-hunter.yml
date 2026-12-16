@@ -1,4 +1,4 @@
-name: 🏆 Premium Config Hunter v2.8 🇵🇰
+name: 🏆 Premium Config Hunter v2.9 🇵🇰
 
 # Deep-harvests public VLESS/VMess/Trojan (native WS/HTTPUpgrade/gRPC/H2; XHTTP counted, not faked), Shadowsocks and
 # Hysteria2 configs from all over GitHub, then proves the fastest ones with
@@ -30,7 +30,7 @@ on:
         default: "180"
         options: ["30", "60", "120", "180", "300"]
       custom_address_ip:
-        description: "Custom address IP for VLESS+VMess+Trojan (transports automatic) — type JUST the IP, e.g. 104.16.1.1 (no https://, no port; comma-separate several; leave empty to skip)"
+        description: "Custom address IP for VLESS+VMess+Trojan+SS v2ray-plugin WS only (plain SS cannot use a CDN address) — type JUST the IP, e.g. 104.16.1.1 (no https://, no port; comma-separate several; leave empty to skip)"
         type: string
         default: ""
       custom_ip_target:
@@ -172,6 +172,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "Nothing new to commit."
           else
-            git commit -m "🏆 Premium configs v2.8 $(date -u +%F)"
+            git commit -m "🏆 Premium configs v2.9 $(date -u +%F)"
             git push
           fi
