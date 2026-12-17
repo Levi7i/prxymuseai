@@ -1,2 +1,2 @@
-vless://965ffbbe-c6b6-4d5f-8dea-6d8abc55d9c0@95.174.68.188:14430?sni=95.174.68.188&type=ws&host=95.174.68.188&path=/vless#%F0%9F%8F%86%231-B-VLESS-WS-2534ms-0Mbps-45d-old-AE
-vless://39947382-3212-41c9-bc3a-589574ac8b23@84.235.244.108:22573?sni=uae.unixzone.us&type=ws&host=uae.unixzone.us&path=/#%F0%9F%8F%86%232-B-VLESS-WS-4348ms-45d-old-AE-RESTRICTED
+vless://965ffbbe-c6b6-4d5f-8dea-6d8abc55d9c0@95.174.68.188:14430?sni=95.174.68.188&type=ws&host=95.174.68.188&path=/vless#%F0%9F%8F%86%231-A-VLESS-WS-PK4G-79-7d-old-AE
+vless://39947382-3212-41c9-bc3a-589574ac8b23@uae.unixzone.us:22573?security=none&type=ws#%F0%9F%8F%86%232-B-VLESS-WS-PK4G-26-AE-RESTRICTED

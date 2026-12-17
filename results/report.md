@@ -1,51 +1,54 @@
 # 🏆 Premium Config Hunter v3.0 — report
 
-**Internet profile: standard-github**
+**Internet profile: pakistan-4g-telenor-ufone**
 
-Run finished 2026-12-16 17:05 UTC in 49.8 minutes (you chose 60 minutes; testing stops early enough to always leave time to write these files).
+Run finished 2026-12-17 14:34 UTC in 167.9 minutes (you chose 180 minutes; testing stops early enough to always leave time to write these files).
 
 > **Minutes budget (private repo, GitHub Free):** both of your workflows share ONE pool of 2,000 free minutes/month. A weekly 180-minute hunt uses ~720/month; 60 minutes every 2 days uses ~900/month. Do NOT run 180 minutes daily on a private repo (~5,400/month).
 
 ## How the score works
 
-Score /100 = latency 30 + download speed 25 + upload 5 + jitter 8 + reliability (successful probes / all probes, halved if the stability re-test failed) 12 + loaded-latency ratio 5 + proven age 10 + seen-in-many-sources trust 5. Upload and loaded latency score a neutral half when they could not be measured (marked '-' in the report) -- unmeasured is never faked as fast or slow.
+Score /100 = measured backend quality first: real sites opened 18 (8 small pages, no Google/Cloudflare, failures squared) + repeated real delay 27 (6 fresh requests THROUGH the proxy: success rate, median and p95 -- the sing-box urltest / xray-knife way, never TCP ping) + browsing feel 10 + 2 MB carry download 13 (Hetzner speed file through the backend, not Cloudflare talking to itself) + reliability 10 + jitter 3 + loaded latency 4 + transport 4 + age 4 + trust 2, and only then route-from-Pakistan 5 for general configs. Custom-IP configs get NO route points and no floor: they are ranked by measured quality alone, and the main custom list is hard-gated (real sites good, 5/6 real requests, sane median/p95, parallel connections, 1.5MB+ carried at 2 Mbps+) -- except CloudFront custom configs, where the tests only rank and label good/ok/weak/unmeasured so a proven-working one is never gated into an empty file. TCP connect is only a dead-endpoint prefilter and is not in the score. The runner is not in Pakistan or on Telenor/Ufone, so no SIM ping is invented; unmeasured scores low.
 
-- **sources_fetched:** 4463
-- **transport_found_ws:** 201310
-- **ss_plain_found_excluded_custom:** 22623
-- **transport_found_tcp:** 173094
-- **dropped_unsupported_transport:** 3844920
-- **dropped_non_ws:** 3844920
-- **transport_found_grpc:** 24634
-- **transport_found_xhttp:** 20290
-- **xhttp_found_deferred:** 20290
-- **transport_found_httpupgrade:** 6531
+- **sources_fetched:** 4511
+- **ss_plain_found_excluded_custom:** 22901
+- **transport_found_tcp:** 172455
+- **dropped_unsupported_transport:** 3991460
+- **dropped_non_ws:** 3991460
+- **transport_found_ws:** 200281
+- **transport_found_grpc:** 24646
+- **transport_found_xhttp:** 20088
+- **xhttp_found_deferred:** 20088
+- **transport_found_httpupgrade:** 6517
 - **transport_found_w...:** 3
 - **transport_found_...:** 2
 - **transport_found_ws...:** 2
-- **ss_v2ray_ws_found:** 218
-- **transport_found_tcp#📟66@oneclickvpnkeysvless://4b1f802a10044ab18f8aa44c0cb70f87@202.61.246.28:443?encryption=none:** 2
-- **transport_found_http:** 757
+- **ss_v2ray_ws_found:** 220
+- **transport_found_http:** 814
 - **transport_found_tcp@soskeynets:** 1
-- **transport_found_tcp#🎡90@oneclickvpnkeys:** 1
-- **transport_found_tcp#\u0001f3a190@oneclickvpnkeys:** 1
 - **transport_found_tcp,udp:** 1
-- **transport_found_udp:** 3
+- **sources_failed:** 333
 - **ss_simple_obfs_found_excluded_custom:** 224
-- **ss_xray_native_deferred:** 56
-- **sources_failed:** 327
-- **transport_found_kcp:** 135
+- **ss_xray_native_deferred:** 55
+- **transport_found_tcp#🎡90@oneclickvpnkeys:** 1
+- **transport_found_kcp:** 136
+- **transport_found_udp:** 3
 - **transport_found_quic:** 10
+- **transport_found_tcp#\u0001f3a190@oneclickvpnkeys:** 1
+- **transport_found_grpc#2🎗️@oneclickvpnkeys:** 1
+- **transport_found_tcp#🎗️100@oneclickvpnkeys:** 1
 - **transport_found_tcp#1⛑️@oneclickvpnkeys:** 1
-- **transport_found_ws%@freev2configs:** 1
 - **transport_found_tcp#3👝@oneclickvpnkeys:** 1
 - **transport_found_γçª:** 1
+- **transport_found_h:** 1
+- **transport_found_wsoliver:** 2
 - **transport_found_telegram:@configfu/@configfu/@configfu/@configfu/@configfu/@configfu/@configfu/@configfu/@configfu/@configfu/@configfu/@configfu/@configfu/@configfu/@configfu:** 2
 - **transport_found_telegram:@configfu/@configfu/@configfu/@configfu/@configfu/@configfu/@configfu/@configfu/@configfu/@configfu/@configfu/@configfu/@configfu/@configfu/@configfu/@configfu/@configfu/@configfu/@configfu/@configfu:** 4
-- **transport_found_h:** 1
 - **transport_found_vless:** 32
-- **transport_found_wsoliver:** 2
-- **transport_found_grpc#3🎗️@oneclickvpnkeys:** 1
+- **transport_found_trojan:** 2
+- **transport_found_wse=telegram@raiv2mmrtelegram@raiv2mmrtelegram@raiv2mmrtelegram@raiv2mmrtelegram@raiv2mmrtelegram@raiv2mmrtelegram@raiv2mmrtelegram@raiv2mmrtelegram@raiv2mmr:** 1
+- **transport_found_tcp#v2  19:** 1
+- **transport_found_wsfreenettirunited:** 1
 - **transport_found_tcp#🎗️87@oneclickvpnkeys:** 1
 - **transport_found_tcpe=:** 2
 - **transport_found_tcp#🎗️83@oneclickvpnkeys:** 1
@@ -61,22 +64,10 @@ Score /100 = latency 30 + download speed 25 + upload 5 + jitter 8 + reliability 
 - **transport_found_tcp@freenettir:** 12
 - **transport_found_telegram:@v2rayplusz/@v2rayplusz/@v2rayplusz/@v2rayplusz/@v2rayplusz/@v2rayplusz/@v2rayplusz/@v2rayplusz/@v2rayplus:** 1
 - **transport_found_tcp#📪83@oneclickvpnkeys:** 1
-- **transport_found_tcp#🎗️100@oneclickvpnkeys:** 1
 - **transport_found_tcp#🎗️96@oneclickvpnkeys:** 1
 - **transport_found_tcp#🎗️90@oneclickvpnkeys:** 1
 - **transport_found_telegram:@v2rayplusz/@v2rayplusz/@v2rayplusz/v2rayplusz/@v2rayplusz/@v2rayplusz:** 3
-- **transport_found_trojan:** 2
-- **transport_found_wse=telegram@raiv2mmrtelegram@raiv2mmrtelegram@raiv2mmrtelegram@raiv2mmrtelegram@raiv2mmrtelegram@raiv2mmrtelegram@raiv2mmrtelegram@raiv2mmrtelegram@raiv2mmr:** 1
-- **transport_found_tcp#v2  19:** 1
-- **transport_found_wsfreenettirunited:** 1
-- **catalog_urls_found:** 4142
-- **transport_found_tcp%232%f0%9f%90%8a%40oneclickvpnkeysvless%3a%2f%2fd342d11ed4244583b36e524ab1f0afa4%40185.113.223.183%3a8443%3fed%3d2560:** 1
-- **transport_found_tcp?type=tcp:** 1
-- **transport_found_tcp#💡94@oneclickvpnkeysvless://352ff568f9714613bf4892997a5d44ed@23.95.222.127:8443?encryption=none:** 1
-- **transport_found_tcp#2🐊@oneclickvpnkeysvless://d342d11ed4244583b36e524ab1f0afa4@185.113.223.183:8443?ed=2560:** 2
-- **transport_found_…:** 2
-- **transport_found_t…:** 1
-- **transport_found_tcp…:** 1
+- **catalog_urls_found:** 4203
 - **transport_found_tcp#3🔥@oneclickvpnkeys:** 1
 - **transport_found_tcp#2⛑️@oneclickvpnkeys:** 1
 - **transport_found_tcp#🪆89@oneclickvpnkeys:** 1
@@ -87,45 +78,53 @@ Score /100 = latency 30 + download speed 25 + upload 5 + jitter 8 + reliability 
 - **transport_found_tcp#⛑️96@oneclickvpnkeys:** 1
 - **transport_found_tcp#⛑️98@oneclickvpnkeys:** 1
 - **transport_found_tcp#🎡88@oneclickvpnkeys:** 1
+- **transport_found_tcp#💡94@oneclickvpnkeysvless://352ff568f9714613bf4892997a5d44ed@23.95.222.127:8443?encryption=none:** 1
 - **transport_found_tcp#5🐲@oneclickvpnkeys:** 1
 - **transport_found_tcp#🎡85@oneclickvpnkeys:** 1
 - **transport_found_tcp#🎡85@oneclickvpnkeystrojan://02cd3bac2a784dbb82b96b64084ddd8e@107.150.105.84:54657?allowinsecure=1#🎡86@oneclickvpnkeystrojan://02cd3bac2a784dbb82b96b64084ddd8e@us01.duotg.top:46292?allowinsecure=1#🎡87@oneclickvpnkeysvless://9d9a048b3aea4b3eb1061106bf301feb@54.251.9.130:24146?encryption=none:** 1
 - **transport_found_tcp#5🐲@oneclickvpnkeyshysteria2://umndu7jgfyujpvjvm2sw9hl0rryljngzvwru2hzwehyzkkrx@hold.wwwinternetvideo.click:443/?insecure=1:** 1
-- **transport_found_grpc#2🎗️@oneclickvpnkeys:** 1
+- **transport_found_t…:** 1
+- **transport_found_tcp%232%f0%9f%90%8a%40oneclickvpnkeysvless%3a%2f%2fd342d11ed4244583b36e524ab1f0afa4%40185.113.223.183%3a8443%3fed%3d2560:** 1
+- **transport_found_tcp?type=tcp:** 1
+- **transport_found_tcp#2🐊@oneclickvpnkeysvless://d342d11ed4244583b36e524ab1f0afa4@185.113.223.183:8443?ed=2560:** 2
+- **transport_found_tcp#📟66@oneclickvpnkeysvless://4b1f802a10044ab18f8aa44c0cb70f87@202.61.246.28:443?encryption=none:** 2
+- **transport_found_…:** 2
+- **transport_found_tcp…:** 1
+- **transport_found_grpc#3🎗️@oneclickvpnkeys:** 1
+- **transport_found_tc…:** 1
+- **transport_found_ws%@freev2configs:** 1
+- **transport_found_tcp%23%f0%9f%8e%97%ef%b8%8f100%40oneclickvpnkeys:** 1
+- **transport_found_tcpe=voltnetwork:** 1
+- **transport_found_tcpvless://1a67126cb9c44e78b96eeabd4002ab0c@9vn9y5jkil2l.faterehan.ir:443?security=reality:** 1
 - **transport_found_grpc=@ghalagyann2@ghalagyann2@ghalagyann2@ghalagyann2@ghalagyann2@ghalagyann2@ghalagyann2@ghalagyann2@ghalagyann2@ghalagyann2@ghalagyann2@ghalagyann2@ghalagyann2@ghalagyann2@ghalagyann2@ghalagyann2:** 1
 - **transport_found_grpc=@ghalagyann@ghalagyann@ghalagyann@ghalagyann@ghalagyann@ghalagyann@ghalagyann@ghalagyann@ghalagyann@ghalagyann@ghalagyann@ghalagyann@ghalagyann@ghalagyann@ghalagyann@ghalagyann:** 1
 - **transport_found_grpcâ¬e=telegram@raiv2mmrtelegram@raiv2mmrtelegram@raiv2mmrtelegram@raiv2mmrtelegram@raiv2mmrtelegram@raiv2mmrtelegram@raiv2mmrtelegram@raiv2mmrtelegram@raiv2mmr:** 1
 - **transport_found_grpcãâ¬e=telegram@raiv2mmrtelegram@raiv2mmrtelegram@raiv2mmrtelegram@raiv2mmrtelegram@raiv2mmrtelegram@raiv2mmrtelegram@raiv2mmrtelegram@raiv2mmrtelegram@raiv2mmr:** 1
-- **transport_found_tcp%23%f0%9f%8e%97%ef%b8%8f100%40oneclickvpnkeys:** 1
-- **transport_found_xhttp@freeneetir:** 1
 - **transport_found_ws=@ghalagyann@ghalagyann@ghalagyann@ghalagyann@ghalagyann@ghalagyann:** 4
-- **transport_found_tcpe=voltnetwork:** 1
-- **transport_found_tcpvless://1a67126cb9c44e78b96eeabd4002ab0c@9vn9y5jkil2l.faterehan.ir:443?security=reality:** 1
 - **transport_found_w:** 4
 - **transport_found_w…:** 2
 - **transport_found_tcp%2523%25f0%259f%258e%2597%25ef%25b8%258f100%2540oneclickvpnkeys:** 1
 - **transport_found_tcp#🌟36@oneclickvpnkeysvless://ac0c2945b75811f1818154db13ea7d40@201.51.21.201:443?encryption=none:** 1
-- **transport_found_tcpvless://e3a5bf3656074fc7bd56a11d335e204b@84.75.64.151:443?security=reality:** 1
 - **transport_found_:** 4
 - **transport_found_tcp#🪆86@oneclickvpnkeysvless://d46b4fca23524557a6d5e8c45b27618c@201.24.124.99:4100?encryption=none:** 1
 - **transport_found_‏telegram:@v2rayplusz/@v2rayplusz/@v2rayplusz/@v2rayplusz/@v2rayplusz/@v2rayplusz/@v2rayplusz/@v2rayplusz/@v2rayplus:** 1
 - **transport_found_tcp‏telegram:@v2rayplusz/@v2rayplusz/@v2rayplusz/@v2rayplusz/@v2rayplusz/@v2rayplusz/@v2rayplusz/@v2rayplusz/@v2rayplus:** 1
 - **transport_found_grpc=@oxirvpn,@oxirvpn,@oxirvpn,@oxirvpn:** 1
-- **transport_found_wγçª:** 1
 - **transport_found_grpc=:** 1
+- **transport_found_wγçª:** 1
 - **transport_found_xhttp@freenettir:** 11
 - **transport_found_@iproxyem:** 1
 - **transport_found_wshttps://t.me/vipv2rayngnp:** 1
 - **transport_found_tcp#🪐28@oneclickvpnkeysvless://bb0f1ed0029840a1adb11f5d6ab33d54@193.202.10.2:40443?encryption=none:** 1
+- **transport_found_ws@vpnconectd:** 1
 - **transport_found_grpc@freenettir:** 1
 - **transport_found_ws%20:** 5
-- **transport_found_ws@vpnconectd:** 1
 - **transport_found_tcp@freenettir [🌶]:** 1
-- **transport_found_grpcق:** 1
 - **transport_found_ws@freeneetir 🪷:** 1
 - **transport_found_ws@freenettir:** 2
 - **transport_found_tcp@freeneetir:** 1
 - **transport_found_tcp@freeneetir 🌶️:** 1
+- **transport_found_grpcق:** 1
 - **transport_found_xhttpâ¬e=@freeonlinevpn:** 2
 - **ss_other_deferred:** 4
 - **transport_found_tcp#💡90@oneclickvpnkeys:** 1
@@ -152,11 +151,6 @@ Score /100 = latency 30 + download speed 25 + upload 5 + jitter 8 + reliability 
 - **transport_found_tcpâ¬e=telegram@raiv2mmrtelegram@raiv2mmrtelegram@raiv2mmrtelegram@raiv2mmrtelegram@raiv2mmrtelegram@raiv2mmrtelegram@raiv2mmrtelegram@raiv2mmrtelegram@raiv2mmr:** 3
 - **transport_found_tcp4:** 1
 - **transport_found_ws%@zorexvpn:** 1
-- **transport_found_hhttpupgrade:** 1
-- **transport_found_grpc=none:** 1
-- **transport_found_grp:** 1
-- **transport_found_wws:** 2
-- **transport_found_wsoliversoul:** 1
 - **transport_found_ws%f0%9f%92%9b%40v2raybaaz%7c%20%d8%aa%d9%84%da%af%d8%b1%d8%a7%d9%85%d9%85%d9%88%d9%86%20%f0%9f%a4%8d:** 4
 - **transport_found_grpc%f0%9f%92%9b%40v2raybaaz%7c%20%d8%aa%d9%84%da%af%d8%b1%d8%a7%d9%85%d9%85%d9%88%d9%86%20%f0%9f%a4%8d:** 1
 - **transport_found_tcpعضویت  freeneetir@:** 2
@@ -164,6 +158,11 @@ Score /100 = latency 30 + download speed 25 + upload 5 + jitter 8 + reliability 
 - **transport_found_tcp@freeneetir🔮:** 1
 - **transport_found_n:** 1
 - **transport_found_xhttp%40v2raybaaz:** 1
+- **transport_found_hhttpupgrade:** 1
+- **transport_found_grpc=none:** 1
+- **transport_found_grp:** 1
+- **transport_found_wws:** 2
+- **transport_found_wsoliversoul:** 1
 - **transport_found_graph:** 2
 - **transport_found_tcp:443:** 5
 - **transport_found_httpupgrade@freeneetir 🥝:** 1
@@ -173,13 +172,13 @@ Score /100 = latency 30 + download speed 25 + upload 5 + jitter 8 + reliability 
 - **transport_found_grpc@freenettir🪩:** 1
 - **transport_found_httpupgrade@freenettir:** 1
 - **transport_found_tcp@freeneetir 🎲:** 1
+- **transport_found_auto:** 19
 - **transport_found_grpce=telegram@raiv2mmrtelegram@raiv2mmrtelegram@raiv2mmrtelegram@raiv2mmrtelegram@raiv2mmrtelegram@raiv2mmrtelegram@raiv2mmrtelegram@raiv2mmrtelegram@raiv2mmr:** 1
 - **transport_found_grpcr♡ya:** 1
-- **transport_found_auto:** 19
+- **transport_found_tcpfreenettirjapanshinagawa:** 1
 - **transport_found_â€telegram:@v2rayplusz/@v2rayplusz/@v2rayplusz/@v2rayplusz/@v2rayplusz/@v2rayplusz/@v2rayplusz/@v2rayplusz/@v2rayplus:** 1
 - **transport_found_tcpâ€telegram:@v2rayplusz/@v2rayplusz/@v2rayplusz/@v2rayplusz/@v2rayplusz/@v2rayplusz/@v2rayplusz/@v2rayplusz/@v2rayplus:** 1
 - **transport_found_t.me/entrynet:** 1
-- **transport_found_tcpfreenettirjapanshinagawa:** 1
 - **transport_found_tcp𝗝𝗼𝗶𝗻 ➠ @migekeh | کانال ما 🫆:** 1
 - **transport_found_tcp%40v2raybaaz:** 1
 - **transport_found_xh:** 1
@@ -190,32 +189,33 @@ Score /100 = latency 30 + download speed 25 + upload 5 + jitter 8 + reliability 
 - **transport_found_ws@vpnbaz🍁:** 1
 - **transport_found_xh...:** 1
 - **transport_found_noi3ez🪽:** 1
-- **unique_configs_harvested:** 233232
-- **previously_known_configs:** 282
-- **brand_new_configs:** 232950
-- **custom_ip_target:** 20
-- **custom_ip_working:** 9
-- **tcp_servers_unique:** 108260
-- **tcp_servers_unprobed:** 8447
-- **tcp_reachable_configs:** 113419
-- **tcp_reachable:** 136259
-- **alive_after_3_rounds:** 60
-- **dead_endpoints_marked:** 5614
-- **finalists_still_alive_at_end:** 60
-- **elapsed_minutes:** 49.8
-- **chosen_duration_minutes:** 60
-- **internet_profile:** standard-github
-- **site_good:** 39
-- **site_weak:** 6
-- **site_restricted:** 24
-- **site_unmeasured:** 0
+- **unique_configs_harvested:** 232258
+- **previously_known_configs:** 293
+- **brand_new_configs:** 231965
+- **custom_ip_target:** 100
+- **custom_ip_working:** 88
+- **tcp_servers_unique:** 108179
+- **tcp_servers_unprobed:** 108179
+- **tcp_reachable_configs:** 0
+- **tcp_reachable:** 232258
+- **alive_after_3_rounds:** 270
+- **dead_endpoints_marked:** 9538
+- **finalists_still_alive_at_end:** 254
+- **elapsed_minutes:** 167.9
+- **chosen_duration_minutes:** 180
+- **internet_profile:** pakistan-4g-telenor-ufone
+- **pakistan_4g_phone_shortlist:** 20
+- **site_good:** 197
+- **site_weak:** 34
+- **site_restricted:** 66
+- **site_unmeasured:** 61
 - **restricted_kept_out_of_top20:** 0
-- **premium_S_or_A:** 0
-- **long_lived_30d_alive:** 47
-- **custom_ip_premium:** 0
-- **custom_ip_quality_gated:** 2
+- **premium_S_or_A:** 164
+- **long_lived_30d_alive:** 0
+- **custom_ip_premium:** 55
+- **custom_ip_quality_gated:** 51
 - **custom_cdn:** auto
-- **cloudfront_found:** 332
+- **cloudfront_found:** 317
 - **cloudfront_working:** 0
 - **cloudfront_good:** 0
 - **cloudfront_ok:** 0
@@ -223,84 +223,94 @@ Score /100 = latency 30 + download speed 25 + upload 5 + jitter 8 + reliability 
 - **cloudfront_unmeasured:** 0
 - **cdn_mismatch_corrections:** 0
 - **custom_addresses_detected:** Counter({'cloudflare': 1})
-- **custom_ip_in_main_list:** 2
+- **custom_ip_in_main_list:** 45
 - **custom_ip_target_met:** NO
 
 ## Transports (v3.0, measured not assumed)
 
 | Transport | Found unique | Working | Best real-delay median |
 |---|---:|---:|---:|
-| WS | 201310 | 55 | 137 ms |
-| HTTPUPGRADE | 6531 | 1 | 714 ms |
-| GRPC | 24634 | 9 | 147 ms |
-| H2 | 757 | 4 | 105 ms |
-| XHTTP | 20290 | 0 | - |
+| WS | 200281 | 278 | 96 ms |
+| HTTPUPGRADE | 6517 | 21 | 418 ms |
+| GRPC | 24646 | 54 | 223 ms |
+| H2 | 814 | 5 | 161 ms |
+| XHTTP | 20088 | 0 | - |
 
 XHTTP/SplitHTTP is counted but not exported: official sing-box cannot really test it, and an untested config is never called working. Transport A/B variants (early data, one alternate Cloudflare port, a tiny HTTPUpgrade experiment) appear only with an AB- label after beating a fresh base control in real traffic; the stats above show tried/proven/wins. A WebSocket server does not generally become HTTPUpgrade by changing the client -- the server must support it.
 
 ## Shadowsocks (v3.0, realistic)
 
-Plain SS found and excluded from custom address: 22623; simple-obfs excluded: 224; v2ray-plugin WebSocket found: 218, working: 0, proven via custom address: 0; Xray-native deferred: 56; xray-plugin deferred: 0; other SS plugin forms deferred: 4. Plain SS has no SNI/Host for a shared CDN to route on. Only v2ray-plugin WebSocket can be swapped, and only after real traffic proves it. SIP003 is TCP-only, so SS plugin UDP is not promised.
+Plain SS found and excluded from custom address: 22901; simple-obfs excluded: 224; v2ray-plugin WebSocket found: 220, working: 0, proven via custom address: 0; Xray-native deferred: 55; xray-plugin deferred: 0; other SS plugin forms deferred: 4. Plain SS has no SNI/Host for a shared CDN to route on. Only v2ray-plugin WebSocket can be swapped, and only after real traffic proves it. SIP003 is TCP-only, so SS plugin UDP is not promised.
 
 ## Real-site + quality test (v3.0)
 
-69 finalists were asked to open 8 small real pages on different companies/networks (no Google, no Cloudflare): 39 good, 6 weak, 24 RESTRICTED (under half opened -- kept out of premium and the phone top 20 while alternatives exist). GitHub is not in Pakistan and not on Telenor/Ufone, so a site can still behave differently on your SIM; this catches backends that only really reach Google/Cloudflare.
+297 finalists were asked to open 8 small real pages on different companies/networks (no Google, no Cloudflare): 197 good, 34 weak, 66 RESTRICTED (under half opened -- kept out of premium and the phone top 20 while alternatives exist). GitHub is not in Pakistan and not on Telenor/Ufone, so a site can still behave differently on your SIM; this catches backends that only really reach Google/Cloudflare.
 
-Custom-IP configs are ordered best-browsing first: 8/9 opened the real sites well, median browsing 2118 ms from the runner (not Pakistan CDN latency).
+Custom-IP configs are ordered best-browsing first: 66/88 opened the real sites well, median browsing 197 ms from the runner (not Pakistan CDN latency).
 
 
 ## Top 30 (real traffic tested through sing-box)
 
 | # | Tier | Proto | Sites | Browsing | Runner latency | Jitter | Loss | Loaded | Down | Up | Age | Exit | Score |
 |---|------|-------|-------|----------|---------|--------|------|--------|------|----|-----|------|-------|
-| 1 | B | vless | 8/8 | 273ms | 219ms | 8ms | 0% | 220 | 8.57 Mbps | - | 30d | US AS63949 | 67.2 |
-| 2 | B | vless | 8/8 | 246ms | 217ms | 16ms | 0% | 201 | 9.01 Mbps | - | 30d | US AS63949 | 66.9 |
-| 3 | B | vless | 8/8 | 173ms | 283ms | 27ms | 0% | 111 | 11.76 Mbps | - | 45d | US AS30058 | 65.4 |
-| 4 | B | vless | 8/8 | 234ms | 217ms | 36ms | 0% | 200 | 9.03 Mbps | - | 30d | US AS63949 | 65.3 |
-| 5 | B | vless | 8/8 | 233ms | 169ms | 310ms | 0% | 105 | 8.8 Mbps | - | 30d | US AS13335 | 62.3 |
-| 6 | B | vmess | 8/8 | 318ms | 319ms | 30ms | 0% | 296 | 12.03 Mbps | - | 14d | US AS36352 | 57.9 |
-| 7 | B | trojan | 8/8 | 94ms | 146ms | 0ms | 67% | - | - Mbps | - | 30d | US AS16509 | 56.5 |
-| 8 | B | vmess | 8/8 | 88ms | 92ms | 53ms | 0% | 116 | 9.23 Mbps | - | 0d | US AS36352 | 55.3 |
-| 9 | B | vmess | 7/8 | 555ms | 483ms | 76ms | 0% | 501 | 10.92 Mbps | - | 30d | US AS36352 | 52.8 |
-| 10 | B | vmess | 8/8 | 497ms | 484ms | 23ms | 0% | 463 | 4.83 Mbps | - | 21d | JP AS31898 | 51.6 |
-| 11 | B | vless | 8/8 | 680ms | 597ms | 20ms | 0% | 619 | 4.48 Mbps | - | 30d | JP AS63949 | 50.3 |
-| 12 | B | vmess | 8/8 | 549ms | 479ms | 40ms | 0% | 464 | 3.38 Mbps | - | 21d | JP AS31898 | 49.8 |
-| 13 | B | vmess | 8/8 | 494ms | 478ms | 995ms | 0% | 407 | 5.55 Mbps | - | 45d | JP AS31898 | 49.1 |
-| 14 | B | vmess | 8/8 | 516ms | 471ms | 1466ms | 0% | 507 | 4.94 Mbps | - | 45d | JP AS31898 | 48.8 |
-| 15 | B | vless | 8/8 | 707ms | 612ms | 39ms | 0% | 612 | 5.28 Mbps | - | 30d | JP AS63949 | 48.6 |
-| 16 | B | vmess | 8/8 | 534ms | 497ms | 1472ms | 0% | 467 | 4.24 Mbps | - | 45d | JP AS31898 | 47.7 |
-| 17 | B | vmess | 8/8 | 738ms | 725ms | 13ms | 0% | 702 | 7.85 Mbps | - | 30d | DE AS24940 | 47.6 |
-| 18 | B | vless | 8/8 | 453ms | 794ms | 58ms | 0% | 714 | 7.84 Mbps | - | 30d | SE AS41745 | 41.5 |
-| 19 | B | vless | 7/8 | 812ms | 1785ms | 512ms | 0% | 1695 | - Mbps | - | 30d | US AS19318 | 40.6 |
-| 20 | B | vless | 6/8 | 1278ms | 1139ms | 42ms | 0% | 1395 | 2.39 Mbps | - | 45d | IN AS141995 | 39.9 |
-| 21 | B | vless | 6/8 | 3285ms | 3316ms | 2148ms | 33% | 1006 | - Mbps | - | 30d | JP AS31898 | 37.4 |
-| 22 | B | vless | 8/8 | 575ms | 942ms | 266ms | 0% | 1484 | 7.68 Mbps | - | 30d | NL AS215540 | 37.0 |
-| 23 | B | vless | 5/8 | 4580ms | 3923ms | 20ms | 33% | 2100 | - Mbps | - | 45d | JP AS31898 | 37.0 |
-| 24 | B | vless | 8/8 | 539ms | 943ms | 252ms | 0% | 1448 | 7.33 Mbps | - | 30d | NL AS215540 | 36.9 |
-| 25 | B | vless | 8/8 | 1012ms | 1354ms | 531ms | 0% | 1798 | 5.3 Mbps | - | 45d | LK AS209854 | 36.3 |
-| 26 | B | vless | 8/8 | 2152ms | 1631ms | 376ms | 0% | 840 | 1.47 Mbps | - | 30d | NL AS219095 | 35.7 |
-| 27 | B | vless | 8/8 | 2343ms | 4149ms | 410ms | 0% | 2566 | 1.84 Mbps | - | 30d | NL AS219095 | 35.7 |
-| 28 | B | vless | 7/8 | 2311ms | 3730ms | 1066ms | 0% | 3618 | 1.57 Mbps | - | 30d | NL AS219095 | 35.2 |
-| 29 | B | vless | 8/8 | 1802ms | 2534ms | 1333ms | 0% | 1530 | 0.46 Mbps | - | 45d | AE AS8849 | 35.2 |
-| 30 | B | vless | 8/8 | 506ms | 438ms | 251ms | 0% | 4084 | 1.41 Mbps | - | 0d | US AS35916 | 33.6 |
+| 1 | S-PREMIUM | vless | 8/8 | 123ms | 206ms | 234ms | 0% | 94 | 14.06 Mbps | - | 0d | DE AS20473 | 92.0 |
+| 2 | S-PREMIUM | vless | 8/8 | 133ms | 164ms | 171ms | 0% | 105 | 12.43 Mbps | - | 0d | US AS139341 | 91.8 |
+| 3 | S-PREMIUM | vless | 8/8 | 127ms | 258ms | 185ms | 0% | 103 | 12.96 Mbps | - | 0d | US AS13335 | 91.7 |
+| 4 | S-PREMIUM | vless | 8/8 | 122ms | 254ms | 222ms | 0% | 237 | 13.46 Mbps | - | 1d | US AS13335 | 91.4 |
+| 5 | S-PREMIUM | vmess | 8/8 | 526ms | 524ms | 16ms | 0% | 513 | 12.88 Mbps | - | 1d | DE AS24940 | 91.3 |
+| 6 | S-PREMIUM | vless | 8/8 | 240ms | 370ms | 5ms | 0% | 373 | 16.81 Mbps | - | 0d | NL AS30058 | 91.2 |
+| 7 | S-PREMIUM | vless | 8/8 | 129ms | 200ms | 234ms | 0% | 122 | 12.73 Mbps | - | 0d | US AS13335 | 90.8 |
+| 8 | S-PREMIUM | vmess | 8/8 | 529ms | 532ms | 207ms | 0% | 498 | 12.99 Mbps | - | 0d | DE AS24940 | 90.7 |
+| 9 | S-PREMIUM | vmess | 8/8 | 432ms | 418ms | 6ms | 0% | 426 | 14.65 Mbps | - | 1d | DE AS24940 | 90.5 |
+| 10 | S-PREMIUM | vless | 8/8 | 129ms | 224ms | 196ms | 0% | 112 | 12.92 Mbps | - | 0d | DE AS20473 | 90.5 |
+| 11 | S-PREMIUM | vless | 8/8 | 119ms | 143ms | 215ms | 0% | 128 | 13.14 Mbps | - | 0d | DE AS41745 | 90.5 |
+| 12 | S-PREMIUM | vless | 8/8 | 143ms | 191ms | 135ms | 0% | 101 | 13.52 Mbps | - | 0d | US AS13335 | 90.4 |
+| 13 | S-PREMIUM | trojan | 8/8 | 151ms | 174ms | 223ms | 0% | 121 | 13.49 Mbps | - | 0d | US AS13335 | 90.3 |
+| 14 | S-PREMIUM | vless | 8/8 | 125ms | 136ms | 201ms | 0% | 97 | 13.43 Mbps | - | 0d | DE AS20473 | 90.3 |
+| 15 | S-PREMIUM | vless | 8/8 | 243ms | 250ms | 271ms | 0% | 99 | 13.29 Mbps | - | 0d | US AS13335 | 90.3 |
+| 16 | S-PREMIUM | vless | 8/8 | 212ms | 199ms | 197ms | 0% | 177 | 13.48 Mbps | - | 0d | US AS13335 | 90.2 |
+| 17 | S-PREMIUM | vless | 8/8 | 185ms | 237ms | 173ms | 0% | 146 | 13.32 Mbps | - | 0d | US AS13335 | 90.2 |
+| 18 | S-PREMIUM | vless | 8/8 | 190ms | 246ms | 161ms | 0% | 130 | 13.08 Mbps | - | 0d | US AS13335 | 90.2 |
+| 19 | S-PREMIUM | vless | 8/8 | 187ms | 180ms | 167ms | 0% | 133 | 12.27 Mbps | - | 0d | US AS13335 | 90.0 |
+| 20 | S-PREMIUM | vless | 8/8 | 178ms | 264ms | 140ms | 0% | 155 | 12.98 Mbps | - | 0d | US AS13335 | 90.0 |
+| 21 | S-PREMIUM | vless | 8/8 | 194ms | 194ms | 173ms | 0% | 178 | 12.75 Mbps | - | 0d | US AS13335 | 89.9 |
+| 22 | S-PREMIUM | vless | 8/8 | 177ms | 380ms | 171ms | 0% | 156 | 13.07 Mbps | - | 0d | US AS13335 | 89.8 |
+| 23 | S-PREMIUM | vless | 8/8 | 139ms | 239ms | 335ms | 0% | 113 | 12.5 Mbps | - | 0d | NL AS30058 | 89.8 |
+| 24 | S-PREMIUM | vless | 8/8 | 178ms | 473ms | 800ms | 0% | 170 | 12.11 Mbps | - | 0d | US AS13335 | 89.7 |
+| 25 | S-PREMIUM | trojan | 8/8 | 580ms | 648ms | 170ms | 0% | 620 | 13.52 Mbps | - | 0d | CH AS53667 | 89.7 |
+| 26 | S-PREMIUM | vless | 8/8 | 190ms | 202ms | 158ms | 0% | 168 | 12.09 Mbps | - | 0d | US AS13335 | 89.6 |
+| 27 | S-PREMIUM | vless | 8/8 | 194ms | 175ms | 180ms | 0% | 198 | 12.65 Mbps | - | 0d | US AS13335 | 89.6 |
+| 28 | S-PREMIUM | vless | 8/8 | 93ms | 107ms | 240ms | 0% | 254 | 11.96 Mbps | - | 8d | DE AS20473 | 89.6 |
+| 29 | S-PREMIUM | vless | 8/8 | 588ms | 685ms | 66ms | 0% | 639 | 13.43 Mbps | - | 0d | CH AS53667 | 89.6 |
+| 30 | S-PREMIUM | vless | 8/8 | 109ms | 136ms | 276ms | 0% | 148 | 13.26 Mbps | - | 0d | US AS30058 | 89.6 |
 
 '-' means not measured (e.g. upload endpoint refused, or the download finished before a loaded-latency probe could run) — never invented.
 
+## 🇵🇰 The last test can only happen on your phone
+
+Import **`pakistan_4g_top20.txt`** (20 configs, mixed hosts/countries/protocols) -- not the whole harvest. GitHub is not in Pakistan and is not on Telenor or Ufone, so it can prove a server is alive, steady and on a good route from Pakistan, but it cannot measure your SIM's routing, signal or congestion.
+
+1. On **Telenor** data (Wi-Fi off), URL-test the list 2-3 times. Keep the ones that succeed every time, not the one lucky lowest ping.
+2. Switch to **Ufone** and do the same. The winner can genuinely be different on each SIM.
+3. Use your top 3-5 stable ones. If Hysteria2 is dead or crawling on one SIM but Shadowsocks/WS works, that SIM is shaping UDP -- just use the TCP ones there.
+4. Ignore the Runner latency column when comparing countries: a big number for Singapore means far from GitHub, not far from you.
+
+
 ## Custom IP target
 
-**Target: 20 custom-IP configs. Got: 2 in the main list (2 passed the strict quality gate; 9 proven working in total, in custom_ip_all_working.txt) — target met: NO ❌** (0 of them are S-PREMIUM/A premium. Non-CloudFront stays strict, except a detected-Cloudflare safety net labelled CLOUDFLARE-WEAK; CloudFront tiers below fill in order, labelled, and nothing untested or original-address is ever used.)
+**Target: 100 custom-IP configs. Got: 45 in the main list (51 passed the strict quality gate; 88 proven working in total, in custom_ip_all_working.txt) — target met: NO ❌** (55 of them are S-PREMIUM/A premium. Non-CloudFront stays strict, except a detected-Cloudflare safety net labelled CLOUDFLARE-WEAK; CloudFront tiers below fill in order, labelled, and nothing untested or original-address is ever used.)
 
-Custom main list by host class: {'pages.dev': 1, 'custom-domain': 1}; by port: {443: 2}; distinct backend hosts: 2. Order is phone-first (443 WebSocket TLS, SNI = Host, valid certificate first), one config per backend; runner-proven is not phone-proven, so test on each SIM soon after the run.
+Custom main list by host class: {'workers.dev': 5, 'pages.dev': 4, 'custom-domain': 36}; by port: {443: 40, 8443: 1, 80: 2, 8080: 1, 2095: 1}; distinct backend hosts: 45. Order is phone-first (443 WebSocket TLS, SNI = Host, valid certificate first), one config per backend; runner-proven is not phone-proven, so test on each SIM soon after the run.
 
-**CloudFront: 332 origins found, 0 proven working, so `cloudfront_configs.txt` is honestly empty.** No untested, original-address or non-CloudFront config was put in to fake it. Public CloudFront WebSocket origins are rare, and none that were found worked through the custom address this run.
+**CloudFront: 317 origins found, 0 proven working, so `cloudfront_configs.txt` is honestly empty.** No untested, original-address or non-CloudFront config was put in to fake it. Public CloudFront WebSocket origins are rare, and none that were found worked through the custom address this run.
 
-Custom variants tried by origin CDN: {'cloudflare': 6118, 'unknown': 6760}. Proven working by origin CDN: {'cloudflare': 2, 'unknown': 7}. Each address only tried servers matching its detected CDN; unknown addresses kept your selection. Detected-Cloudflare lists that the strict gate would have emptied include their best proven-working configs after the gated ones, labelled CLOUDFLARE-WEAK.
+Custom variants tried by origin CDN: {'cloudflare': 22265, 'unknown': 89189}. Proven working by origin CDN: {'cloudflare': 31, 'unknown': 57}. Each address only tried servers matching its detected CDN; unknown addresses kept your selection. Detected-Cloudflare lists that the strict gate would have emptied include their best proven-working configs after the gated ones, labelled CLOUDFLARE-WEAK.
 
-CDN option: **auto**. Origins by evidence: {'unknown': 194232, 'cloudflare': 38668, 'cloudfront': 332} ({'cloudflare:headers': 62, 'cloudflare:suffix': 38605, 'cloudfront:suffix': 328, 'cloudfront:headers': 3, 'cloudflare:dns': 1, 'cloudfront:dns': 1}). CloudFront mode tries only evidence-backed CloudFront origins on ports 80/443.
+CDN option: **auto**. Origins by evidence: {'cloudflare': 38225, 'unknown': 193716, 'cloudfront': 317} ({'cloudflare:headers': 64, 'cloudflare:suffix': 38160, 'cloudfront:suffix': 316, 'cloudfront:headers': 1, 'cloudflare:dns': 1}). CloudFront mode tries only evidence-backed CloudFront origins on ports 80/443.
 
 | Custom IP | Detected CDN (evidence) | Hunted | Reachable? | Variants tested | Working | Premium |
 |---|---|---|---|---|---|---|
-| 104.16.252.55 | cloudflare (official ranges) | cloudflare | yes | 12878 | 9 | 0 |
+| 104.16.252.55 | cloudflare (official ranges) | cloudflare | yes | 111454 | 88 | 55 |
 
 **Why short:** the custom-IP time budget ran out before the target was reached.
 
@@ -311,42 +321,42 @@ CDN option: **auto**. Origins by evidence: {'unknown': 194232, 'cloudflare': 386
 
 | Source | Fetched | Extracted | New unique | Tested | Premium |
 |--------|---------|-----------|------------|--------|---------|
-| https://raw.githubusercontent.com/mani-moh/pattn/master/subs/all.txt | 1 | 65540 | 10393 | 7555 | 0 |
-| https://raw.githubusercontent.com/mani-moh/pattn/master/subs/categories/cdn-ws-grpc.txt | 1 | 42987 | 0 | 7546 | 0 |
-| https://raw.githubusercontent.com/mani-moh/pattn/master/subs/categories/cdn-ws-grpc_base64.txt | 1 | 85974 | 0 | 7546 | 0 |
-| https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/all.txt | 2 | 135740 | 0 | 7061 | 0 |
-| https://raw.githubusercontent.com/mani-moh/pattn/master/subs/all_base64.txt | 1 | 100666 | 0 | 6716 | 0 |
-| https://raw.githubusercontent.com/EPODONIOSz/ARISTON/data/nodes.txt | 1 | 92091 | 11470 | 6279 | 0 |
-| https://raw.githubusercontent.com/Egor09390/v2ray-all-authors-sub/main/all_16_direct.txt | 1 | 73961 | 3212 | 6140 | 0 |
-| https://raw.githubusercontent.com/Egor09390/v2ray-all-authors-sub/main/all_configs.txt | 1 | 73961 | 0 | 6140 | 0 |
-| https://raw.githubusercontent.com/drmikecrypto/PulseConfigs/HEAD/all/configs.txt | 1 | 29828 | 0 | 5280 | 0 |
-| https://raw.githubusercontent.com/drmikecrypto/PulseConfigs/HEAD/all/configs_base64.txt | 1 | 59656 | 0 | 5280 | 0 |
-| https://raw.githubusercontent.com/q31r/Qode-free-v2ray-proxy/main/nodes_full.txt | 1 | 26406 | 4279 | 4540 | 0 |
-| https://raw.githubusercontent.com/q31r/Qode/main/nodes_full.txt | 1 | 26406 | 0 | 4540 | 0 |
-| https://raw.githubusercontent.com/q31r/Qode-free-v2ray-proxy/main/nodes_full_Base64.txt | 1 | 52812 | 0 | 4540 | 0 |
-| https://raw.githubusercontent.com/q31r/Qode/main/nodes_full_Base64.txt | 1 | 52812 | 0 | 4540 | 0 |
-| https://raw.githubusercontent.com/mirrorrepomagic/free-v2ray-public-list/refs/heads/main/all_extracted_configs.txt | 1 | 31594 | 2 | 4516 | 0 |
-| https://raw.githubusercontent.com/mirrorrepomagic/free-v2ray-public-list/refs/heads/main/V2Ray-Config-By-EbraSha-All-Type.txt | 1 | 31082 | 14 | 4514 | 0 |
-| https://raw.githubusercontent.com/LeilaoMi/AutoMergePublicNodes-Optimized/data/output/all.txt | 1 | 55920 | 2125 | 4411 | 0 |
-| https://raw.githubusercontent.com/mani-moh/pattn/master/subs/protocols/vless.txt | 1 | 46052 | 0 | 4378 | 0 |
-| https://raw.githubusercontent.com/mani-moh/pattn/master/subs/protocols/vless_base64.txt | 1 | 92104 | 0 | 4378 | 0 |
-| https://raw.githubusercontent.com/thealiiakbarii-ai/VCC/main/configs/all.txt | 1 | 20620 | 1152 | 4364 | 0 |
+| https://raw.githubusercontent.com/rzhy1/11/master/sub/sub_merge_base64.txt | 1 | 43042 | 383 | 2651 | 123 |
+| https://raw.githubusercontent.com/mheidari98/.proxy/main/all | 1 | 31176 | 1454 | 5664 | 114 |
+| https://raw.githubusercontent.com/mheidari98/.proxy/refs/heads/main/all | 1 | 31176 | 0 | 5664 | 114 |
+| https://raw.githubusercontent.com/mani-moh/pattn/master/subs/all.txt | 1 | 66044 | 1919 | 22817 | 111 |
+| https://raw.githubusercontent.com/mani-moh/pattn/master/subs/categories/cdn-ws-grpc_base64.txt | 1 | 85498 | 0 | 22766 | 110 |
+| https://raw.githubusercontent.com/mani-moh/pattn/master/subs/categories/cdn-ws-grpc.txt | 1 | 42749 | 0 | 22766 | 110 |
+| https://raw.githubusercontent.com/Egor09390/v2ray-all-authors-sub/main/all_16_direct.txt | 1 | 74429 | 3082 | 17744 | 106 |
+| https://raw.githubusercontent.com/Egor09390/v2ray-all-authors-sub/main/all_configs.txt | 1 | 74429 | 0 | 17744 | 106 |
+| https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-13.txt | 1 | 10000 | 0 | 3852 | 106 |
+| https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-11.txt | 1 | 10000 | 0 | 1863 | 101 |
+| https://raw.githubusercontent.com/mani-moh/pattn/master/subs/all_base64.txt | 1 | 106402 | 0 | 16739 | 99 |
+| https://raw.githubusercontent.com/sakha1370/OpenRay/refs/heads/main/output/all_valid_proxies.txt | 1 | 5611 | 914 | 1636 | 97 |
+| https://raw.githubusercontent.com/nikita29a/FreeProxyList/refs/heads/main/mirror/1.txt | 1 | 5611 | 0 | 1636 | 97 |
+| https://github.com/nikita29a/FreeProxyList/raw/refs/heads/main/mirror/1.txt | 1 | 5611 | 0 | 1636 | 97 |
+| https://raw.githubusercontent.com/pog7x/vpn-configs/refs/heads/master/githubmirror/1.txt | 1 | 5578 | 5 | 1647 | 96 |
+| https://raw.githubusercontent.com/pie-with-jam/PulseProxy/main/githubmirror/1.txt | 1 | 5249 | 0 | 1623 | 96 |
+| https://raw.githubusercontent.com/mani-moh/pattn/master/subs/protocols/vless.txt | 1 | 45767 | 0 | 16906 | 94 |
+| https://raw.githubusercontent.com/mani-moh/pattn/master/subs/protocols/vless_base64.txt | 1 | 91534 | 0 | 16906 | 94 |
+| https://raw.githubusercontent.com/LeilaoMi/AutoMergePublicNodes-Optimized/data/output/all.txt | 1 | 56784 | 2502 | 10872 | 93 |
+| https://raw.githubusercontent.com/mheidari98/.proxy/refs/heads/main/vless | 1 | 17020 | 0 | 3298 | 93 |
 
-**1462 source(s) produced 0 premium configs from 20+ tested this run.** They are automatically moved to the back of the queue next run (deprioritised, not deleted). If a source you added yourself stays at zero for several runs, you can delete its line from hunter/sources.txt:
-- https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/v2ray.txt
+**769 source(s) produced 0 premium configs from 20+ tested this run.** They are automatically moved to the back of the queue next run (deprioritised, not deleted). If a source you added yourself stays at zero for several runs, you can delete its line from hunter/sources.txt:
 - https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/best.txt
-- https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/sub/sub_merge.txt
-- https://raw.githubusercontent.com/MhdiTaheri/V2rayCollector/main/sub/mix
-- https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/all_sub.txt
-- https://raw.githubusercontent.com/barry-far/V2ray-Config/main/Splitted-By-Protocol/vless.txt
-- https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt
-- https://raw.githubusercontent.com/barry-far/V2ray-Config/main/Splitted-By-Protocol/trojan.txt
 - https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/super-sub.txt
-- https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs.txt
-- https://raw.githubusercontent.com/SoliSpirit/v2ray-configs/main/all_configs.txt
-- https://raw.githubusercontent.com/hamedcode/port-based-v2ray-configs/main/sub/trojan.txt
-- https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/sub_merge.txt
+- https://raw.githubusercontent.com/Arshiacomplus/v2rayExtractor/main/mix/sub.html
+- https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/sub/splitted/trojan.txt
+- https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/protocols/tr.txt
 - https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/protocols/ss.txt
-- https://raw.githubusercontent.com/barry-far/V2ray-Config/main/Splitted-By-Protocol/vmess.txt
+- https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/protocols/vl.txt
+- https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/mixed/trojanvmess.pages.dev/cmcm_b64.yaml
+- https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/refs/heads/main/output_configs/mixed/mahdibland/SSAggregator/sub/sub_merge_base64.txt.yaml
+- https://cdn.jsdelivr.net/gh/xiaoji235/airport-free/v2ray.txt
+- https://cdn.jsdelivr.net/gh/xiaoji235/airport-free/v2ray/clashnodecc.txt
+- https://raw.githubusercontent.com/nikita29a/FreeProxyList/refs/heads/main/mirror/20.txt
+- https://raw.githubusercontent.com/sevcator/5ubscrpt10n/main/mini/m1n1-5ub-90.txt
+- https://github.com/mahdibland/V2RayAggregator/raw/master/sub/sub_merge_yaml.yml
+- https://raw.githubusercontent.com/Barabama/FreeNodes/refs/heads/main/nodes/clashmeta.yaml
 
 > Latency/speed were measured from the GitHub runner (usually US/EU), so your latency from home will differ — use the ranking, then re-test the top few in your own client. Free public configs can see your traffic metadata: never use them for banking or logins you care about.
