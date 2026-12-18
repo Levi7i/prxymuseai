@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Premium Config Hunter v3.0 (phone-realistic custom list)
+Premium Config Hunter v3.1 (phone-proven shape custom list)
 =================================================
 Deep-harvests public VLESS / VMess / Trojan / Shadowsocks / Hysteria2 configs
 from GitHub, then proves which ones are actually fast by sending real traffic
@@ -1592,31 +1592,71 @@ def host_class(c):
             return suffix
     return "custom-domain" if h else "missing"
 
+def phone_shape_label(c):
+    """General shape label for phone feedback. No host/address in it."""
+    tr = "SSWS" if is_ss_v2ray_ws(c) else str(c.get("transport") or "?").upper()
+    tr = tr.replace("HTTPUPGRADE", "HU")
+    return f"{tr}{int(c.get('port') or 0)}" + ("" if c.get("tls") else "-PLAIN")
+
 def phone_tier(c):
-    """v3.0 phone-realistic order, from the 2026-12-16 phone evidence:
-    runner-proven is not phone-proven. The shape that worked on Pakistan
-    4G was 443 WebSocket TLS, SNI exactly = Host, valid cert, explicit
-    http/1.1. Non-443 CDN ports and exotic transports are kept, but after
-    the boring shape, never in front of it. Small sample, so this only
-    ORDERS gated configs; it excludes nothing."""
+    """v3.1 phone-proven shape, from 2026-12-16/19 phone evidence.
+
+    Survivors differed in protocol, host class, TLS and path. Common
+    traits were only: explicit Host, an HTTP-upgrade transport
+    (WebSocket or HTTPUpgrade), and a standard port (443 TLS with
+    SNI = Host, or 80 plain). Host class gets no bonus. This orders
+    gated configs; the short phone list also interleaves shapes so
+    one numerous shape cannot bury the others."""
     tls = (c.get("outbound") or {}).get("tls") or {}
-    safe = (bool(c.get("tls")) and not tls.get("insecure")
-            and str(c.get("sni") or "").lower()
-            == str(c.get("host_header") or "").lower()
-            and bool(c.get("host_header")))
-    ws = c.get("transport") == "ws" or is_ss_v2ray_ws(c)
+    explicit_host = bool(str(c.get("host_header") or "").strip())
+    safe_tls = (bool(c.get("tls")) and not tls.get("insecure")
+                and explicit_host
+                and str(c.get("sni") or "").lower()
+                == str(c.get("host_header") or "").lower())
+    upgrade = c.get("transport") in ("ws", "httpupgrade") or is_ss_v2ray_ws(c)
     port = int(c.get("port") or 0)
-    if safe and ws and port == 443 and host_class(c) == "workers.dev":
+    if explicit_host and upgrade and ((port == 443 and safe_tls)
+                                      or (port == 80 and not c.get("tls"))):
         return 0
-    if safe and ws and port == 443:
+    if explicit_host and upgrade and port in (80, 443):
         return 1
-    if safe and port == 443:
+    if safe_tls and port == 443:
         return 2
-    if ws and port == 443:
+    if upgrade:
         return 3
-    if ws:
-        return 4
-    return 5
+    return 4
+
+def select_phone_proven(custom, cap=20, suspect=False):
+    """Short phone-first custom list: strict gate + phone shape +
+    stability, one per backend, shapes interleaved. Runner-proven is
+    still not phone-proven; this is a test order, not a promise."""
+    pool = [c for c in custom
+            if quality_gate(c, require_sustained=not suspect)
+            and phone_tier(c) == 0
+            and c.get("stability_ok") is not False]
+    stable = [c for c in pool if c.get("stability_ok") is True]
+    if len(stable) >= 5:
+        pool = stable
+    pool = sorted(pool, key=custom_rank_key)
+    buckets = collections.defaultdict(list)
+    for c in pool:
+        buckets[phone_shape_label(c)].append(c)
+    order = ["WS443", "HU80-PLAIN", "HU443", "WS80-PLAIN", "SSWS443"]
+    labels = [x for x in order if buckets.get(x)] + \
+        [x for x in buckets if x not in order]
+    out, seen_hosts = [], set()
+    while len(out) < cap and any(buckets[x] for x in labels):
+        for label in labels:
+            while buckets[label]:
+                c = buckets[label].pop(0)
+                key = (c.get("custom_ip"),
+                       str(c.get("host_header") or "").lower())
+                if key[1] and key in seen_hosts:
+                    continue
+                seen_hosts.add(key); out.append(c); break
+            if len(out) >= cap:
+                break
+    return out
 
 def custom_rank_key(c):
     """Measured backend quality ONLY. No country-route prior, no custom
@@ -3280,6 +3320,8 @@ def renamed_uri(c, rank):
     if site_status(c) == "restricted":
         bits.append("RESTRICTED")
     if c["custom_ip"]:
+        bits.append(("PHONE-" if phone_tier(c) == 0 else "SHAPE-")
+                    + phone_shape_label(c))
         bits.append("via-" + c["custom_ip"])
     label = "🏆" + "-".join(bits)
     uri = c["uri"]
@@ -3369,6 +3411,14 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
         custom_top = select_custom_top(custom_ranked, target, mode, suspect,
                                        address_plan=_plan)
         dump("custom_ip_top.txt", custom_top)
+        phone_first = select_phone_proven(custom_ranked, 20, suspect)
+        dump("custom_phone_first.txt", phone_first)
+        with open(os.path.join(outdir, "PHONE_FEEDBACK.txt"), "w") as f:
+            f.write("Test custom_phone_first.txt soon after the run.\n"
+                    "For each rank write SIM and works/fails/slow.\n\n")
+            for i, c in enumerate(phone_first, 1):
+                f.write(f"#{i} {phone_shape_label(c)} {c['proto']} "
+                        f"{host_class(c)} SIM= result=\n")
         dump("custom_ip_premium.txt",
              [c for c in gated if c["tier"] in ("S-PREMIUM", "A")])
         dump("custom_ip_all_working.txt", custom_ranked)
@@ -3491,6 +3541,12 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
                         "your custom address this run. Nothing untested or "
                         "non-CloudFront was put in to fake it. report.md "
                         "shows how many CloudFront origins were found.\n\n")
+        if args.custom_ips or custom_ranked:
+            f.write("START HERE\n\n1. Put custom_phone_first.txt on your "
+                    "phone first (short, shape-mixed, one per backend).\n"
+                    "2. Test soon after the run, Wi-Fi off, each SIM.\n"
+                    "3. Note rank + SIM + works/fails/slow in "
+                    "PHONE_FEEDBACK.txt.\n\n")
         if profile == PAKISTAN_4G_PROFILE:
             f.write("START HERE\n\n1. Put pakistan_4g_top20.txt on your phone.\n"
                     "2. Wi-Fi off. Test the list 2-3 times on Telenor, then "
@@ -3545,7 +3601,7 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
                         cloudfront_tier(c) if is_cloudfront_custom(c) else "",
                         renamed_uri(c, i + 1)])
     elapsed_min = round((time.time() - START) / 60, 1)
-    lines = ["# 🏆 Premium Config Hunter v3.0 — report", "",
+    lines = ["# 🏆 Premium Config Hunter v3.1 — report", "",
              f"**Internet profile: {profile}**", "",
              f"Run finished {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')} "
              f"in {elapsed_min} minutes (you chose {args.duration_minutes} minutes; "
@@ -3561,7 +3617,7 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
              else SCORE_FORMULA, ""]
     for k, v in stats.items():
         lines.append(f"- **{k}:** {v}")
-    lines += ["", "## Transports (v3.0, measured not assumed)", "",
+    lines += ["", "## Transports (v3.1, measured not assumed)", "",
               "| Transport | Found unique | Working | Best real-delay median |",
               "|---|---:|---:|---:|"]
     for tr in ("ws", "httpupgrade", "grpc", "http", "xhttp"):
@@ -3581,7 +3637,7 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
               "traffic; the stats above show tried/proven/wins. A WebSocket "
               "server does not generally become HTTPUpgrade by changing the "
               "client -- the server must support it.",
-              "", "## Shadowsocks (v3.0, realistic)",
+              "", "## Shadowsocks (v3.1, realistic)",
               "",
               f"Plain SS found and excluded from custom address: {stats.get('ss_plain_found_excluded_custom', 0)}; "
               f"simple-obfs excluded: {stats.get('ss_simple_obfs_found_excluded_custom', 0)}; "
@@ -3597,7 +3653,7 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
     measured = [c for c in ranked if c.get("site_tested", 0) >= 4]
     if measured:
         counts = collections.Counter(site_status(c) for c in measured)
-        lines += ["", "## Real-site + quality test (v3.0)", "",
+        lines += ["", "## Real-site + quality test (v3.1)", "",
                   f"{len(measured)} finalists were asked to open "
                   f"{len(REAL_SITES)} small real pages on different "
                   f"companies/networks (no Google, no Cloudflare): "
@@ -3690,8 +3746,10 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
                   f"by port: {dict(collections.Counter(int(c.get('port') or 0) for c in chosen))}; "
                   f"distinct backend hosts: "
                   f"{len({str(c.get('host_header') or '').lower() for c in chosen})}. "
-                  f"Order is phone-first (443 WebSocket TLS, SNI = Host, "
-                  f"valid certificate first), one config per backend; "
+                  f"Order is phone-shape first (explicit Host, WS/HTTPUpgrade, "
+                  f"443 TLS SNI = Host or 80 plain; host class neutral), "
+                  f"one config per backend. custom_phone_first.txt is "
+                  f"the short shape-interleaved test list; "
                   f"runner-proven is not phone-proven, so test on each SIM "
                   f"soon after the run.", ""]
         if mode != "cloudflare" or cloudfront_working(custom_ranked):
