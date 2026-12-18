@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Premium Config Hunter v3.1 (phone-proven shape custom list)
+Premium Config Hunter v3.2 (phone-shape-first custom hunt)
 =================================================
 Deep-harvests public VLESS / VMess / Trojan / Shadowsocks / Hysteria2 configs
 from GitHub, then proves which ones are actually fast by sending real traffic
@@ -1634,6 +1634,22 @@ def select_phone_proven(custom, cap=20, suspect=False):
             if quality_gate(c, require_sustained=not suspect)
             and phone_tier(c) == 0
             and c.get("stability_ok") is not False]
+    # v3.2: 2026-12-18 run gated 0/11 (best failed only carry 1.84<2 Mbps)
+    # so custom_phone_first.txt was empty while tier-0 working configs
+    # existed. Fill after gated ones with proven tier-0, sites good/weak,
+    # labelled PHONE-WEAK. Restricted/dead never fill it.
+    if len(pool) < cap:
+        _seen = {c["fingerprint"] for c in pool}
+        for c in sorted(custom, key=custom_rank_key):
+            if len(pool) >= cap:
+                break
+            if (c["fingerprint"] in _seen or phone_tier(c) != 0
+                    or c.get("stability_ok") is False
+                    or not proven_working(c)
+                    or site_status(c) not in ("good", "weak")):
+                continue
+            c["phone_weak"] = True
+            pool.append(c); _seen.add(c["fingerprint"])
     stable = [c for c in pool if c.get("stability_ok") is True]
     if len(stable) >= 5:
         pool = stable
@@ -2317,6 +2333,74 @@ def _interleave_transports(ranked):
             out.extend(buckets[k][:n]); buckets[k] = buckets[k][n:]
     return out + rest
 
+def origin_phone_tier(c):
+    """Phone tier of the variant this origin will become: the variant
+    sets Host from host_header or SNI, so judge that effective shape.
+    v3.2: hunt order must use this, not only CDN-likelihood -- in the
+    2026-12-18 run nonstandard ports competed equally with 443 and
+    plain-80 was buried, so only 4/11 working were tier 0."""
+    eff_host = str(c.get("host_header") or c.get("sni")
+                   or c.get("origin_host") or "").strip()
+    eff_sni = str(c.get("sni") or c.get("origin_host") or "").strip()
+    tls = (c.get("outbound") or {}).get("tls") or {}
+    upgrade = c.get("transport") in ("ws", "httpupgrade") or is_ss_v2ray_ws(c)
+    port = int(c.get("port") or 0)
+    safe_tls = bool(c.get("tls")) and not tls.get("insecure") \
+        and eff_host and eff_sni.lower() == eff_host.lower()
+    if eff_host and upgrade and ((port == 443 and safe_tls)
+                                 or (port == 80 and not c.get("tls"))):
+        return 0
+    if eff_host and upgrade and port in (80, 443):
+        return 1
+    if safe_tls and port == 443:
+        return 2
+    if upgrade:
+        return 3
+    return 4
+
+def _order_custom_origins(ranked):
+    """Tier-0 shapes first, interleaved; then lower tiers by CDN score.
+    Within a shape, unknown-class custom domains interleave 2:1 ahead
+    of suffix-class origins (2026-12-18 yield: unknown 10/6521 tried,
+    cloudflare-suffix 1/6409 -- suffix alone is not quality)."""
+    occ = collections.Counter()
+    decorated = []
+    for c in ranked:
+        okey = (c.get("sni") or c.get("host_header")
+                or c.get("origin_host") or c["host"]).lower()
+        decorated.append((occ[okey] // 3, c))
+        occ[okey] += 1
+    buckets = collections.defaultdict(list)
+    for occ_rank, c in decorated:
+        key = (origin_phone_tier(c), phone_shape_label(c))
+        buckets[key].append((occ_rank, c))
+    for key in buckets:
+        by_class = collections.defaultdict(list)
+        for occ_rank, c in sorted(buckets[key],
+                                  key=lambda x: (x[0], -x[1]["cdn_score"],
+                                                 -x[1].get("source_count", 0))):
+            by_class[c.get("cdn_class") or "unknown"].append(c)
+        merged = []
+        while any(by_class.values()):
+            for cls, n in (("unknown", 2), ("cloudflare", 1),
+                           ("cloudfront", 1)):
+                merged.extend(by_class[cls][:n]); by_class[cls] = by_class[cls][n:]
+            for cls in list(by_class):
+                if cls not in ("unknown", "cloudflare", "cloudfront") and by_class[cls]:
+                    merged.append(by_class[cls].pop(0))
+        buckets[key] = merged
+    shape_order = ["WS443", "HU80-PLAIN", "HU443", "WS80-PLAIN", "SSWS443"]
+    out = []
+    for tier in range(5):
+        keys = [(tier, sh) for sh in shape_order if buckets.get((tier, sh))]
+        keys += [k for k in buckets if k[0] == tier and k not in keys]
+        weights = {"WS443": 4, "HU80-PLAIN": 2, "HU443": 2, "WS80-PLAIN": 1}
+        while any(buckets[k] for k in keys):
+            for k in keys:
+                n = weights.get(k[1], 2) if tier == 0 else 10
+                out.extend(buckets[k][:n]); buckets[k] = buckets[k][n:]
+    return out
+
 def prepare_custom_origins(origins, custom_cdn="auto", meta=None,
                            classifier=None, deadline=None,
                            address_plan=None):
@@ -2387,24 +2471,11 @@ def prepare_custom_origins(origins, custom_cdn="auto", meta=None,
             origin_allowed_for_address(c, i) for i in address_plan.values())]
     else:
         ranked = [c for c in ranked if cdn_mode_allows(c, custom_cdn)]
-    occ = collections.Counter()
-    decorated = []
-    for c in ranked:
-        okey = (c.get("sni") or c.get("host_header")
-                or c.get("origin_host") or c["host"]).lower()
-        decorated.append((occ[okey] // 3, -c["cdn_score"], c))
-        occ[okey] += 1
-    decorated.sort(key=lambda x: (x[0], x[1]))
-    ranked = _interleave_transports([c for _, _, c in decorated])
-    if custom_cdn == "auto" or (address_plan and len(
-            {i.get("effective") for i in address_plan.values()}) > 1):
-        buckets = {k: [c for c in ranked if c.get("cdn_class") == k]
-                   for k in ("cloudfront", "cloudflare", "unknown")}
-        ranked = []
-        while any(buckets.values()):
-            for k in ("cloudfront", "cloudflare", "unknown"):
-                ranked.extend(buckets[k][:10]); buckets[k] = buckets[k][10:]
-    return ranked
+    # v3.2: phone shape first (see _order_custom_origins). The old
+    # CDN-score + class interleave tried 12,930 variants in the
+    # 2026-12-18 run and produced 11 working, only 4 tier 0, none on
+    # port 80, 6 on nonstandard ports.
+    return _order_custom_origins(ranked)
 
 def preflight_custom_ips(ips, candidate_ports=None, timeout=2.5):
     """TCP-reachability check per custom IP, reported early and clearly.
@@ -2989,8 +3060,11 @@ def select_pakistan_finalists(alive, wanted, custom_finalists):
     # v2.6: all working CloudFront custom configs are measured first;
     # they are rare and a site/delay deadline must not starve them.
     out = list(front)
+    # v3.2: custom present -> 1:1, not 2:1. On 2026-12-18, 269 general
+    # finalists got site tests vs 11 custom, and stability never ran.
+    step = 1 if custom else 2
     while general or custom:
-        out.extend(general[:2]); general = general[2:]
+        out.extend(general[:step]); general = general[step:]
         out.extend(custom[:1]); custom = custom[1:]
     return out
 
@@ -3321,7 +3395,8 @@ def renamed_uri(c, rank):
         bits.append("RESTRICTED")
     if c["custom_ip"]:
         bits.append(("PHONE-" if phone_tier(c) == 0 else "SHAPE-")
-                    + phone_shape_label(c))
+                    + phone_shape_label(c)
+                    + ("-PHONE-WEAK" if c.get("phone_weak") else ""))
         bits.append("via-" + c["custom_ip"])
     label = "🏆" + "-".join(bits)
     uri = c["uri"]
@@ -3601,7 +3676,7 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
                         cloudfront_tier(c) if is_cloudfront_custom(c) else "",
                         renamed_uri(c, i + 1)])
     elapsed_min = round((time.time() - START) / 60, 1)
-    lines = ["# 🏆 Premium Config Hunter v3.1 — report", "",
+    lines = ["# 🏆 Premium Config Hunter v3.2 — report", "",
              f"**Internet profile: {profile}**", "",
              f"Run finished {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')} "
              f"in {elapsed_min} minutes (you chose {args.duration_minutes} minutes; "
@@ -3617,7 +3692,7 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
              else SCORE_FORMULA, ""]
     for k, v in stats.items():
         lines.append(f"- **{k}:** {v}")
-    lines += ["", "## Transports (v3.1, measured not assumed)", "",
+    lines += ["", "## Transports (v3.2, measured not assumed)", "",
               "| Transport | Found unique | Working | Best real-delay median |",
               "|---|---:|---:|---:|"]
     for tr in ("ws", "httpupgrade", "grpc", "http", "xhttp"):
@@ -3637,7 +3712,7 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
               "traffic; the stats above show tried/proven/wins. A WebSocket "
               "server does not generally become HTTPUpgrade by changing the "
               "client -- the server must support it.",
-              "", "## Shadowsocks (v3.1, realistic)",
+              "", "## Shadowsocks (v3.2, realistic)",
               "",
               f"Plain SS found and excluded from custom address: {stats.get('ss_plain_found_excluded_custom', 0)}; "
               f"simple-obfs excluded: {stats.get('ss_simple_obfs_found_excluded_custom', 0)}; "
@@ -3653,7 +3728,7 @@ def write_outputs(outdir, ranked, args, stats, source_yield):
     measured = [c for c in ranked if c.get("site_tested", 0) >= 4]
     if measured:
         counts = collections.Counter(site_status(c) for c in measured)
-        lines += ["", "## Real-site + quality test (v3.1)", "",
+        lines += ["", "## Real-site + quality test (v3.2)", "",
                   f"{len(measured)} finalists were asked to open "
                   f"{len(REAL_SITES)} small real pages on different "
                   f"companies/networks (no Google, no Cloudflare): "
@@ -3906,7 +3981,10 @@ def harvest(urls, pool, stats, label):
             if c["proto"] in CDN_PROTOS:
                 if c["fingerprint"] not in _TRANSPORT_SEEN:
                     _TRANSPORT_SEEN.add(c["fingerprint"])
-                    stats[f"transport_found_{c['transport']}"] += 1
+                    _tr = c["transport"] if c["transport"] in (
+                        "ws", "httpupgrade", "grpc", "http", "xhttp",
+                        "tcp", "quic", "kcp") else "other"
+                    stats[f"transport_found_{_tr}"] += 1
                 if c["transport"] == "xhttp":
                     stats["xhttp_found_deferred"] = stats.get(
                         "transport_found_xhttp", 0)
@@ -4150,13 +4228,16 @@ def main():
             elif args.custom_ip_target >= 100:
                 t_custom = START + total * 0.58
             else:
-                t_custom = START + total * 0.52
+                # v3.2: 60-min everything run gave custom ~13 min and
+                # general finalists ate the rest (stability/A-B never
+                # ran). Custom is the user's main list: protect it.
+                t_custom = START + total * 0.62
             # never less than the general latency window if harvest ran long
             t_custom = max(t_custom, min(t_latency, time.time() + total * 0.15))
             # Protect the general hunt: outside custom-ip-focus, the
             # custom pipeline can never eat the last quarter of the run.
             t_custom = min(t_custom, deadline_all - (120 if args.mode == "custom-ip-focus"
-                                                     else max(900, total * 0.25)))
+                                                     else max(720, total * 0.20)))
             # v2.4 overshoot: hunt extra proven candidates so the real-site
             # test can CHOOSE the best-browsing backends, instead of keeping
             # the first merely-valid ones and stopping.
@@ -4265,7 +4346,9 @@ def main():
             f"({len(REAL_SITES)} sites + parallel burst)")
         run_phase("real_sites", lambda: test_real_sites(finalists, t_sites),
                   stats)
-    t_speed = ensure_window(t_speed, 480, deadline_all - 180)
+    # v3.2: reserve end-of-run stability time; it silently never ran
+    # on 2026-12-18 (stability blank for all 507 ranked).
+    t_speed = ensure_window(t_speed, 480, deadline_all - 600)
     # v2.6: restricted CloudFront custom configs still get the delay
     # test (it ranks/labels them); restricted everything else is skipped.
     eligible = [c for c in finalists if site_status(c) != "restricted"
@@ -4362,6 +4445,7 @@ def main():
                 if src in SOURCE_STATS:
                     SOURCE_STATS[src]["premium"] += 1
     enrich_exit_info(ranked, deadline_all)   # exit country/ASN/org, best-effort
+    stats["mode"] = args.mode
     stats["elapsed_minutes"] = round((time.time() - START) / 60, 1)
     stats["chosen_duration_minutes"] = args.duration_minutes
     stats["internet_profile"] = args.internet_profile
