@@ -1,4 +1,0 @@
-vless://32fd1872-8ab2-44b8-ea16-183924347c12@aisplay.ais.co.th:80?host=dqui7e5fwurxg.cloudfront.net&path=%2Fhag&security=none&type=ws#%F0%9F%8F%86%231-A-VLESS-WS-PK4G-77-TH
-vless://376a3c7f-f765-403d-ab16-b8ff7fed1f1a@aisplay.ais.co.th:80?host=d37bawnvqx75hf.cloudfront.net&path=%2Fyay&security=none&type=ws#%F0%9F%8F%86%232-S-PREMIUM-VLESS-WS-PK4G-76-TH
-vless://1c5c61e1-af38-4424-a445-fe0f607de15c@aisplay.ais.co.th:80?type=ws&host=ds6fb3q8fg3nh.cloudfront.net&path=/put#%F0%9F%8F%86%233-A-VLESS-WS-PK4G-63-TH
-vless://12a4595e-70f1-4bbe-8ae8-eae3363c4891@aisplay.ais.co.th:80?host=dz1wsoabehhmc.cloudfront.net&path=%2Fggf&security=none&type=ws#%F0%9F%8F%86%234-B-VLESS-WS-PK4G-38-TH

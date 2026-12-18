@@ -2,6 +2,12 @@ CLOUDFRONT: cloudfront_configs.txt is empty because zero CloudFront configs were
 
 START HERE
 
+1. Put custom_phone_first.txt on your phone first (short, shape-mixed, one per backend).
+2. Test soon after the run, Wi-Fi off, each SIM.
+3. Note rank + SIM + works/fails/slow in PHONE_FEEDBACK.txt.
+
+START HERE
+
 1. Put pakistan_4g_top20.txt on your phone.
 2. Wi-Fi off. Test the list 2-3 times on Telenor, then 2-3 times on Ufone.
 3. Keep the ones that work every time, not the one lucky lowest ping.
