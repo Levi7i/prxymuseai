@@ -1,4 +1,4 @@
-name: 🏆 Premium Config Hunter v3.1 🇵🇰
+name: 🏆 Premium Config Hunter v3.2 🇵🇰
 
 # Deep-harvests public VLESS/VMess/Trojan (native WS/HTTPUpgrade/gRPC/H2; XHTTP counted, not faked), Shadowsocks and
 # Hysteria2 configs from all over GitHub, then proves the fastest ones with
@@ -173,6 +173,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "Nothing new to commit."
           else
-            git commit -m "🏆 Premium configs v3.1 $(date -u +%F)"
+            git commit -m "🏆 Premium configs v3.2 $(date -u +%F)"
             git push
           fi
