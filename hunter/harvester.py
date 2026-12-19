@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Premium Config Hunter v3.2 (phone-shape-first custom hunt)
+Premium Config Hunter v4.0 (proof loop)
 =================================================
 Deep-harvests public VLESS / VMess / Trojan / Shadowsocks / Hysteria2 configs
 from GitHub, then proves which ones are actually fast by sending real traffic
@@ -1544,7 +1544,12 @@ def select_sustained_candidates(cfgs, cap=260):
     front_fps = {c["fingerprint"] for c in front}
     pool = [c for c in cfgs if site_status(c) in ("good", "weak")
             and c["fingerprint"] not in front_fps]
-    custom = sorted([c for c in pool if c.get("custom_ip")], key=quality_prelim_key)
+    # v3.3: carry-test slots decide the quality gate. In the 2026-12-19
+    # run only 6/75 tier-0 custom configs got a sustained test while
+    # 124 nonstandard-port ones did, so phone-first filled with weak
+    # clones. Tier-0 custom shapes get carry slots first.
+    custom = sorted([c for c in pool if c.get("custom_ip")],
+                    key=lambda c: (phone_tier(c), quality_prelim_key(c)))
     general = sorted([c for c in pool if not c.get("custom_ip")],
                      key=quality_prelim_key)
     out = front[:cap]
@@ -1661,6 +1666,7 @@ def select_phone_proven(custom, cap=20, suspect=False):
     labels = [x for x in order if buckets.get(x)] + \
         [x for x in buckets if x not in order]
     out, seen_hosts = [], set()
+    cred_counts = collections.Counter()
     while len(out) < cap and any(buckets[x] for x in labels):
         for label in labels:
             while buckets[label]:
@@ -1669,7 +1675,15 @@ def select_phone_proven(custom, cap=20, suspect=False):
                        str(c.get("host_header") or "").lower())
                 if key[1] and key in seen_hosts:
                     continue
-                seen_hosts.add(key); out.append(c); break
+                # v3.3: exact-host dedupe let 13 same-credential
+                # same-family subdomains fill phone-first; they die
+                # together. Cap 2 per credential in the phone list.
+                if c.get("cred") and cred_counts[c["cred"]] >= 2:
+                    continue
+                seen_hosts.add(key); out.append(c)
+                if c.get("cred"):
+                    cred_counts[c["cred"]] += 1
+                break
             if len(out) >= cap:
                 break
     return out
@@ -2288,7 +2302,13 @@ def custom_ip_variant(cfg, custom, sni_override=None, host_override=None,
                 j["alpn"] = _transport_alpn(cfg.get("transport"))
                 j["fp"] = (((v["outbound"].get("tls") or {}).get("utls") or {})
                            .get("fingerprint") or "chrome")
-            for _k in ("fragment", "ech", "fm", "packetEncoding"):
+            else:
+                # Plain export must not carry TLS fields the tester
+                # never used; some apps reject them.
+                j["sni"] = ""; j["alpn"] = ""; j["fp"] = ""
+            if str(j.get("type") or "") not in ("", "none", "http"):
+                j["type"] = ""
+            for _k in ("fragment", "ech", "fm", "packetEncoding", "insecure"):
                 j.pop(_k, None)
             v["uri"] = "vmess://" + base64.b64encode(json.dumps(j).encode()).decode()
         except Exception:
@@ -2310,6 +2330,11 @@ def custom_ip_variant(cfg, custom, sni_override=None, host_override=None,
         for _k in ("fragment", "ech", "fm", "packetEncoding", "spx",
                    "pbk", "sid", "mux", "congestion"):
             q.pop(_k, None)
+        for _k in ("allowInsecure", "insecure"):
+            if str(q.get(_k, "")).lower() in ("0", "false", ""):
+                q.pop(_k, None)
+        if str(q.get("headerType", "")).lower() in ("none", ""):
+            q.pop("headerType", None)
         if cfg.get("transport") != "tcp":
             q.pop("flow", None)
         if cfg.get("tls"):
@@ -4054,16 +4079,459 @@ def select_candidates(pool, cap, per_host_cap=25):
             break
     return chosen
 
+# --------------------------------------------------------------------------
+# v4.0 proof loop. The old Hunter scaled first and asked the phone last:
+# long public everything-mode runs, target 200, clone-filled phone lists,
+# weak fallback, and runner score treated as a promise. v4 inverts it:
+# narrow eligibility, a tiny diverse batch, the exact exported link
+# re-parsed and re-probed at the end, artifact-only results, and phone
+# feedback (shape/SIM/result only) ordering the next batch.
+# --------------------------------------------------------------------------
+PROOF_BATCH_SIZE = 6
+PROOF_RESERVE_SIZE = 6
+# Aggregate seed from real phone evidence only (no hosts/credentials):
+# survivors were WS443 x2 and HU80-PLAIN x1; the v3.2 phone-first batch
+# then failed wholesale, mostly WS443 clones. Small numbers on purpose:
+# the seed nudges order, it does not pretend to know.
+PROOF_SEED_FEEDBACK = {"WS443": (2, 5), "HU80-PLAIN": (1, 1),
+                       "HU443": (0, 0), "WS80-PLAIN": (0, 0),
+                       "SSWS443": (0, 0)}
+PROOF_SHAPE_ORDER = ["WS443", "HU80-PLAIN", "HU443", "WS80-PLAIN", "SSWS443"]
+_EXPORT_JUNK_KEYS = {"fragment", "ech", "fm", "packetencoding", "spx", "pbk",
+                     "sid", "mux", "congestion", "allowinsecure", "insecure",
+                     "headertype", "flow"}
+
+def proof_eligible_origin(c):
+    """Narrow v4 eligibility, judged on the origin before address swap.
+    Explicit Host is required in the source config itself -- a Host
+    invented from SNI/origin at swap time is not phone-proven shape."""
+    host = str(c.get("host_header") or "").strip()
+    if not host or not is_domain_like(host):
+        return False
+    if not ((c.get("proto") in CDN_PROTOS
+             and c.get("transport") in ("ws", "httpupgrade"))
+            or is_ss_v2ray_ws(c)):
+        return False
+    if _is_reality(c):
+        return False
+    port = int(c.get("port") or 0)
+    tls = (c.get("outbound") or {}).get("tls") or {}
+    if port == 443:
+        return bool(c.get("tls")) and not tls.get("insecure") and \
+            str(c.get("sni") or "").lower() == host.lower()
+    if port == 80:
+        return not c.get("tls")
+    return False
+
+def proof_family_key(c):
+    """Clone family: registrable domain, except shared platforms where
+    each subdomain is a different backend (workers/pages). This caps
+    same-family subdomain clones that exact-host dedupe let through."""
+    h = str(c.get("host_header") or c.get("sni") or "").lower().strip(".")
+    if not h:
+        return ""
+    for suffix in ("workers.dev", "pages.dev", "cloudfront.net"):
+        if h.endswith("." + suffix):
+            return h
+    parts = h.split(".")
+    return ".".join(parts[-2:]) if len(parts) >= 2 else h
+
+def parse_phone_feedback(text):
+    """Parse PHONE_FEEDBACK lines: shape=WS443 sim=Telenor result=works.
+    Only shape/SIM/result are read; anything else on the line (ranks,
+    notes) is ignored, and no host/credential is ever stored."""
+    out = []
+    for line in str(text or "").splitlines():
+        line = line.strip()
+        if not line or (line.startswith("#") and "shape=" not in line):
+            continue
+        fields = {}
+        for token in line.replace(",", " ").split():
+            if "=" in token:
+                k, _, v = token.partition("=")
+                fields[k.strip().lower()] = v.strip()
+        shape = str(fields.get("shape") or "").upper()
+        result = str(fields.get("result") or "").lower()
+        if shape and result in ("works", "work", "ok", "fails", "fail",
+                                "failed", "slow", "weak"):
+            out.append({"shape": shape,
+                        "sim": str(fields.get("sim") or ""),
+                        "result": "works" if result in ("works", "work", "ok")
+                        else "fails"})
+    return out
+
+def feedback_shape_weights(feedback=None):
+    """Smoothed phone success rate per shape, seeded with prior evidence.
+    Runner metrics never enter this: the phone orders the shapes."""
+    counts = {k: list(v) for k, v in PROOF_SEED_FEEDBACK.items()}
+    for row in feedback or []:
+        shape = str(row.get("shape") or "").upper()
+        if not shape:
+            continue
+        counts.setdefault(shape, [0, 0])
+        counts[shape][0 if row.get("result") == "works" else 1] += 1
+    return {shape: (w + 1) / (w + f + 2)
+            for shape, (w, f) in counts.items()}
+
+def proof_shape_order(feedback=None):
+    weights = feedback_shape_weights(feedback)
+    return sorted(PROOF_SHAPE_ORDER,
+                  key=lambda s: (-weights.get(s, 0.5),
+                                 PROOF_SHAPE_ORDER.index(s)))
+
+def proof_export_uri(c, rank):
+    """The exact link that will be exported, with a clean shape label.
+    No address, host or credential is added to the label."""
+    label = f"PROOF-{rank}-{phone_shape_label(c)}-{c['proto'].upper()}"
+    uri = c["uri"]
+    if c["proto"] == "vmess" and "@" not in uri[8:].split("#")[0]:
+        j = json.loads(b64decode_loose(uri[8:].split("#")[0]))
+        j["ps"] = label
+        return "vmess://" + base64.b64encode(json.dumps(j).encode()).decode()
+    return uri.split("#")[0] + "#" + urllib.parse.quote(label)
+
+def export_is_clean(uri):
+    """Strict sanitizer: no junk fields a phone app might choke on."""
+    if uri.lower().startswith("vmess://") and \
+            "@" not in uri[8:].split("#")[0]:
+        try:
+            j = json.loads(b64decode_loose(uri[8:].split("#")[0]))
+        except Exception:
+            return False
+        if any(k in j for k in ("fragment", "ech", "fm", "packetEncoding",
+                                "insecure")):
+            return False
+        if str(j.get("type") or "") not in ("", "none", "http"):
+            return False
+        if str(j.get("tls") or "").lower() != "tls" and \
+                (j.get("sni") or j.get("alpn") or j.get("fp")):
+            return False
+        return True
+    query = uri.partition("?")[2].partition("#")[0]
+    keys = {k.lower() for k in urllib.parse.parse_qs(query)}
+    return not (keys & _EXPORT_JUNK_KEYS)
+
+def exact_export_cfg(c, rank=1):
+    """Re-parse the exact exported URI and return that config, carrying
+    the measured metrics. This object -- not the internal outbound --
+    is what gets end-of-run re-probed and exported. None if the link
+    does not come back as the same tested shape."""
+    try:
+        uri = proof_export_uri(c, rank)
+    except Exception:
+        return None
+    if not export_is_clean(uri):
+        return None
+    back = parse_uri(uri)
+    if not back or back["proto"] != c["proto"]:
+        return None
+    if int(back["port"]) != int(c["port"]) or back["host"] != c["host"]:
+        return None
+    if str(back.get("host_header") or "").lower() != \
+            str(c.get("host_header") or "").lower():
+        return None
+    if c["proto"] in CDN_PROTOS:
+        if back.get("transport") != c.get("transport"):
+            return None
+        if str(back.get("sni") or "").lower() != \
+                str(c.get("sni") or "").lower():
+            return None
+        bt = (back.get("outbound") or {}).get("tls") or {}
+        ct = (c.get("outbound") or {}).get("tls") or {}
+        if bool(bt) != bool(ct) or bool(bt.get("insecure")) != \
+                bool(ct.get("insecure")):
+            return None
+        if ct and bt.get("alpn") != ct.get("alpn"):
+            return None
+    if c["proto"] == "ss":
+        if back.get("ss_form") != c.get("ss_form"):
+            return None
+        if parse_plugin_opts(back["outbound"].get("plugin_opts")) != \
+                parse_plugin_opts(c["outbound"].get("plugin_opts")):
+            return None
+    if phone_tier(back) != 0:
+        return None
+    keep = ("lat", "jitter", "ok_rounds", "rounds", "lat_samples", "probes",
+            "probe_ok", "loss_rate", "stability_ok", "exit_ip", "exit_loc",
+            "exit_country", "exit_asn", "exit_org", "site_tested", "site_ok",
+            "site_blocked", "site_failed", "site_results", "browsing_ms",
+            "browsing_total_ms", "concurrent_tested", "concurrent_ok",
+            "concurrent_ms", "quality_tested", "quality_ok",
+            "quality_samples", "quality_median_ms", "quality_p95_ms",
+            "quality_jitter_ms", "sustained_tested", "sustained_bytes",
+            "sustained_mbps", "quality_score", "custom_ip", "origin_host",
+            "cdn_class", "cdn_evidence", "custom_cdn_detected",
+            "custom_cdn_effective", "score", "tier", "sources",
+            "source_count")
+    for k in keep:
+        if k in c:
+            back[k] = c[k]
+    back["uri"] = uri
+    back["fingerprint"] = c["fingerprint"]
+    back["export_exact"] = True
+    return back
+
+def proof_gate(c):
+    """No weak fallback in the batch: strict quality gate, tier-0 shape,
+    exact export proven, and still alive at end-of-run re-probe."""
+    return bool(c.get("export_exact")) and phone_tier(c) == 0 and \
+        c.get("stability_ok") is True and quality_gate(c)
+
+def select_proof_batch(candidates, cap=PROOF_BATCH_SIZE + PROOF_RESERVE_SIZE,
+                       feedback=None):
+    """Diverse batch: shapes interleaved in phone-feedback order, hard
+    caps of 1 per credential and 1 per host family, at most 2 per exit
+    country where known. Only proof-gated configs; fewer is honest."""
+    pool = [c for c in candidates if proof_gate(c)]
+    pool.sort(key=custom_rank_key)
+    buckets = collections.defaultdict(list)
+    for c in pool:
+        buckets[phone_shape_label(c)].append(c)
+    labels = proof_shape_order(feedback)
+    labels += [x for x in buckets if x not in labels]
+    out, seen_cred, seen_family = [], set(), set()
+    exit_counts = collections.Counter()
+    while len(out) < cap and any(buckets[x] for x in labels):
+        progressed = False
+        for label in labels:
+            while buckets[label]:
+                c = buckets[label].pop(0)
+                cred = c.get("cred") or ""
+                family = proof_family_key(c)
+                country = str(c.get("exit_country") or "")
+                if cred and cred in seen_cred:
+                    continue
+                if family and family in seen_family:
+                    continue
+                if country and exit_counts[country] >= 2:
+                    continue
+                if cred:
+                    seen_cred.add(cred)
+                if family:
+                    seen_family.add(family)
+                if country:
+                    exit_counts[country] += 1
+                out.append(c)
+                progressed = True
+                break
+            if len(out) >= cap:
+                break
+        if not progressed:
+            break
+    return out
+
+def write_proof_outputs(outdir, batch, reserves, stats, feedback=None,
+                        proven_at=""):
+    os.makedirs(outdir, exist_ok=True)
+    def dump(name, cfgs, start=1):
+        lines = []
+        for i, c in enumerate(cfgs, start):
+            # Re-label with the final rank; the link body is unchanged
+            # from the exact link that was re-probed.
+            lines.append(proof_export_uri(c, i))
+        with open(os.path.join(outdir, name), "w") as f:
+            f.write("\n".join(lines) + ("\n" if lines else ""))
+        return lines
+    dump("TEST_THESE_6.txt", batch)
+    dump("RESERVES.txt", reserves, start=len(batch) + 1)
+    with open(os.path.join(outdir, "PHONE_FEEDBACK.txt"), "w") as f:
+        f.write("CONTROL FIRST: test one old config that worked on your "
+                "phone before,\nsame app, same SIM. If the control fails, "
+                "the chain/app/SIM changed --\nsay so; batch results mean "
+                "little until the control passes.\n\n"
+                "control sim= app= result=works/fails\n\n"
+                "Then test TEST_THESE_6 within 30 minutes of the run "
+                "finishing.\nWi-Fi off. For each rank fill SIM, app, "
+                "result, speed and 10-minute stability.\n"
+                "Failure types: no-connect / connects-no-sites / "
+                "slow / drops / import-error\n\n")
+        for i, c in enumerate(batch, 1):
+            f.write(f"#{i} shape={phone_shape_label(c)} sim= app= "
+                    f"result= speed= stable10min= failure=\n")
+        for i, c in enumerate(reserves, len(batch) + 1):
+            f.write(f"#{i} shape={phone_shape_label(c)} sim= app= "
+                    f"result= speed= stable10min= failure= (reserve)\n")
+    weights = feedback_shape_weights(feedback)
+    aggregate = {"proven_at_utc": proven_at,
+                 "batch": len(batch), "reserves": len(reserves),
+                 "shape_weights": {k: round(v, 3) for k, v in
+                                   sorted(weights.items())},
+                 "stats": {k: v for k, v in sorted(stats.items())
+                           if isinstance(v, (int, float, str))}}
+    with open(os.path.join(outdir, "feedback_aggregate.json"), "w") as f:
+        json.dump(aggregate, f, indent=2, sort_keys=True)
+    rows = []
+    for i, c in enumerate(batch + reserves, 1):
+        rows.append(f"| {i} | {phone_shape_label(c)} | {c['proto']} | "
+                    f"{host_class(c)} | {c.get('quality_median_ms') or '-'} | "
+                    f"{c.get('sustained_mbps') or '-'} | "
+                    f"{c.get('exit_country') or '-'} |")
+    report = (
+        "# Premium Config Hunter v4.0 proof loop\n\n"
+        f"Batch proven at (UTC): {proven_at or 'not proven'}\n\n"
+        "**Test within 30 minutes of the run finishing.** Free backends "
+        "die and public results get copied and burned; this batch is "
+        "artifact-only on purpose.\n\n"
+        "## Control first\n\n"
+        "Test one old survivor in the same app and SIM before the batch. "
+        "Control fails = app/SIM/chain changed. Control works + batch "
+        "fails = these backends do not survive your SIM.\n\n"
+        "## Funnel\n\n"
+        + "\n".join(f"- {k}: {v}" for k, v in sorted(stats.items())
+                    if isinstance(v, (int, float, str)))
+        + "\n\n## Batch (aggregate only)\n\n"
+        "| rank | shape | protocol | host class | median ms | carry Mbps "
+        "| exit |\n|---|---|---|---|---|---|---|\n"
+        + ("\n".join(rows) if rows else "| - | none proven | - | - | - | - | - |")
+        + "\n\nFewer than 6 means fewer than 6 were proven. No weak "
+          "fallback fills TEST_THESE_6.\n\n"
+          "## Report back\n\n"
+          "Fill PHONE_FEEDBACK.txt: control, then rank, SIM, app, "
+          "works/fails, speed, 10-minute stability, failure type "
+          "(no-connect / connects-no-sites / slow / drops / "
+          "import-error). Shape results order the next batch.\n")
+    with open(os.path.join(outdir, "REPORT.md"), "w") as f:
+        f.write(report)
+    with open(os.path.join(outdir, "START_HERE.txt"), "w") as f:
+        f.write("1. Control: test one old working config, same app/SIM.\n"
+                "2. Import TEST_THESE_6.txt (not reserves first).\n"
+                "3. Wi-Fi off, test within 30 minutes, real sites, "
+                "10 minutes each if it connects.\n"
+                "4. Fill PHONE_FEEDBACK.txt and send it back.\n")
+    return report
+
+def main_proof(args):
+    """v4 proof loop: custom only, narrow, short, artifact-only."""
+    total = 3600 if int(args.duration_minutes) > 30 else 1800
+    args.duration_minutes = total // 60
+    deadline_all = START + total - 120
+    stats = collections.Counter()
+    stats["mode"] = "proof-loop"
+    stats["chosen_duration_minutes"] = args.duration_minutes
+    feedback = parse_phone_feedback(getattr(args, "phone_feedback", "") or "")
+    fb_path = getattr(args, "phone_feedback_file", "") or ""
+    if fb_path and os.path.exists(fb_path):
+        with open(fb_path) as f:
+            feedback += parse_phone_feedback(f.read())
+    stats["phone_feedback_rows"] = len(feedback)
+    if not args.custom_ips:
+        stats["error"] = "no custom address entered"
+        report = write_proof_outputs(args.outdir, [], [], dict(stats),
+                                     feedback)
+        print(report)
+        return
+    seeds = []
+    try:
+        with open(args.sources) as f:
+            seeds = [ln.strip() for ln in f
+                     if ln.strip() and not ln.strip().startswith("#")]
+    except OSError:
+        pass
+    seeds += [s.strip() for s in args.extra_sources.split(",") if s.strip()]
+    pool = {}
+    t_harvest = START + total * 0.25
+    results = harvest(seeds, pool, stats, "proof seeds")
+    catalog = []
+    for text in results.values():
+        if text:
+            catalog += extract_catalog_urls(text)
+    catalog = [u for u in dict.fromkeys(catalog) if u not in seeds]
+    # Source diversity over volume: round-robin the catalog in small
+    # waves until the harvest deadline, never one giant source family.
+    idx = 0
+    while catalog and time.time() < t_harvest and not args.quick_test:
+        wave = catalog[idx:idx + 300]
+        if not wave:
+            break
+        harvest(wave, pool, stats, f"proof catalog {idx // 300 + 1}")
+        idx += len(wave)
+    if args.quick_test:
+        print("QUICK TEST proof pool:", len(pool), dict(stats))
+        return
+    origins = [c for c in pool.values() if proof_eligible_origin(c)]
+    for c in origins:
+        c["source_count"] = len(c["sources"])
+    stats["harvested_unique"] = len(pool)
+    stats["proof_eligible_origins"] = len(origins)
+    log(f"Proof loop: {len(origins)} narrow-eligible origins "
+        f"(explicit Host, WS/HU, 80 plain or 443 TLS SNI=Host)")
+    preflight = preflight_custom_ips(args.custom_ips, [443, 80])
+    reachable = [ip for ip in args.custom_ips
+                 if preflight[ip]["reachable"]]
+    working = []
+    if reachable and origins:
+        # Overshoot modestly so diversity caps have something to choose
+        # from; the batch is still only 6 + 6 reserves.
+        working, funnel, meta = hunt_custom_ip(
+            origins, reachable, 36, START + total * 0.60,
+            preflight=preflight, custom_cdn="auto")
+        stats["custom_variants_tested"] = sum(
+            v.get("tested", 0) for v in funnel.values())
+        stats["custom_working"] = len(working)
+    finalists = [c for c in working if phone_tier(c) == 0]
+    finalists.sort(key=lambda c: c.get("lat") or 99999)
+    finalists = finalists[:60]
+    stats["tier0_finalists"] = len(finalists)
+    if finalists:
+        run_phase("proof_sites", lambda: test_real_sites(
+            finalists, min(deadline_all - 600, START + total * 0.72)), stats)
+        eligible = [c for c in finalists if site_status(c) == "good"]
+        run_phase("proof_delay", lambda: test_real_delay(
+            eligible, min(deadline_all - 480, START + total * 0.82)), stats)
+        # Carry slots: tier-0 only, best first. No general list exists
+        # in proof mode to steal them.
+        carry = sorted(eligible, key=quality_prelim_key)[:36]
+        run_phase("proof_carry", lambda: test_sustained(
+            carry, min(deadline_all - 300, START + total * 0.88)), stats)
+        run_phase("proof_enrich", lambda: enrich_exit_info(
+            finalists, min(deadline_all - 240, time.time() + 120),
+            limit=60), stats)
+    # Exact exported link gate, then end-of-run re-probe of that link.
+    exact = []
+    for c in finalists:
+        back = exact_export_cfg(c, 1)
+        if back is not None:
+            exact.append(back)
+    stats["exact_export_passed"] = len(exact)
+    proven_at = ""
+    if exact:
+        before = {c["fingerprint"]: (c.get("probes", 0),
+                                      c.get("probe_ok", 0)) for c in exact}
+        run_phase("proof_reprobe", lambda: test_latency(
+            exact, deadline_all, rounds=2, label="proof-reprobe"), stats)
+        for c in exact:
+            p0, ok0 = before[c["fingerprint"]]
+            added = c.get("probes", 0) - p0
+            ok = c.get("probe_ok", 0) - ok0
+            c["stability_ok"] = bool(added and ok * 2 >= added and ok > 0)
+        proven_at = datetime.now(timezone.utc).strftime(
+            "%Y-%m-%d %H:%M:%S UTC")
+    selected = select_proof_batch(exact, feedback=feedback)
+    batch = selected[:PROOF_BATCH_SIZE]
+    reserves = selected[PROOF_BATCH_SIZE:
+                        PROOF_BATCH_SIZE + PROOF_RESERVE_SIZE]
+    stats["batch_size"] = len(batch)
+    stats["reserves_size"] = len(reserves)
+    stats["elapsed_minutes"] = round((time.time() - START) / 60, 1)
+    report = write_proof_outputs(args.outdir, batch, reserves,
+                                 dict(stats), feedback, proven_at)
+    print("\n" + report)
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a") as f:
+            f.write(report)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--duration-minutes", type=int, default=180)
-    ap.add_argument("--mode", default="everything")
+    ap.add_argument("--duration-minutes", type=int, default=30)
+    ap.add_argument("--mode", default="proof-loop")
     ap.add_argument("--internet-profile", default=PAKISTAN_4G_PROFILE,
                     choices=[PAKISTAN_4G_PROFILE, STANDARD_PROFILE],
                     help="rank for Pakistan 4G (default) or the old "
                          "GitHub-runner ranking")
     ap.add_argument("--custom-ips", default="")
-    ap.add_argument("--custom-ip-target", type=int, default=50,
+    ap.add_argument("--custom-ip-target", type=int, default=12,
                     help="proven-working custom-IP configs to hunt for")
     ap.add_argument("--custom-cdn", default="auto",
                     choices=["auto", "cloudfront", "cloudflare"],
@@ -4081,9 +4549,18 @@ def main():
     ap.add_argument("--outdir", default="output")
     ap.add_argument("--quick-test", action="store_true",
                     help="harvest seeds only, print counts, exit (for debugging)")
+    ap.add_argument("--phone-feedback", default="",
+                    help="prior PHONE_FEEDBACK lines (shape/SIM/result only)")
+    ap.add_argument("--phone-feedback-file", default="hunter/phone-feedback.txt",
+                    help="optional prior feedback file, shape/SIM/result only")
     args = ap.parse_args()
     raw_custom_ips = args.custom_ips
     args.custom_ips, args.custom_ips_invalid = normalize_custom_ips(raw_custom_ips)
+    if args.mode == "proof-loop":
+        for e in args.custom_ips_invalid:
+            log(f"⚠️ Ignoring custom-address entry: {e['reason']}.")
+        main_proof(args)
+        return
     args.custom_ip_target = max(1, args.custom_ip_target)
     args.custom_funnel, args.custom_meta = {}, {}
     for e in args.custom_ips_invalid:
