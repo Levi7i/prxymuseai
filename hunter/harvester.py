@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Premium Config Hunter v4.0 (proof loop)
+Premium Config Hunter v4.1 (proof loop)
 =================================================
 Deep-harvests public VLESS / VMess / Trojan / Shadowsocks / Hysteria2 configs
 from GitHub, then proves which ones are actually fast by sending real traffic
@@ -2594,7 +2594,8 @@ def hunt_custom_ip(origins, ips, target, deadline, tester=None,
               for ip in ips}
     meta = {"target": target, "waves": 0, "pool_exhausted": False,
             "time_exhausted": False, "fallback_used": False,
-            "origins_considered": 0, "cdn_likely_origins": 0}
+            "origins_considered": 0, "cdn_likely_origins": 0,
+            "origin_fps_tried": []}
     if not ips or target <= 0:
         return [], funnel, meta
     if address_plan is None:
@@ -2673,6 +2674,9 @@ def hunt_custom_ip(origins, ips, target, deadline, tester=None,
             break
         if not variants:
             continue
+        for c in batch_origins:
+            if c.get("fingerprint"):
+                meta["origin_fps_tried"].append(c["fingerprint"])
         wave += 1
         meta["waves"] = wave
         for v in variants:
@@ -4080,7 +4084,7 @@ def select_candidates(pool, cap, per_host_cap=25):
     return chosen
 
 # --------------------------------------------------------------------------
-# v4.0 proof loop. The old Hunter scaled first and asked the phone last:
+# v4.1 proof loop (v4.0 gate fix). The old Hunter scaled first and asked the phone last:
 # long public everything-mode runs, target 200, clone-filled phone lists,
 # weak fallback, and runner score treated as a promise. v4 inverts it:
 # narrow eligibility, a tiny diverse batch, the exact exported link
@@ -4182,7 +4186,8 @@ def proof_shape_order(feedback=None):
 def proof_export_uri(c, rank):
     """The exact link that will be exported, with a clean shape label.
     No address, host or credential is added to the label."""
-    label = f"PROOF-{rank}-{phone_shape_label(c)}-{c['proto'].upper()}"
+    label = (f"PROOF-{rank}-{phone_shape_label(c)}-{c['proto'].upper()}"
+             f"-{proof_strength(c).upper()}")
     uri = c["uri"]
     if c["proto"] == "vmess" and "@" not in uri[8:].split("#")[0]:
         j = json.loads(b64decode_loose(uri[8:].split("#")[0]))
@@ -4271,17 +4276,99 @@ def exact_export_cfg(c, rank=1):
     back["export_exact"] = True
     return back
 
+def proof_strength(c):
+    """strong = passes the old premium quality gate; weak = real traffic
+    proven but below premium (slow carry/delay/sites). Weak is labelled,
+    never hidden -- past phone survivors were weak/slow."""
+    return "strong" if quality_gate(c) else "weak"
+
+def _proof_traffic_evidence(c):
+    return bool((c.get("site_ok") or 0) > 0
+                or (c.get("quality_ok") or 0) >= 2
+                or (c.get("sustained_bytes") or 0) >= 100_000
+                or (c.get("probe_ok") or 0) >= 2
+                or c.get("lat"))
+
+def proof_gate_reasons(c):
+    """Why a candidate is kept out of the batch (empty = in). Premium
+    quality failures are NOT reasons: they only make it weak."""
+    reasons = []
+    if not c.get("export_exact"):
+        reasons.append("exact_export")
+    if phone_tier(c) != 0:
+        reasons.append("not_tier0")
+    if c.get("stability_ok") is not True:
+        reasons.append("stability")
+    tested = c.get("site_tested", 0) or 0
+    if tested >= 4 and (c.get("site_ok", 0) or 0) * 2 < tested:
+        reasons.append("restricted")
+    if not _proof_traffic_evidence(c):
+        reasons.append("no_real_traffic")
+    return reasons
+
+def premium_gate_reasons(c):
+    """Why a candidate is weak rather than strong (aggregate report)."""
+    reasons = []
+    if site_status(c) != "good":
+        reasons.append("sites_not_good")
+    if (c.get("quality_tested", 0) or 0) < 6:
+        reasons.append("delay_unmeasured")
+    elif (c.get("quality_ok", 0) or 0) < 5:
+        reasons.append("delay_failures")
+    if (c.get("quality_median_ms") or 99999) > 1800:
+        reasons.append("delay_median_slow")
+    if (c.get("quality_p95_ms") or 99999) > 3000:
+        reasons.append("delay_p95_slow")
+    if c.get("concurrent_tested") and (c.get("concurrent_ok", 0) or 0) < 4:
+        reasons.append("burst")
+    if _reliability(c) < 0.7:
+        reasons.append("reliability")
+    if not c.get("sustained_tested"):
+        reasons.append("carry_unmeasured")
+    elif (c.get("sustained_bytes") or 0) < 1_500_000:
+        reasons.append("carry_bytes")
+    elif (c.get("sustained_mbps") or 0) < 2:
+        reasons.append("carry_speed")
+    return reasons
+
+def proof_gate_reason_counts(candidates):
+    """Aggregate gate/premium failure counts so an empty or weak batch
+    is explainable from the report alone."""
+    counts = collections.Counter()
+    for c in candidates:
+        for r in proof_gate_reasons(c):
+            counts[f"gate_fail_{r}"] += 1
+        if proof_gate(c):
+            counts[f"batch_eligible_{proof_strength(c)}"] += 1
+            for r in premium_gate_reasons(c):
+                counts[f"premium_fail_{r}"] += 1
+    return dict(counts)
+
 def proof_gate(c):
-    """No weak fallback in the batch: strict quality gate, tier-0 shape,
-    exact export proven, and still alive at end-of-run re-probe."""
-    return bool(c.get("export_exact")) and phone_tier(c) == 0 and \
-        c.get("stability_ok") is True and quality_gate(c)
+    """v4.1: best diverse phone-test candidates, not premium-only.
+    Exact exported link + tier-0 shape + end-of-run re-probe stability
+    + not restricted (sites >= half when tested) + real traffic.
+    The v4.0 premium gate emptied run #17 (14 working, batch 0)."""
+    return not proof_gate_reasons(c)
+
+def proof_candidate_count(working):
+    """Diverse tier-0 working count (1 per credential/family): the
+    pool the batch can actually draw from before finalist cuts."""
+    seen = set()
+    for c in working:
+        if phone_tier(c) != 0:
+            continue
+        seen.add((c.get("cred") or c.get("fingerprint") or "",
+                  proof_family_key(c)))
+    return len(seen)
 
 def select_proof_batch(candidates, cap=PROOF_BATCH_SIZE + PROOF_RESERVE_SIZE,
                        feedback=None):
     """Diverse batch: shapes interleaved in phone-feedback order, hard
     caps of 1 per credential and 1 per host family, at most 2 per exit
-    country where known. Only proof-gated configs; fewer is honest."""
+    country where known. Strong before weak within a shape; weak
+    entries are labelled, and the batch is never empty while exact
+    tier-0 stable non-restricted configs exist."""
     pool = [c for c in candidates if proof_gate(c)]
     def proof_key(c):
         # Phone evidence within a shape: past survivors were mostly
@@ -4290,7 +4377,8 @@ def select_proof_batch(candidates, cap=PROOF_BATCH_SIZE + PROOF_RESERVE_SIZE,
         h = str(c.get("host_header") or c.get("sni") or "").lower()
         tls = (c.get("outbound") or {}).get("tls") or {}
         fp = str(((tls.get("utls") or {}).get("fingerprint")) or "")
-        return (0 if h.endswith(".workers.dev") else 1,
+        return (0 if proof_strength(c) == "strong" else 1,
+                0 if h.endswith(".workers.dev") else 1,
                 0 if fp in ("firefox", "chrome") else 1,
                 custom_rank_key(c))
     pool.sort(key=proof_key)
@@ -4356,10 +4444,12 @@ def write_proof_outputs(outdir, batch, reserves, stats, feedback=None,
                 "Failure types: no-connect / connects-no-sites / "
                 "slow / drops / import-error\n\n")
         for i, c in enumerate(batch, 1):
-            f.write(f"#{i} shape={phone_shape_label(c)} sim= app= "
+            f.write(f"#{i} shape={phone_shape_label(c)} "
+                    f"strength={proof_strength(c)} sim= app= "
                     f"result= speed= stable10min= failure=\n")
         for i, c in enumerate(reserves, len(batch) + 1):
-            f.write(f"#{i} shape={phone_shape_label(c)} sim= app= "
+            f.write(f"#{i} shape={phone_shape_label(c)} "
+                    f"strength={proof_strength(c)} sim= app= "
                     f"result= speed= stable10min= failure= (reserve)\n")
     weights = feedback_shape_weights(feedback)
     aggregate = {"proven_at_utc": proven_at,
@@ -4373,11 +4463,12 @@ def write_proof_outputs(outdir, batch, reserves, stats, feedback=None,
     rows = []
     for i, c in enumerate(batch + reserves, 1):
         rows.append(f"| {i} | {phone_shape_label(c)} | {c['proto']} | "
-                    f"{host_class(c)} | {c.get('quality_median_ms') or '-'} | "
+                    f"{proof_strength(c)} | {host_class(c)} | "
+                    f"{c.get('quality_median_ms') or '-'} | "
                     f"{c.get('sustained_mbps') or '-'} | "
                     f"{c.get('exit_country') or '-'} |")
     report = (
-        "# Premium Config Hunter v4.0 proof loop\n\n"
+        "# Premium Config Hunter v4.1 proof loop\n\n"
         f"Batch proven at (UTC): {proven_at or 'not proven'}\n\n"
         "**Test within 30 minutes of the run finishing.** Free backends "
         "die and public results get copied and burned; this batch is "
@@ -4389,12 +4480,23 @@ def write_proof_outputs(outdir, batch, reserves, stats, feedback=None,
         "## Funnel\n\n"
         + "\n".join(f"- {k}: {v}" for k, v in sorted(stats.items())
                     if isinstance(v, (int, float, str)))
+        + "\n\n## Why candidates were kept out / labelled weak\n\n"
+        + ("\n".join(f"- {k}: {v}" for k, v in sorted(stats.items())
+                     if k.startswith(("gate_fail_", "premium_fail_",
+                                      "batch_eligible_")))
+           or "- no gate data")
         + "\n\n## Batch (aggregate only)\n\n"
-        "| rank | shape | protocol | host class | median ms | carry Mbps "
-        "| exit |\n|---|---|---|---|---|---|---|\n"
-        + ("\n".join(rows) if rows else "| - | none proven | - | - | - | - | - |")
-        + "\n\nFewer than 6 means fewer than 6 were proven. No weak "
-          "fallback fills TEST_THESE_6.\n\n"
+        "| rank | shape | protocol | strength | host class | median ms "
+        "| carry Mbps | exit |\n|---|---|---|---|---|---|---|---|\n"
+        + ("\n".join(rows) if rows
+           else "| - | none proven | - | - | - | - | - | - |")
+        + "\n\nThese are the best diverse phone-test candidates, not a "
+          "premium guarantee. STRONG passed the old premium gate; WEAK "
+          "proved real traffic and stability but was slow on carry, "
+          "delay or sites -- past phone survivors were weak too, so "
+          "weak entries are labelled, not hidden or dropped. "
+          "Restricted, unstable and unproven configs never fill the "
+          "batch.\n\n"
           "## Report back\n\n"
           "Fill PHONE_FEEDBACK.txt: control, then rank, SIM, app, "
           "works/fails, speed, 10-minute stability, failure type "
@@ -4468,33 +4570,88 @@ def main_proof(args):
     preflight = preflight_custom_ips(args.custom_ips, [443, 80])
     reachable = [ip for ip in args.custom_ips
                  if preflight[ip]["reachable"]]
-    working = []
-    if reachable and origins:
-        # Overshoot modestly so diversity caps have something to choose
-        # from; the batch is still only 6 + 6 reserves.
-        working, funnel, meta = hunt_custom_ip(
-            origins, reachable, 36, START + total * 0.60,
+    # v4.1 time loop: run #17 finished in 18.3 of 30 chosen minutes
+    # with an empty batch. Hunt in waves (fresh origins only, then
+    # more catalog) until we hold ~24 diverse tier-0 candidates --
+    # twice batch+reserves, so restricted/unstable cuts still leave
+    # 12 -- or until the hunt deadline, reserving the tail for
+    # finalist tests and the exact-link re-probe.
+    reserve_final = max(420, int(total * 0.28))
+    hunt_deadline = deadline_all - reserve_final
+    working, tried_origin_fps = [], set()
+    seen_working = set()
+    variants_tested = 0
+    hunt_waves = 0
+    while (reachable and proof_candidate_count(working) < 24
+           and time.time() < hunt_deadline):
+        fresh = [c for c in origins
+                 if c.get("fingerprint") not in tried_origin_fps]
+        if not fresh:
+            if idx < len(catalog):
+                wave = catalog[idx:idx + 300]
+                harvest(wave, pool, stats,
+                        f"proof catalog extra {idx // 300 + 1}")
+                idx += len(wave)
+                origins = [c for c in pool.values()
+                           if proof_eligible_origin(c)]
+                for c in origins:
+                    c["source_count"] = len(c["sources"])
+                stats["harvested_unique"] = len(pool)
+                stats["proof_eligible_origins"] = len(origins)
+                continue
+            break
+        hunt_waves += 1
+        wave_deadline = (min(hunt_deadline, START + total * 0.55)
+                         if hunt_waves == 1 else hunt_deadline)
+        if time.time() >= wave_deadline:
+            wave_deadline = hunt_deadline
+        found, funnel, meta = hunt_custom_ip(
+            fresh, reachable, max(12, 36 - len(working)), wave_deadline,
             preflight=preflight, custom_cdn="auto")
-        stats["custom_variants_tested"] = sum(
-            v.get("tested", 0) for v in funnel.values())
+        variants_tested += sum(v.get("tested", 0)
+                               for v in funnel.values())
+        tried_origin_fps.update(meta.get("origin_fps_tried") or [])
+        if meta.get("pool_exhausted"):
+            tried_origin_fps.update(c.get("fingerprint") for c in fresh)
+        for c in found:
+            key = (c.get("cred") or "",
+                   str(c.get("host_header") or "").lower(),
+                   c.get("fingerprint") or "")
+            if key in seen_working:
+                continue
+            seen_working.add(key)
+            working.append(c)
+        stats["custom_variants_tested"] = variants_tested
         stats["custom_working"] = len(working)
+        stats["proof_hunt_waves"] = hunt_waves
+        stats["proof_candidates_diverse"] = proof_candidate_count(working)
+        log(f"Proof hunt wave {hunt_waves}: {len(working)} working, "
+            f"{proof_candidate_count(working)} diverse tier-0 "
+            f"candidates (want 24)")
+        if not found and not (meta.get("origin_fps_tried") or []):
+            break
     finalists = [c for c in working if phone_tier(c) == 0]
     finalists.sort(key=lambda c: c.get("lat") or 99999)
     finalists = finalists[:60]
     stats["tier0_finalists"] = len(finalists)
     if finalists:
+        # Split whatever time remains; test ALL working tier-0
+        # finalists (pool is small) -- delay/carry must not starve
+        # behind a sites-good prelim filter again.
+        t0 = time.time()
+        span = max(60, deadline_all - t0)
         run_phase("proof_sites", lambda: test_real_sites(
-            finalists, min(deadline_all - 600, START + total * 0.72)), stats)
-        eligible = [c for c in finalists if site_status(c) == "good"]
+            finalists, t0 + span * 0.35), stats)
+        eligible = [c for c in finalists
+                    if site_status(c) != "restricted"]
+        stats["finalists_non_restricted"] = len(eligible)
         run_phase("proof_delay", lambda: test_real_delay(
-            eligible, min(deadline_all - 480, START + total * 0.82)), stats)
-        # Carry slots: tier-0 only, best first. No general list exists
-        # in proof mode to steal them.
-        carry = sorted(eligible, key=quality_prelim_key)[:36]
+            eligible, t0 + span * 0.65), stats)
+        carry = sorted(eligible, key=quality_prelim_key)
         run_phase("proof_carry", lambda: test_sustained(
-            carry, min(deadline_all - 300, START + total * 0.88)), stats)
+            carry, t0 + span * 0.88), stats)
         run_phase("proof_enrich", lambda: enrich_exit_info(
-            finalists, min(deadline_all - 240, time.time() + 120),
+            finalists, min(deadline_all - 60, time.time() + 90),
             limit=60), stats)
     # Exact exported link gate, then end-of-run re-probe of that link.
     exact = []
@@ -4503,6 +4660,7 @@ def main_proof(args):
         if back is not None:
             exact.append(back)
     stats["exact_export_passed"] = len(exact)
+    stats["exact_export_failed"] = len(finalists) - len(exact)
     proven_at = ""
     if exact:
         before = {c["fingerprint"]: (c.get("probes", 0),
@@ -4516,12 +4674,16 @@ def main_proof(args):
             c["stability_ok"] = bool(added and ok * 2 >= added and ok > 0)
         proven_at = datetime.now(timezone.utc).strftime(
             "%Y-%m-%d %H:%M:%S UTC")
+    stats.update(proof_gate_reason_counts(exact))
     selected = select_proof_batch(exact, feedback=feedback)
     batch = selected[:PROOF_BATCH_SIZE]
     reserves = selected[PROOF_BATCH_SIZE:
                         PROOF_BATCH_SIZE + PROOF_RESERVE_SIZE]
     stats["batch_size"] = len(batch)
     stats["reserves_size"] = len(reserves)
+    stats["batch_strong"] = sum(proof_strength(c) == "strong"
+                                for c in batch)
+    stats["batch_weak"] = sum(proof_strength(c) == "weak" for c in batch)
     stats["elapsed_minutes"] = round((time.time() - START) / 60, 1)
     report = write_proof_outputs(args.outdir, batch, reserves,
                                  dict(stats), feedback, proven_at)
