@@ -4283,7 +4283,17 @@ def select_proof_batch(candidates, cap=PROOF_BATCH_SIZE + PROOF_RESERVE_SIZE,
     caps of 1 per credential and 1 per host family, at most 2 per exit
     country where known. Only proof-gated configs; fewer is honest."""
     pool = [c for c in candidates if proof_gate(c)]
-    pool.sort(key=custom_rank_key)
+    def proof_key(c):
+        # Phone evidence within a shape: past survivors were mostly
+        # workers.dev with an explicit browser fingerprint. Prefer,
+        # never require -- other host classes still fill the batch.
+        h = str(c.get("host_header") or c.get("sni") or "").lower()
+        tls = (c.get("outbound") or {}).get("tls") or {}
+        fp = str(((tls.get("utls") or {}).get("fingerprint")) or "")
+        return (0 if h.endswith(".workers.dev") else 1,
+                0 if fp in ("firefox", "chrome") else 1,
+                custom_rank_key(c))
+    pool.sort(key=proof_key)
     buckets = collections.defaultdict(list)
     for c in pool:
         buckets[phone_shape_label(c)].append(c)
