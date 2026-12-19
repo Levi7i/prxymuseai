@@ -1,4 +1,4 @@
-name: 🏆 Premium Config Hunter v4.0 proof loop 🇵🇰
+name: 🏆 Premium Config Hunter v4.1 proof loop 🇵🇰
 
 # Proof loop only: narrow custom-address hunt, 6 diverse configs to
 # phone-test, artifact-only results. No everything mode, no target 200,
@@ -77,7 +77,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: proof-batch-v4.0
+          name: proof-batch-v4.1
           path: output/
           retention-days: 7
           if-no-files-found: warn
