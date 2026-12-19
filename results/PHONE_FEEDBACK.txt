@@ -1,3 +1,23 @@
 Test custom_phone_first.txt soon after the run.
 For each rank write SIM and works/fails/slow.
 
+#1 WS443 vless pages.dev SIM= result=
+#2 HU80-PLAIN vmess custom-domain SIM= result=
+#3 WS443 vless custom-domain SIM= result=
+#4 WS443 vless custom-domain SIM= result=
+#5 WS443 vless custom-domain SIM= result=
+#6 WS443 vless custom-domain SIM= result=
+#7 WS443 vless custom-domain SIM= result=
+#8 WS443 vless pages.dev SIM= result=
+#9 WS443 vmess custom-domain SIM= result=
+#10 WS443 vless custom-domain SIM= result=
+#11 WS443 vless pages.dev SIM= result=
+#12 WS443 vless custom-domain SIM= result=
+#13 WS443 vless custom-domain SIM= result=
+#14 WS443 vless custom-domain SIM= result=
+#15 WS443 vless custom-domain SIM= result=
+#16 WS443 vless custom-domain SIM= result=
+#17 WS443 vless custom-domain SIM= result=
+#18 WS443 vless custom-domain SIM= result=
+#19 WS443 vless custom-domain SIM= result=
+#20 WS443 vless custom-domain SIM= result=

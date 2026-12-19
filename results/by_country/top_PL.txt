@@ -1,9 +1,6 @@
-ss://YWVzLTI1Ni1jZmI6UzdLd1V1N3lCeTU4UzNHYQ@217.30.10.44:9042#%F0%9F%8F%86%231-B-SS-PK4G-60-45d-old-PL
-ss://YWVzLTI1Ni1jZmI6UzJ6RHl5UGNtWk4yaDhFQw@217.30.10.44:9076#%F0%9F%8F%86%232-B-SS-PK4G-60-30d-old-PL
-ss://YWVzLTI1Ni1jZmI6N2hlUnFrUEczaGc0VW5SbQ==@217.30.10.44:9099?udp=1#%F0%9F%8F%86%233-B-SS-PK4G-60-45d-old-PL
-ss://YWVzLTI1Ni1jZmI6YVFxSmJ0d0ZHY0NDYWVMMw==@217.30.10.44:9063#%F0%9F%8F%86%234-B-SS-PK4G-42-45d-old-PL
-ss://YWVzLTI1Ni1jZmI6anQyZWtCTmM5SHVWdG0yYQ@217.30.10.44:9052#%F0%9F%8F%86%235-B-SS-PK4G-42-45d-old-PL
-ss://YWVzLTI1Ni1jZmI6VTZxbllSaGZ5RG1uOHNnbg@217.30.10.44:9041#%F0%9F%8F%86%236-B-SS-PK4G-42-45d-old-PL
-ss://YWVzLTI1Ni1jZmI6RkFkVXZNSlVxNXZEZ0tFcQ==@217.30.10.44:9006#%F0%9F%8F%86%237-B-SS-PK4G-42-45d-old-PL
-ss://YWVzLTI1Ni1jZmI6bUVOZnhURlFwUktLaDRBcw==@217.30.10.44:9071?udp=1#%F0%9F%8F%86%238-B-SS-PK4G-42-45d-old-PL
-ss://YWVzLTI1Ni1jZmI6dGtoSFZ4eGZNMlFFckJXZQ==@217.30.10.44:9062?udp=1#%F0%9F%8F%86%239-B-SS-PK4G-42-45d-old-PL
+vless://3716f057-f2d3-4924-8998-7a5729af7304@81.90.17.116:777?encryption=none&security=reality&sni=it.nvidia.com&fp=chrome&pbk=gZOtLZfYWKRYVhsOy4Ks9-mxZRxRyQ3BTpSUOsKafyU&sid=8a0cce76&type=grpc&mode=gun&authority=&serviceName=#%F0%9F%8F%86%231-A-VLESS-GRPC-PK4G-81-21d-old-PL
+vless://743064d5-f1d6-4c04-bc2d-280eb047a750@144.31.171.20:443?mode=gun&security=tls&encryption=none&insecure=0&fp=chrome&type=grpc&allowInsecure=0&sni=pl2.omgcloud.ru#%F0%9F%8F%86%232-A-VLESS-GRPC-PK4G-81-14d-old-PL
+vless://c23c9520-ae93-4380-8328-921fd7bedc5f@144.31.171.1:443?encryption=none&security=tls&sni=pl2.omgcloud.ru&alpn=http/1.1&type=grpc#%F0%9F%8F%86%233-A-VLESS-GRPC-PK4G-81-14d-old-PL
+vless://9c26c094-b48e-4be7-9c91-f960daace09a@144.31.171.12:443?mode=gun&security=tls&encryption=none&insecure=0&fp=chrome&type=grpc&allowInsecure=0&sni=pl2.omgcloud.ru#%F0%9F%8F%86%234-A-VLESS-GRPC-PK4G-81-14d-old-PL
+vless://55bd4521-3f45-4749-9855-6f37d0140984@188.132.174.143:443?type=grpc&security=reality&fp=edge&pbk=TYZ5XAp6nBsEM8Y0T5uVU47LW3f-lV2X6SPAXDfqX2E&sid=943707aa6d8f9300&sni=dc56f0g.pl6.hopnode.icu&mode=gun&serviceName=f285e2f0f29d#%F0%9F%8F%86%235-A-VLESS-GRPC-PK4G-79-PL
+vless://aa3a0bcb-41e9-42cf-b083-b1fce7fc950f@144.31.171.1:443?security=tls&encryption=none&insecure=0&type=grpc&allowInsecure=0&sni=pl2.omgcloud.ru#%F0%9F%8F%86%236-A-VLESS-GRPC-PK4G-75-7d-old-PL

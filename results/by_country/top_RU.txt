@@ -1,1 +1,1 @@
-vless://ecf8ecaa-2a11-43ac-93fb-8b02a11f4668@104.16.252.55:2053?encryption=none&type=ws&security=tls&sni=smallyak.com&alpn=http%2F1.1&path=%2Fapi%2Fv2%2Fevents&host=smallyak.com&fp=ios#%F0%9F%8F%86%231-B-VLESS-WS-PK4G-27-RU-CLOUDFLARE-WEAK-RESTRICTED-SHAPE-WS2053-via-104.16.252.55
+vless://ecf8ecaa-2a11-43ac-93fb-8b02a11f4668@104.16.252.55:2053?encryption=none&type=ws&security=tls&sni=smallyak.com&alpn=http%2F1.1&path=%2Fapi%2Fv2%2Fevents&host=smallyak.com&fp=edge#%F0%9F%8F%86%231-A-VLESS-WS-PK4G-55-RU-SHAPE-WS2053-via-104.16.252.55

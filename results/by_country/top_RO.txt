@@ -1,3 +1,0 @@
-hysteria2://gf1%3Agfhysteria2024@185.156.44.99:443?allowInsecure=1&sni=css.rbxcdn.com&upmbps=10&insecure=1&type=tcp&downmbps=50&nonce=e98RZ2Wn&_t=227da4f0#%F0%9F%8F%86%231-B-HYSTERIA2-PK4G-60-45d-old-RO
-hy2://gf1%3Agfhysteria2024@185.156.44.99:443?insecure=1#%F0%9F%8F%86%232-B-HYSTERIA2-PK4G-59-21d-old-RO
-hy2://gf1%3Agfhysteria2024@185.156.44.99:443?insecure=1&sni=www.amazon.com#%F0%9F%8F%86%233-B-HYSTERIA2-PK4G-56-9d-old-RO
