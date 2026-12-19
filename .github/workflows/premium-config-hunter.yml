@@ -1,101 +1,37 @@
-name: 🏆 Premium Config Hunter v3.2 🇵🇰
+name: 🏆 Premium Config Hunter v4.0 proof loop 🇵🇰
 
-# Deep-harvests public VLESS/VMess/Trojan (native WS/HTTPUpgrade/gRPC/H2; XHTTP counted, not faked), Shadowsocks and
-# Hysteria2 configs from all over GitHub, then proves the fastest ones with
-# real traffic through sing-box. Results land in the run's Artifacts, and
-# (optionally) are committed to results/ in this repo.
+# Proof loop only: narrow custom-address hunt, 6 diverse configs to
+# phone-test, artifact-only results. No everything mode, no target 200,
+# no public results commit (public results get copied and burned).
 
 on:
   workflow_dispatch:
     inputs:
-      mode:
-        description: "Hunting mode"
-        type: choice
-        default: everything
-        options:
-          - everything          # premium + long-lived + custom IP, all of it
-          - premium-hunt        # lowest latency + highest speed first
-          - long-lived-30d      # configs proven alive 30+ days first
-          - custom-ip-focus     # only configs proven via your custom IP
-      internet_profile:
-        description: "Your internet (leave on Pakistan 4G: ranks for Telenor/Ufone routes and stability, not GitHub's ping)"
-        type: choice
-        default: pakistan-4g-telenor-ufone
-        options:
-          - pakistan-4g-telenor-ufone   # 🇵🇰 your setup
-          - standard-github             # old v2.1 ranking (closest to GitHub wins)
-      duration_minutes:
-        description: "How deep to hunt (minutes of GitHub compute)"
-        type: choice
-        default: "180"
-        options: ["30", "60", "120", "180", "300"]
       custom_address_ip:
-        description: "Custom address IP for VLESS+VMess+Trojan+SS v2ray-plugin WS only (plain SS cannot use a CDN address) — type JUST the IP, e.g. 104.16.1.1 (no https://, no port; comma-separate several; leave empty to skip)"
+        description: "Custom address — type JUST the IP (no https://, no port)"
         type: string
-        default: ""
-      custom_ip_target:
-        description: "How many PROVEN-WORKING custom-IP configs to hunt for (only used if a custom IP is entered above)"
-        type: choice
-        default: "50"
-        options: ["20", "50", "100", "200"]
-      custom_cdn:
-        description: "Custom IP CDN? auto detects each address and a strong mismatch is corrected; cloudfront/cloudflare if you are sure"
-        type: choice
-        default: auto
-        options: [auto, cloudfront, cloudflare]
-      protocols:
-        description: "Protocols to hunt"
-        type: choice
-        default: all
-        options: [all, ws-trio, hy2-ss]
-      top_per_protocol:
-        description: "Best configs to keep per protocol"
-        type: choice
-        default: "50"
-        options: ["20", "50", "100", "200"]
-      max_latency_ms:
-        description: "Premium latency bar, ms (standard-github profile only; Pakistan 4G ignores runner ping)"
-        type: choice
-        default: "400"
-        options: ["200", "300", "400", "600", "1000"]
-      min_speed_mbps:
-        description: "Premium speed bar, Mbps (standard-github only; Pakistan 4G gives full marks at 25 Mbps)"
-        type: choice
-        default: "20"
-        options: ["10", "20", "30", "50", "100"]
-      min_age_days:
-        description: "Minimum proven age for long_lived.txt"
+        required: true
+      duration_minutes:
+        description: "Run length (short on purpose: freshness beats depth)"
         type: choice
         default: "30"
-        options: ["7", "14", "30", "45"]
-      extra_sources:
-        description: "Extra subscription URLs to scrape (comma-separated, optional)"
+        options: ["30", "60"]
+      phone_feedback:
+        description: "Optional: paste prior PHONE_FEEDBACK lines (shape/SIM/result only)"
         type: string
         default: ""
-      commit_results:
-        description: "Commit results + history ledger back to this repo"
-        type: boolean
-        default: true
-
-  # Optional automatic runs (private repo = ONE shared 2,000 free
-  # minutes/month across BOTH your workflows). Do NOT run 180 min daily
-  # (~5,400/month). Safe rhythms: 180 once a week (~720/month, example
-  # below) or a 60-min hunt every 2 days (~900/month; change duration
-  # default to "60" and cron to "0 3 */2 * *").
-  # schedule:
-  #   - cron: "0 3 * * 1"   # Mondays 03:00 UTC, weekly
 
 permissions:
-  contents: write        # only used to commit results/ + the history ledger
+  contents: read
 
 concurrency:
-  group: premium-config-hunter
+  group: premium-config-hunter-proof
   cancel-in-progress: false
 
 jobs:
-  hunt:
+  proof:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 75
     steps:
       - name: Get the hunter code
         uses: actions/checkout@v4
@@ -107,20 +43,15 @@ jobs:
 
       - name: Install helpers (PyYAML for Clash sources, sing-box test engine)
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           pip install --quiet pyyaml
-          # Authenticated API call: the unauthenticated one shares a tiny
-          # rate limit with every other runner on that IP and sometimes
-          # returns no download URL at all ("sing-box:" then blank).
           URL=$(curl -s --retry 3 \
               -H "Authorization: Bearer $GITHUB_TOKEN" \
               https://api.github.com/repos/SagerNet/sing-box/releases/latest \
             | grep -o '"browser_download_url": *"[^"]*linux-amd64.tar.gz"' \
             | head -1 | cut -d'"' -f4 || true)
           if [ -z "$URL" ]; then
-            # Known-good pinned fallback, so a bad API moment can never
-            # kill the whole hunt again.
             URL="https://github.com/SagerNet/sing-box/releases/download/v1.14.9/sing-box-1.14.9-linux-amd64.tar.gz"
             echo "API gave no URL, using pinned fallback"
           fi
@@ -130,49 +61,23 @@ jobs:
           sudo install -m 755 /tmp/sing-box-*/sing-box /usr/local/bin/sing-box
           sing-box version
 
-      - name: 🏆 Hunt (harvest → filter → real-traffic test → speed → stability)
+      - name: 🏆 Proof loop (narrow hunt → exact-link re-probe → batch of 6)
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SINGBOX_BIN: sing-box
         run: |
           python3 hunter/harvester.py \
-            --mode "${{ inputs.mode || 'everything' }}" \
-            --internet-profile "${{ inputs.internet_profile || 'pakistan-4g-telenor-ufone' }}" \
-            --duration-minutes "${{ inputs.duration_minutes || '180' }}" \
+            --mode proof-loop \
+            --duration-minutes "${{ inputs.duration_minutes || '30' }}" \
             --custom-ips "${{ inputs.custom_address_ip }}" \
-            --custom-ip-target "${{ inputs.custom_ip_target || '50' }}" \
-            --custom-cdn "${{ inputs.custom_cdn || 'auto' }}" \
-            --protocols "${{ inputs.protocols || 'all' }}" \
-            --top-per-protocol "${{ inputs.top_per_protocol || '50' }}" \
-            --max-latency-ms "${{ inputs.max_latency_ms || '400' }}" \
-            --min-speed-mbps "${{ inputs.min_speed_mbps || '20' }}" \
-            --min-age-days "${{ inputs.min_age_days || '30' }}" \
-            --extra-sources "${{ inputs.extra_sources }}" \
+            --phone-feedback "${{ inputs.phone_feedback }}" \
             --sources hunter/sources.txt \
-            --ledger hunter/history-ledger.json \
             --outdir output
 
-      - name: Upload results (download these from the run page)
+      - name: Upload proof batch (artifact only, download and test within 30 minutes)
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: premium-configs
+          name: proof-batch-v4.0
           path: output/
-          retention-days: 30
+          retention-days: 7
           if-no-files-found: warn
-
-      - name: Commit results + history ledger (builds the 30-day memory)
-        if: ${{ inputs.commit_results != false }}
-        run: |
-          rm -rf results  # v3.0: never leave stale per-address files from old runs
-          mkdir -p results
-          cp -rf output/. results/ 2>/dev/null || true
-          git config user.name "config-hunter"
-          git config user.email "config-hunter@users.noreply.github.com"
-          git add results hunter/history-ledger.json 2>/dev/null || true
-          if git diff --cached --quiet; then
-            echo "Nothing new to commit."
-          else
-            git commit -m "🏆 Premium configs v3.2 $(date -u +%F)"
-            git push
-          fi
