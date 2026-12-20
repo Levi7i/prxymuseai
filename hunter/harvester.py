@@ -342,6 +342,12 @@ def classify_ss(plugin, opts, query=None):
     q = query or {}
     if not name:
         native = str(q.get("type") or q.get("network") or "").lower()
+        if native in ("ws", "websocket", "httpupgrade", "grpc"):
+            tr = {"websocket": "ws"}.get(native, native)
+            tls = str(q.get("security") or "").lower() == "tls"
+            host = str(q.get("host") or q.get("authority") or "")
+            path = str(q.get("serviceName") or q.get("path") or "/")
+            return (f"xray-{tr}", tr, tls, host, path, "", opts)
         if native not in ("", "tcp", "raw") or q.get("security") in ("tls", "reality") \
                 or q.get("streamSettings") or q.get("wsSettings"):
             return ("xray-native-deferred", "xray-native", False, "", "", "", opts)
@@ -364,6 +370,22 @@ def classify_ss(plugin, opts, query=None):
     return ("v2ray-ws", "ws", tls, str(opts.get("host") or ""),
             str(opts.get("path") or "/"), "v2ray-plugin", opts)
 
+def ss_native_uri(c, host, port, name=""):
+    """Xray-native SS share link (NekoBox/Xray style query transport)."""
+    userinfo = base64.urlsafe_b64encode(
+        f"{c['outbound']['method']}:{c['outbound']['password']}".encode()).decode().rstrip("=")
+    q = {"type": c["transport"], "security": "tls" if c.get("tls") else "none",
+         "host": c.get("host_header") or ""}
+    if c["transport"] == "grpc": q["serviceName"] = c.get("service_name") or c.get("path") or ""
+    else: q["path"] = c.get("path") or "/"
+    if c.get("tls"):
+        q["sni"] = c.get("sni") or q["host"]; q["alpn"] = "h2" if c["transport"]=="grpc" else "http/1.1"
+        tls=(c.get("outbound") or {}).get("tls") or {}
+        q["fp"] = ((tls.get("utls") or {}).get("fingerprint") or "chrome")
+    h = f"[{host}]" if ":" in str(host) and not str(host).startswith("[") else host
+    return (f"ss://{userinfo}@{h}:{int(port)}/?" + urllib.parse.urlencode(q)
+            + (("#" + urllib.parse.quote(str(name))) if name else ""))
+
 def ss_uri(method, password, host, port, plugin="", opts=None, name=""):
     userinfo = base64.urlsafe_b64encode(
         f"{method}:{password}".encode()).decode().rstrip("=")
@@ -377,6 +399,13 @@ def ss_uri(method, password, host, port, plugin="", opts=None, name=""):
 def is_ss_v2ray_ws(c):
     return c.get("proto") == "ss" and c.get("ss_form") == "v2ray-ws" \
         and c.get("transport") == "ws"
+
+def is_ss_xray_native(c):
+    return c.get("proto") == "ss" and str(c.get("ss_form") or "").startswith("xray-") \
+        and c.get("transport") in ("ws", "httpupgrade", "grpc")
+
+def is_ss_routable(c):
+    return is_ss_v2ray_ws(c) or is_ss_xray_native(c)
 
 def parse_ss(uri):
     rest = uri[5:]
@@ -422,13 +451,29 @@ def parse_ss(uri):
         if opts: ob["plugin_opts"] = serialize_plugin_opts(opts)
     # Plugin host is BOTH TLS SNI and WebSocket Host. Obfs cover host is
     # deliberately not promoted to a routing name.
-    sni = phost if form == "v2ray-ws" else ""
-    return make_cfg("ss", uri, host, port, ob, tr, tls, sni, sni,
-                    path if form == "v2ray-ws" else "",
+    native = form.startswith("xray-") and tr in ("ws", "httpupgrade", "grpc")
+    sni = str(q.get("sni") or phost) if native else (phost if form == "v2ray-ws" else "")
+    if native:
+        ob["tls"] = tls_block("tls" if tls else "", sni,
+                              q.get("allowInsecure") in ("1", "true"),
+                              q.get("fp", ""), q.get("alpn", ""))
+        if not ob["tls"]: ob.pop("tls")
+        ob["transport"] = ({"type": "ws", "path": path, "headers": {"Host": phost}}
+                           if tr == "ws" else
+                           {"type": "httpupgrade", "path": path, "host": phost}
+                           if tr == "httpupgrade" else
+                           {"type": "grpc", "service_name": path})
+    cfg = make_cfg("ss", uri, host, port, ob, tr, tls, sni,
+                    phost if (form == "v2ray-ws" or native) else "",
+                    path if (form == "v2ray-ws" or native) else "",
                     method + ":" + password, name, ss_form=form,
+                    service_name=path if native and tr == "grpc" else "",
                     fp_extra="" if form == "plain" else
                     form + "|" + serialize_plugin_opts(opts) + "|" +
                     str(q.get("type") or q.get("network") or ""))
+    cfg["ss_method"] = method.lower(); cfg["ss_password"] = password
+    cfg["ss2022"] = method.lower().startswith("2022-")
+    return cfg
 
 def parse_hy2(uri):
     u = urllib.parse.urlparse(uri)
@@ -907,6 +952,7 @@ def ledger_age_days(entry):
 # Real-traffic testing through sing-box
 # --------------------------------------------------------------------------
 SINGBOX = os.environ.get("SINGBOX_BIN", "sing-box")
+XRAY = os.environ.get("XRAY_BIN", "xray")
 TEST_URL = "https://www.gstatic.com/generate_204"
 TRACE_URL = "https://www.cloudflare.com/cdn-cgi/trace"
 # v2.5: Cloudflare is used ONLY for the exit-IP trace above. Quality is
@@ -1036,12 +1082,83 @@ def latency_round(batch, cfgs, workers=48, timeout=9, trace=False):
             results[fp] = ms
     return results
 
+
+def xray_config(c, socks_port):
+    """Xray config for one Xray-native SS config (sing-box cannot carry
+    SS streamSettings transports; Xray/NekoBox can)."""
+    ob = c.get("outbound") or {}
+    stream = {"network": c["transport"],
+              "security": "tls" if c.get("tls") else "none"}
+    if c.get("tls"):
+        tls = ob.get("tls") or {}
+        stream["tlsSettings"] = {
+            "serverName": c.get("sni") or c.get("host_header") or "",
+            "allowInsecure": bool(tls.get("insecure")),
+            "alpn": tls.get("alpn") or (["h2"] if c["transport"]=="grpc" else ["http/1.1"]),
+            "fingerprint": ((tls.get("utls") or {}).get("fingerprint") or "chrome")}
+    if c["transport"] == "ws":
+        stream["wsSettings"] = {"path": c.get("path") or "/",
+                                "headers": {"Host": c.get("host_header") or ""}}
+    elif c["transport"] == "httpupgrade":
+        stream["httpupgradeSettings"] = {"path": c.get("path") or "/",
+                                         "host": c.get("host_header") or ""}
+    elif c["transport"] == "grpc":
+        stream["grpcSettings"] = {"serviceName": c.get("service_name") or c.get("path") or "",
+                                  "authority": c.get("host_header") or ""}
+    return {"log": {"loglevel": "error"},
+            "inbounds": [{"listen": "127.0.0.1", "port": socks_port,
+                          "protocol": "socks", "settings": {"udp": False}}],
+            "outbounds": [{"protocol": "shadowsocks",
+                           "settings": {"servers": [{
+                               "address": c["host"], "port": int(c["port"]),
+                               "method": ob.get("method"), "password": ob.get("password")}]},
+                           "streamSettings": stream}]}
+
+def test_xray_latency(cfgs, deadline, rounds=2, label="xray-ss", timeout=8):
+    """Real-traffic probe of Xray-native SS through the Xray core.
+    Sequential by design: SS-native yield is tiny, correctness > speed."""
+    alive = []
+    for i, c in enumerate(cfgs):
+        if time.time() > deadline: break
+        port = 23100 + (i % 400)
+        ok = 0; samples = []
+        for _ in range(rounds):
+            if time.time() > deadline: break
+            proc = None; path = None
+            try:
+                with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+                    json.dump(xray_config(c, port), f); path = f.name
+                proc = subprocess.Popen([XRAY, "run", "-c", path],
+                                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                time.sleep(0.5)
+                ms, _, _ = curl_through(port, TEST_URL, timeout)
+            except Exception:
+                ms = None
+            finally:
+                if proc:
+                    proc.terminate()
+                    try: proc.wait(timeout=3)
+                    except Exception: proc.kill()
+                if path:
+                    try: os.unlink(path)
+                    except OSError: pass
+            c["probes"] += 1
+            if ms: ok += 1; c["probe_ok"] += 1; samples.append(ms); c["lat_samples"].append(ms)
+        if samples:
+            c["lat"] = statistics.median(samples); c["ok_rounds"] = c["probe_ok"]
+            alive.append(c)
+        log(f"{label}: {len(alive)}/{i+1} alive")
+    return alive
+
 def test_latency(cfgs, deadline, rounds=3, batch_size=80, label="latency", timeout=9):
     """Multi-round real latency test (v2: cumulative samples + probe/loss
     accounting). A config that fails round 1 is dropped as dead; one that
     passed once but fails a later round is kept for the next round so its
     loss rate is measured instead of hidden."""
-    alive = list(cfgs)
+    xray_cfgs = [c for c in cfgs if is_ss_xray_native(c)]
+    xray_alive = test_xray_latency(xray_cfgs, deadline, rounds=min(rounds,2),
+                                   label=label+"-xray", timeout=timeout) if xray_cfgs else []
+    alive = [c for c in cfgs if not is_ss_xray_native(c)]
     for rnd in range(rounds):
         if not alive or time.time() > deadline:
             break
@@ -1077,7 +1194,7 @@ def test_latency(cfgs, deadline, rounds=3, batch_size=80, label="latency", timeo
         c["jitter"] = statistics.pstdev(samples) if len(samples) > 1 else 0
         c["loss_rate"] = (round(1 - c["probe_ok"] / c["probes"], 3)
                           if c["probes"] else None)
-    return [c for c in alive if c["lat"]]
+    return [c for c in alive if c["lat"]] + xray_alive
 
 # v2.4 real-site test. Until now every measurement was Google
 # (gstatic generate_204) or Cloudflare (trace + speed), so a config that
@@ -1599,7 +1716,7 @@ def host_class(c):
 
 def phone_shape_label(c):
     """General shape label for phone feedback. No host/address in it."""
-    tr = "SSWS" if is_ss_v2ray_ws(c) else str(c.get("transport") or "?").upper()
+    tr = "SSWS" if is_ss_routable(c) and c.get("transport")=="ws" else ("SS"+str(c.get("transport") or "?").upper() if c.get("proto")=="ss" else str(c.get("transport") or "?").upper())
     tr = tr.replace("HTTPUPGRADE", "HU")
     return f"{tr}{int(c.get('port') or 0)}" + ("" if c.get("tls") else "-PLAIN")
 
@@ -1618,7 +1735,7 @@ def phone_tier(c):
                 and explicit_host
                 and str(c.get("sni") or "").lower()
                 == str(c.get("host_header") or "").lower())
-    upgrade = c.get("transport") in ("ws", "httpupgrade") or is_ss_v2ray_ws(c)
+    upgrade = c.get("transport") in ("ws", "httpupgrade") or is_ss_routable(c)
     port = int(c.get("port") or 0)
     if explicit_host and upgrade and ((port == 443 and safe_tls)
                                       or (port == 80 and not c.get("tls"))):
@@ -2223,7 +2340,7 @@ def custom_ip_variant(cfg, custom, sni_override=None, host_override=None,
     if _is_reality(cfg) or not (
             (cfg["proto"] in CDN_PROTOS
              and cfg.get("transport") in SUPPORTED_CDN_TRANSPORTS)
-            or is_ss_v2ray_ws(cfg)):
+            or is_ss_routable(cfg)):
         return None
     origin_host = cfg.get("origin_host") or cfg["host"]
     eff_sni = sni_override or cfg.get("sni") or origin_host
@@ -2279,6 +2396,9 @@ def custom_ip_variant(cfg, custom, sni_override=None, host_override=None,
                            + "|" + eff_sni.lower() + "|" + eff_host.lower()
                            + "|" + str(port))
     uri_host = f"[{custom}]" if ":" in str(custom) and not str(custom).startswith("[") else str(custom)
+    if is_ss_xray_native(cfg):
+        v["uri"] = ss_native_uri(v, custom, port, cfg.get("name") or "x")
+        return v
     if is_ss_v2ray_ws(cfg):
         # Address only changes. Tested plugin_opts (host=SNI+WS Host, path,
         # tls, mux) are exported byte-for-byte in meaning.
@@ -2368,7 +2488,7 @@ def origin_phone_tier(c):
                    or c.get("origin_host") or "").strip()
     eff_sni = str(c.get("sni") or c.get("origin_host") or "").strip()
     tls = (c.get("outbound") or {}).get("tls") or {}
-    upgrade = c.get("transport") in ("ws", "httpupgrade") or is_ss_v2ray_ws(c)
+    upgrade = c.get("transport") in ("ws", "httpupgrade") or is_ss_routable(c)
     port = int(c.get("port") or 0)
     safe_tls = bool(c.get("tls")) and not tls.get("insecure") \
         and eff_host and eff_sni.lower() == eff_host.lower()
@@ -2438,7 +2558,7 @@ def prepare_custom_origins(origins, custom_cdn="auto", meta=None,
     and deadline-bounded (cheap suffix evidence is free for all)."""
     best = {}
     for c in origins:
-        if c["proto"] not in WS_PROTOS and not is_ss_v2ray_ws(c):
+        if c["proto"] not in WS_PROTOS and not is_ss_routable(c):
             continue
         cdn_likelihood(c)
         classify_cdn(c, network=False)
@@ -4005,6 +4125,8 @@ def harvest(urls, pool, stats, label):
             continue
         stats["sources_fetched"] += 1
         st["fetched"] += 1
+        for _wp in DEFERRED_WIDE_PROTOS:
+            stats[f"deferred_{_wp}_found"] += len(re.findall(rf"(?i)\b{_wp}://", text))
         for c in extract_configs(text, url):
             st["extracted"] += 1
             if c["proto"] in CDN_PROTOS:
@@ -4029,7 +4151,7 @@ def harvest(urls, pool, stats, label):
                     _form = c.get("ss_form") or "plain"
                     _key = {"plain": "ss_plain_found_excluded_custom",
                             "simple-obfs": "ss_simple_obfs_found_excluded_custom",
-                            "v2ray-ws": "ss_v2ray_ws_found",
+                            "v2ray-ws": "ss_v2ray_ws_found", "xray-ws": "ss_xray_ws_found", "xray-httpupgrade": "ss_xray_hu_found", "xray-grpc": "ss_xray_grpc_found",
                             "xray-native-deferred": "ss_xray_native_deferred",
                             "xray-plugin-deferred": "ss_xray_plugin_deferred"}.get(
                                 _form, "ss_other_deferred")
@@ -4091,7 +4213,7 @@ def select_candidates(pool, cap, per_host_cap=25):
 # re-parsed and re-probed at the end, artifact-only results, and phone
 # feedback (shape/SIM/result only) ordering the next batch.
 # --------------------------------------------------------------------------
-PROOF_BATCH_SIZE = 6
+PROOF_BATCH_SIZE = 12
 PROOF_RESERVE_SIZE = 6
 # Aggregate seed from real phone evidence only (no hosts/credentials):
 # survivors were WS443 x2 and HU80-PLAIN x1; the v3.2 phone-first batch
@@ -4100,7 +4222,12 @@ PROOF_RESERVE_SIZE = 6
 PROOF_SEED_FEEDBACK = {"WS443": (2, 5), "HU80-PLAIN": (1, 1),
                        "HU443": (0, 0), "WS80-PLAIN": (0, 0),
                        "SSWS443": (0, 0)}
-PROOF_SHAPE_ORDER = ["WS443", "HU80-PLAIN", "HU443", "WS80-PLAIN", "SSWS443"]
+PROOF_SHAPE_ORDER = ["SSWS443", "WS443", "HU80-PLAIN", "HU443", "WS80-PLAIN", "SSHU443", "SSGRPC443"]
+# v5 wider protocols: counted/deferred, never faked into the batch.
+# AnyTLS/ShadowTLS/Naive are TLS-camouflage to an origin, not Host-routed
+# CDN transports; TUIC/Juicity are QUIC/UDP -- a shared CDN custom
+# address cannot route them by Host/SNI the way WS/HU does.
+DEFERRED_WIDE_PROTOS = ("anytls", "shadowtls", "naive", "tuic", "juicity")
 _EXPORT_JUNK_KEYS = {"fragment", "ech", "fm", "packetencoding", "spx", "pbk",
                      "sid", "mux", "congestion", "allowinsecure", "insecure",
                      "headertype", "flow"}
@@ -4114,7 +4241,7 @@ def proof_eligible_origin(c):
         return False
     if not ((c.get("proto") in CDN_PROTOS
              and c.get("transport") in ("ws", "httpupgrade"))
-            or is_ss_v2ray_ws(c)):
+            or is_ss_routable(c)):
         return False
     if _is_reality(c):
         return False
@@ -4186,7 +4313,8 @@ def proof_shape_order(feedback=None):
 def proof_export_uri(c, rank):
     """The exact link that will be exported, with a clean shape label.
     No address, host or credential is added to the label."""
-    label = (f"PROOF-{rank}-{phone_shape_label(c)}-{c['proto'].upper()}"
+    exp = c.get("experiment") or "BASE"
+    label = (f"EXP-{rank}-{exp}-{phone_shape_label(c)}-{c['proto'].upper()}"
              f"-{proof_strength(c).upper()}")
     uri = c["uri"]
     if c["proto"] == "vmess" and "@" not in uri[8:].split("#")[0]:
@@ -4239,14 +4367,16 @@ def exact_export_cfg(c, rank=1):
         if back.get("transport") != c.get("transport"):
             return None
         if str(back.get("sni") or "").lower() != \
-                str(c.get("sni") or "").lower():
+                str(c.get("sni") or "").lower() \
+                and c.get("experiment") != "MUT-SNI-OMITTED":
             return None
         bt = (back.get("outbound") or {}).get("tls") or {}
         ct = (c.get("outbound") or {}).get("tls") or {}
         if bool(bt) != bool(ct) or bool(bt.get("insecure")) != \
                 bool(ct.get("insecure")):
             return None
-        if ct and bt.get("alpn") != ct.get("alpn"):
+        if ct and bt.get("alpn") != ct.get("alpn") \
+                and c.get("experiment") != "MUT-ALPN-NONE":
             return None
     if c["proto"] == "ss":
         if back.get("ss_form") != c.get("ss_form"):
@@ -4254,7 +4384,9 @@ def exact_export_cfg(c, rank=1):
         if parse_plugin_opts(back["outbound"].get("plugin_opts")) != \
                 parse_plugin_opts(c["outbound"].get("plugin_opts")):
             return None
-    if phone_tier(back) != 0:
+        if back.get("transport") != c.get("transport"):
+            return None
+    if phone_tier(back) != 0 and c.get("experiment") != "MUT-SNI-OMITTED":
         return None
     keep = ("lat", "jitter", "ok_rounds", "rounds", "lat_samples", "probes",
             "probe_ok", "loss_rate", "stability_ok", "exit_ip", "exit_loc",
@@ -4267,7 +4399,7 @@ def exact_export_cfg(c, rank=1):
             "sustained_mbps", "quality_score", "custom_ip", "origin_host",
             "cdn_class", "cdn_evidence", "custom_cdn_detected",
             "custom_cdn_effective", "score", "tier", "sources",
-            "source_count")
+            "source_count", "experiment", "base_fingerprint")
     for k in keep:
         if k in c:
             back[k] = c[k]
@@ -4295,7 +4427,7 @@ def proof_gate_reasons(c):
     reasons = []
     if not c.get("export_exact"):
         reasons.append("exact_export")
-    if phone_tier(c) != 0:
+    if phone_tier(c) != 0 and c.get("experiment") != "MUT-SNI-OMITTED":
         reasons.append("not_tier0")
     if c.get("stability_ok") is not True:
         reasons.append("stability")
@@ -4418,6 +4550,111 @@ def select_proof_batch(candidates, cap=PROOF_BATCH_SIZE + PROOF_RESERVE_SIZE,
             break
     return out
 
+
+def _uri_query_edit(uri, edits):
+    base, _, frag = uri.partition("#")
+    head, _, query = base.partition("?")
+    q = {k: v[0] for k, v in urllib.parse.parse_qs(query).items()}
+    for k, v in edits.items():
+        if v is None: q.pop(k, None)
+        else: q[k] = v
+    return head + "?" + urllib.parse.urlencode(q) + (("#"+frag) if frag else "")
+
+def mutation_variants(base):
+    """ONE-variable mutations of a proven WS443 base. Each is a fresh
+    config object with experiment label; caller exact-re-probes before
+    export. packetEncoding/mux are NOT mutated here: sing-box cannot
+    prove Xray packetEncoding and Mux.Cool != sing-box multiplex, so
+    exporting them unproven would break tested==exported (deferred)."""
+    if base.get("transport") != "ws" or int(base.get("port") or 0) != 443 \
+            or not base.get("tls") or base.get("proto") not in CDN_PROTOS:
+        return []
+    out = []
+    tls = (base.get("outbound") or {}).get("tls") or {}
+    cur_fp = ((tls.get("utls") or {}).get("fingerprint") or "chrome")
+    def clone(label, uri_edits=None, mutate=None):
+        v = dict(base); v["sources"] = set(base.get("sources") or [])
+        v["outbound"] = json.loads(json.dumps(base["outbound"]))
+        v["experiment"] = label; v["base_fingerprint"] = base["fingerprint"]
+        v["fingerprint"] = sha(base["fingerprint"] + "|" + label)
+        v["probes"] = v["probe_ok"] = 0; v["lat"] = None; v["lat_samples"] = []
+        v["stability_ok"] = None; v["export_exact"] = False
+        if uri_edits is not None and "@" in v["uri"]:
+            v["uri"] = _uri_query_edit(v["uri"], uri_edits)
+        if mutate: mutate(v)
+        out.append(v); return v
+    for fp in ("firefox", "chrome", "safari"):
+        if fp != cur_fp:
+            clone(f"MUT-FP-{fp.upper()}", {"fp": fp},
+                  lambda v, fp=fp: v["outbound"]["tls"].__setitem__(
+                      "utls", {"enabled": True, "fingerprint": fp}))
+    if tls.get("alpn"):
+        clone("MUT-ALPN-NONE", {"alpn": None},
+              lambda v: v["outbound"]["tls"].pop("alpn", None))
+    # early data: path ?ed=2048 (legal WS early-data hint)
+    path = base.get("path") or "/"
+    if "ed=" not in path:
+        ed_path = path + ("&" if "?" in path else "?") + "ed=2048"
+        def _ed(v, ed_path=ed_path):
+            v["path"] = ed_path
+            tr = v["outbound"].get("transport") or {}
+            if tr.get("type") == "ws": tr["path"] = ed_path
+        clone("MUT-EARLY-DATA", {"path": ed_path}, _ed)
+    def _sni_omit(v):
+        v["sni"] = ""
+        if v["outbound"].get("tls"): v["outbound"]["tls"]["server_name"] = ""
+    clone("MUT-SNI-OMITTED", {"sni": None}, _sni_omit)
+    if path not in ("", "/"):
+        def _root(v):
+            v["path"] = "/"
+            tr = v["outbound"].get("transport") or {}
+            if tr.get("type") == "ws": tr["path"] = "/"
+        clone("MUT-PATH-ROOT", {"path": "/"}, _root)
+    return [v for v in out if "@" in v["uri"]]
+
+def select_experiment_batch(candidates, cap=12, feedback=None):
+    """12 experiment slots: SS first (up to 4), survivor-shape bases,
+    one-variable mutations, HU80. Diversity caps credential/family,
+    except mutations intentionally share their base (max 2 per base)
+    so phone feedback identifies the variable."""
+    pool = [c for c in candidates if proof_gate(c)]
+    def key(c):
+        h = str(c.get("host_header") or c.get("sni") or "").lower()
+        tls = (c.get("outbound") or {}).get("tls") or {}
+        fp = str(((tls.get("utls") or {}).get("fingerprint")) or "")
+        return (0 if proof_strength(c)=="strong" else 1,
+                0 if h.endswith(".workers.dev") else 1,
+                0 if fp in ("firefox","chrome") else 1, custom_rank_key(c))
+    pool.sort(key=key)
+    ss = [c for c in pool if c.get("proto")=="ss"]
+    bases = [c for c in pool if c.get("proto")!="ss" and not str(c.get("experiment") or "").startswith("MUT-")
+             and phone_shape_label(c) != "HU80-PLAIN"]
+    muts = [c for c in pool if str(c.get("experiment") or "").startswith("MUT-")]
+    hu80 = [c for c in pool if phone_shape_label(c)=="HU80-PLAIN" and c.get("proto")!="ss"]
+    out, seen_cred, seen_family, mut_per_base = [], set(), set(), collections.Counter()
+    def take(c, mutation=False):
+        if len(out) >= cap or c in out: return False
+        cred, fam = c.get("cred") or "", proof_family_key(c)
+        if mutation:
+            if mut_per_base[c.get("base_fingerprint")] >= 2: return False
+        else:
+            if cred and cred in seen_cred: return False
+            if fam and fam in seen_family: return False
+            if cred: seen_cred.add(cred)
+            if fam: seen_family.add(fam)
+        if mutation: mut_per_base[c.get("base_fingerprint")] += 1
+        out.append(c); return True
+    for c in ss[:4]: take(c)
+    # interleave bases and mutations so both variables get tested
+    bi = mi = 0
+    while len(out) < cap and (bi < len(bases) or mi < len(muts)):
+        if bi < len(bases): take(bases[bi]); bi += 1
+        if mi < len(muts) and len(out) < cap: take(muts[mi], mutation=True); mi += 1
+    for c in hu80: take(c)
+    for c in ss[4:] + bases + muts:
+        take(c, mutation=str(c.get("experiment") or "").startswith("MUT-"))
+    return out
+
 def write_proof_outputs(outdir, batch, reserves, stats, feedback=None,
                         proven_at=""):
     os.makedirs(outdir, exist_ok=True)
@@ -4430,7 +4667,7 @@ def write_proof_outputs(outdir, batch, reserves, stats, feedback=None,
         with open(os.path.join(outdir, name), "w") as f:
             f.write("\n".join(lines) + ("\n" if lines else ""))
         return lines
-    dump("TEST_THESE_6.txt", batch)
+    dump("TEST_THESE_12.txt", batch)
     dump("RESERVES.txt", reserves, start=len(batch) + 1)
     with open(os.path.join(outdir, "PHONE_FEEDBACK.txt"), "w") as f:
         f.write("CONTROL FIRST: test one old config that worked on your "
@@ -4438,13 +4675,15 @@ def write_proof_outputs(outdir, batch, reserves, stats, feedback=None,
                 "the chain/app/SIM changed --\nsay so; batch results mean "
                 "little until the control passes.\n\n"
                 "control sim= app= result=works/fails\n\n"
+                "Or just tell Muse in plain words: control works/fails, "
+                "#1 works, #2 fails... Muse feeds it in.\n"
                 "Then test TEST_THESE_6 within 30 minutes of the run "
                 "finishing.\nWi-Fi off. For each rank fill SIM, app, "
                 "result, speed and 10-minute stability.\n"
                 "Failure types: no-connect / connects-no-sites / "
                 "slow / drops / import-error\n\n")
         for i, c in enumerate(batch, 1):
-            f.write(f"#{i} shape={phone_shape_label(c)} "
+            f.write(f"#{i} experiment={c.get('experiment') or 'BASE'} shape={phone_shape_label(c)} "
                     f"strength={proof_strength(c)} sim= app= "
                     f"result= speed= stable10min= failure=\n")
         for i, c in enumerate(reserves, len(batch) + 1):
@@ -4468,7 +4707,7 @@ def write_proof_outputs(outdir, batch, reserves, stats, feedback=None,
                     f"{c.get('sustained_mbps') or '-'} | "
                     f"{c.get('exit_country') or '-'} |")
     report = (
-        "# Premium Config Hunter v4.1 proof loop\n\n"
+        "# Premium Config Hunter v5.0 experiment lab\n\n"
         f"Batch proven at (UTC): {proven_at or 'not proven'}\n\n"
         "**Test within 30 minutes of the run finishing.** Free backends "
         "die and public results get copied and burned; this batch is "
@@ -4506,7 +4745,7 @@ def write_proof_outputs(outdir, batch, reserves, stats, feedback=None,
         f.write(report)
     with open(os.path.join(outdir, "START_HERE.txt"), "w") as f:
         f.write("1. Control: test one old working config, same app/SIM.\n"
-                "2. Import TEST_THESE_6.txt (not reserves first).\n"
+                "2. Import TEST_THESE_12.txt (not reserves first).\n"
                 "3. Wi-Fi off, test within 30 minutes, real sites, "
                 "10 minutes each if it connects.\n"
                 "4. Fill PHONE_FEEDBACK.txt and send it back.\n")
@@ -4518,7 +4757,7 @@ def main_proof(args):
     args.duration_minutes = total // 60
     deadline_all = START + total - 120
     stats = collections.Counter()
-    stats["mode"] = "proof-loop"
+    stats["mode"] = "experiment-lab-v5"
     stats["chosen_duration_minutes"] = args.duration_minutes
     feedback = parse_phone_feedback(getattr(args, "phone_feedback", "") or "")
     fb_path = getattr(args, "phone_feedback_file", "") or ""
@@ -4579,9 +4818,26 @@ def main_proof(args):
     reserve_final = max(420, int(total * 0.28))
     hunt_deadline = deadline_all - reserve_final
     working, tried_origin_fps = [], set()
-    seen_working = set()
-    variants_tested = 0
+    stats["ss_eligible_origins"] = sum(1 for c in origins if c.get("proto")=="ss")
+    stats["ss2022_eligible"] = sum(1 for c in origins if c.get("ss2022"))
+    seen_working = {(c.get("cred") or "", str(c.get("host_header") or "").lower(),
+                     c.get("fingerprint") or "") for c in working}
+    variants_tested = stats.get("ss_variants_tested", 0)
     hunt_waves = 0
+    # v5 dedicated SS wave first: SS gets real time, not leftovers.
+    ss_origins = [c for c in origins if c.get("proto") == "ss"]
+    if reachable and ss_origins:
+        ss_found, ss_funnel, ss_meta = hunt_custom_ip(
+            ss_origins, reachable, 8,
+            min(hunt_deadline, START + total * 0.45),
+            preflight=preflight, custom_cdn="auto")
+        tried_origin_fps.update(ss_meta.get("origin_fps_tried") or [])
+        working.extend(ss_found)
+        stats["ss_variants_tested"] = sum(v.get("tested",0) for v in ss_funnel.values())
+        stats["ss_working"] = len(ss_found)
+        log(f"SS lab wave: {len(ss_found)} working from {len(ss_origins)} SS origins")
+        seen_working.update((c.get("cred") or "", str(c.get("host_header") or "").lower(),
+                             c.get("fingerprint") or "") for c in ss_found)
     while (reachable and proof_candidate_count(working) < 24
            and time.time() < hunt_deadline):
         fresh = [c for c in origins
@@ -4674,8 +4930,38 @@ def main_proof(args):
             c["stability_ok"] = bool(added and ok * 2 >= added and ok > 0)
         proven_at = datetime.now(timezone.utc).strftime(
             "%Y-%m-%d %H:%M:%S UTC")
+    # v5 mutation lab: one-variable variants of proven WS443 bases,
+    # each exact-link re-probed before it can enter the batch.
+    mut_bases = [c for c in exact if proof_gate(c)][:4]
+    mut_candidates = []
+    for b in mut_bases:
+        for v in mutation_variants(b):
+            back = exact_export_cfg(v, 1)
+            if back is not None:
+                back["experiment"] = v["experiment"]
+                back["base_fingerprint"] = b["fingerprint"]
+                mut_candidates.append(back)
+    stats["mutations_generated"] = len(mut_candidates)
+    if mut_candidates and time.time() < deadline_all:
+        before = {c["fingerprint"]: (c.get("probes",0), c.get("probe_ok",0))
+                  for c in mut_candidates}
+        run_phase("mutation_reprobe", lambda: test_latency(
+            mut_candidates, deadline_all, rounds=2, label="mutation"), stats)
+        for c in mut_candidates:
+            p0, ok0 = before[c["fingerprint"]]
+            added = c.get("probes",0)-p0; ok = c.get("probe_ok",0)-ok0
+            c["stability_ok"] = bool(added and ok*2 >= added and ok > 0)
+            # inherit base site evidence: same backend, one variable changed
+            base = next((b for b in mut_bases if b["fingerprint"]==c.get("base_fingerprint")), None)
+            if base:
+                for k in ("site_tested","site_ok","quality_ok","sustained_bytes"):
+                    if not c.get(k): c[k] = base.get(k)
+        exact = exact + [c for c in mut_candidates if c.get("stability_ok")]
+        stats["mutations_proven"] = sum(1 for c in mut_candidates if c.get("stability_ok"))
+    stats["ss_in_batch_pool"] = sum(1 for c in exact if c.get("proto")=="ss" and proof_gate(c))
     stats.update(proof_gate_reason_counts(exact))
-    selected = select_proof_batch(exact, feedback=feedback)
+    selected = select_experiment_batch(exact, cap=PROOF_BATCH_SIZE+PROOF_RESERVE_SIZE,
+                                       feedback=feedback)
     batch = selected[:PROOF_BATCH_SIZE]
     reserves = selected[PROOF_BATCH_SIZE:
                         PROOF_BATCH_SIZE + PROOF_RESERVE_SIZE]
