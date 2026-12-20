@@ -1049,6 +1049,8 @@ def curl_through(port, url, timeout=9, want_body=False):
            url]
     if not want_body:
         cmd.insert(2, "-o"); cmd.insert(3, "/dev/null")
+    else:
+        cmd.insert(2, "-i")  # headers too: cf-ray carries the colo
     try:
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout + 5)
         tail = r.stdout.strip().splitlines()[-1].split()
@@ -1059,6 +1061,26 @@ def curl_through(port, url, timeout=9, want_body=False):
     except Exception:
         pass
     return None, None, ""
+
+def parse_cf_ray(value):
+    """Colo code from a cf-ray header value (rayid-COLO), else ''."""
+    m = re.search(r"cf-ray:\s*[0-9a-fA-F]+-([A-Z]{3})", str(value or ""))
+    if m: return m.group(1)
+    m = re.fullmatch(r"[0-9a-fA-F]+-([A-Z]{3})", str(value or "").strip())
+    return m.group(1) if m else ""
+
+def parse_cloudflare_trace(body):
+    """colo/loc from a Cloudflare trace body or headers. Never returns
+    the ip= line: colo evidence must not carry addresses into reports."""
+    out = {}
+    colo = parse_cf_ray(body)
+    if colo: out["colo"] = colo
+    for line in str(body or "").splitlines():
+        if line.startswith("colo=") and line[5:].strip():
+            out["colo"] = line[5:].strip()[:8]
+        elif line.startswith("loc=") and line[4:].strip():
+            out["loc"] = line[4:].strip()[:8]
+    return out
 
 def latency_round(batch, cfgs, workers=48, timeout=9, trace=False):
     """One latency pass over cfgs inside a running batch. Returns {fp: ms}."""
@@ -1071,10 +1093,11 @@ def latency_round(batch, cfgs, workers=48, timeout=9, trace=False):
             for line in body.splitlines():
                 if line.startswith("ip="):
                     c["exit_ip"] = line[3:]
-                if line.startswith("loc="):
-                    c["exit_loc"] = line[4:]
-                if line.startswith("colo="):
-                    c["exit_loc"] = (c["exit_loc"] + "/" + line[5:]).strip("/")
+            tr = parse_cloudflare_trace(body)
+            if tr.get("loc"):
+                c["trace_loc"] = tr["loc"]; c["exit_loc"] = tr["loc"]
+            if tr.get("colo"):
+                c["colo"] = tr["colo"]  # runner-side Cloudflare PoP
         return c["fingerprint"], ms
     results = {}
     with ThreadPoolExecutor(max_workers=workers) as ex:
@@ -4219,9 +4242,19 @@ PROOF_RESERVE_SIZE = 6
 # survivors were WS443 x2 and HU80-PLAIN x1; the v3.2 phone-first batch
 # then failed wholesale, mostly WS443 clones. Small numbers on purpose:
 # the seed nudges order, it does not pretend to know.
+DEFAULT_SIM = "Ufone"  # user's Cloudflare anycast address works on Ufone
+# Address profile (aggregate only): Cloudflare anycast 104.16.0.0/12,
+# AS13335. The exact address is never stored in code or reports.
 PROOF_SEED_FEEDBACK = {"WS443": (2, 5), "HU80-PLAIN": (1, 1),
                        "HU443": (0, 0), "WS80-PLAIN": (0, 0),
                        "SSWS443": (0, 0)}
+# Per-SIM seed: WS443 survivors were on Ufone (plus the two in
+# hunter/phone-feedback.txt, also sim=Ufone). Other SIMs start neutral:
+# evidence from one carrier must not order another carrier's batch.
+PROOF_SEED_BY_SIM = {
+    "Ufone": dict(PROOF_SEED_FEEDBACK),
+    "Telenor": {},
+}
 PROOF_SHAPE_ORDER = ["SSWS443", "WS443", "HU80-PLAIN", "HU443", "WS80-PLAIN", "SSHU443", "SSGRPC443"]
 # v5 wider protocols: counted/deferred, never faked into the batch.
 # AnyTLS/ShadowTLS/Naive are TLS-camouflage to an origin, not Host-routed
@@ -4287,25 +4320,29 @@ def parse_phone_feedback(text):
                                 "failed", "slow", "weak"):
             out.append({"shape": shape,
                         "sim": str(fields.get("sim") or ""),
+                        "exit": str(fields.get("exit") or "").upper(),
                         "result": "works" if result in ("works", "work", "ok")
                         else "fails"})
     return out
 
-def feedback_shape_weights(feedback=None):
-    """Smoothed phone success rate per shape, seeded with prior evidence.
-    Runner metrics never enter this: the phone orders the shapes."""
-    counts = {k: list(v) for k, v in PROOF_SEED_FEEDBACK.items()}
+def feedback_shape_weights(feedback=None, sim=DEFAULT_SIM):
+    """Smoothed phone success rate per shape for ONE SIM, seeded with
+    that SIM's prior evidence. Rows for other SIMs are ignored; blank-SIM
+    rows count (legacy). Runner metrics never enter this."""
+    seed = PROOF_SEED_BY_SIM.get(sim, PROOF_SEED_FEEDBACK if not sim else {})
+    counts = {k: list(v) for k, v in seed.items()}
     for row in feedback or []:
         shape = str(row.get("shape") or "").upper()
-        if not shape:
+        row_sim = str(row.get("sim") or "")
+        if not shape or (row_sim and sim and row_sim.lower() != sim.lower()):
             continue
         counts.setdefault(shape, [0, 0])
         counts[shape][0 if row.get("result") == "works" else 1] += 1
     return {shape: (w + 1) / (w + f + 2)
             for shape, (w, f) in counts.items()}
 
-def proof_shape_order(feedback=None):
-    weights = feedback_shape_weights(feedback)
+def proof_shape_order(feedback=None, sim=DEFAULT_SIM):
+    weights = feedback_shape_weights(feedback, sim=sim)
     return sorted(PROOF_SHAPE_ORDER,
                   key=lambda s: (-weights.get(s, 0.5),
                                  PROOF_SHAPE_ORDER.index(s)))
@@ -4386,11 +4423,13 @@ def exact_export_cfg(c, rank=1):
             return None
         if back.get("transport") != c.get("transport"):
             return None
-    if phone_tier(back) != 0 and c.get("experiment") != "MUT-SNI-OMITTED":
+    if phone_tier(back) != 0 and c.get("experiment") != "MUT-SNI-OMITTED" \
+            and not str(c.get("experiment") or "").startswith("MUT-PORT-"):
         return None
     keep = ("lat", "jitter", "ok_rounds", "rounds", "lat_samples", "probes",
             "probe_ok", "loss_rate", "stability_ok", "exit_ip", "exit_loc",
-            "exit_country", "exit_asn", "exit_org", "site_tested", "site_ok",
+            "exit_country", "exit_asn", "exit_org", "colo", "trace_loc",
+            "site_tested", "site_ok",
             "site_blocked", "site_failed", "site_results", "browsing_ms",
             "browsing_total_ms", "concurrent_tested", "concurrent_ok",
             "concurrent_ms", "quality_tested", "quality_ok",
@@ -4427,7 +4466,8 @@ def proof_gate_reasons(c):
     reasons = []
     if not c.get("export_exact"):
         reasons.append("exact_export")
-    if phone_tier(c) != 0 and c.get("experiment") != "MUT-SNI-OMITTED":
+    if phone_tier(c) != 0 and c.get("experiment") != "MUT-SNI-OMITTED" \
+            and not str(c.get("experiment") or "").startswith("MUT-PORT-"):
         reasons.append("not_tier0")
     if c.get("stability_ok") is not True:
         reasons.append("stability")
@@ -4494,6 +4534,30 @@ def proof_candidate_count(working):
                   proof_family_key(c)))
     return len(seen)
 
+# Exit countries seen on past Ufone survivors (DE/US) plus nearby exits:
+# preferred, never required. Unknown exit ranks between.
+UFONE_PREFERRED_EXITS = {"DE", "US", "PK", "AE", "SA", "QA", "IN", "SG", "NL", "GB", "FR"}
+
+def ufone_preference_key(c, feedback=None):
+    """Within-shape Ufone order: workers.dev first, explicit firefox/
+    chrome, preferred exit, exits with only past failures last."""
+    h = str(c.get("host_header") or c.get("sni") or "").lower()
+    tls = (c.get("outbound") or {}).get("tls") or {}
+    fp = str(((tls.get("utls") or {}).get("fingerprint")) or "")
+    exit_cc = str(c.get("exit_country") or c.get("trace_loc") or "").upper()
+    failed_exits, worked_exits = set(), set()
+    for row in feedback or []:
+        if row.get("exit"):
+            (worked_exits if row.get("result") == "works"
+             else failed_exits).add(row["exit"])
+    exit_rank = (0 if exit_cc in UFONE_PREFERRED_EXITS
+                 else 1 if not exit_cc else 2)
+    if exit_cc and exit_cc in failed_exits and exit_cc not in worked_exits:
+        exit_rank = 3
+    return (0 if h.endswith(".workers.dev") else 1,
+            0 if fp in ("firefox", "chrome") else 1,
+            exit_rank, custom_rank_key(c))
+
 def select_proof_batch(candidates, cap=PROOF_BATCH_SIZE + PROOF_RESERVE_SIZE,
                        feedback=None):
     """Diverse batch: shapes interleaved in phone-feedback order, hard
@@ -4503,16 +4567,8 @@ def select_proof_batch(candidates, cap=PROOF_BATCH_SIZE + PROOF_RESERVE_SIZE,
     tier-0 stable non-restricted configs exist."""
     pool = [c for c in candidates if proof_gate(c)]
     def proof_key(c):
-        # Phone evidence within a shape: past survivors were mostly
-        # workers.dev with an explicit browser fingerprint. Prefer,
-        # never require -- other host classes still fill the batch.
-        h = str(c.get("host_header") or c.get("sni") or "").lower()
-        tls = (c.get("outbound") or {}).get("tls") or {}
-        fp = str(((tls.get("utls") or {}).get("fingerprint")) or "")
         return (0 if proof_strength(c) == "strong" else 1,
-                0 if h.endswith(".workers.dev") else 1,
-                0 if fp in ("firefox", "chrome") else 1,
-                custom_rank_key(c))
+                ufone_preference_key(c, feedback))
     pool.sort(key=proof_key)
     buckets = collections.defaultdict(list)
     for c in pool:
@@ -4560,14 +4616,32 @@ def _uri_query_edit(uri, edits):
         else: q[k] = v
     return head + "?" + urllib.parse.urlencode(q) + (("#"+frag) if frag else "")
 
+MUT_CF_HTTPS_PORTS = (8443, 2053, 2087)   # Cloudflare HTTPS proxy ports
+MUT_CF_HTTP_PORTS = (8080, 8880)          # Cloudflare HTTP proxy ports
+MAX_PORT_MUTATIONS_IN_BATCH = 3       # 443/80 stay the majority
+
+def _uri_port_edit(uri, new_port):
+    """Same URI, different port (generic @host:port and VMess JSON)."""
+    if uri.lower().startswith("vmess://") and "@" not in uri[8:].split("#")[0]:
+        j = json.loads(b64decode_loose(uri[8:].split("#")[0]))
+        j["port"] = str(new_port)
+        return "vmess://" + base64.b64encode(json.dumps(j).encode()).decode()
+    return re.sub(r"(@[^/@:?#]+):\d+", rf"\g<1>:{new_port}", uri, count=1)
+
 def mutation_variants(base):
-    """ONE-variable mutations of a proven WS443 base. Each is a fresh
-    config object with experiment label; caller exact-re-probes before
-    export. packetEncoding/mux are NOT mutated here: sing-box cannot
-    prove Xray packetEncoding and Mux.Cool != sing-box multiplex, so
-    exporting them unproven would break tested==exported (deferred)."""
-    if base.get("transport") != "ws" or int(base.get("port") or 0) != 443 \
-            or not base.get("tls") or base.get("proto") not in CDN_PROTOS:
+    """ONE-variable mutations of a proven base. Each is a fresh config
+    object with experiment label; caller exact-re-probes before export.
+    WS/HU 443 TLS bases get fingerprint/ALPN/early-data/SNI/path plus
+    Cloudflare HTTPS port mutations; plain WS/HU 80 bases get Cloudflare
+    HTTP port mutations. packetEncoding/mux are NOT mutated: sing-box
+    cannot prove them, exporting unproven breaks tested==exported."""
+    port0 = int(base.get("port") or 0)
+    if base.get("proto") not in CDN_PROTOS or \
+            base.get("transport") not in ("ws", "httpupgrade"):
+        return []
+    tls_base = port0 == 443 and bool(base.get("tls"))
+    plain_base = port0 == 80 and not base.get("tls")
+    if not (tls_base or plain_base):
         return []
     out = []
     tls = (base.get("outbound") or {}).get("tls") or {}
@@ -4583,17 +4657,17 @@ def mutation_variants(base):
             v["uri"] = _uri_query_edit(v["uri"], uri_edits)
         if mutate: mutate(v)
         out.append(v); return v
-    for fp in ("firefox", "chrome", "safari"):
+    for fp in (("firefox", "chrome", "safari") if tls_base else ()):
         if fp != cur_fp:
             clone(f"MUT-FP-{fp.upper()}", {"fp": fp},
                   lambda v, fp=fp: v["outbound"]["tls"].__setitem__(
                       "utls", {"enabled": True, "fingerprint": fp}))
-    if tls.get("alpn"):
+    if tls_base and tls.get("alpn"):
         clone("MUT-ALPN-NONE", {"alpn": None},
               lambda v: v["outbound"]["tls"].pop("alpn", None))
     # early data: path ?ed=2048 (legal WS early-data hint)
     path = base.get("path") or "/"
-    if "ed=" not in path:
+    if tls_base and base.get("transport") == "ws" and "ed=" not in path:
         ed_path = path + ("&" if "?" in path else "?") + "ed=2048"
         def _ed(v, ed_path=ed_path):
             v["path"] = ed_path
@@ -4603,14 +4677,25 @@ def mutation_variants(base):
     def _sni_omit(v):
         v["sni"] = ""
         if v["outbound"].get("tls"): v["outbound"]["tls"]["server_name"] = ""
-    clone("MUT-SNI-OMITTED", {"sni": None}, _sni_omit)
-    if path not in ("", "/"):
+    if tls_base:
+        clone("MUT-SNI-OMITTED", {"sni": None}, _sni_omit)
+    if tls_base and path not in ("", "/"):
         def _root(v):
             v["path"] = "/"
             tr = v["outbound"].get("transport") or {}
             if tr.get("type") == "ws": tr["path"] = "/"
         clone("MUT-PATH-ROOT", {"path": "/"}, _root)
-    return [v for v in out if "@" in v["uri"]]
+    # Cloudflare alternate-port mutations: same backend/Host/SNI, only
+    # the anycast port changes. Ufone may treat 443 and 8443 differently
+    # even though Cloudflare serves both; the phone decides.
+    for new_port in (MUT_CF_HTTPS_PORTS if tls_base else MUT_CF_HTTP_PORTS):
+        def _port(v, new_port=new_port):
+            v["port"] = new_port
+            v["outbound"]["server_port"] = new_port
+            v["uri"] = _uri_port_edit(v["uri"], new_port)
+        clone(f"MUT-PORT-{new_port}", None, _port)
+    return [v for v in out if "@" in v["uri"]
+            or v["uri"].lower().startswith("vmess://")]
 
 def select_experiment_batch(candidates, cap=12, feedback=None):
     """12 experiment slots: SS first (up to 4), survivor-shape bases,
@@ -4619,21 +4704,24 @@ def select_experiment_batch(candidates, cap=12, feedback=None):
     so phone feedback identifies the variable."""
     pool = [c for c in candidates if proof_gate(c)]
     def key(c):
-        h = str(c.get("host_header") or c.get("sni") or "").lower()
-        tls = (c.get("outbound") or {}).get("tls") or {}
-        fp = str(((tls.get("utls") or {}).get("fingerprint")) or "")
         return (0 if proof_strength(c)=="strong" else 1,
-                0 if h.endswith(".workers.dev") else 1,
-                0 if fp in ("firefox","chrome") else 1, custom_rank_key(c))
+                ufone_preference_key(c, feedback))
     pool.sort(key=key)
     ss = [c for c in pool if c.get("proto")=="ss"]
     bases = [c for c in pool if c.get("proto")!="ss" and not str(c.get("experiment") or "").startswith("MUT-")
              and phone_shape_label(c) != "HU80-PLAIN"]
     muts = [c for c in pool if str(c.get("experiment") or "").startswith("MUT-")]
+    # non-port mutations first; port mutations capped in take() so
+    # standard 443/80 entries stay the batch majority
+    muts.sort(key=lambda c: str(c.get("experiment") or "").startswith("MUT-PORT-"))
     hu80 = [c for c in pool if phone_shape_label(c)=="HU80-PLAIN" and c.get("proto")!="ss"]
     out, seen_cred, seen_family, mut_per_base = [], set(), set(), collections.Counter()
+    port_muts = [0]
     def take(c, mutation=False):
         if len(out) >= cap or c in out: return False
+        is_port = str(c.get("experiment") or "").startswith("MUT-PORT-")
+        if is_port and port_muts[0] >= MAX_PORT_MUTATIONS_IN_BATCH:
+            return False
         cred, fam = c.get("cred") or "", proof_family_key(c)
         if mutation:
             if mut_per_base[c.get("base_fingerprint")] >= 2: return False
@@ -4643,6 +4731,7 @@ def select_experiment_batch(candidates, cap=12, feedback=None):
             if cred: seen_cred.add(cred)
             if fam: seen_family.add(fam)
         if mutation: mut_per_base[c.get("base_fingerprint")] += 1
+        if is_port: port_muts[0] += 1
         out.append(c); return True
     for c in ss[:4]: take(c)
     # interleave bases and mutations so both variables get tested
@@ -4674,24 +4763,40 @@ def write_proof_outputs(outdir, batch, reserves, stats, feedback=None,
                 "phone before,\nsame app, same SIM. If the control fails, "
                 "the chain/app/SIM changed --\nsay so; batch results mean "
                 "little until the control passes.\n\n"
-                "control sim= app= result=works/fails\n\n"
+                "control sim=Ufone app= result=works/fails\n\n"
                 "Or just tell Muse in plain words: control works/fails, "
                 "#1 works, #2 fails... Muse feeds it in.\n"
-                "Then test TEST_THESE_6 within 30 minutes of the run "
+                "Then test TEST_THESE_12 within 30 minutes of the run "
                 "finishing.\nWi-Fi off. For each rank fill SIM, app, "
                 "result, speed and 10-minute stability.\n"
                 "Failure types: no-connect / connects-no-sites / "
                 "slow / drops / import-error\n\n")
         for i, c in enumerate(batch, 1):
             f.write(f"#{i} experiment={c.get('experiment') or 'BASE'} shape={phone_shape_label(c)} "
-                    f"strength={proof_strength(c)} sim= app= "
+                    f"strength={proof_strength(c)} sim=Ufone app= "
                     f"result= speed= stable10min= failure=\n")
         for i, c in enumerate(reserves, len(batch) + 1):
             f.write(f"#{i} shape={phone_shape_label(c)} "
-                    f"strength={proof_strength(c)} sim= app= "
+                    f"strength={proof_strength(c)} sim=Ufone app= "
                     f"result= speed= stable10min= failure= (reserve)\n")
     weights = feedback_shape_weights(feedback)
+    colo_counts = collections.Counter(
+        c["colo"] for c in batch + reserves if c.get("colo"))
+    with open(os.path.join(outdir, "PHONE_CHECK.txt"), "w") as f:
+        f.write(
+            "PHONE CHECK (Ufone colo evidence)\n\n"
+            "1. Ufone SIM, Wi-Fi off, VPN/config OFF.\n"
+            "2. Open https://www.cloudflare.com/cdn-cgi/trace\n"
+            "3. Report ONLY these two lines to Muse:\n"
+            "     colo=XXX\n     loc=XX\n"
+            "4. Do NOT send the ip= line or any other line.\n\n"
+            "Why: colo is the Cloudflare PoP your Ufone route reaches. "
+            "The report lists the runner-side colo counts; if they "
+            "differ, GitHub and Ufone land on different Cloudflare "
+            "edges, which can explain runner-works / phone-fails.\n")
     aggregate = {"proven_at_utc": proven_at,
+                 "profile": "Ufone / Cloudflare anycast 104.16.0.0/12 AS13335",
+                 "runner_colo_counts": dict(sorted(colo_counts.items())),
                  "batch": len(batch), "reserves": len(reserves),
                  "shape_weights": {k: round(v, 3) for k, v in
                                    sorted(weights.items())},
@@ -4705,9 +4810,12 @@ def write_proof_outputs(outdir, batch, reserves, stats, feedback=None,
                     f"{proof_strength(c)} | {host_class(c)} | "
                     f"{c.get('quality_median_ms') or '-'} | "
                     f"{c.get('sustained_mbps') or '-'} | "
-                    f"{c.get('exit_country') or '-'} |")
+                    f"{c.get('exit_country') or '-'} | "
+                    f"{c.get('colo') or '-'} |")
     report = (
-        "# Premium Config Hunter v5.0 experiment lab\n\n"
+        "# Premium Config Hunter v5.1 experiment lab (Ufone profile)\n\n"
+        "Profile: Ufone, Cloudflare anycast address "
+        "(104.16.0.0/12, AS13335). Exact address not recorded.\n\n"
         f"Batch proven at (UTC): {proven_at or 'not proven'}\n\n"
         "**Test within 30 minutes of the run finishing.** Free backends "
         "die and public results get copied and burned; this batch is "
@@ -4726,9 +4834,10 @@ def write_proof_outputs(outdir, batch, reserves, stats, feedback=None,
            or "- no gate data")
         + "\n\n## Batch (aggregate only)\n\n"
         "| rank | shape | protocol | strength | host class | median ms "
-        "| carry Mbps | exit |\n|---|---|---|---|---|---|---|---|\n"
+        "| carry Mbps | exit | runner colo |\n"
+        "|---|---|---|---|---|---|---|---|---|\n"
         + ("\n".join(rows) if rows
-           else "| - | none proven | - | - | - | - | - | - |")
+           else "| - | none proven | - | - | - | - | - | - | - |")
         + "\n\nThese are the best diverse phone-test candidates, not a "
           "premium guarantee. STRONG passed the old premium gate; WEAK "
           "proved real traffic and stability but was slow on carry, "
@@ -4736,6 +4845,13 @@ def write_proof_outputs(outdir, batch, reserves, stats, feedback=None,
           "weak entries are labelled, not hidden or dropped. "
           "Restricted, unstable and unproven configs never fill the "
           "batch.\n\n"
+          "## Runner colo evidence\n\n"
+          + (", ".join(f"{k} x{v}" for k, v in sorted(colo_counts.items()))
+             or "no colo recorded on runner probes")
+          + "\n\nDo the PHONE_CHECK.txt trace on Ufone (VPN off) and "
+            "report only colo= and loc= lines, never the ip= line. "
+            "Phone colo vs runner colo shows whether Ufone and GitHub "
+            "reach different Cloudflare edges.\n\n"
           "## Report back\n\n"
           "Fill PHONE_FEEDBACK.txt: control, then rank, SIM, app, "
           "works/fails, speed, 10-minute stability, failure type "
@@ -4748,7 +4864,9 @@ def write_proof_outputs(outdir, batch, reserves, stats, feedback=None,
                 "2. Import TEST_THESE_12.txt (not reserves first).\n"
                 "3. Wi-Fi off, test within 30 minutes, real sites, "
                 "10 minutes each if it connects.\n"
-                "4. Fill PHONE_FEEDBACK.txt and send it back.\n")
+                "4. PHONE_CHECK.txt: Ufone, VPN off, trace page, "
+                "report colo=/loc= only.\n"
+                "5. Tell Muse results in plain words.\n")
     return report
 
 def main_proof(args):
@@ -4757,7 +4875,8 @@ def main_proof(args):
     args.duration_minutes = total // 60
     deadline_all = START + total - 120
     stats = collections.Counter()
-    stats["mode"] = "experiment-lab-v5"
+    stats["mode"] = "experiment-lab-v5.1"
+    stats["profile"] = "Ufone / Cloudflare anycast 104.16.0.0/12 AS13335"
     stats["chosen_duration_minutes"] = args.duration_minutes
     feedback = parse_phone_feedback(getattr(args, "phone_feedback", "") or "")
     fb_path = getattr(args, "phone_feedback_file", "") or ""
@@ -4932,7 +5051,12 @@ def main_proof(args):
             "%Y-%m-%d %H:%M:%S UTC")
     # v5 mutation lab: one-variable variants of proven WS443 bases,
     # each exact-link re-probed before it can enter the batch.
-    mut_bases = [c for c in exact if proof_gate(c)][:4]
+    gated = [c for c in exact if proof_gate(c)]
+    mut_bases = gated[:3]
+    plain = [c for c in gated if int(c.get("port") or 0) == 80
+             and c not in mut_bases]
+    if plain: mut_bases.append(plain[0])
+    elif len(gated) > 3: mut_bases.append(gated[3])
     mut_candidates = []
     for b in mut_bases:
         for v in mutation_variants(b):
@@ -4958,6 +5082,9 @@ def main_proof(args):
                     if not c.get(k): c[k] = base.get(k)
         exact = exact + [c for c in mut_candidates if c.get("stability_ok")]
         stats["mutations_proven"] = sum(1 for c in mut_candidates if c.get("stability_ok"))
+        stats["port_mutations_proven"] = sum(
+            1 for c in mut_candidates if c.get("stability_ok")
+            and str(c.get("experiment") or "").startswith("MUT-PORT-"))
     stats["ss_in_batch_pool"] = sum(1 for c in exact if c.get("proto")=="ss" and proof_gate(c))
     stats.update(proof_gate_reason_counts(exact))
     selected = select_experiment_batch(exact, cap=PROOF_BATCH_SIZE+PROOF_RESERVE_SIZE,

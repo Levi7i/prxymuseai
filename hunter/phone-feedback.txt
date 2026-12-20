@@ -1,4 +1,4 @@
 # Past phone survivors reported by the user. Shape/SIM/result only.
 # No hosts, addresses or credentials are ever stored here.
-shape=WS443 result=works
-shape=WS443 result=works
+shape=WS443 sim=Ufone result=works
+shape=WS443 sim=Ufone result=works
