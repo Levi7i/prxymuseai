@@ -1,9 +1,4 @@
-name: 🏆 Premium Config Hunter v4.1 proof loop 🇵🇰
-
-# Proof loop only: narrow custom-address hunt, 6 diverse configs to
-# phone-test, artifact-only results. No everything mode, no target 200,
-# no public results commit (public results get copied and burned).
-
+name: 🏆 Premium Config Hunter v5.0 experiment lab 🇵🇰
 on:
   workflow_dispatch:
     inputs:
@@ -20,14 +15,11 @@ on:
         description: "Optional: paste prior PHONE_FEEDBACK lines (shape/SIM/result only)"
         type: string
         default: ""
-
 permissions:
   contents: read
-
 concurrency:
   group: premium-config-hunter-proof
   cancel-in-progress: false
-
 jobs:
   proof:
     runs-on: ubuntu-latest
@@ -35,49 +27,34 @@ jobs:
     steps:
       - name: Get the hunter code
         uses: actions/checkout@v4
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
-      - name: Install helpers (PyYAML for Clash sources, sing-box test engine)
+      - name: Install helpers (PyYAML, sing-box, Xray)
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           pip install --quiet pyyaml
-          URL=$(curl -s --retry 3 \
-              -H "Authorization: Bearer $GITHUB_TOKEN" \
-              https://api.github.com/repos/SagerNet/sing-box/releases/latest \
-            | grep -o '"browser_download_url": *"[^"]*linux-amd64.tar.gz"' \
-            | head -1 | cut -d'"' -f4 || true)
-          if [ -z "$URL" ]; then
-            URL="https://github.com/SagerNet/sing-box/releases/download/v1.14.9/sing-box-1.14.9-linux-amd64.tar.gz"
-            echo "API gave no URL, using pinned fallback"
-          fi
-          echo "sing-box: $URL"
+          URL=$(curl -s --retry 3 -H "Authorization: Bearer $GITHUB_TOKEN" https://api.github.com/repos/SagerNet/sing-box/releases/latest | grep -o '"browser_download_url": *"[^"]*linux-amd64.tar.gz"' | head -1 | cut -d'"' -f4 || true)
+          if [ -z "$URL" ]; then URL="https://github.com/SagerNet/sing-box/releases/download/v1.14.9/sing-box-1.14.9-linux-amd64.tar.gz"; fi
           curl -fsL --retry 3 "$URL" -o /tmp/sing-box.tar.gz
           tar -xzf /tmp/sing-box.tar.gz -C /tmp
           sudo install -m 755 /tmp/sing-box-*/sing-box /usr/local/bin/sing-box
           sing-box version
-
-      - name: 🏆 Proof loop (narrow hunt → exact-link re-probe → batch of 6)
+          XURL=$(curl -s --retry 3 -H "Authorization: Bearer $GITHUB_TOKEN" https://api.github.com/repos/XTLS/Xray-core/releases/latest | grep -o '"browser_download_url": *"[^"]*Xray-linux-64.zip"' | head -1 | cut -d'"' -f4 || true)
+          if [ -n "$XURL" ]; then curl -fsL --retry 3 "$XURL" -o /tmp/xray.zip; unzip -o -q /tmp/xray.zip -d /tmp/xray; sudo install -m 755 /tmp/xray/xray /usr/local/bin/xray; xray version; else echo "Xray unavailable"; fi
+      - name: 🏆 Experiment lab (SS lab + mutations, batch of 12)
         env:
           SINGBOX_BIN: sing-box
+          XRAY_BIN: xray
         run: |
-          python3 hunter/harvester.py \
-            --mode proof-loop \
-            --duration-minutes "${{ inputs.duration_minutes || '30' }}" \
-            --custom-ips "${{ inputs.custom_address_ip }}" \
-            --phone-feedback "${{ inputs.phone_feedback }}" \
-            --sources hunter/sources.txt \
-            --outdir output
-
-      - name: Upload proof batch (artifact only, download and test within 30 minutes)
+          python3 hunter/harvester.py --mode proof-loop --duration-minutes "${{ inputs.duration_minutes || '30' }}" --custom-ips "${{ inputs.custom_address_ip }}" --phone-feedback "${{ inputs.phone_feedback }}" --sources hunter/sources.txt --outdir output
+      - name: Upload experiment batch (artifact only)
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: proof-batch-v4.1
+          name: experiment-batch-v5.0
           path: output/
           retention-days: 7
           if-no-files-found: warn
